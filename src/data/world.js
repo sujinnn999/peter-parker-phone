@@ -808,7 +808,9 @@ export const MUSIC = {
   },
   '2030': {
     playlist: 'NO SIGNAL',
-    tracks: [],
+    tracks: [
+      { id: 't30', title: 'Loser', artist: 'Tame Impala', album: 'Deadbeat', dur: 219, color: '#4b2e83', emoji: '🕸', src: 'audio/tame-impala-loser.mp3' },
+    ],
   },
 }
 
