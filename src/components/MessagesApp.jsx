@@ -281,7 +281,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
   const timers = useRef([])
 
   const chatList = useMemo(() => {
-    const list = CHATS.filter((c) => c.sections.some((s) => (era === '2024' ? s.era === '2016' || s.era === '2024' : s.era === era)))
+    const list = CHATS.filter((c) => c.contact !== 'dewolff' && c.sections.some((s) => (era === '2024' ? s.era === '2016' || s.era === '2024' : s.era === era)))
     if (era === '2030') return []
     return list.sort((a, b) => (chatLastTs(b, era) > chatLastTs(a, era) ? 1 : -1))
   }, [era])

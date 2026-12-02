@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { Phone, PhoneMissed, PhoneIncoming, Mic, Radio, Delete, ChevronRight, User } from 'lucide-react'
 import { AppHeader, StatusBar } from './Chrome'
 import { Avatar } from './Art'
-import { CALLS, CONTACTS, callsFor } from '../data/master'
+import { CALLS, CONTACTS, callsFor, contactsFor } from '../data/master'
 import { T, dateLabel, fmtDuration } from './theme'
 import { useLang, LangToggle } from './Lang'
 
@@ -44,7 +44,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
 
   const callNumber = () => {
     if (!num) return
-    const hit = Object.values(CONTACTS).find((c) => c.phone.replace(/\D/g, '').endsWith(num.slice(-4)) && num.length >= 4)
+    const hit = contactsFor(era).find((c) => c.phone.replace(/\D/g, '').endsWith(num.slice(-4)) && num.length >= 4)
     if (hit) {
       const rec = calls.find((c) => c.person === hit.id)
       if (rec) return openCall(rec)
@@ -145,7 +145,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
 
         {tab === 'contacts' && (
           <div className="px-2 pb-4">
-            {Object.values(CONTACTS).map((ct) => (
+            {contactsFor(era).map((ct) => (
               <button
                 key={ct.id}
                 type="button"

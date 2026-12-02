@@ -1,0 +1,25 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'
+const root=path.resolve('dist')
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg','.mp4':'video/mp4'}
+const server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split('?')[0]);if(p==='/')p='/index.html';const f=path.join(root,p);if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);res.end();return}res.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res)})
+await new Promise(r=>server.listen(4195,'127.0.0.1',r))
+const browser=await chromium.launch({args:['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']})
+const page=await browser.newPage({viewport:{width:1280,height:1100}})
+page.on('response',r=>{if(r.status()>=400)console.log('BAD',r.status(),r.url())})
+await page.goto('http://127.0.0.1:4195/',{waitUntil:'networkidle'});await page.waitForTimeout(600)
+const knob=page.getByRole('button',{name:/Slide to unlock/}).first(); const b=await knob.boundingBox()
+await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+330,b.y+b.height/2,{steps:12});await page.mouse.up();await page.waitForTimeout(800)
+for(const d of ['0','8','1','0']) await page.getByRole('button',{name:d,exact:true}).click()
+await page.waitForTimeout(700)
+await page.getByRole('button',{name:/^(iPod|음악)$/}).first().click();await page.waitForTimeout(700)
+await page.getByText('Back In Black',{exact:false}).first().click()
+await page.waitForTimeout(3000)
+console.log('audio1',JSON.stringify(await page.evaluate(()=>{const el=document.querySelector('audio');return el?{src:el.currentSrc.slice(-30),t:el.currentTime,dur:el.duration,paused:el.paused}:null})))
+await page.locator('.phone-shadow').first().screenshot({path:'verify4/music.png'})
+await page.waitForTimeout(3000)
+console.log('audio2',JSON.stringify(await page.evaluate(()=>{const el=document.querySelector('audio');return el?{t:el.currentTime,paused:el.paused}:null})))
+// seek bar
+const bar=page.getByRole('slider')
+if(await bar.count()){const bb=await bar.boundingBox();await page.mouse.click(bb.x+bb.width*0.5,bb.y+bb.height/2);await page.waitForTimeout(800);console.log('after seek',JSON.stringify(await page.evaluate(()=>{const el=document.querySelector('audio');return el?{t:el.currentTime,dur:el.duration}:null})))}
+await page.locator('.phone-shadow').first().screenshot({path:'verify4/music-seek.png'})
+await browser.close();server.close()

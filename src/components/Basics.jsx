@@ -42,32 +42,56 @@ function Screen({ era, title, sub, onBack, children, bg, right, showLang }) {
 export function PhotosApp({ era, onBack }) {
   const { lang } = useLang()
   const theme = T[era]
-  const photos = PHOTOS[era]
+  const photos = useMemo(
+    () => PHOTOS[era].slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')),
+    [era],
+  )
   const [idx, setIdx] = useState(null)
   const is16 = era === '2016'
   const is30 = era === '2030'
+  const cur = idx === null ? null : photos[idx]
+  const media = (p, cls) => {
+    if (!p) return null
+    if (p.kind === 'video') {
+      return <img src={`${BASE}${p.poster}`} alt="" draggable={false} className={cls} />
+    }
+    if (p.src) return <img src={`${BASE}${p.src}`} alt="" draggable={false} className={cls} loading="lazy" />
+    return <PhotoArt kind={p.kind} id={p.id} />
+  }
   return (
     <Screen era={era} showLang title={lang === 'ko' ? '사진' : 'Photos'} sub={is16 ? 'Photos' : is30 ? 'GALLERY // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#e6eaee' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center justify-between px-3 pb-2 pt-1">
         <div>
           <div className="text-[13px] font-semibold">{L(lang, 'Recents', '최근 항목')}</div>
-          <div className="text-[8.5px] opacity-50">{L(lang, `${photos.length} photos · ${era}`, `${photos.length}장 · ${era}`)}</div>
+          <div className="text-[8.5px] opacity-50">{L(lang, `${photos.length} items · ${era}`, `${photos.length}개 · ${era}`)}</div>
         </div>
         <div className="text-[8px] opacity-50">{is30 ? 'ENCRYPTED' : L(lang, 'See all', '모두 보기')}</div>
       </div>
       <div className="flex-1 overflow-y-auto px-1 pb-3 thin-scroll">
         <div className="grid grid-cols-3 gap-[3px]">
           {photos.map((p, i) => (
-            <button key={p.id} type="button" onClick={() => setIdx(i)} className="tap relative aspect-square overflow-hidden" style={{ borderRadius: is16 ? 2 : is30 ? 4 : 6 }}>
-              <PhotoArt kind={p.kind} id={p.id} />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-1 pb-0.5 pt-3 text-left text-[7px] text-white opacity-0 hover:opacity-100">{L(lang, p.title, p.titleKo)}</span>
+            <button key={p.id} type="button" onClick={() => setIdx(i)} className="tap relative aspect-square overflow-hidden" style={{ borderRadius: is16 ? 2 : is30 ? 4 : 6, background: '#111' }}>
+              {media(p, 'absolute inset-0 h-full w-full object-cover')}
+              {p.kind === 'video' && (
+                <>
+                  <span className="pointer-events-none absolute inset-0 grid place-items-center">
+                    <span className="grid h-7 w-7 place-items-center rounded-full" style={{ background: 'rgba(0,0,0,0.45)', border: '1px solid rgba(255,255,255,0.55)', color: '#fff' }}>
+                      <Play size={12} fill="currentColor" />
+                    </span>
+                  </span>
+                  <span className="pointer-events-none absolute bottom-1 right-1 rounded px-1 py-[1px] text-[7px] text-white" style={{ background: 'rgba(0,0,0,0.55)' }}>
+                    {fmtDuration(p.duration || 0)}
+                  </span>
+                </>
+              )}
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-1 pb-0.5 pt-3 text-left text-[7px] text-white opacity-0 hover:opacity-100">{L(lang, p.title, p.titleKo)}</span>
             </button>
           ))}
         </div>
         <div className="px-2 py-3 text-center text-[8px]" style={{ color: is30 ? '#4b7a8c' : '#9aa3ad' }}>{is30 ? L(lang, 'Some photos were not restored from the original device.', '일부 사진은 원본 기기에서 복원되지 않았습니다.') : L(lang, '2016 album · May’s old phone', '2016년 사진첩 · May의 헌 폰')}</div>
       </div>
 
-      {idx !== null && (
+      {cur && (
         <div className="absolute inset-0 z-40 flex flex-col" style={{ background: is30 ? '#02040a' : '#0a0a0c' }}>
           <div className="flex items-center justify-between px-3 py-2 text-white">
             <button type="button" onClick={() => setIdx(null)} className="tap grid h-8 w-8 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }} aria-label={L(lang, 'Close', '닫기')}>
@@ -77,7 +101,21 @@ export function PhotosApp({ era, onBack }) {
             <LangToggle era={era} />
           </div>
           <div className="relative flex-1">
-            <PhotoArt kind={photos[idx].kind} id={photos[idx].id} />
+            {cur.kind === 'video' ? (
+              <video
+                key={cur.id}
+                src={`${BASE}${cur.src}`}
+                poster={`${BASE}${cur.poster}`}
+                controls
+                playsInline
+                autoPlay
+                className="absolute inset-0 h-full w-full object-contain"
+              />
+            ) : cur.src ? (
+              <img src={`${BASE}${cur.src}`} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+            ) : (
+              <PhotoArt kind={cur.kind} id={cur.id} />
+            )}
             <button type="button" onClick={() => setIdx((i) => (i - 1 + photos.length) % photos.length)} className="tap absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white" aria-label={L(lang, 'Previous', '이전')}>
               <ChevronLeft size={18} />
             </button>
@@ -86,9 +124,9 @@ export function PhotosApp({ era, onBack }) {
             </button>
           </div>
           <div className="px-4 py-4 text-white">
-            <div className="text-[12px] font-semibold">{L(lang, photos[idx].title, photos[idx].titleKo)}</div>
-            <div className="mt-1 text-[10px] leading-relaxed opacity-70">{L(lang, photos[idx].caption, photos[idx].captionKo)}</div>
-            <div className="mt-1 text-[8px] opacity-45">{photos[idx].date}{is30 ? L(lang, ' · original missing', ' · 원본 없음') : ''}</div>
+            <div className="text-[12px] font-semibold">{L(lang, cur.title, cur.titleKo)}</div>
+            <div className="mt-1 text-[10px] leading-relaxed opacity-70">{L(lang, cur.caption, cur.captionKo)}</div>
+            <div className="mt-1 text-[8px] opacity-45">{cur.date}{cur.kind === 'video' ? L(lang, ' · video', ' · 동영상') : ''}{is30 ? L(lang, ' · original missing', ' · 원본 없음') : ''}</div>
           </div>
         </div>
       )}
@@ -775,7 +813,25 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
   const tracks = data.tracks
   const current = tracks.find((t) => t.id === player.id) || tracks[0]
   const playing = player.playing && player.id === current.id
-  const pct = Math.min(100, (player.t / current.dur) * 100)
+  const audioRef = useRef(null)
+  const [realDur, setRealDur] = useState(current.dur)
+  const dur = realDur || current.dur
+  const pct = Math.min(100, (player.t / dur) * 100)
+
+  /* real audio file → drive play/pause from the element */
+  useEffect(() => {
+    setRealDur(current.dur)
+  }, [current.id, current.dur])
+
+  useEffect(() => {
+    const el = audioRef.current
+    if (!el || !current.src) return
+    if (playing) {
+      el.play().catch(() => {})
+    } else {
+      el.pause()
+    }
+  }, [playing, current.id, current.src])
 
   const select = (t) => setPlayer({ id: t.id, playing: true, t: 0 })
   const toggle = () => {
@@ -790,6 +846,16 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
 
   return (
     <Screen era={era} showLang title={lang === 'ko' ? '음악' : 'Music'} sub={is30 ? 'AUDIO // LOCAL' : undefined} onBack={onBack} bg={is30 ? '#04070d' : '#f7f7fa'}>
+      {current.src && (
+        <audio
+          ref={audioRef}
+          src={`${BASE}${current.src}`}
+          preload="auto"
+          onTimeUpdate={(e) => setPlayer((p) => (p.id === current.id ? { ...p, t: e.target.currentTime } : p))}
+          onLoadedMetadata={(e) => setRealDur(e.target.duration)}
+          onEnded={() => skip(1)}
+        />
+      )}
       <div className="flex-1 overflow-y-auto px-3 pb-3 thin-scroll">
         <div className="mb-3 rounded-xl p-3" style={{ background: is30 ? 'linear-gradient(160deg,#0a1c28,#0b1422)' : 'linear-gradient(160deg,#fdf1f6,#eef1fb)', border: is30 ? '1px solid rgba(0,229,255,0.18)' : '0.5px solid #e6e6ee' }}>
           <div className="flex items-center gap-2.5">
@@ -804,10 +870,13 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
                 <button type="button" onClick={toggle} className="tap grid h-8 w-8 place-items-center rounded-full text-white" style={{ background: is30 ? 'rgba(0,229,255,0.18)' : '#d6336c' }} aria-label={L(lang, 'Play', '재생')}>
                   {playing ? <Pause size={14} /> : <Play size={14} style={{ marginLeft: 1 }} />}
                 </button>
-                <div className="h-[3px] flex-1 overflow-hidden rounded-full" style={{ background: is30 ? 'rgba(0,229,255,0.15)' : '#dcdce4' }}>
+                <div
+                  className="h-[3px] flex-1 overflow-hidden rounded-full"
+                  style={{ background: is30 ? 'rgba(0,229,255,0.15)' : '#dcdce4' }}
+                >
                   <div style={{ width: `${pct}%`, height: '100%', background: is30 ? '#00e5ff' : '#d6336c' }} />
                 </div>
-                <span className="text-[7.5px] tabular-nums opacity-50">{fmtDuration(player.t)}</span>
+                <span className="text-[7.5px] tabular-nums opacity-50">{fmtDuration(player.t)} / {fmtDuration(dur)}</span>
               </div>
             </div>
           </div>

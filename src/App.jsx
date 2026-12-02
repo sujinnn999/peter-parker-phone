@@ -106,6 +106,8 @@ export default function App() {
     if (!player.playing) return undefined
     const tracks = MUSIC[year].tracks
     const cur = tracks.find((t) => t.id === player.id) || tracks[0]
+    /* tracks with a real audio file are driven by the <audio> element, not this ticker */
+    if (cur.src) return undefined
     const id = setInterval(() => {
       setPlayer((p) => {
         if (!p.playing) return p

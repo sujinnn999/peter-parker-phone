@@ -206,7 +206,7 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
   const timers = useRef([])
 
   const chatList = useMemo(() => {
-    const list = CHATS.filter((c) => c.sections.some((s) => s.era === '2016'))
+    const list = CHATS.filter((c) => c.contact !== 'dewolff' && c.sections.some((s) => s.era === '2016'))
     return list.sort((a, b) => (chatLastTs(b, '2016') > chatLastTs(a, '2016') ? 1 : -1))
   }, [])
 
