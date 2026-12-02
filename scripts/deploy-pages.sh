@@ -3,7 +3,7 @@
 # Usage: scripts/deploy-pages.sh [owner/repo]
 set -euo pipefail
 
-REPO="${1:-som9270/peter-parker-phone}"
+REPO="${1:-sujinnn999/peter-parker-phone}"
 export PATH=/workspace/.local/node/bin:$PATH
 cd "$(dirname "$0")/.."
 
@@ -20,7 +20,7 @@ fi
 
 git add -A
 if ! git diff --cached --quiet; then
-  git -c user.name="som9270" -c user.email="som9270@users.noreply.github.com" \
+  git -c user.name="sujinnn999" -c user.email="sujinnn999@users.noreply.github.com" \
     commit -q -m "deploy: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 fi
 
@@ -33,4 +33,4 @@ git branch -D gh-pages 2>/dev/null || true
 git subtree split --prefix dist -b gh-pages >/dev/null
 git push origin gh-pages
 echo "pushed gh-pages → https://github.com/${REPO}"
-echo "Pages: https://som9270.github.io/${REPO#*/}/"
+echo "Pages: https://${REPO%%/*}.github.io/${REPO#*/}/"

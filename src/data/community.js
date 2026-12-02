@@ -46,6 +46,24 @@ export const MIDTOWN_POSTS = [
       { user: '@liz_allan', agoEn: '48m', agoKo: '48분 전', likes: 88, hue: '#5a3a7a', en: 'flash you literally made a lanyard for spirit week', ko: '플래시 너 스피릿 위크 때 목걸이 직접 만들었잖아' },
       { user: '@michelle_j', agoEn: '31m', agoKo: '31분 전', likes: 205, hue: '#2f5a3a', en: 'this thread is why I sit in the back', ko: '이 스레드 때문에 내가 맨 뒤에 앉는 거임' },
       { user: '@anon_4412', agoEn: '12m', agoKo: '12분 전', likes: 24, hue: '#6a6a72', en: 'the lanyard thing is real, my cousin works there and got one', ko: '목걸이 진짜임. 우리 사촌 거기서 일하는데 받았음' },
+
+      { user: "@art_room_kid", agoEn: "42m", agoKo: "42분 전", likes: 31, hue: "#5a3a7a",
+        en: "the lanyard-from-a-wedding defence is genuinely the funniest thing I have read on this board",
+        ko: "결혼식 목걸이 변명이 이 게시판에서 읽은 가장 웃긴 글임" },
+      {
+        user: "@chem_lab_partner", agoEn: "28m", agoKo: "28분 전", likes: 64, hue: "#2f6a7a",
+        en: "I sit next to him in chem. he did not faint during the dissection, he left early. there is a difference",
+        ko: "화학 시간에 옆자리임. 해부 때 기절한 게 아니라 일찍 나간 거임. 차이가 있음",
+        replies: [
+          { user: "@dj_flash", agoEn: "20m", agoKo: "20분 전", likes: 12, hue: "#8a1c2b", en: "leaving early is worse", ko: "일찍 나가는 게 더 나쁨" },
+        ],
+      },
+      { user: "@mom_of_two", agoEn: "15m", agoKo: "15분 전", likes: 45, hue: "#7a3a5a",
+        en: "Flash, you asked me for a lanyard last week. saying this with love",
+        ko: "플래시, 지난주에 나한테 목걸이 달라고 했잖아. 사랑 담아 말함" },
+      { user: "@anon_0921", agoEn: "8m", agoKo: "8분 전", likes: 27, hue: "#6a6a72",
+        en: "this thread is 90% people who have never had an internship arguing about internships",
+        ko: "이 스레드 90%가 인턴 해본 적 없는 사람들의 인턴 논쟁임" },
     ],
   },
   {
@@ -87,6 +105,24 @@ export const MIDTOWN_POSTS = [
         replies: [{ user: '@michelle_j', agoEn: '3h', agoKo: '3시간 전', likes: 174, hue: '#2f5a3a', en: 'that was three years ago bro. the punch is still there too', ko: '그거 3년 전임. 펀치도 아직 거기 있음' }],
       },
       { user: '@michelle_j', agoEn: '2h', agoKo: '2시간 전', likes: 233, hue: '#2f5a3a', en: 'this is a public forum and we are all going to nationals together', ko: '여기 공개 게시판이고 우리 다 같이 전국대회 가는 사이고' },
+
+      { user: "@homecoming_dj", agoEn: "4h", agoKo: "4시간 전", likes: 88, hue: "#3a4a6a",
+        en: "I DJ’d that dance. they were laughing at a phone for eighteen minutes. I counted",
+        ko: "그 댄스 DJ 했음. 폰 보면서 18분 웃었음. 세고 있었음" },
+      { user: "@anon_3391", agoEn: "3h", agoKo: "3시간 전", likes: 34, hue: "#6a6a72",
+        en: "asking for a friend on a board that everyone can read is the most honest thing here",
+        ko: "모두가 읽는 게시판에서 친구가 궁금해한다는 게 여기서 제일 정직함" },
+      {
+        user: "@liz_allan", agoEn: "3h", agoKo: "3시간 전", likes: 512, hue: "#5a3a7a",
+        en: "please stop guessing. he was a nice guy and it did not work out. that is the story",
+        ko: "추측 좀 그만해. 좋은 애였고 잘 안 됐음. 그게 다임",
+        replies: [
+          { user: "@dj_flash", agoEn: "2h", agoKo: "2시간 전", likes: 41, hue: "#8a1c2b", en: "so there was a guy", ko: "그럼 있었네" },
+        ],
+      },
+      { user: "@guidance_office", agoEn: "1h", agoKo: "1시간 전", likes: 120, hue: "#3a5a7a",
+        en: "reminder that this board is public and staff can read it. and we do",
+        ko: "이 게시판은 공개고 선생님들도 읽을 수 있음. 그리고 우리는 읽음" },
     ],
   },
   {
@@ -121,6 +157,16 @@ export const MIDTOWN_POSTS = [
       { user: '@bettybrant', agoEn: '5h', agoKo: '5시간 전', likes: 73, hue: '#7a3a5a', en: 'I genuinely can’t tell if this is a joke', ko: '진심으로 이게 농담인지 모르겠음' },
       { user: '@queens_kidd', agoEn: '4h', agoKo: '4시간 전', likes: 35, hue: '#2f6a7a', en: 'the French thing is a bit much. the rest is literally in the textbook', ko: '프랑스 얘기는 좀 과한데. 나머지는 교과서에 진짜 나옴' },
       { user: '@anon_1107', agoEn: '3h', agoKo: '3시간 전', likes: 58, hue: '#6a6a72', en: 'she’s right though. look at the statues. look at them', ko: '그래도 맞는 말임. 동상들 봐. 봐보라고' },
+
+      { user: "@history_teacher_mhs", agoEn: "4h", agoKo: "4시간 전", likes: 76, hue: "#3a5a4a",
+        en: "the Eiffel Tower thing is a coincidence and the Washington Monument thing is in the textbook. both can be true",
+        ko: "에펠탑 얘기는 우연이고 워싱턴 기념탑 얘기는 교과서에 있음. 둘 다 사실일 수 있음" },
+      { user: "@anon_6620", agoEn: "3h", agoKo: "3시간 전", likes: 52, hue: "#6a6a72",
+        en: "MJ posting this at 2 a.m. is the most MJ thing",
+        ko: "새벽 2시에 이걸 올리는 게 제일 MJ다움" },
+      { user: "@debate_team_captain", agoEn: "2h", agoKo: "2시간 전", likes: 38, hue: "#3a4a6a",
+        en: "I would take this into a round. nobody would know how to answer it. that is the point",
+        ko: "토론에서 이걸 들고 나가면 다들 답을 못 함. 그게 핵심임" },
     ],
   },
   {
@@ -154,6 +200,19 @@ export const MIDTOWN_POSTS = [
         replies: [{ user: '@michelle_j', agoEn: '7h', agoKo: '7시간 전', likes: 84, hue: '#2f5a3a', en: 'you’re asking the anonymous lunch thread. nobody here has a car', ko: '익명 급식 스레드에 물어보는 거임. 여기 차 있는 사람 없음' }],
       },
       { user: '@anon_2003', agoEn: '6h', agoKo: '6시간 전', likes: 67, hue: '#6a6a72', en: 'the surprise is that we still eat it', ko: '서프라이즈는 우리가 아직도 그걸 먹는다는 거임' },
+
+      { user: "@cafeteria_worker", agoEn: "6h", agoKo: "6시간 전", likes: 210, hue: "#7a4a2a",
+        en: "it is chicken. it has been chicken since September. please stop asking",
+        ko: "치킨임. 9월부터 계속 치킨임. 그만 물어봐" },
+      { user: "@anon_4471", agoEn: "5h", agoKo: "5시간 전", likes: 47, hue: "#6a6a72",
+        en: "the surprise is the spelling. it says “chiken surprise” again",
+        ko: "서프라이즈는 철자임. 또 “chiken surprise”라고 써 있음" },
+      { user: "@line_leader_2", agoEn: "3h", agoKo: "3시간 전", likes: 95, hue: "#3a5a4a",
+        en: "tater tots came back for one day and the line was out the door. one day",
+        ko: "해시브라운이 하루 돌아왔는데 줄이 문 밖까지였음. 하루" },
+      { user: "@anon_9910", agoEn: "1h", agoKo: "1시간 전", likes: 33, hue: "#6a6a72",
+        en: "off campus is a two-block walk and a suspension. worth it",
+        ko: "교외는 두 블록 걸어서 정학임. 그럴 만함" },
     ],
   },
   {
@@ -187,6 +246,24 @@ export const MIDTOWN_POSTS = [
       },
       { user: '@anon_5501', agoEn: '15h', agoKo: '15시간 전', likes: 88, hue: '#6a6a72', en: 'we’re not going are we', ko: '우리 안 가는 거지?' },
       { user: '@michelle_j', agoEn: '12h', agoKo: '12시간 전', likes: 140, hue: '#2f5a3a', en: 'we’re going. we’ll just find out the day before, like always', ko: '감. 그냥 항상 그랬던 것처럼 하루 전에 알게 될 뿐임' },
+
+      { user: "@harrington_apology", agoEn: "20h", agoKo: "20시간 전", likes: 62, hue: "#3a5a7a",
+        en: "Mr. Harrington will read this and say “soon” in person. that is his whole system",
+        ko: "해링턴 쌤이 이거 읽고 직접 “곧”이라고 말하실 거임. 그게 시스템 전부임" },
+      {
+        user: "@perm_slip_parent", agoEn: "18h", agoKo: "18시간 전", likes: 84, hue: "#7a3a5a",
+        en: "I am a parent. three weeks ago I was told “soon” too",
+        ko: "저는 학부모입니다. 3주 전에 저도 “곧”이라는 말을 들었어요",
+        replies: [
+          { user: "@michelle_j", agoEn: "15h", agoKo: "15시간 전", likes: 130, hue: "#2f5a3a", en: "we know. we are all in the same group chat now", ko: "알아요. 이제 다 같은 단체 채팅방임" },
+        ],
+      },
+      { user: "@bus_signup", agoEn: "12h", agoKo: "12시간 전", likes: 29, hue: "#3a4a6a",
+        en: "if we go, I am not sitting at the back again. that is my only condition",
+        ko: "가면 나는 다시 맨 뒤에 안 앉음. 그게 유일한 조건임" },
+      { user: "@anon_7734", agoEn: "9h", agoKo: "9시간 전", likes: 41, hue: "#6a6a72",
+        en: "the permission slip does not exist. the trip does not exist. we are all going on the same fake trip",
+        ko: "동의서도 없고 여행도 없음. 다 같이 없는 여행 가는 중임" },
     ],
   },
   {
@@ -230,6 +307,21 @@ export const MIDTOWN_POSTS = [
       },
       { user: '@michelle_j', agoEn: '20h', agoKo: '20시간 전', likes: 165, hue: '#2f5a3a', en: 'you guys know he can read this, right', ko: '얘들아 걔 이거 읽을 수 있는 거 알지' },
       { user: '@queens_kidd', agoEn: '18h', agoKo: '18시간 전', likes: 72, hue: '#2f6a7a', en: 'I said FMK not a philosophy exam. answer the question', ko: '나는 메리퍽 하자고 했지 철학 시험 보자고 한 거 아님. 답이나 해' },
+
+      { user: "@anon_2204", agoEn: "18h", agoKo: "18시간 전", likes: 66, hue: "#6a6a72",
+        en: "the answer is marry Spider-Man, kill the question, and remember this is a school board",
+        ko: "답은 “스파이더맨과 결혼, 질문은 죽이기, 그리고 여긴 학교 게시판이라는 걸 기억하기”" },
+      {
+        user: "@lunch_table_4", agoEn: "16h", agoKo: "16시간 전", likes: 102, hue: "#3a5a4a",
+        en: "this thread is why we had an assembly about online behaviour. thanks guys",
+        ko: "이 스레드 덕분에 인터넷 예절 교육 받았음. 고맙다 얘들아",
+        replies: [
+          { user: "@anon_7788", agoEn: "14h", agoKo: "14시간 전", likes: 31, hue: "#6a6a72", en: "worth it", ko: "그럴 만했음" },
+        ],
+      },
+      { user: "@english_teacher_2", agoEn: "10h", agoKo: "10시간 전", likes: 58, hue: "#3a4a6a",
+        en: "nobody has answered the actual question and I have read all forty comments",
+        ko: "아무도 원래 질문에 답을 안 했고 나는 댓글 마흔 개를 다 읽었음" },
     ],
   },
 ]

@@ -27,7 +27,10 @@ export const VIDEO_COMMENTS = {
     },
     { user: '@mayp', agoEn: '1 day ago', agoKo: '1일 전', en: "everybody's a filmmaker until something actually happens", ko: '다들 무슨 일만 터지면 감독이 되네', likes: '210', hue: '#7a5a2a' },
     { user: '@dailybugleintern', agoEn: '1 day ago', agoKo: '1일 전', en: 'send us the raw file. we pay $50', ko: '원본 파일 좀 보내줘요. 50달러 드림', likes: '88', hue: '#6a2a2a' },
-    { user: '@webhead_selly', agoEn: '1 day ago', agoKo: '1일 전', en: 'where do those webs even come from?? what is he, a spider?', ko: '거미줄이 대체 어디서 나오는 거야?? 설마 진짜 거미인가', likes: '305', hue: '#2f5a3a' },
+    { user: '@webhead_selly', agoEn: '1 day ago', agoKo: '1일 전', en: 'where do those webs even come from?? what is he, a spider?', ko: '거미줄이 대체 어디서 나오는 거야?? 설마 진짜 거미인가', likes: '305', hue: '#2f5a3a',
+      replies: [
+        { user: '@biology_ta', agoEn: '22 hours ago', agoKo: '22시간 전', en: 'spiders have eight eyes and no sense of humour. this thing has jokes', ko: '거미는 눈이 여덟 개고 유머 감각은 없음. 이건 농담을 함', likes: 412, hue: '#3a5a4a' },
+      ] },
     { user: '@midnight7train', agoEn: '2 days ago', agoKo: '2일 전', en: 'my uncle drives the 7 train. he says things have been weird since July', ko: '삼촌이 7호선 기관사인데 7월부터 뭔가 이상하다고 함', likes: '71', hue: '#5a3a6a' },
   ],
   y2: [
@@ -39,6 +42,19 @@ export const VIDEO_COMMENTS = {
     },
     { user: '@chairmanoflegos', agoEn: '11 months ago', agoKo: '11개월 전', en: 'the broken friendship part is not a joke, I have seen it happen', ko: '깨진 우정 얘기 농담 아님. 나도 봤음', likes: '880', hue: '#3a6a6a' },
     { user: '@ted_builds', agoEn: '8 months ago', agoKo: '8개월 전', en: 'timelapse of a whole personality', ko: '한 사람 인생 전체의 타임랩스네', likes: '1.1K', hue: '#6a3a6a' },
+
+    { user: "@sticker_sheet_hoarder", agoEn: "9 months ago", agoKo: "9개월 전", en: "the part where you drop the same piece four times in a row is the most honest thing on this website", ko: "같은 조각을 네 번 연속 떨어뜨리는 장면이 이 사이트에서 제일 정직한 순간임", likes: "742", hue: "#7a5a3a" },
+    { user: "@coffeeandbricks", agoEn: "7 months ago", agoKo: "7개월 전", en: "“one broken friendship (just kidding)” is doing a lot of work in that description", ko: "“깨진 우정 하나(농담)”이라는 문구가 설명에서 혼자 일 다 하고 있음", likes: "918", hue: "#3a4a6a" },
+    {
+      user: "@nightbuildclub", agoEn: "6 months ago", agoKo: "6개월 전", likes: "455", hue: "#2f6a5a",
+      en: "building at 2 a.m. with a documentary in the background is the correct way to do this",
+      ko: "새벽 2시에 다큐 틀어놓고 조립하는 게 정답임",
+      replies: [
+        { user: "@latenightlifter", agoEn: "5 months ago", agoKo: "5개월 전", en: "correct until you start sorting by colour at 3 a.m. and lose your mind", ko: "3시에 색깔별로 정리하기 시작하면 정답이 아니라 정신줄임", likes: 97, hue: "#6a4a3a" },
+      ],
+    },
+    { user: "@supervisor_cat", agoEn: "4 months ago", agoKo: "4개월 전", en: "my cat supervised a build like this once. she sat on the instructions for two hours", ko: "우리 고양이도 이런 조립을 감독한 적 있음. 설명서 위에 두 시간 앉아 있었음", likes: "1.3K", hue: "#2f7a6a" },
+    { user: "@piece_09", agoEn: "3 months ago", agoKo: "3개월 전", en: "8 months is fine. I started mine in 2014. it is a coffee table now", ko: "8개월이면 괜찮음. 나는 2014년에 시작했는데 지금은 커피 테이블임", likes: "2.6K", hue: "#8c3a3a" },
   ],
   y3: [
     { user: '@midterm_survivor', agoEn: '2 years ago', agoKo: '2년 전', en: 'watching this at 2x the night before the exam, wish me luck', ko: '시험 전날 밤에 2배속으로 보는 중, 행운 빌어줘', likes: '3.4K', hue: '#3a4a7a',
@@ -48,6 +64,19 @@ export const VIDEO_COMMENTS = {
     },
     { user: '@notaphysicsguy', agoEn: '1 year ago', agoKo: '1년 전', en: 'I understood exactly 40 seconds of this and they were the intro', ko: '딱 40초 이해했는데 그게 인트로였음', likes: '1.2K', hue: '#5a6a3a' },
     { user: '@writesfasterthanithink', agoEn: '9 months ago', agoKo: '9개월 전', en: 'the professor writes faster than I can think', ko: '교수님이 내가 생각하는 속도보다 빨리 쓰심', likes: '420', hue: '#6a4a3a' },
+
+    { user: "@taking_notes_wrong", agoEn: "2 years ago", agoKo: "2년 전", en: "I wrote down “elevator” and then drew a small elevator. that is the whole notebook", ko: "“엘리베이터”라고 적고 작은 엘리베이터를 그렸음. 그게 노트 전부임", likes: 890, hue: "#3a4a7a" },
+    {
+      user: "@fluids_ta", agoEn: "1 year ago", agoKo: "1년 전", likes: "1.4K", hue: "#4a5a3a",
+      en: "the part at 34:12 where he says “this is why you do not jump” is free advice for a whole city",
+      ko: "34:12에서 “그래서 뛰면 안 되는 거야”라고 하는 부분은 도시 전체를 위한 무료 조언임",
+      replies: [
+        { user: "@physics_adjacent", agoEn: "11 months ago", agoKo: "11개월 전", en: "and yet everyone in these comments has jumped in an elevator at least once", ko: "그런데도 이 댓글창 전원이 엘리베이터에서 한 번은 뛰어봤음", likes: 320, hue: "#5a3a6a" },
+      ],
+    },
+    { user: "@subtitles_only", agoEn: "1 year ago", agoKo: "1년 전", en: "watching this muted and guessing the physics from his hands is a better class", ko: "무음으로 보고 손짓만으로 물리학을 추측하는 게 더 나은 수업임", likes: 268, hue: "#6a3a6a" },
+    { user: "@dropped_out_physics", agoEn: "8 months ago", agoKo: "8개월 전", en: "came for the exam, stayed for the part where he argues with a student for six minutes", ko: "시험 때문에 왔는데 학생이랑 6분 동안 논쟁하는 부분 보고 남음", likes: 512, hue: "#3a6a6a" },
+    { user: "@landing_gear", agoEn: "6 months ago", agoKo: "6개월 전", en: "1.5x is fine until he starts deriving, and then you are just watching paint dry in fast motion", ko: "1.5배속 괜찮은데 유도 들어가면 그냥 빠르게 마르는 페인트 보는 기분임", likes: 186, hue: "#7a4a2a" },
   ],
   y4: [
     { user: '@throne_room_defense', agoEn: '3 years ago', agoKo: '3년 전', en: 'number one is obviously the throne room, we are not doing this again', ko: '1위는 당연히 왕좌의 방이지, 이 논쟁 또 하지 말자', likes: '8.9K', hue: '#7a2a2a',
@@ -58,6 +87,19 @@ export const VIDEO_COMMENTS = {
     },
     { user: '@prequel_apologist', agoEn: '2 years ago', agoKo: '2년 전', en: 'put the prequels any lower and I will fight everyone in these comments', ko: '프리퀄 더 아래로 내리면 댓글창 전원이랑 싸운다', likes: '4.1K', hue: '#3a3a6a' },
     { user: '@justhereforthefights', agoEn: '1 year ago', agoKo: '1년 전', en: '5.7M views and 80% of us are just arguing', ko: '570만 뷰 중 80%가 그냥 싸우는 중', likes: '2.2K', hue: '#4a5a3a' },
+
+    { user: "@ranked_by_vibes", agoEn: "3 years ago", agoKo: "3년 전", en: "putting “the one you are thinking of” at number one is either genius or cowardice", ko: "“지금 생각하는 그 장면”을 1위에 둔 게 천재인지 겁쟁이인지 모르겠음", likes: "5.2K", hue: "#7a2a2a" },
+    {
+      user: "@practical_lightsaber", agoEn: "2 years ago", agoKo: "2년 전", likes: "3.8K", hue: "#3a3a6a",
+      en: "nobody ever talks about how the guard rails are more dangerous than the villains",
+      ko: "아무도 난간이 빌런보다 위험하다는 얘기를 안 함",
+      replies: [
+        { user: "@osha_jedi", agoEn: "2 years ago", agoKo: "2년 전", en: "the empire had a workplace safety budget of zero and it shows", ko: "제국의 산업안전 예산은 0이었고 그게 다 보임", likes: "1.1K", hue: "#4a5a3a" },
+      ],
+    },
+    { user: "@trilogy_neutral", agoEn: "2 years ago", agoKo: "2년 전", en: "ranking fights without ranking the music is a half-finished job", ko: "음악 빼고 싸움만 순위 매기면 반쪽짜리임", likes: "2.2K", hue: "#3a5a4a" },
+    { user: "@foley_artist_fan", agoEn: "1 year ago", agoKo: "1년 전", en: "the sound of a saber turning on is the only thing I want played at my funeral", ko: "광선검 켜지는 소리만은 내 장례식에서 틀어줬으면 함", likes: "4.9K", hue: "#6a5a2a" },
+    { user: "@uncle_watched_these", agoEn: "11 months ago", agoKo: "11개월 전", en: "my uncle insisted the prequels were good and then made me watch all three in one night. he was right and I am tired", ko: "삼촌이 프리퀄 좋다고 우기면서 하룻밤에 세 편 다 보게 함. 삼촌 말이 맞았고 나는 피곤함", likes: "1.7K", hue: "#8a1c2b" },
   ],
   y5: [
     { user: '@bugle_skeptic', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'Jameson is right for once and I hate it', ko: '제임슨이 처음으로 맞는 말을 하는데 짜증나네', likes: '12K', hue: '#6a2a2a',
@@ -68,6 +110,19 @@ export const VIDEO_COMMENTS = {
     },
     { user: '@queenswindow', agoEn: '6 hours ago', agoKo: '6시간 전', en: 'he pulled my neighbours out of a fire last summer. I do not care what the Bugle says', ko: '작년 여름에 우리 옆집 사람들을 불에서 꺼내줬어. 나는 데일리 뷰글 말은 안 믿음', likes: '9.3K', hue: '#2a5a6a' },
     { user: '@exposedbywho', agoEn: '1 day ago', agoKo: '1일 전', en: '19 million views of a guy who is not exposed at all', ko: '1900만 뷰인데 정체는 하나도 안 밝혀짐', likes: '5.6K', hue: '#3a4a6a' },
+
+    {
+      user: "@frame_by_frame", agoEn: "5 hours ago", agoKo: "5시간 전", likes: "21K", hue: "#3b5b8c",
+      en: "the “exposure” is a video of a video played on a billboard. that is the entire evidence",
+      ko: "“폭로”라는 게 전광판에 틀어진 영상을 찍은 영상임. 그게 증거 전부임",
+      replies: [
+        { user: "@bugle_intern", agoEn: "4 hours ago", agoKo: "4시간 전", en: "and the audio is ripped from a livestream. we know. we asked", ko: "그리고 오디오는 생중계에서 따온 거임. 우리도 앎. 물어봤음", likes: "6.4K", hue: "#6a2a2a" },
+      ],
+    },
+    { user: "@midtown_parent", agoEn: "4 hours ago", agoKo: "4시간 전", en: "my kid goes to school with someone in this video and now there are vans parked outside the building", ko: "우리 애가 이 영상에 나오는 누군가랑 같은 학교 다니는데 지금 건물 밖에 밴이 서 있음", likes: "11K", hue: "#7a3a5a" },
+    { user: "@lawyer_adjacent", agoEn: "3 hours ago", agoKo: "3시간 전", en: "nineteen million views of a man who has never been charged with anything. think about that", ko: "아무 혐의로도 기소된 적 없는 사람 영상이 1900만 뷰임. 한번 생각해봐", likes: "8.8K", hue: "#3a4a6a" },
+    { user: "@media_lit_class", agoEn: "2 hours ago", agoKo: "2시간 전", en: "our teacher played this in class and then spent forty minutes taking it apart. best lesson this year", ko: "선생님이 수업에 이거 틀고 40분 동안 뜯어보심. 올해 최고의 수업이었음", likes: "2.4K", hue: "#4a5a3a" },
+    { user: "@queens_bodega", agoEn: "1 hour ago", agoKo: "1시간 전", en: "he bought a sandwich from us once and paid in coins. menace? maybe. cheap? no", ko: "한 번 우리 가게에서 샌드위치 사면서 동전으로 냈음. 골칫거리? 그럴 수도. 짠돌이? 아님", likes: "6.1K", hue: "#2f7a6a" },
   ],
   y6: [
     { user: '@essay_ghostwriter', agoEn: '2 months ago', agoKo: '2달 전', en: "the 'just be yourself' part is a lie and she knows it", ko: "'그냥 너답게'라는 말은 거짓말인 걸 본인도 앎", likes: '1.7K', hue: '#4a3a6a',
@@ -76,6 +131,19 @@ export const VIDEO_COMMENTS = {
       ],
     },
     { user: '@traumawithpunctuation', agoEn: '5 weeks ago', agoKo: '5주 전', en: 'essays are just trauma with punctuation', ko: '에세이는 그냥 문장부호 붙은 트라우마임', likes: '2.9K', hue: '#6a3a4a' },
+
+    { user: "@essay_coach_nyc", agoEn: "3 months ago", agoKo: "3개월 전", en: "she says “be specific” nine times and every single time she is right. annoying", ko: "“구체적으로 써라”를 아홉 번 말하는데 매번 맞음. 짜증나", likes: "1.9K", hue: "#4a3a6a" },
+    {
+      user: "@applicant_2029", agoEn: "2 months ago", agoKo: "2달 전", likes: "3.1K", hue: "#3a4a7a",
+      en: "watched this, rewrote my essay, got in. I am not saying it was this video. it was this video",
+      ko: "이거 보고 에세이 다시 썼더니 붙음. 이 영상 덕이라고는 안 할게. 이 영상 덕임",
+      replies: [
+        { user: "@waitlist_again", agoEn: "6 weeks ago", agoKo: "6주 전", en: "1.4 million views and 1,200 spots is the funniest ratio on the internet", ko: "140만 뷰에 자리 1200개인 비율이 인터넷에서 제일 웃김", likes: 780, hue: "#6a3a4a" },
+      ],
+    },
+    { user: "@first_gen_student", agoEn: "5 weeks ago", agoKo: "5주 전", en: "the part about not having a “mentor story” hit harder than the essay advice", ko: "“멘토 스토리”가 없다는 부분이 에세이 조언보다 더 와닿았음", likes: "2.7K", hue: "#2f5a3a" },
+    { user: "@college_confidential", agoEn: "4 weeks ago", agoKo: "4주 전", en: "the comments are 90% people asking for her stats. nobody wants to hear “read more books”", ko: "댓글 90%가 스펙을 물어봄. “책을 더 읽어라”는 말은 아무도 듣고 싶어하지 않음", likes: 940, hue: "#7a5a2a" },
+    { user: "@ps_165_alum", agoEn: "3 weeks ago", agoKo: "3주 전", en: "she went to a public school in Queens and said the quiet part out loud: the essay is the only part you control", ko: "퀸즈 공립학교 나왔고 다들 아는 말을 해줌: 에세이만이 네가 통제할 수 있는 부분임", likes: "1.5K", hue: "#2f6a7a" },
   ],
   y7: [
     { user: '@cheaptrains', agoEn: '4 years ago', agoKo: '4년 전', en: '$40 a day in Venice is one coffee and a very long nap', ko: '베네치아에서 하루 40달러면 커피 한 잔에 아주 긴 낮잠임', likes: '3.1K', hue: '#3a6a5a',
@@ -84,6 +152,19 @@ export const VIDEO_COMMENTS = {
       ],
     },
     { user: '@pigeonfed', agoEn: '3 years ago', agoKo: '3년 전', en: 'the pigeons there eat better than I do', ko: '거기 비둘기가 나보다 잘 먹음', likes: '740', hue: '#6a5a2a' },
+
+    { user: "@hostel_bunk_4", agoEn: "3 years ago", agoKo: "3년 전", en: "$40 a day only works if you count the train ticket as a different trip", ko: "하루 40달러는 기차표를 다른 여행으로 계산할 때만 성립함", likes: "2.8K", hue: "#3a5a4a" },
+    { user: "@gelato_accountant", agoEn: "2 years ago", agoKo: "2년 전", en: "four euros for a small cup. I kept a spreadsheet. the spreadsheet is sad", ko: "작은 컵이 4유로. 스프레드시트 만들었는데 슬퍼짐", likes: "1.2K", hue: "#6a5a2a" },
+    {
+      user: "@venice_auntie", agoEn: "2 years ago", agoKo: "2년 전", likes: 990, hue: "#7a4a2a",
+      en: "the trick is the bacari at 6 p.m. one drink, free snacks, dinner solved",
+      ko: "비결은 저녁 6시 바카리임. 한 잔에 안주 무료, 저녁 해결",
+      replies: [
+        { user: "@backpacker_mk", agoEn: "1 year ago", agoKo: "1년 전", en: "this is the only useful comment on this video and it took four words", ko: "이 영상에서 유일하게 쓸모 있는 댓글인데 네 단어면 됨", likes: 410, hue: "#3a6a6a" },
+      ],
+    },
+    { user: "@lost_in_cannaregio", agoEn: "1 year ago", agoKo: "1년 전", en: "got lost for three hours and it was better than anything on the itinerary", ko: "세 시간 길 잃었는데 일정표에 있던 어느 것보다 좋았음", likes: "1.6K", hue: "#2f7a6a" },
+    { user: "@water_taxi_truth", agoEn: "9 months ago", agoKo: "9개월 전", en: "nobody warns you that the water taxi costs about as much as the flight", ko: "수상 택시가 비행기 값이라는 건 아무도 경고해주지 않음", likes: "2.1K", hue: "#5a3a7a" },
   ],
   y8: [
     { user: '@chairman_of_the_chair', agoEn: '1 year ago', agoKo: '1년 전', en: 'the guy in the chair deserves his own sequel', ko: '의자 뒤의 남자에게도 속편이 필요함', likes: '4.4K', hue: '#3a4a6a',
@@ -91,7 +172,21 @@ export const VIDEO_COMMENTS = {
         { user: '@documentary_teacher', agoEn: '11 months ago', agoKo: '11개월 전', en: 'his camera work is the best part. every shot is a little lonely', ko: '카메라워크가 제일 좋음. 모든 샷이 조금씩 외롭다', likes: 1012, hue: '#4a3a5a' },
       ],
     },
-    { user: '@midtown_alum', agoEn: '10 months ago', agoKo: '10개월 전', en: 'I know his best friend. "best friend" is not the word he uses.', ko: '그 사람 가장 친한 친구를 알아. 본인은 "친구"라는 말을 안 쓰지만.', likes: '2.2K', hue: '#5a3a3a' },
+    { user: '@midtown_alum', agoEn: '10 months ago', agoKo: '10개월 전', en: 'ninety-two thousand views on a student film. Ned, if you are reading this, blink twice', ko: '학생 영화가 9만 2천 뷰임. 네드, 이거 보고 있으면 두 번 깜빡여', likes: '2.2K', hue: '#5a3a3a' },
+
+    { user: "@film_school_dropout", agoEn: "1 year ago", agoKo: "1년 전", en: "the shot where he films an empty chair for forty seconds is genuinely good and nobody is talking about it", ko: "빈 의자를 40초 동안 찍는 장면이 진짜 좋은데 아무도 얘기 안 함", likes: "3.4K", hue: "#4a3a5a" },
+    { user: "@ned_leeds_fan_no1", agoEn: "10 months ago", agoKo: "10개월 전", en: "“a student film” is generous. it is 27 minutes of a guy being loyal and I watched it twice", ko: "“학생 영화”라기엔, 27분 내내 한 사람의 의리 이야기인데 두 번 봤음", likes: "2.2K", hue: "#3b5b8c" },
+    { user: "@hat_trick_hatter", agoEn: "9 months ago", agoKo: "9개월 전", en: "three hats in one airport shot. he is the only person who understood the assignment", ko: "공항 장면 하나에 모자 세 개. 과제를 이해한 유일한 사람임", likes: "1.1K", hue: "#7a3a5a" },
+    { user: "@lego_guest", agoEn: "8 months ago", agoKo: "8개월 전", en: "the basement scene with the Death Star made me check if mine was still in the box. it is", ko: "데스스타 나오는 지하실 장면 보고 내 것도 상자에 있는지 확인했음. 있음", likes: "690", hue: "#3a6a6a" },
+    {
+      user: "@roommate_of_ned", agoEn: "7 months ago", agoKo: "7개월 전", likes: "1.8K", hue: "#2f5a3a",
+      en: "he says “guy in the chair” like it is a real job title and honestly? it should be",
+      ko: "“의자 뒤의 남자”를 진짜 직함처럼 말함. 솔직히 그렇게 불러야 함",
+      replies: [
+        { user: "@hiring_manager_nyc", agoEn: "6 months ago", agoKo: "6개월 전", en: "put it on a resume and I will read it", ko: "이력서에 써서 가져오면 읽어보겠음", likes: 520, hue: "#6a4a2a" },
+      ],
+    },
+    { user: "@archive_nerd_2014", agoEn: "5 months ago", agoKo: "5개월 전", en: "this is the only documentary on this site about a friendship instead of a scandal. refreshing", ko: "이 사이트에서 스캔들이 아니라 우정에 관한 유일한 다큐임. 신선함", likes: "1.4K", hue: "#5a4a7a" },
   ],
   y9: [
     { user: '@44thstreetlocal', agoEn: '2 hours ago', agoKo: '2시간 전', en: "twelve people. he didn't wait for the news vans", ko: '열두 명. 뉴스 카메라보다 먼저 도착했음', likes: '22K', hue: '#6a2a3a',
@@ -102,6 +197,19 @@ export const VIDEO_COMMENTS = {
     },
     { user: '@no_name_mystery', agoEn: '5 hours ago', agoKo: '5시간 전', en: 'the caption says NO NAME like that is normal', ko: '자막에 "이름 없음"이라고 써 있는 게 정상인 척하네', likes: '8.1K', hue: '#2a3a5a' },
     { user: '@windowseat_nyc', agoEn: '7 hours ago', agoKo: '7시간 전', en: 'my window is right there. I watched him leave.', ko: '우리 창문이 바로 거기임. 떠나는 거 봤어.', likes: '5.4K', hue: '#3a5a4a' },
+
+    { user: "@fourthfloor_window", agoEn: "4 hours ago", agoKo: "4시간 전", en: "we were on the fire escape. he counted the windows out loud before he went in", ko: "우리는 비상계단에 있었음. 들어가기 전에 창문을 소리 내서 세었음", likes: "14K", hue: "#6a2a3a" },
+    {
+      user: "@camera_never_lies", agoEn: "3 hours ago", agoKo: "3시간 전", likes: "9.2K", hue: "#2a3a5a",
+      en: "the video is 3:41 and he is in frame for eleven seconds. eleven",
+      ko: "영상은 3분 41초인데 화면에 11초 나옴. 11초",
+      replies: [
+        { user: "@night_shift_edit", agoEn: "2 hours ago", agoKo: "2시간 전", en: "and the audio picks up him apologizing to a door", ko: "그리고 오디오에 문한테 미안하다고 하는 소리까지 잡힘", likes: "4.1K", hue: "#3a5a4a" },
+      ],
+    },
+    { user: "@bugle_copy_desk", agoEn: "2 hours ago", agoKo: "2시간 전", en: "we wrote “no name” in the caption for the fourth time this year. the style guide has a rule for it now", ko: "올해 네 번째로 “이름 없음”을 캡션에 씀. 이제 스타일 가이드에 규정도 생김", likes: "6.8K", hue: "#6a2a2a" },
+    { user: "@spreadsheet_dad", agoEn: "2 hours ago", agoKo: "2시간 전", en: "my kid asked why the news does not say his name and I did not have a good answer", ko: "우리 애가 뉴스에 왜 이름이 없냐고 물었는데 좋은 답을 못 했음", likes: "5.3K", hue: "#3a4a6a" },
+    { user: "@dock_worker_44", agoEn: "1 hour ago", agoKo: "1시간 전", en: "four minutes from the first siren to twelve people out. the trucks could not have been there that fast", ko: "첫 사이렌에서 12명 구조까지 4분. 소방차가 그렇게 빨리 올 수는 없음", likes: "7.9K", hue: "#2a4a5a" },
   ],
   y10: [
     { user: '@episode42', agoEn: '3 days ago', agoKo: '3일 전', en: '42 episodes and still no name. respect the commitment.', ko: '42화인데 아직도 이름 모름. 이 집념은 인정.', likes: '11K', hue: '#4a3a5a',
@@ -110,6 +218,12 @@ export const VIDEO_COMMENTS = {
       ],
     },
     { user: '@imet_him_once', agoEn: '2 days ago', agoKo: '2일 전', en: 'I met him once. I cannot remember his face and it is driving me crazy.', ko: '한 번 만난 적 있음. 얼굴이 기억 안 나서 미치겠음.', likes: '6.2K', hue: '#2a4a4a' },
+
+    { user: "@porchlight_again", agoEn: "3 days ago", agoKo: "3일 전", en: "the doorbell bit at 08:40 broke me. he leaves the light on but will not answer the door", ko: "8분 40초의 초인종 얘기에서 무너졌음. 불은 켜두지만 문은 안 열음", likes: "5.6K", hue: "#4a3a5a" },
+    { user: "@betty_brant_stan", agoEn: "2 days ago", agoKo: "2일 전", en: "Betty asking “do you remember his name” and then not pushing is the most respectful thing I have heard on a podcast", ko: "베티가 “이름 기억나?” 물어보고 더 안 캐는 게 팟캐스트에서 들은 가장 배려 깊은 순간임", likes: "4.4K", hue: "#2f7a6a" },
+    { user: "@audio_editor_life", agoEn: "2 days ago", agoKo: "2일 전", en: "you can hear the mic get moved when he goes quiet. somebody was trying not to cry in a studio", ko: "조용해질 때 마이크 옮기는 소리가 들림. 스튜디오에서 누가 울지 않으려고 했던 거임", likes: "3.9K", hue: "#3a4a6a" },
+    { user: "@grateful_ned_regular", agoEn: "1 day ago", agoKo: "1일 전", en: "42 episodes and the format never changed: one guest, one story, no name at the end", ko: "42화인데 형식은 그대로임: 게스트 하나, 이야기 하나, 끝에 이름 없음", likes: "3.2K", hue: "#6a3a4a" },
+    { user: "@queens_porch2", agoEn: "20 hours ago", agoKo: "20시간 전", en: "my mom leaves the porch light on too. there is nobody coming. we do not talk about it", ko: "우리 엄마도 현관등을 켜둠. 오는 사람은 없음. 그 얘기는 안 함", likes: "8.4K", hue: "#2a4a4a" },
   ],
   y11: [
     { user: '@hellskitchenlocal', agoEn: '1 day ago', agoKo: '1일 전', en: 'Fisk is gone for five minutes and the city invents a worse one', ko: '피스크가 5분 자리 비운 사이 도시가 더 나쁜 놈을 만들어냄', likes: '7.7K', hue: '#6a2a4a',
@@ -118,6 +232,19 @@ export const VIDEO_COMMENTS = {
       ],
     },
     { user: '@bugletruecrime', agoEn: '3 days ago', agoKo: '3일 전', en: 'the Daily Bugle turning into true crime is the funniest thing this year', ko: '데일리 뷰글이 범죄 다큐가 된 게 올해 최고 웃긴 일', likes: '3.9K', hue: '#3a4a6a' },
+
+    { user: "@docks_nightshift", agoEn: "2 days ago", agoKo: "2일 전", en: "we unload crates that are heavier than they should be and nobody asks. that is the job", ko: "무게가 맞지 않는 상자를 내리고 있음. 아무도 안 물음. 그게 일임", likes: "6.2K", hue: "#8a1c1c" },
+    {
+      user: "@twelfth_pct_retired", agoEn: "2 days ago", agoKo: "2일 전", likes: "5.4K", hue: "#3a4a6a",
+      en: "the armored car that went missing last month turned up on a street that is not on the map",
+      ko: "지난달 사라진 장갑차가 지도에 없는 길에서 다시 나타남",
+      replies: [
+        { user: "@map_nerd_nyc", agoEn: "1 day ago", agoKo: "1일 전", en: "that is a loading dock under the FDR. it is not a street", ko: "그건 FDR 아래 하역장임. 길이 아님", likes: "2.1K", hue: "#2f6a5a" },
+      ],
+    },
+    { user: "@hellskitchen_diner", agoEn: "1 day ago", agoKo: "1일 전", en: "Fisk goes away and the price of a coffee goes up. make of that what you will", ko: "피스크가 사라지니 커피 값이 올랐음. 해석은 알아서", likes: "3.3K", hue: "#7a4a2a" },
+    { user: "@bugle_reader_1987", agoEn: "18 hours ago", agoKo: "18시간 전", en: "the Bugle has been writing this same story since I was in school and nothing ever changes", ko: "내가 학교 다닐 때부터 뷰글이 같은 기사를 쓰는데 달라지는 게 없음", likes: "2.6K", hue: "#6a2a2a" },
+    { user: "@legal_aid_volunteer", agoEn: "12 hours ago", agoKo: "12시간 전", en: "the people who actually get hurt by this never make the article. eleven calls this week", ko: "이 일로 실제로 다치는 사람들은 기사에 안 나옴. 이번 주에만 열한 통 받았음", likes: "4.8K", hue: "#4a5a3a" },
   ],
   y12: [
     { user: '@porchlight', agoEn: '2 weeks ago', agoKo: '2주 전', en: 'who left the light on for who?? I need answers', ko: '누가 누구를 위해 불 켜둔 거야?? 답이 필요해', likes: '2.6K', hue: '#4a5a3a',
@@ -126,6 +253,19 @@ export const VIDEO_COMMENTS = {
       ],
     },
     { user: '@cryingataporch', agoEn: '1 week ago', agoKo: '1주 전', en: 'five minutes and I am crying at a porch light', ko: '5분짜리 영상 보고 현관등 앞에서 울고 있음', likes: '1.8K', hue: '#5a3a4a' },
+
+    { user: "@shortfilm_sunday", agoEn: "2 weeks ago", agoKo: "2주 전", en: "five minutes, no dialogue, and I have watched it four times", ko: "5분에 대사도 없는데 네 번 봤음", likes: "2.4K", hue: "#5a3a4a" },
+    { user: "@director_note", agoEn: "1 week ago", agoKo: "1주 전", en: "the light stays the same colour the whole film. that is a choice and it works", ko: "영상 내내 현관등 색이 변하지 않음. 의도된 선택이고 통했음", likes: "1.9K", hue: "#3a4a5a" },
+    { user: "@waiting_room_poet", agoEn: "1 week ago", agoKo: "1주 전", en: "the mail on the step is three days old and nobody picks it up. that is the whole film in one shot", ko: "계단 위 우편물이 사흘 치인데 아무도 안 가져감. 그 장면 하나에 영화 전체가 있음", likes: "3.7K", hue: "#4a5a3a" },
+    {
+      user: "@nyc_porch_lights", agoEn: "5 days ago", agoKo: "5일 전", likes: "1.2K", hue: "#2a4a4a",
+      en: "I walked past four porch lights on my street tonight and checked every one",
+      ko: "오늘 밤 우리 동네 현관등 네 개를 지나면서 다 확인해봤음",
+      replies: [
+        { user: "@porch_light_map", agoEn: "3 days ago", agoKo: "3일 전", en: "there is a whole map app for this. nobody uses it. it is sad", ko: "이거 지도 찍는 앱도 있음. 아무도 안 씀. 슬픔", likes: 430, hue: "#4a3a5a" },
+      ],
+    },
+    { user: "@sound_on_this", agoEn: "2 days ago", agoKo: "2일 전", en: "no music until 4:30. when it comes in it is one piano note. that is it. that is all it needed", ko: "4분 30초까지 음악이 없음. 들어올 때 피아노 한 음. 그게 전부고 그거면 됐음", likes: "2.8K", hue: "#6a4a3a" },
   ],
 }
 
@@ -159,6 +299,18 @@ export const SAFARI_COMMENTS = {
     },
     {
       user: '@bugle_subscriber', agoEn: '6 hours ago', agoKo: '6시간 전', en: 'a wedding announcement on Saturday and a wanted list running underneath it. nobody is running this town', ko: '토요일엔 결혼 발표, 그 밑에는 수배 명단. 이 도시를 관리하는 사람은 없음', likes: '3.9K', hue: '#7a4a2a' },
+
+    { user: "@treaty_lawyer", agoEn: "3 hours ago", agoKo: "3시간 전", en: "a panel with no chair and 117 signatures is not a framework, it is a group chat", ko: "위원장도 없이 서명만 117개인 위원회는 체제가 아니라 단체 채팅방임", likes: "4.4K", hue: "#3a4a6a" },
+    {
+      user: "@rhodes_watch", agoEn: "2 hours ago", agoKo: "2시간 전", likes: "7.2K", hue: "#2a4a5a",
+      en: "Rhodes walking again after that fall is the only good news in this entire article",
+      ko: "그 낙상 뒤에 로즈가 다시 걷는다는 게 이 기사 전체에서 유일한 좋은 소식임",
+      replies: [
+        { user: "@veteran_nyc", agoEn: "2 hours ago", agoKo: "2시간 전", en: "light duty is still duty. ask anyone who has done it", ko: "가벼운 임무도 임무임. 해본 사람한테 물어봐", likes: "1.8K", hue: "#3a5a4a" },
+      ],
+    },
+    { user: "@sokovia_2008", agoEn: "2 hours ago", agoKo: "2시간 전", en: "none of the countries signing this remember Sokovia. the ones who remember are not signing", ko: "사인한 나라 중 소코비아를 기억하는 나라는 없음. 기억하는 쪽은 사인을 안 함", likes: "5.5K", hue: "#6a3a4a" },
+    { user: "@newspaper_truther", agoEn: "1 hour ago", agoKo: "1시간 전", en: "the last line about a phone nobody has answered since June is the best writing this paper has done all year", ko: "6월부터 아무도 받지 않는 전화번호로 끝나는 마지막 문장이 올해 이 신문 최고의 글임", likes: "2.9K", hue: "#3a4a5a" },
   ],
   'tony-pepper-marriage': [
     {
@@ -190,6 +342,18 @@ export const SAFARI_COMMENTS = {
     },
     {
       user: '@ringsandthings', agoEn: '5 hours ago', agoKo: '5시간 전', en: 'he could have asked her over dinner. instead he booked a press conference and made his bodyguard hold the ring for eight years', ko: '저녁 먹으면서 물어볼 수도 있었잖아. 그런데 기자회견을 예약하고 경호원한테 8년 동안 반지를 들려놨음', likes: '3.3K', hue: '#3a4a6a' },
+
+    { user: "@press_corps_intern", agoEn: "3 hours ago", agoKo: "3시간 전", en: "I was in that room. the sound when he said “engagement” was twelve people realising they filed the wrong story", ko: "그 방에 있었음. “약혼”이라고 하는 순간 열두 명이 엉뚱한 기사를 쓴 걸 깨닫는 소리가 났음", likes: "8.4K", hue: "#4a3a5a" },
+    {
+      user: "@rings_honest", agoEn: "3 hours ago", agoKo: "3시간 전", likes: "5.2K", hue: "#7a4a2a",
+      en: "the part that gets me is him asking security for “the thing.” he did not even name the ring",
+      ko: "제일 웃긴 건 경호원한테 “그거” 달라고 한 부분임. 반지라는 말도 안 했음",
+      replies: [
+        { user: "@deleted_scene", agoEn: "4 hours ago", agoKo: "4시간 전", en: "he also forgot where he put it. Happy remembered for eight years", ko: "어디 뒀는지도 잊었음. 해피가 8년을 기억했는데", likes: "1.4K", hue: "#3a6a6a" },
+      ],
+    },
+    { user: "@skeptical_married", agoEn: "2 hours ago", agoKo: "2시간 전", en: "eight years to ask. I asked my wife after three months and she still brings it up", ko: "8년 만에 물어봄. 나는 석 달 만에 물어봤는데 아내가 아직도 이 얘길 함", likes: "3.1K", hue: "#2f5a3a" },
+    { user: "@front_page_edit", agoEn: "1 hour ago", agoKo: "1시간 전", en: "the paper ran a wedding notice above a wanted list. our editor called it “balance” and went to lunch", ko: "신문이 수배 명단 위에 결혼 발표를 실었음. 편집장은 “균형”이라 하고 점심 먹으러 감", likes: "2.2K", hue: "#6a2a2a" },
   ],
   'ironman-patrol': [
     {
@@ -220,6 +384,18 @@ export const SAFARI_COMMENTS = {
         { user: '@skepticalsam', agoEn: '48 minutes ago', agoKo: '48분 전', en: 'that is literally what a publicist would say', ko: '그거 완전 홍보 담당자가 할 법한 말인데', likes: 96, hue: '#7a4a2a' },
       ],
     },
+
+    { user: "@forest_hills_roof", agoEn: "40 minutes ago", agoKo: "40분 전", en: "I saw them from my roof. Iron Man was going slowly. like, waiting slowly", ko: "옥상에서 봤음. 아이언맨이 느리게 갔음. 뭐랄까, 기다리듯이", likes: "6.8K", hue: "#3b5b8c" },
+    { user: "@photog_queens", agoEn: "35 minutes ago", agoKo: "35분 전", en: "a reader photo at 6:12 p.m. with the wing reflection matching the building is a good photo, not a good story", ko: "6시 12분 제보 사진에 날개 반사가 건물이랑 맞는 건 좋은 사진이지 좋은 기사는 아님", likes: "3.4K", hue: "#7a4a2a" },
+    {
+      user: "@avengers_nobody", agoEn: "28 minutes ago", agoKo: "28분 전", likes: "4.9K", hue: "#2a5a6a",
+      en: "they flew over my bus stop and every single person got off to look. the driver waited",
+      ko: "우리 버스 정류장 위로 날아갔는데 모든 사람이 내려서 봄. 기사님도 기다려줌",
+      replies: [
+        { user: "@bus_driver_local", agoEn: "22 minutes ago", agoKo: "22분 전", en: "I would have waited too", ko: "나도 기다렸을 거임", likes: "1.2K", hue: "#6a4a2a" },
+      ],
+    },
+    { user: "@probationary_watch", agoEn: "16 minutes ago", agoKo: "16분 전", en: "“another audition that ends badly” is a weirdly sad sentence for a photo caption", ko: "“또 나쁘게 끝날 오디션”은 사진 캡션치고 이상하게 슬픈 문장임", likes: "2.7K", hue: "#5a3a7a" },
   ],
   menace: [
     {
@@ -231,6 +407,19 @@ export const SAFARI_COMMENTS = {
     },
     { user: 'queens_reader', agoEn: '1 day ago', agoKo: '1일 전', en: 'the webs on the subway thing is real though. I sat on one. it did not come off my coat', ko: '지하철 거미줄 얘기는 진짜임. 나 앉았거든. 코트에서 안 떨어짐', likes: 745, hue: '#2f7a6a' },
     { user: 'anon_71st', agoEn: '2 days ago', agoKo: '2일 전', en: 'he stopped a mugging outside my building and then apologized for being in the way', ko: '우리 건물 앞에서 강도 막아줬는데, 지나가는 길에 미안하다고 했음', likes: 1980, hue: '#4b3f7a' },
+
+    { user: "@ink_and_opinion", agoEn: "5 hours ago", agoKo: "5시간 전", en: "asking “why the mask” in an article under a byline is certainly a choice", ko: "바이라인 달고 쓰는 기사에서 “왜 마스크냐”고 묻는 건 확실히 선택임", likes: "4.1K", hue: "#6a2a2a" },
+    { user: "@subway_rider_7", agoEn: "4 hours ago", agoKo: "4시간 전", en: "the webs on the subway are real and they are on the 7 train handrails. I have held one", ko: "지하철 거미줄 진짜임. 7호선 손잡이에 있음. 나 잡아봤음", likes: "3.3K", hue: "#3a5a4a" },
+    {
+      user: "@copy_editor_night", agoEn: "3 hours ago", agoKo: "3시간 전", likes: "2.5K", hue: "#4a3a6a",
+      en: "the “not a menace, a MENACE” line has been on our whiteboard for a week. nobody will erase it",
+      ko: "“골칫거리가 아니라 골칫거리(MENACE)” 문장이 일주일째 화이트보드에 있음. 아무도 안 지움",
+      replies: [
+        { user: "@intern_who_tried", agoEn: "1 day ago", agoKo: "1일 전", en: "I erased it. it came back with a smiley face", ko: "내가 지웠음. 웃는 얼굴이랑 같이 돌아왔음", likes: 980, hue: "#3a4a5a" },
+      ],
+    },
+    { user: "@daily_reader_04", agoEn: "2 hours ago", agoKo: "2시간 전", en: "this paper hates him and still prints a photo of him every week. circulation is circulation", ko: "이 신문은 그를 싫어하면서 매주 사진을 실음. 발행부수는 발행부수니까", likes: "5.9K", hue: "#2f7a6a" },
+    { user: "@third_ave_local", agoEn: "1 hour ago", agoKo: "1시간 전", en: "he stopped a guy from breaking into my building and then apologised for the noise", ko: "우리 건물 털려는 놈을 막아줬는데 시끄러워서 미안하다고 했음", likes: "3.8K", hue: "#3b5b8c" },
   ],
   internship: [
     { user: 'second_year_cs', agoEn: '2 days ago', agoKo: '2일 전', en: '“please do not call the main office at all” is the most honest thing a company has ever written', ko: '“본사에 아예 전화하지 마라”는 기업이 쓴 가장 정직한 문장임', likes: 4210, hue: '#7a5a2a',
@@ -239,6 +428,12 @@ export const SAFARI_COMMENTS = {
       ],
     },
     { user: 'harrington_era', agoEn: '3 days ago', agoKo: '3일 전', en: 'a kid in my class got in and then stopped coming to school. priorities I guess', ko: '우리 반 애가 붙더니 학교를 안 나옴. 우선순위인가 봄', likes: 620, hue: '#6a3a6a' },
+
+    { user: "@chem_major_2017", agoEn: "2 days ago", agoKo: "2일 전", en: "“the general area of figuring things out” is the only honest job posting I have ever read", ko: "“대충 문제를 풀어내는 분야”는 내가 본 유일하게 정직한 채용 공고임", likes: "2.8K", hue: "#7a5a2a" },
+    { user: "@stark_watch_hr", agoEn: "1 day ago", agoKo: "1일 전", en: "they closed applications early last year because the server melted. get in on day one", ko: "작년엔 서버가 터져서 조기 마감했음. 첫날 넣어", likes: "1.6K", hue: "#3a4a6a" },
+    { user: "@intern_number_4412", agoEn: "1 day ago", agoKo: "1일 전", en: "I got a rejection letter that was one sentence long. a polite sentence. still", ko: "거절 메일이 한 문장이었음. 정중한 문장이었음. 그래도", likes: "1.9K", hue: "#6a3a6a" },
+    { user: "@parent_of_applicant", agoEn: "20 hours ago", agoKo: "20시간 전", en: "my son has been reading the same physics book for a month. I have never seen him like this", ko: "아들이 한 달째 같은 물리책을 읽고 있음. 저런 모습은 처음 봄", likes: "2.3K", hue: "#2f5a3a" },
+    { user: "@queens_library_2f", agoEn: "12 hours ago", agoKo: "12시간 전", en: "the study room on the second floor is full of people applying. bring a charger", ko: "2층 열람실이 지원자로 꽉 찼음. 충전기 가져와", likes: "1.1K", hue: "#3a6a6a" },
   ],
   mysterio: [
     {
@@ -249,6 +444,19 @@ export const SAFARI_COMMENTS = {
       ],
     },
     { user: 'bugle_subscriber', agoEn: '1 day ago', agoKo: '1일 전', en: 'nineteen million views and the Bugle still has not printed a correction about anything', ko: '1900만 뷰인데 뷰글은 아직 아무 정정 기사도 안 냄', likes: 3400, hue: '#3a4a6a' },
+
+    { user: "@retraction_watch", agoEn: "6 hours ago", agoKo: "6시간 전", en: "a paper that prints a name from a dead man’s video without a second source is not a paper", ko: "죽은 사람 영상 하나로 이름을 싣는 신문은 신문이 아님", likes: "18K", hue: "#3a4a6a" },
+    {
+      user: "@midtown_student_2024", agoEn: "5 hours ago", agoKo: "5시간 전", likes: "12K", hue: "#5a3a7a",
+      en: "our school put out a statement asking for privacy and half the comments are asking for his address",
+      ko: "우리 학교가 사생활 보호를 요청하는 성명을 냈는데 댓글 절반이 집 주소를 물음",
+      replies: [
+        { user: "@privacy_nerd", agoEn: "3 hours ago", agoKo: "3시간 전", en: "this is exactly how it starts. every single time", ko: "항상 이렇게 시작함. 한 번도 안 빼놓고", likes: "5.6K", hue: "#3a5a4a" },
+      ],
+    },
+    { user: "@legal_observer_ny", agoEn: "4 hours ago", agoKo: "4시간 전", en: "being named in a video is not a charge. read this twice before you share it", ko: "영상에 이름이 나오는 건 혐의가 아님. 공유하기 전에 두 번 읽어", likes: "9.4K", hue: "#2a4a5a" },
+    { user: "@bugle_retired_editor", agoEn: "3 hours ago", agoKo: "3시간 전", en: "I worked there for twenty years. we would never have run this without a second source. never", ko: "거기서 20년 일했음. 두 번째 출처 없이는 절대 안 실었음. 절대", likes: "7.7K", hue: "#6a2a2a" },
+    { user: "@times_square_tourist", agoEn: "2 hours ago", agoKo: "2시간 전", en: "I was in Times Square when the screens changed. nobody knew what to do, so everybody filmed", ko: "전광판이 바뀔 때 타임스퀘어에 있었음. 다들 뭘 해야 할지 몰라서 그냥 찍었음", likes: "4.3K", hue: "#7a4a2a" },
   ],
   nightmonkey: [
     { user: 'hellskitchen_tenant', agoEn: '9 hours ago', agoKo: '9시간 전', en: 'he told me to lock my door and then asked if I had seen a lawyer. I have not seen a lawyer', ko: '문 잠그라고 하고는 변호사 봤냐고 물었어. 나는 변호사를 본 적 없음', likes: 2870, hue: '#5b3fa8',
@@ -257,6 +465,19 @@ export const SAFARI_COMMENTS = {
       ],
     },
     { user: 'precinct_watcher', agoEn: '1 day ago', agoKo: '1일 전', en: '“the mask situation is getting out of hand” is the most 12th Precinct sentence ever', ko: '“가면 상황이 통제를 벗어나고 있다”는 12관할 다운 최고의 문장임', likes: 910, hue: '#6a4a2a' },
+
+    { user: "@hellskitchen_landlord", agoEn: "8 hours ago", agoKo: "8시간 전", en: "he fixed my building’s lock at 2 a.m. and would not take cash", ko: "새벽 2시에 우리 건물 잠금장치를 고쳐줬음. 현금은 안 받음", likes: "3.6K", hue: "#5b3fa8" },
+    { user: "@court_reporter_ny", agoEn: "7 hours ago", agoKo: "7시간 전", en: "“do you have a lawyer” is not a threat, it is a referral. I have watched this in real courtrooms", ko: "“변호사 있냐”는 협박이 아니라 소개임. 실제 법정에서 봤음", likes: "2.9K", hue: "#3a4a6a" },
+    {
+      user: "@daredevil_denier", agoEn: "6 hours ago", agoKo: "6시간 전", likes: "4.8K", hue: "#6a2a2a",
+      en: "it is a guy in a red suit doing stairs at speed. that is not teleporting, that is cardio",
+      ko: "빨간 옷 입은 사람이 계단을 빠르게 오르는 거임. 순간이동 아니고 유산소임",
+      replies: [
+        { user: "@stair_climber_nyc", agoEn: "5 hours ago", agoKo: "5시간 전", en: "thirty flights in under two minutes. that is not cardio, that is a career", ko: "2분 안에 30층임. 유산소 아니라 직업임", likes: "2.1K", hue: "#2f6a5a" },
+      ],
+    },
+    { user: "@12th_pct_insider", agoEn: "4 hours ago", agoKo: "4시간 전", en: "the mask situation is out of hand and the department’s plan is a press release", ko: "가면 사태는 통제 불능인데 부서의 대책은 보도자료 한 장임", likes: "3.1K", hue: "#6a4a2a" },
+    { user: "@blind_lawyer_joke", agoEn: "2 hours ago", agoKo: "2시간 전", en: "every witness says the same thing: he asked if they were okay and then left", ko: "목격자마다 같은 말을 함: 괜찮냐고 묻고는 떠났다고", likes: "5.2K", hue: "#3a5a4a" },
   ],
   mit: [
     { user: 'class_of_2029', agoEn: '4 days ago', agoKo: '4일 전', en: 'that radiator line in the essay is so specific it has to be real. congratulations to whoever wrote it', ko: '에세이의 라디에이터 문장이 너무 구체적이라 진짜일 수밖에 없음. 쓴 사람 축하해요', likes: 1620, hue: '#8b1a1a',
@@ -266,6 +487,12 @@ export const SAFARI_COMMENTS = {
       ],
     },
     { user: 'waitlist_2029', agoEn: '2 days ago', agoKo: '2일 전', en: 'self-taught in “applied chemistry (kitchen)” is a very polite way to describe an explosion', ko: '“응용화학(부엌)” 독학은 폭발을 아주 점잖게 표현한 말임', likes: 540, hue: '#6a5a2a' },
+
+    { user: "@essay_reader_nyc", agoEn: "3 days ago", agoKo: "3일 전", en: "the radiator line is the only essay opening I remember from this whole cycle", ko: "이번 입시 전체에서 기억나는 유일한 에세이 첫 문장이 라디에이터 얘기임", likes: "2.4K", hue: "#8b1a1a" },
+    { user: "@college_counselor", agoEn: "2 days ago", agoKo: "2일 전", en: "every kid from Queens is writing about a radiator now. congratulations and also sorry", ko: "이제 퀸즈 애들 다 라디에이터로 씀. 축하하고, 동시에 미안", likes: "1.8K", hue: "#3a5a7a" },
+    { user: "@mit_sophomore", agoEn: "2 days ago", agoKo: "2일 전", en: "one of the 1,200 here. I have never met so many people who describe explosions politely", ko: "여기 뽑힌 1200명 중 한 명임. 폭발을 점잖게 표현하는 사람을 이렇게 많이 만난 건 처음", likes: "3.7K", hue: "#4a3a6a" },
+    { user: "@deferred_again", agoEn: "1 day ago", agoKo: "1일 전", en: "deferred. read this article. felt worse. applied again next year", ko: "유예됨. 이 기사 읽고 더 우울해짐. 그래도 다음 해 또 지원함", likes: "1.3K", hue: "#6a5a2a" },
+    { user: "@queens_historian_2", agoEn: "18 hours ago", agoKo: "18시간 전", en: "MIT admitting 1,200 and the city acting like it is a scandal. it is just school", ko: "MIT가 1200명 뽑은 걸 도시가 스캔들처럼 말함. 그냥 학교임", likes: "1.1K", hue: "#3a6a6a" },
   ],
   blip: [
     { user: 'returned_2018', agoEn: '1 week ago', agoKo: '1주 전', en: 'I came back and my landlord had rented my apartment to someone who never left. we are roommates now', ko: '돌아왔더니 집주인이 내 집을 안 떠난 사람에게 세놨더라. 지금은 룸메이트임', likes: 9300, hue: '#1f4e79',
@@ -274,6 +501,19 @@ export const SAFARI_COMMENTS = {
       ],
     },
     { user: 'queens_historian', agoEn: '5 days ago', agoKo: '5일 전', en: '“we are even, I guess” is the whole decade in six words', ko: '“이제 서로 퉁친 셈이지”라는 말에 10년이 다 담겨 있음', likes: 3800, hue: '#3a5a6a' },
+
+    { user: "@five_years_short", agoEn: "6 days ago", agoKo: "6일 전", en: "the line about missing each other’s deaths is the most honest thing about the Blip I have read", ko: "서로의 죽음을 놓쳤다는 문장이 블립에 대해 읽은 가장 정직한 말임", likes: "7.8K", hue: "#1f4e79" },
+    { user: "@social_worker_bx", agoEn: "5 days ago", agoKo: "5일 전", en: "the housing programme closes in June and the waitlist is fourteen thousand names long", ko: "주거 지원이 6월에 마감인데 대기 명단이 1만 4천 명임", likes: "5.4K", hue: "#3a4a6a" },
+    {
+      user: "@blipped_dad", agoEn: "4 days ago", agoKo: "4일 전", likes: "11K", hue: "#6a3a4a",
+      en: "my son is twenty-six and I am still thirty-four. he calls me by my first name now",
+      ko: "아들은 스물여섯이고 나는 아직 서른넷임. 이제 나를 이름으로 부름",
+      replies: [
+        { user: "@therapist_nyc", agoEn: "4 days ago", agoKo: "4일 전", en: "this is more common than you think and it is workable", ko: "생각보다 흔한 일이고 충분히 다룰 수 있음", likes: "3.2K", hue: "#3a5a4a" },
+      ],
+    },
+    { user: "@transit_worker_blip", agoEn: "3 days ago", agoKo: "3일 전", en: "five years of empty platforms and then all of it back in one afternoon", ko: "5년 동안 텅 빈 승강장이었는데 어느 오후에 전부 돌아옴", likes: "4.1K", hue: "#2a4a6a" },
+    { user: "@name_check", agoEn: "2 days ago", agoKo: "2일 전", en: "“blipped” is not a kind word, but there was no kind word, so people made one", ko: "“블립됨”은 친절한 말이 아니지만 친절한 말이 없어서 사람들이 만든 말임", likes: "2.6K", hue: "#5a3a6a" },
   ],
   fire: [
     {
@@ -284,15 +524,20 @@ export const SAFARI_COMMENTS = {
       ],
     },
     { user: 'bugle_archive_bot', agoEn: '6 hours ago', agoKo: '6시간 전', en: 'fifteen years of “who is Spider-Man” and the answer is still “he was gone before we could thank him”', ko: '15년째 “스파이더맨은 누구인가”를 물었는데 답은 여전히 “감사하기 전에 사라졌다”임', likes: 7100, hue: '#3a4a6a' },
-  ],
-  nobody: [
+
+    { user: "@third_floor_tenant", agoEn: "8 hours ago", agoKo: "8시간 전", en: "my neighbour’s kid was the one on the fourth floor. we did not know she was home", ko: "옆집 아이가 4층에 있었음. 집에 있는 줄도 몰랐음", likes: "22K", hue: "#6a2a3a" },
+    { user: "@fire_academy_ny", agoEn: "6 hours ago", agoKo: "6시간 전", en: "nineteen years of service and still learning from a man who will not stay for a photo", ko: "19년 했는데 사진도 안 남기는 사람한테 계속 배움", likes: "8.9K", hue: "#2a4a5a" },
     {
-      user: 'longform_reader', agoEn: '2 weeks ago', agoKo: '2주 전', en: 'I have read this article three times and I still cannot tell if it is about grief or about a person', ko: '이 기사를 세 번 읽었는데 슬픔에 대한 글인지 사람에 대한 글인지 아직도 모르겠음', likes: 5600, hue: '#333333',
+      user: "@photo_desk_nyc", agoEn: "5 hours ago", agoKo: "5시간 전", likes: "6.6K", hue: "#3a4a6a",
+      en: "the only usable frame is a shadow on a brick wall. our front page ran a shadow",
+      ko: "쓸 만한 프레임이 벽돌벽 그림자 하나뿐이었음. 1면에 그림자를 실었음",
       replies: [
-        { user: 'writer_note', agoEn: '10 days ago', agoKo: '10일 전', en: 'the writer said on a podcast that she never confirmed the mask. she confirmed the rent', ko: '작가가 팟캐스트에서 가면은 확인 안 했다고 말했음. 집세는 확인했다고.', likes: 3400, hue: '#4a3a5a' },
+        { user: "@design_desk", agoEn: "4 hours ago", agoKo: "4시간 전", en: "and it was the best front page of the year", ko: "그게 올해 최고의 1면이었음", likes: "2.4K", hue: "#5a3a7a" },
       ],
     },
-    { user: 'queens_porch', agoEn: '8 days ago', agoKo: '8일 전', en: '“the rent gets paid” is the most New York ending possible', ko: '“집세는 나간다”는 뉴욕에서 가장 뉴욕다운 결말임', likes: 2200, hue: '#2a4a4a' },
+    { user: "@west44_bodega", agoEn: "4 hours ago", agoKo: "4시간 전", en: "the deli on the corner stayed open all night and handed out water. nobody wrote about that", ko: "골목 가게가 밤새 문 열고 물을 나눠줬음. 아무도 안 씀", likes: "5.7K", hue: "#6a4a2a" },
+    { user: "@night_shift_nurse", agoEn: "3 hours ago", agoKo: "3시간 전", en: "twelve patients, four hospitals, everyone walked out. that does not happen", ko: "환자 12명, 병원 4곳, 전원 걸어서 나감. 그런 일은 안 일어남", likes: "9.1K", hue: "#2f6a5a" },
+    { user: "@spidey_myth_check", agoEn: "2 hours ago", agoKo: "2시간 전", en: "for fifteen years the answer has been “he left before we could ask.” maybe stop asking", ko: "15년째 답이 “물어보기 전에 떠났다”임. 이제 그만 물어봐도 될 듯", likes: "4.2K", hue: "#3a5a4a" },
   ],
   grateful: [
     { user: 'ep42_listener', agoEn: '3 days ago', agoKo: '3일 전', en: 'the pause before “I don’t” is doing more work than the entire episode', ko: '“기억 안 나” 전에 오는 침묵이 에피소드 전체보다 많은 일을 하고 있음', likes: 4800, hue: '#7b3fa0',
@@ -301,6 +546,19 @@ export const SAFARI_COMMENTS = {
       ],
     },
     { user: 'betty_fan', agoEn: '2 days ago', agoKo: '2일 전', en: '“it’s not for the mail” broke me in a way a podcast should not be able to', ko: '“우편물 때문이 아니야”에서 팟캐스트가 이렇게까지 할 일인가 싶게 무너졌음', likes: 3600, hue: '#6a3a4a' },
+
+    { user: "@podcast_producer", agoEn: "3 days ago", agoKo: "3일 전", en: "we cut eleven minutes of one pause and it is still the longest silence on the show", ko: "침묵 하나에서 11분을 잘라냈는데도 방송에서 제일 긴 침묵임", likes: "4.9K", hue: "#7b3fa0" },
+    { user: "@ep42_rewind", agoEn: "3 days ago", agoKo: "3일 전", en: "the way he says “I remember the feeling” is how you talk about someone you lost, not someone you forgot", ko: "“느낌은 기억해”라고 말하는 방식은 잊은 사람이 아니라 잃은 사람 얘기할 때 나오는 말임", likes: "6.2K", hue: "#3a5a4a" },
+    {
+      user: "@mail_carrier_queens", agoEn: "2 days ago", agoKo: "2일 전", likes: "5.5K", hue: "#2f6a7a",
+      en: "I deliver to that block. the porch light is on every night. the mailbox is empty",
+      ko: "그 블록에 우편물을 배달함. 현관등은 매일 밤 켜져 있음. 우편함은 비어 있음",
+      replies: [
+        { user: "@porchlight_watch", agoEn: "2 days ago", agoKo: "2일 전", en: "ninety-two thousand people just went quiet reading this", ko: "9만 2천 명이 이 댓글 읽고 조용해짐", likes: "1.9K", hue: "#4a3a5a" },
+      ],
+    },
+    { user: "@radio_voice_coach", agoEn: "1 day ago", agoKo: "1일 전", en: "Betty Brant could read a phone book. she asks one question and then lets it sit", ko: "베티 브랜트는 전화번호부도 읽을 수 있음. 질문 하나 하고 기다려줌", likes: "3.4K", hue: "#6a3a4a" },
+    { user: "@someone_from_queens", agoEn: "20 hours ago", agoKo: "20시간 전", en: "he says “in high school” and then stops himself. I rewound that three times", ko: "“고등학교 때”라고 말하다가 스스로 멈춤. 세 번 돌려봤음", likes: "7.1K", hue: "#2a4a4a" },
   ],
   fisk: [
     { user: 'docks_union', agoEn: '1 day ago', agoKo: '1일 전', en: 'the containers are moving at night again. nobody signs for them. nobody has signed for them since 2016', ko: '밤에 다시 컨테이너가 움직임. 서명하는 사람 없음. 2016년부터 아무도 안 함', likes: 6700, hue: '#8a1c1c',
@@ -309,12 +567,25 @@ export const SAFARI_COMMENTS = {
       ],
     },
     { user: 'hellskitchen_watch', agoEn: '2 days ago', agoKo: '2일 전', en: 'we do not endorse vigilantes, but we also do not stop them. funny system', ko: '우리는 자경단을 지지하지 않고, 막지도 않음. 참 웃긴 시스템', likes: 1900, hue: '#6a2a4a' },
+
+    { user: "@harbor_pilot", agoEn: "1 day ago", agoKo: "1일 전", en: "the containers come in at 3 a.m. and the manifests say “machinery.” it is not machinery", ko: "새벽 3시에 컨테이너가 들어오는데 서류엔 “기계류”라고 되어 있음. 기계 아님", likes: "6.1K", hue: "#8a1c1c" },
+    {
+      user: "@armored_car_driver", agoEn: "22 hours ago", agoKo: "22시간 전", likes: "8.3K", hue: "#3a4a6a",
+      en: "I drive one of those cars. we have been told to stop using the east route",
+      ko: "그 장갑차 중 하나를 몲. 동쪽 경로는 쓰지 말라고 들었음",
+      replies: [
+        { user: "@dispatcher_ny", agoEn: "18 hours ago", agoKo: "18시간 전", en: "and nobody will put that in writing. noticed", ko: "그리고 아무도 그걸 문서로 안 남김. 눈치 챘음", likes: "3.0K", hue: "#2a5a6a" },
+      ],
+    },
+    { user: "@14th_ave_tenant", agoEn: "16 hours ago", agoKo: "16시간 전", en: "eleven times this month the department declined to comment. that is a number, not a policy", ko: "이번 달에만 열한 번 언급을 거부함. 그건 정책이 아니라 숫자임", likes: "2.8K", hue: "#6a2a4a" },
+    { user: "@legal_aid_south", agoEn: "10 hours ago", agoKo: "10시간 전", en: "Fisk is in a cell and his network is not. nobody wants to say that out loud", ko: "피스크는 감방에 있고 조직은 아님. 아무도 그 말을 입 밖에 안 내려 함", likes: "4.6K", hue: "#3a5a4a" },
+    { user: "@twelfth_precinct_ret", agoEn: "6 hours ago", agoKo: "6시간 전", en: "I retired in 2028. the crates were moving then too. same route, same hour", ko: "2028년에 은퇴했음. 그때도 상자가 움직였음. 같은 경로, 같은 시간", likes: "3.9K", hue: "#6a4a2a" },
   ],
   'ao3-mysterios': [
     {
-      user: 'london_bridge_2016', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'bro he was literally 16 when London happened wtf', ko: '아 런던 사건 때 걔 겨우 16살이었는데 이게 뭐임 진짜', likes: '18K', hue: '#2a4a5a',
+      user: 'london_bridge_2016', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'bro London was a literal terrorist attack wtf', ko: '런던 사건은 진짜 테러였는데 이걸 지금 커플로 엮는다고', likes: '18K', hue: '#2a4a5a',
       replies: [
-        { user: 'archive_warning_enjoyer', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'the author left a note about it in chapter four. I have never closed a tab faster', ko: '작가가 4장 작가의 말에 그 얘기를 달아놨음. 탭 닫는 속도가 신기록이었음', likes: '6.2K', hue: '#6a2a2a' },
+        { user: 'archive_warning_enjoyer', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'the author tagged it “enemies to lovers” and then wrote four chapters of drone foreplay. I have never closed a tab faster', ko: '작가가 “적에서 연인으로” 태그 달아놓고 4장 내내 드론 애무를 씀. 탭 닫는 속도가 신기록이었음', likes: '6.2K', hue: '#6a2a2a' },
       ],
     },
     { user: 'midtown_alum_09', agoEn: '4 hours ago', agoKo: '4시간 전', en: 'I need bleach for my eyes', ko: '내 눈에 락스 좀 부어야겠음', likes: '12K', hue: '#3a4a6a' },
@@ -331,5 +602,17 @@ export const SAFARI_COMMENTS = {
         { user: 'kudos_button_masher', agoEn: '6 hours ago', agoKo: '6시간 전', en: 'kudos + bookmarked don’t judge me ㅋㅋ', ko: '쿠도스 누르고 북마크까지 했음 판단하지 마 ㅋㅋ', likes: '3.3K', hue: '#5a3a6a' },
       ],
     },
+
+    { user: "tag_wrangler_2030", agoEn: "6 hours ago", agoKo: "6시간 전", en: "four hundred kudos an hour and not one of you is tagging it correctly", ko: "한 시간에 쿠도스 400개인데 아무도 태그를 제대로 안 달았음", likes: "8.1K", hue: "#8a1c2c" },
+    {
+      user: "drone_enthusiast", agoEn: "5 hours ago", agoKo: "5시간 전", likes: "6.6K", hue: "#3a4a6a",
+      en: "the drone choreography tag is doing more for this fandom than the actual movies did",
+      ko: "드론 안무 태그가 실제 영화보다 이 팬덤에 더 많은 일을 하고 있음",
+      replies: [
+        { user: "ten_mysterios_stan", agoEn: "5 hours ago", agoKo: "5시간 전", en: "chapter seven has a formation diagram. a DIAGRAM", ko: "7장에 대형 도해가 있음. 도해", likes: "3.4K", hue: "#5a3a6a" },
+      ],
+    },
+    { user: "spidey_tag_reader", agoEn: "4 hours ago", agoKo: "4시간 전", en: "reading the tag “Spidey Needs a Hug” and then remembering the London footage is a whole emotional loop", ko: "“Spidey Needs a Hug” 태그를 읽고 런던 영상을 떠올리는 무한 루프에 빠짐", likes: "5.9K", hue: "#2a4a5a" },
+    { user: "archive_mod_volunteer", agoEn: "2 hours ago", agoKo: "2시간 전", en: "the author’s notes are funnier than most published books. please keep writing. please stop this", ko: "작가의 말이 대부분의 출간작보다 웃김. 계속 써주세요. 제발 그만두세요", likes: "4.5K", hue: "#6a2a2a" },
   ],
 }

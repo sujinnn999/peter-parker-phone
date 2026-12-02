@@ -107,17 +107,39 @@ export default function App() {
   const hfit = (vp.h - (mobile ? 132 : 154)) / f.h
   const scale = zoom ? Math.min(1.3, wfit) : Math.min(1.3, wfit, Math.max(0.72, hfit))
 
+  /* env(safe-area-inset-top) isn't readable from JS, so a 0-width probe element
+     carries it and we measure that instead. */
+  const safeTopRef = React.useRef(null)
+  const [safeTop, setSafeTop] = useState(0)
+  useEffect(() => {
+    const read = () => {
+      const el = safeTopRef.current
+      setSafeTop(el ? Math.round(el.getBoundingClientRect().height) || 0 : 0)
+    }
+    read()
+    window.addEventListener('resize', read)
+    window.addEventListener('orientationchange', read)
+    return () => {
+      window.removeEventListener('resize', read)
+      window.removeEventListener('orientationchange', read)
+    }
+  }, [])
+
   /* full screen: show only the display itself, frame cropped away.
-     The bottom strip is kept clear so the home button never sits on top of the screen. */
+     A slim control strip sits above the screen and a gutter below it, so neither
+     the fit/year bar nor the home button ever covers the phone's own header. */
   const ZOOM_GUTTER = 78
-  const zAvailH = Math.max(200, vp.h - ZOOM_GUTTER)
+  const ZOOM_TOP = safeTop + 46
+  const zAvailH = Math.max(200, vp.h - ZOOM_TOP - ZOOM_GUTTER)
   const zFit = Math.min(vp.w / f.sw, zAvailH / f.sh)
   const zCover = Math.max(vp.w / f.sw, zAvailH / f.sh)
-  const zScale = zCover / zFit <= 1.08 ? zCover : zFit
+  /* a very slight width-crop is fine, but never one that would push the display up
+     into the control strip or down behind the home gutter */
+  const zScale = zCover / zFit <= 1.08 && f.sh * zCover <= zAvailH ? zCover : zFit
   const zBoxW = f.sw * zScale
   const zBoxH = f.sh * zScale
   const zBoxX = (vp.w - zBoxW) / 2
-  const zBoxY = (zAvailH - zBoxH) / 2
+  const zBoxY = ZOOM_TOP + (zAvailH - zBoxH) / 2
   const zFrameX = -f.left * zScale
   const zFrameY = -f.top * zScale
 
@@ -290,6 +312,14 @@ export default function App() {
   return (
     <LangContext.Provider value={{ lang, setLang }}>
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+      {/* measures env(safe-area-inset-top) for the zoom-mode header strip */}
+      <div
+        ref={safeTopRef}
+        aria-hidden
+        className="pointer-events-none fixed left-0 top-0 w-px"
+        style={{ height: 'env(safe-area-inset-top, 0px)' }}
+      />
+
       {/* deep navy ambience — one quiet room, one phone */}
       <div
         className="pointer-events-none fixed inset-0 z-0"
@@ -505,8 +535,15 @@ export default function App() {
       {/* floating controls while the phone fills the screen */}
       {zoom && (
         <div
-          className="fixed inset-x-0 top-0 z-[220] flex items-start justify-between gap-2 px-3"
-          style={{ paddingTop: 'max(env(safe-area-inset-top), 10px)' }}
+          className="fixed inset-x-0 top-0 z-[220] flex items-center justify-between gap-2 px-3"
+          style={{
+            height: ZOOM_TOP,
+            paddingTop: safeTop,
+            background: 'linear-gradient(180deg, rgba(6,9,14,0.98) 0%, rgba(7,11,17,0.92) 100%)',
+            borderBottom: '1px solid rgba(255,255,255,0.09)',
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+          }}
         >
           <button
             type="button"

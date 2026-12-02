@@ -1,0 +1,342 @@
+[
+ {
+  "era": "2016",
+  "app": "Messages",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": null
+ },
+ {
+  "era": "2016",
+  "app": "Phone",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 148,
+   "x": 311,
+   "w": 67,
+   "h": 30,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2016",
+  "app": "Photos",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 148,
+   "x": 311,
+   "w": 67,
+   "h": 30,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2016",
+  "app": "Notes",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 148,
+   "x": 311,
+   "w": 67,
+   "h": 30,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2016",
+  "app": "Calendar",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 148,
+   "x": 311,
+   "w": 67,
+   "h": 30,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2016",
+  "app": "Safari",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 148,
+   "x": 311,
+   "w": 67,
+   "h": 30,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2016",
+  "app": "YouTube",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 148,
+   "x": 311,
+   "w": 67,
+   "h": 30,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2016",
+  "app": "Calculator",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": null
+ },
+ {
+  "era": "2016",
+  "app": "Maps",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 148,
+   "x": 311,
+   "w": 67,
+   "h": 30,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2016",
+  "app": "iPod",
+  "screenTop": 114,
+  "screenBottom": 699,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 148,
+   "x": 311,
+   "w": 67,
+   "h": 30,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2024",
+  "app": "Messages",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": null
+ },
+ {
+  "era": "2024",
+  "app": "Phone",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 94,
+   "x": 310,
+   "w": 54,
+   "h": 24,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2024",
+  "app": "Photos",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 94,
+   "x": 310,
+   "w": 54,
+   "h": 24,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2024",
+  "app": "Notes",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 94,
+   "x": 310,
+   "w": 54,
+   "h": 24,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2024",
+  "app": "Calendar",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 94,
+   "x": 310,
+   "w": 54,
+   "h": 24,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2024",
+  "app": "Safari",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 94,
+   "x": 310,
+   "w": 54,
+   "h": 24,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2024",
+  "app": "YouTube",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 94,
+   "x": 310,
+   "w": 54,
+   "h": 24,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2024",
+  "app": "Calculator",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": null
+ },
+ {
+  "era": "2024",
+  "app": "Maps",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 94,
+   "x": 310,
+   "w": 54,
+   "h": 24,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2024",
+  "app": "Music",
+  "screenTop": 46,
+  "screenBottom": 766,
+  "stripBottom": 46,
+  "toggle": {
+   "y": 94,
+   "x": 310,
+   "w": 54,
+   "h": 24,
+   "hitSelf": true,
+   "hit": "BUTTON.tap"
+  }
+ },
+ {
+  "era": "2030",
+  "app": "Messages",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Phone",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Photos",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Notes",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Calendar",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Safari",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "YouTube",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Calculator",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Maps",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Music",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Tracker",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Instagram",
+  "note": "icon not found"
+ },
+ {
+  "era": "2030",
+  "app": "Dispatch",
+  "note": "icon not found"
+ }
+]
+ERRORS []
+COVERED_TOGGLES 0 []
+STRIP_SCREEN_OVERLAP 0
