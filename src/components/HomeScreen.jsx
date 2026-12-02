@@ -1,6 +1,5 @@
 import React from 'react'
 import { AppIcon, SpiderEmblem, PhotoArt, PixelSpider } from './Art'
-import { Radar } from 'lucide-react'
 import { StatusBar } from './Chrome'
 import { HomeIndicator, SamsungNavBar } from './Chrome'
 import { T } from './theme'
@@ -49,26 +48,6 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
               </div>
             </div>
 
-            <div
-              className="mt-3 flex items-center gap-3 rounded-[24px] px-4 py-3"
-              style={{ background: 'linear-gradient(150deg, rgba(255,255,255,0.13), rgba(255,255,255,0.05))', border: '1px solid rgba(255,255,255,0.14)', backdropFilter: 'blur(22px)' }}
-            >
-              <div className="grid h-10 w-10 place-items-center" style={{ borderRadius: 999, background: 'linear-gradient(160deg,#8fbcff,#4c7bd6)' }}>
-                <Radar size={17} color="#ffffff" />
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-[11.5px] font-semibold">{L(lang, 'Spider-sense', '스파이더 센스')}</div>
-                <div className="mt-0.5 truncate text-[10.5px]" style={{ color: 'rgba(255,255,255,0.56)' }}>
-                  {L(lang, '2 hostiles · 44th St · 0.4 mi', '적성 2명 · 44번가 · 0.4마일')}
-                </div>
-              </div>
-              <div className="relative h-10 w-10 shrink-0">
-                <div className="absolute inset-0 rounded-full" style={{ border: '1px solid rgba(120,170,255,0.35)' }} />
-                <div className="absolute inset-2 rounded-full" style={{ border: '1px solid rgba(120,170,255,0.22)' }} />
-                <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: '#ff6b81' }} />
-                <div className="anim-radar absolute inset-0 rounded-full" style={{ background: 'conic-gradient(from 0deg, rgba(120,170,255,0.28), transparent 92deg)' }} />
-              </div>
-            </div>
           </div>
         )}
         {!is16 && !is30 && (
@@ -129,22 +108,6 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
               </div>
             </div>
           )}
-          {is16 && (
-            <div className="mt-5 px-2">
-              <div className="relative mx-auto w-[236px] -rotate-2 rounded-[2px] px-3 pb-2 pt-2.5" style={{ background: 'linear-gradient(180deg,#fdf6c9,#efe1a0)', boxShadow: '0 8px 18px rgba(0,0,0,0.45)' }}>
-                <div className="absolute -top-1.5 left-1/2 h-3 w-12 -translate-x-1/2 rotate-1 bg-white/35" />
-                <div className="text-[7px] tracking-[0.18em] text-[#8a7c46]">10 / 08 · SAT</div>
-                <div className="mt-0.5 text-[11px] font-bold text-[#4a4326]">HOMECOMING</div>
-                <div className="text-[8.5px] leading-snug text-[#6a5f38]">{L(lang, 'Pickup at 7 · tie (clip-on) · Liz', '7시 픽업 · 넥타이(클립온) · 리즈')}<br />{L(lang, 'Patrol 8th Ave for 30 minutes after.', '끝나고 8번가 순찰 30분만.')}</div>
-              </div>
-              <div className="relative mx-auto mt-4 w-[204px] rotate-1 rounded-[2px] px-3 pb-2 pt-2.5" style={{ background: 'linear-gradient(180deg,#cfe8d8,#a9cdb8)', boxShadow: '0 8px 18px rgba(0,0,0,0.4)' }}>
-                <div className="absolute -top-1.5 left-1/2 h-3 w-10 -translate-x-1/2 bg-white/30" />
-                <div className="text-[8px] font-semibold text-[#2f4a3a]">MAY</div>
-                <div className="text-[8.5px] leading-snug text-[#3f5a48]">{L(lang, '“Home by 10. For real.”', '“10시까지. 진짜로.”')}<br />{L(lang, '— and ask her to get shawarma', '— 그리고 랍 먹자고 하기')}</div>
-              </div>
-            </div>
-          )}
-
         </div>
 
         {/* page dots + language */}

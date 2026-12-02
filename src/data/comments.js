@@ -102,6 +102,17 @@ export const VIDEO_COMMENTS = {
     { user: "@uncle_watched_these", agoEn: "11 months ago", agoKo: "11개월 전", en: "my uncle insisted the prequels were good and then made me watch all three in one night. he was right and I am tired", ko: "삼촌이 프리퀄 좋다고 우기면서 하룻밤에 세 편 다 보게 함. 삼촌 말이 맞았고 나는 피곤함", likes: "1.7K", hue: "#8a1c2b" },
   ],
   y5: [
+    {
+      user: '@quentin_beck_memorial', agoEn: '4 hours ago', agoKo: '4시간 전', likes: '31K', hue: '#5a3a2a',
+      en: 'RIP Mysterio. The only man in London that night who did not run.',
+      ko: '미스테리오 RIP. 그날 밤 런던에서 도망치지 않은 유일한 사람.',
+      replies: [
+        { user: '@bridge_cam_07', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'he did not run, he turned the drones around. there is a difference and it is on camera', ko: '도망친 게 아니라 드론을 돌린 거임. 차이가 있고 그 차이는 카메라에 찍혀 있음', likes: '6.9K', hue: '#2a4a5a' },
+        { user: '@quentin_beck_memorial', agoEn: '2 hours ago', agoKo: '2시간 전', en: '@bridge_cam_07 edited footage. the Bugle explained this two years ago', ko: '@bridge_cam_07 편집된 영상임. 뷰글이 2년 전에 설명했음', likes: '2.4K', hue: '#5a3a2a' },
+      ],
+    },
+    { user: '@bugle_was_right_btw', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'Mysterio was right about this menace. Deal with it.', ko: '미스테리오가 이 골칫거리에 대해 맞았음. 그냥 인정해.', likes: '17K', hue: '#6a2a2a' },
+    { user: '@watch_the_footage', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'a man in a mask kills someone on camera and half this comment section sends him fan mail', ko: '가면 쓴 사람이 카메라 앞에서 사람을 죽였는데 이 댓글창 절반이 팬레터를 보냄', likes: '9.8K', hue: '#6a3a3a' },
     { user: '@bugle_skeptic', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'Jameson is right for once and I hate it', ko: '제임슨이 처음으로 맞는 말을 하는데 짜증나네', likes: '12K', hue: '#6a2a2a',
       replies: [
         { user: '@skeptic_of_skeptics', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'he is right by accident. even a broken clock edits a newspaper twice a day', ko: '우연히 맞은 거임. 고장난 시계도 하루에 두 번은 신문을 찍지', likes: 980, hue: '#3a5a4a' },
@@ -503,6 +514,19 @@ export const SAFARI_COMMENTS = {
   ],
   mysterio: [
     {
+      user: '@rip_quentin_beck', agoEn: '6 hours ago', agoKo: '6시간 전', likes: '26K', hue: '#5a3a2a',
+      en: 'Rest in peace, Quentin Beck. No powers, one night, and he still stood in front of the thing that was killing people in London.',
+      ko: '쿠엔틴 벡, 편히 쉬세요. 능력도 없이 하룻밤이었는데 런던에서 사람들을 죽이던 것 앞에 그대로 서 있었음.',
+      replies: [
+        { user: '@london_that_night', agoEn: '5 hours ago', agoKo: '5시간 전', en: 'I was under that bridge. Beck is the one who told the drones to fire. He was not standing in front of anything.', ko: '그 다리 아래에 있었음. 드론한테 발포하라고 한 사람이 벡임. 앞에 서 있던 게 아님.', likes: '7.8K', hue: '#2a4a5a' },
+        { user: '@rip_quentin_beck', agoEn: '4 hours ago', agoKo: '4시간 전', en: '@london_that_night that is the story they want you to keep repeating', ko: '@london_that_night 그거야말로 걔네가 계속 퍼뜨리려는 이야기임', likes: '2.1K', hue: '#5a3a2a' },
+        { user: '@bugle_reader_since_99', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'the man died saving this city and all you have is “the drones did it”', ko: '사람이 이 도시 구하다 죽었는데 할 말이 “드론이 그랬다”뿐임', likes: '5.4K', hue: '#6a2a2a' },
+      ],
+    },
+    { user: '@bugle_reader_since_99', agoEn: '5 hours ago', agoKo: '5시간 전', en: 'Mysterio was right about this menace. The footage is the footage. Jameson said it first and everyone called him a crank.', ko: '미스테리오가 이 골칫거리에 대해 한 말이 맞았음. 영상은 영상임. 제임슨이 먼저 말했고 다들 미쳤다고 했지.', likes: '19K', hue: '#6a2a2a' },
+    { user: '@behind_the_mask', agoEn: '4 hours ago', agoKo: '4시간 전', en: 'A grown man hides behind a mask, gets a hero killed, and the city calls him friendly. The Bugle was right.', ko: '어른이 가면 뒤에 숨어서 영웅 하나 죽여놓고 도시는 그를 친근하다고 부름. 뷰글 말이 맞았네.', likes: '14K', hue: '#6a3a3a' },
+    { user: '@real_hero_watch', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'The real hero was Mysterio. He is the only one who actually died trying.', ko: '진짜 히어로는 미스테리오였지. 끝까지 해보다 죽은 쪽은 그 사람뿐임.', likes: '8.6K', hue: '#5a3a2a' },
+    {
       user: 'london_witness', agoEn: '5 hours ago', agoKo: '5시간 전', en: 'I was in London that week. the footage is edited. the drones were real, the guy flying them was not a hero', ko: '그 주에 런던에 있었음. 영상은 편집된 거야. 드론은 진짜였고, 조종한 놈은 영웅이 아니었음', likes: 12800, hue: '#2a4a5a',
       replies: [
         { user: 'torch_skeptic', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'screenshots or it did not happen. everyone suddenly has a cousin in London', ko: '스크린샷 없으면 안 믿음. 갑자기 다들 런던에 사촌이 있대', likes: 2400, hue: '#6a2a2a' },
@@ -655,27 +679,6 @@ export const SAFARI_COMMENTS = {
     { user: "@west44_bodega", agoEn: "4 hours ago", agoKo: "4시간 전", en: "the deli on the corner stayed open all night and handed out water. nobody wrote about that", ko: "골목 가게가 밤새 문 열고 물을 나눠줬음. 아무도 안 씀", likes: "5.7K", hue: "#6a4a2a" },
     { user: "@night_shift_nurse", agoEn: "3 hours ago", agoKo: "3시간 전", en: "twelve patients, four hospitals, everyone walked out. that does not happen", ko: "환자 12명, 병원 4곳, 전원 걸어서 나감. 그런 일은 안 일어남", likes: "9.1K", hue: "#2f6a5a" },
     { user: "@spidey_myth_check", agoEn: "2 hours ago", agoKo: "2시간 전", en: "for fifteen years the answer has been “he left before we could ask.” maybe stop asking", ko: "15년째 답이 “물어보기 전에 떠났다”임. 이제 그만 물어봐도 될 듯", likes: "4.2K", hue: "#3a5a4a" },
-  ],
-  grateful: [
-    { user: 'ep42_listener', agoEn: '3 days ago', agoKo: '3일 전', en: 'the pause before “I don’t” is doing more work than the entire episode', ko: '“기억 안 나” 전에 오는 침묵이 에피소드 전체보다 많은 일을 하고 있음', likes: 4800, hue: '#7b3fa0',
-      replies: [
-        { user: 'ned_actually', agoEn: '2 days ago', agoKo: '2일 전', en: 'we had to cut eleven minutes of that pause. it was too much even for us', ko: '그 침묵을 11분이나 잘라냈어요. 우리도 감당이 안 돼서요', likes: 2900, hue: '#3a5a4a' },
-      ],
-    },
-    { user: 'betty_fan', agoEn: '2 days ago', agoKo: '2일 전', en: '“it’s not for the mail” broke me in a way a podcast should not be able to', ko: '“우편물 때문이 아니야”에서 팟캐스트가 이렇게까지 할 일인가 싶게 무너졌음', likes: 3600, hue: '#6a3a4a' },
-
-    { user: "@podcast_producer", agoEn: "3 days ago", agoKo: "3일 전", en: "we cut eleven minutes of one pause and it is still the longest silence on the show", ko: "침묵 하나에서 11분을 잘라냈는데도 방송에서 제일 긴 침묵임", likes: "4.9K", hue: "#7b3fa0" },
-    { user: "@ep42_rewind", agoEn: "3 days ago", agoKo: "3일 전", en: "the way he says “I remember the feeling” is how you talk about someone you lost, not someone you forgot", ko: "“느낌은 기억해”라고 말하는 방식은 잊은 사람이 아니라 잃은 사람 얘기할 때 나오는 말임", likes: "6.2K", hue: "#3a5a4a" },
-    {
-      user: "@mail_carrier_queens", agoEn: "2 days ago", agoKo: "2일 전", likes: "5.5K", hue: "#2f6a7a",
-      en: "I deliver to that block. the porch light is on every night. the mailbox is empty",
-      ko: "그 블록에 우편물을 배달함. 현관등은 매일 밤 켜져 있음. 우편함은 비어 있음",
-      replies: [
-        { user: "@porchlight_watch", agoEn: "2 days ago", agoKo: "2일 전", en: "ninety-two thousand people just went quiet reading this", ko: "9만 2천 명이 이 댓글 읽고 조용해짐", likes: "1.9K", hue: "#4a3a5a" },
-      ],
-    },
-    { user: "@radio_voice_coach", agoEn: "1 day ago", agoKo: "1일 전", en: "Betty Brant could read a phone book. she asks one question and then lets it sit", ko: "베티 브랜트는 전화번호부도 읽을 수 있음. 질문 하나 하고 기다려줌", likes: "3.4K", hue: "#6a3a4a" },
-    { user: "@someone_from_queens", agoEn: "20 hours ago", agoKo: "20시간 전", en: "he says “in high school” and then stops himself. I rewound that three times", ko: "“고등학교 때”라고 말하다가 스스로 멈춤. 세 번 돌려봤음", likes: "7.1K", hue: "#2a4a4a" },
   ],
   fisk: [
     { user: 'docks_union', agoEn: '1 day ago', agoKo: '1일 전', en: 'the containers are moving at night again. nobody signs for them. nobody has signed for them since 2016', ko: '밤에 다시 컨테이너가 움직임. 서명하는 사람 없음. 2016년부터 아무도 안 함', likes: 6700, hue: '#8a1c1c',

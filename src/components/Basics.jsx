@@ -126,7 +126,6 @@ export function PhotosApp({ era, onBack }) {
           </div>
           <div className="px-4 py-4 text-white">
             <div className="text-[12px] font-semibold">{L(lang, cur.title, cur.titleKo)}</div>
-            <div className="mt-1 text-[10px] leading-relaxed opacity-70">{L(lang, cur.caption, cur.captionKo)}</div>
             <div className="mt-1 text-[8px] opacity-45">{cur.date}{cur.kind === 'video' ? L(lang, ' · video', ' · 동영상') : ''}{is30 ? L(lang, ' · original missing', ' · 원본 없음') : ''}</div>
           </div>
         </div>
@@ -337,6 +336,8 @@ export function SafariApp({ era, onBack }) {
   const castVote = (a, v) => setVotes((m) => ({ ...m, [a.id]: voteOf(a) === v ? null : v }))
 
   const VoteBar = ({ a }) => {
+    /* 피터의 폰 투표 줄은 피터가 실제로 손댄 글에만 붙는다 (지금은 AO3 글 하나) */
+    if (!a.dislikedByPeter) return null
     const v = voteOf(a)
     const liked = v === 'like'
     const disliked = v === 'dislike'
