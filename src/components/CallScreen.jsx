@@ -140,6 +140,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
   const cues = call.cues || []
   const total = cues.length ? cues[cues.length - 1].t + 4 : 0
   const audioUrl = call.audio ? `${BASE}audio/${call.audio}` : null
+  const barTotal = call.audio ? call.duration || total : total
 
   /* stop audio on unmount */
   useEffect(
@@ -152,6 +153,11 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
     },
     [],
   )
+
+  /* mute the actual voicemail audio as well as the synth tones */
+  useEffect(() => {
+    if (mediaRef.current) mediaRef.current.muted = muted
+  }, [muted])
 
   /* ring / connect tones */
   useEffect(() => {
@@ -421,7 +427,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
           {isVM && (
             <div className="px-5 pb-1">
               <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/25">
-                <div style={{ width: `${Math.min(100, (elapsed / Math.max(1, total)) * 100)}%`, height: '100%', background: '#fff' }} />
+                <div style={{ width: `${Math.min(100, (elapsed / Math.max(1, barTotal)) * 100)}%`, height: '100%', background: '#fff' }} />
               </div>
             </div>
           )}
@@ -617,7 +623,11 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
             </button>
             {isVM && (
-              <button type="button" onClick={() => setPaused((p) => !p)} className="tap grid h-10 w-10 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }} aria-label="일시정지">
+              <button type="button" onClick={() => {
+                const el = mediaRef.current
+                if (!el) { setPaused((p) => !p); return }
+                if (el.paused) { el.play().catch(() => {}); setPaused(false) } else { el.pause(); setPaused(true) }
+              }} className="tap grid h-10 w-10 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }} aria-label="일시정지">
                 {paused ? <Play size={16} /> : <Pause size={16} />}
               </button>
             )}
