@@ -10,6 +10,7 @@ const BASE = import.meta.env.BASE_URL || './'
 function useCallAudio(muted) {
   const ctxRef = useRef(null)
   const ringRef = useRef(null)
+  const ringbackRef = useRef(null)
   const lastCue = useRef(-1)
 
   const ensure = useCallback(() => {
@@ -70,6 +71,24 @@ function useCallAudio(muted) {
     }
   }, [])
 
+  /* outgoing ringback — the low “뚜르르” a Korean handset hears while it dials */
+  const startRingback = useCallback(() => {
+    if (muted || ringbackRef.current) return
+    const pattern = () => {
+      tone(450, 0.9, 0, 0.026, 'sine')
+      tone(480, 0.9, 0, 0.02, 'sine')
+    }
+    pattern()
+    ringbackRef.current = setInterval(pattern, 3000)
+  }, [muted, tone])
+
+  const stopRingback = useCallback(() => {
+    if (ringbackRef.current) {
+      clearInterval(ringbackRef.current)
+      ringbackRef.current = null
+    }
+  }, [])
+
   const cueBlip = useCallback(
     (idx) => {
       if (idx === lastCue.current) return
@@ -79,13 +98,89 @@ function useCallAudio(muted) {
     [tone],
   )
 
-  useEffect(() => () => stopRing(), [stopRing])
+  useEffect(() => () => { stopRing(); stopRingback() }, [stopRing, stopRingback])
 
-  return { startRing, stopRing, cueBlip, ensure, tone }
+  return { startRing, stopRing, startRingback, stopRingback, cueBlip, ensure, tone }
+}
+
+/* ---------------------------------------------------------- dialing out
+   The moment a call leaves the phone: the photo fills the screen, “Calling”
+   over the name, one red bar to hang up — the ringback runs underneath. */
+function DialingScreen({ contact, era, muted, onMute, onHangup, langBtn }) {
+  const { lang } = useLang()
+  const theme = T[era]
+  const name = (contact.name || contact.phone || '').toUpperCase()
+  return (
+    <div className="absolute inset-0 z-[80] overflow-hidden" style={{ fontFamily: theme.font, background: '#000' }}>
+      <Backdrop contact={contact} era={era} bright dialing />
+      <div className="relative flex h-full flex-col text-white">
+        {/* status strip · NO SERVICE */}
+        <div className="flex h-[26px] shrink-0 items-center justify-between px-2.5" style={{ background: 'rgba(0,0,0,0.58)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+          <span className="inline-flex items-end gap-[2px]">
+            {[4, 6, 8, 10].map((h, i) => (
+              <span key={h} style={{ width: 2.5, height: h, borderRadius: 1, background: '#fff', opacity: i < 1 ? 0.9 : 0.28 }} />
+            ))}
+          </span>
+          <span className="text-[10px] tracking-[0.16em] text-white/85">NO SERVICE</span>
+          <span className="inline-flex items-center gap-1">
+            <span style={{ width: 20, height: 10, border: '1px solid rgba(255,255,255,0.85)', borderRadius: 2, padding: 1, display: 'inline-block' }}>
+              <span style={{ display: 'block', width: '38%', height: '100%', background: '#fff', borderRadius: 1 }} />
+            </span>
+            <span style={{ width: 2, height: 4, background: 'rgba(255,255,255,0.85)', borderRadius: 1 }} />
+          </span>
+        </div>
+
+        {/* centred over the face */}
+        <div className="flex flex-1 flex-col items-center justify-center px-6 pb-4 text-center">
+          <div className="text-[13px] tracking-[0.1em] text-white/90" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.9)' }}>
+            {L(lang, 'Calling', '연결 중')}
+          </div>
+          <div
+            className="mt-1 text-[44px] font-bold leading-none tracking-[0.01em]"
+            style={{ textShadow: '0 2px 18px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.6)' }}
+          >
+            {name}
+          </div>
+          <div className="mt-2 text-[10px] tracking-[0.14em] text-white/55" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}>{contact.phone}</div>
+          <div className="mt-3 flex items-center gap-1.5">
+            {[0, 1, 2].map((i) => (
+              <span
+                key={i}
+                className="h-1.5 w-1.5 rounded-full bg-white/85"
+                style={{ animation: 'pp-blink 1.2s ease-in-out infinite', animationDelay: `${i * 0.18}s` }}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* one red bar to end it */}
+        <div className="flex h-[64px] shrink-0 items-center gap-3 px-3" style={{ background: 'rgba(0,0,0,0.8)', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <button type="button" onClick={onHangup} className="tap flex items-center gap-2.5 py-2 pl-1 pr-2 text-left" aria-label={L(lang, 'End call', '통화 종료')}>
+            <span className="grid h-8 w-8 place-items-center rounded-full" style={{ background: '#c8382c', boxShadow: '0 4px 12px rgba(0,0,0,0.5)' }}>
+              <PhoneOff size={16} />
+            </span>
+            <span className="text-[14px] font-medium text-white/90">{L(lang, 'End call', '통화 종료')}</span>
+          </button>
+          <div className="ml-auto flex items-center gap-2">
+            {langBtn}
+            <button
+              type="button"
+              onClick={onMute}
+              className="tap grid h-8 w-8 place-items-center rounded-full"
+              style={{ background: 'rgba(255,255,255,0.12)' }}
+              aria-label={L(lang, 'Mute', '음소거')}
+            >
+              {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 /* ---------------------------------------------------------- shared photo */
-function Backdrop({ contact, era, dim = 0.55, bright = false, hero = false }) {
+function Backdrop({ contact, era, dim = 0.55, bright = false, hero = false, dialing = false }) {
   /* every timeline uses the real person photo when the asset exists */
   const src = photoSrc(contact.id)
   const pos = bright ? (contact.id === 'happy' ? '52% 22%' : contact.id === 'ned' ? '50% 26%' : '50% 26%') : contact.id === 'happy' ? '52% 26%' : '50% 30%'
@@ -120,6 +215,27 @@ function Backdrop({ contact, era, dim = 0.55, bright = false, hero = false }) {
     )
   }
 
+  /* outgoing: leave the face clean and lit, only a thin shade for the text */
+  if (dialing) {
+    return (
+      <div className="absolute inset-0 overflow-hidden" style={{ background: '#05060a' }}>
+        {src ? (
+          <img src={src} alt="" draggable={false} className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: contact.id === 'happy' ? '52% 22%' : '50% 24%' }} />
+        ) : (
+          <Silhouette contact={contact} />
+        )}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.04) 18%, rgba(0,0,0,0) 48%, rgba(0,0,0,0.08) 66%, rgba(0,0,0,0.62) 100%)',
+          }}
+        />
+        <div className="absolute inset-x-0 top-1/3 h-1/3" style={{ background: 'radial-gradient(60% 60% at 50% 50%, rgba(0,0,0,0.28), rgba(0,0,0,0))' }} />
+      </div>
+    )
+  }
+
   const overlay = bright
     ? 'linear-gradient(180deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0.05) 15%, rgba(0,0,0,0) 44%, rgba(0,0,0,0.04) 64%, rgba(0,0,0,0.44) 100%)'
     : `linear-gradient(180deg, rgba(0,0,0,${dim + 0.22}) 0%, rgba(0,0,0,0.10) 26%, rgba(0,0,0,0.12) 58%, rgba(0,0,0,${dim + 0.35}) 100%)`
@@ -146,7 +262,18 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
   const { lang } = useLang()
   const is16 = era === '2016'
   const is30 = era === '2030'
-  const contact = CONTACTS[call.person]
+  const known = CONTACTS[call.person]
+  /* a number typed on the keypad that is not in the address book still dials */
+  const contact = known || {
+    id: `dialed-${call.phone || 'number'}`,
+    name: call.dialName || call.phone || 'Unknown',
+    full: call.dialName || call.phone || '',
+    phone: call.phone || '',
+    role: '',
+    hue: '#3a4a5a',
+    hue2: '#0b0f16',
+    initial: '#',
+  }
   const [muted, setMuted] = useState(false)
   const audio = useCallAudio(muted)
 
@@ -155,8 +282,9 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
     if (call.noAnswer) return 'dialing'
     /* a message turned into a real call: ring first, the audio waits for Answer */
     if (mode === 'ring') return 'incoming'
-    if (mode === 'play' || call.kind === 'voicemail') return 'ready'
+    /* dialling out always rings first, even when the recording is a voicemail */
     if (mode === 'outgoing') return 'dialing'
+    if (mode === 'play' || call.kind === 'voicemail') return 'ready'
     return 'incoming'
   }, [mode, call])
 
@@ -200,6 +328,12 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
     else audio.stopRing()
     return () => audio.stopRing()
   }, [phase, audio])
+
+  /* outgoing ringback while the number rings */
+  useEffect(() => {
+    if (phase === 'dialing') audio.startRingback()
+    return () => audio.stopRingback()
+  }, [phase, audio.startRingback, audio.stopRingback])
 
   /* ring vibration — a handset buzzes while it rings, where the browser allows it */
   useEffect(() => {
@@ -347,7 +481,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
     const id = setTimeout(() => {
       if (call.kind === 'voicemail') playVoicemail()
       else answer()
-    }, call.autoAnswer === 'instant' ? 120 : 1300)
+    }, call.autoAnswer === 'instant' ? 120 : 1900 + Math.random() * 600)
     return () => clearTimeout(id)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, call.autoAnswer, call.kind])
@@ -389,6 +523,11 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
   const mediaEl = audioUrl ? (
     <audio ref={mediaRef} src={audioUrl} preload="auto" onEnded={() => setPhase('ended')} />
   ) : null
+
+  /* every outgoing call shows the ringing screen first */
+  if (phase === 'dialing') {
+    return <DialingScreen contact={contact} era={era} muted={muted} onMute={() => setMuted((m) => !m)} onHangup={hangup} langBtn={langBtn} />
+  }
 
   /* -------------------------------------------------------- 2016 screens */
   if (is16) {

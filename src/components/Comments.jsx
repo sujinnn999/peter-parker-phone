@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ThumbsUp, ThumbsDown, MessageSquare, Send } from 'lucide-react'
 import { useLang, L } from './Lang'
 
@@ -18,6 +18,29 @@ const nextId = () => {
   return `own-${seq}`
 }
 
+/* -------------------------------------------------- the crowd behind a new post
+   A fresh comment does not sit alone for long: a few strangers drift in to
+   leave hearts, then one of them answers it out loud. */
+const CROWD = [
+  { user: '@queens_local', hue: '#3b5b8c' },
+  { user: '@ny_commuter99', hue: '#2f7a6a' },
+  { user: '@spidey_stan', hue: '#8c3a3a' },
+  { user: '@midtown_anon', hue: '#4b3f7a' },
+  { user: '@foresthills_finn', hue: '#7a5a2a' },
+  { user: '@bugle_reader', hue: '#6a2a2a' },
+  { user: '@7train_ghost', hue: '#5a3a6a' },
+  { user: '@peterp_is_my_guy', hue: '#2f5a3a' },
+]
+const CROWD_LINES = [
+  { en: 'W take lol', ko: '개추 ㅋㅋㅋ' },
+  { en: 'literally what I was thinking', ko: 'ㄹㅇ 내가 하려던 말 ㅋㅋ' },
+  { en: 'facts tbh', ko: '이건 진짜 맞말이지' },
+  { en: 'bro cooked', ko: '폼 미쳤다 ㅋㅋ' },
+  { en: 'real', ko: 'ㅇㅈㅋㅋㅋ' },
+]
+const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)]
+const between = (a, b) => a + Math.random() * (b - a)
+
 /**
  * Reusable comment area for YouTube videos and Safari articles.
  * - per-comment (and per-reply) 한국어로 번역 / Translate to English
@@ -25,7 +48,7 @@ const nextId = () => {
  * - threaded replies with fold / unfold
  * - comment box and reply box that append to the visible thread
  */
-export default function CommentThread({ era, comments = [], heading }) {
+export default function CommentThread({ era, comments = [], heading, source = 'YouTube' }) {
   const { lang } = useLang()
   const dark = era === '2030'
   const is16 = era === '2016'
@@ -37,6 +60,40 @@ export default function CommentThread({ era, comments = [], heading }) {
   const [mine, setMine] = useState([]) // [{ id, text, replies: [{id,text}] }]
   const [ownReplies, setOwnReplies] = useState({}) // key -> [{ id, text }]
   const [inbox, setInbox] = useState('') // pending text for new top-level comment
+  const [ownLikes, setOwnLikes] = useState({}) // my comment/reply id -> hearts
+  const [crowd, setCrowd] = useState({}) // my comment/reply id -> auto replies
+  const timers = useRef([])
+
+  /* drop every pending heart / reply when the thread goes away */
+  useEffect(
+    () => () => {
+      timers.current.forEach(clearTimeout)
+      timers.current = []
+    },
+    []
+  )
+
+  /* after I post: a few hearts trickle in, then somebody answers */
+  const callTheCrowd = (id) => {
+    const bumps = 1 + Math.floor(Math.random() * 3) // 1–3 separate heart taps
+    for (let i = 0; i < bumps; i += 1) {
+      timers.current.push(
+        setTimeout(() => {
+          setOwnLikes((l) => ({ ...l, [id]: (l[id] || 0) + 1 + Math.floor(Math.random() * 5) }))
+        }, between(1500, 3500))
+      )
+    }
+    timers.current.push(
+      setTimeout(() => {
+        const who = pickOne(CROWD)
+        const line = pickOne(CROWD_LINES)
+        setCrowd((r) => ({ ...r, [id]: [...(r[id] || []), { id: nextId(), user: who.user, hue: who.hue, en: line.en, ko: line.ko }] }))
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('pp:comment-push', { detail: { source, user: who.user, en: line.en, ko: line.ko } }))
+        }
+      }, between(2500, 4000))
+    )
+  }
 
   const c = dark
     ? { body: '#f2f4f8', sub: '#8b93a1', faint: '#7d8697', line: 'rgba(90,169,255,0.16)', field: '#0a1422', chip: 'rgba(90,169,255,0.07)', btn: '#a8c8ff' }
@@ -65,21 +122,25 @@ export default function CommentThread({ era, comments = [], heading }) {
   const submit = () => {
     const t = inbox.trim()
     if (!t) return
-    setMine((m) => [{ id: nextId(), text: t, replies: [] }, ...m])
+    const id = nextId()
+    setMine((m) => [{ id, text: t, replies: [] }, ...m])
     setInbox('')
+    callTheCrowd(id)
   }
   const submitReply = (key) => {
     const t = replyDraft.trim()
     if (!t) return
+    const id = nextId()
     if (key.startsWith('own:')) {
-      const id = key.slice(4)
-      setMine((m) => m.map((x) => (x.id === id ? { ...x, replies: [...x.replies, { id: nextId(), text: t }] } : x)))
+      const oid = key.slice(4)
+      setMine((m) => m.map((x) => (x.id === oid ? { ...x, replies: [...x.replies, { id, text: t }] } : x)))
     } else {
-      setOwnReplies((r) => ({ ...r, [key]: [...(r[key] || []), { id: nextId(), text: t }] }))
+      setOwnReplies((r) => ({ ...r, [key]: [...(r[key] || []), { id, text: t }] }))
     }
     setReplyDraft('')
     setReplyTo(null)
     setState((s) => ({ ...s, [key]: { ...s[key], open: true } }))
+    callTheCrowd(id)
   }
 
   const MineAvatar = ({ small }) => (
@@ -124,6 +185,53 @@ export default function CommentThread({ era, comments = [], heading }) {
           </div>
         </div>
       </div>
+    )
+  }
+
+  /* a stranger's reply under my comment — same translate / like controls */
+  const renderAuto = (rk, r) => {
+    const ko = isKo(rk)
+    return (
+      <div key={rk} className="anim-fade-up mt-1.5 flex gap-1.5">
+        <span
+          className="grid shrink-0 place-items-center rounded-full font-bold text-white"
+          style={{ width: 16, height: 16, fontSize: 7, background: r.hue || '#6a6a72' }}
+        >
+          {r.user.replace('@', '').slice(0, 1).toUpperCase()}
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline gap-1">
+            <span className="truncate font-medium opacity-70" style={{ fontSize: size.meta }}>{r.user}</span>
+            <span className="shrink-0 opacity-45" style={{ fontSize: size.meta - 0.5 }}>· {L(lang, 'just now', '방금')}</span>
+          </div>
+          <div className="mt-0.5 leading-relaxed" style={{ fontSize: size.reply, color: c.body, wordBreak: 'break-word' }}>{ko ? r.ko : r.en}</div>
+          <div className="mt-1 flex items-center gap-3" style={{ fontSize: size.act, color: c.sub }}>
+            <button
+              type="button"
+              onClick={() => setReplyLiked((m) => ({ ...m, [rk]: !m[rk] }))}
+              className="tap flex items-center gap-1"
+              style={{ color: replyLiked[rk] ? c.btn : c.sub }}
+              aria-pressed={!!replyLiked[rk]}
+              aria-label={L(lang, 'Like', '좋아요')}
+            >
+              <ThumbsUp size={10} />{fmtLikes(replyLiked[rk] ? 1 : 0)}
+            </button>
+            <button type="button" onClick={() => toggleShown(rk)} className="tap font-medium" style={{ color: c.btn, opacity: 0.85 }}>
+              {ko ? L(lang, 'Translate to English', '영어로 번역') : L(lang, '한국어로 번역', '한국어로 번역')}
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  /* number of hearts on my own post, re-popped whenever it grows */
+  const myLikes = (id) => {
+    const n = ownLikes[id] || 0
+    return (
+      <span key={n} className={`inline-flex items-center gap-1 ${n ? 'anim-pop' : ''}`} style={{ color: n ? c.btn : c.sub }}>
+        <ThumbsUp size={11} />{fmtLikes(n)}
+      </span>
     )
   }
 
@@ -201,21 +309,26 @@ export default function CommentThread({ era, comments = [], heading }) {
               </div>
               <div className="mt-1 leading-relaxed" style={{ fontSize: size.body, color: c.body, wordBreak: 'break-word' }}>{m.text}</div>
               <div className="mt-1.5 flex items-center gap-3.5" style={{ fontSize: size.act, color: c.sub }}>
-                <span className="flex items-center gap-1"><ThumbsUp size={11} />0</span>
+                {myLikes(m.id)}
                 <button type="button" onClick={() => { setReplyTo(key); setReplyDraft('') }} className="tap flex items-center gap-1">
                   <MessageSquare size={11} />{L(lang, 'Reply', '답글')}
                 </button>
               </div>
               {renderReplyBox(key)}
-              {m.replies.map((r, i) => (
-                <div key={r.id} className="mt-1.5 ml-1 flex gap-1.5">
-                  <MineAvatar small />
-                  <div className="min-w-0 flex-1">
-                    <div className="font-medium" style={{ fontSize: size.meta, color: c.body, opacity: 0.75 }}>{L(lang, 'You', '나')} <span className="opacity-50">· {L(lang, 'just now', '방금')}</span></div>
-                    <div className="mt-0.5 leading-relaxed" style={{ fontSize: size.reply, color: c.body }}>{r.text}</div>
+              {m.replies.map((r) => (
+                <div key={r.id} className="ml-1">
+                  <div className="mt-1.5 flex gap-1.5">
+                    <MineAvatar small />
+                    <div className="min-w-0 flex-1">
+                      <div className="font-medium" style={{ fontSize: size.meta, color: c.body, opacity: 0.75 }}>{L(lang, 'You', '나')} <span className="opacity-50">· {L(lang, 'just now', '방금')}</span></div>
+                      <div className="mt-0.5 leading-relaxed" style={{ fontSize: size.reply, color: c.body }}>{r.text}</div>
+                      <div className="mt-1 flex items-center" style={{ fontSize: size.act, color: c.sub }}>{myLikes(r.id)}</div>
+                    </div>
                   </div>
+                  {(crowd[r.id] || []).map((a) => renderAuto(`${r.id}:${a.id}`, a))}
                 </div>
               ))}
+              {(crowd[m.id] || []).map((a) => renderAuto(`${m.id}:${a.id}`, a))}
             </div>
           </div>
         )
@@ -228,6 +341,7 @@ export default function CommentThread({ era, comments = [], heading }) {
         const ko = isKo(key)
         const replies = cm.replies || []
         const extra = ownReplies[key] || []
+        const crowdFor = extra.reduce((n, r) => n + (crowd[r.id] || []).length, 0)
         const open = !!st.open
         const likes = parseLikes(cm.likes) + (st.liked ? 1 : 0)
         return (
@@ -284,19 +398,23 @@ export default function CommentThread({ era, comments = [], heading }) {
                   style={{ fontSize: size.btn, color: c.btn, opacity: 0.9 }}
                 >
                   <span style={{ display: 'inline-block', transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>▸</span>
-                  {open ? L(lang, 'Hide replies', '답글 숨기기') : L(lang, `View ${replies.length + extra.length} replies`, `답글 ${replies.length + extra.length}개 보기`)}
+                  {open ? L(lang, 'Hide replies', '답글 숨기기') : L(lang, `View ${replies.length + extra.length + crowdFor} replies`, `답글 ${replies.length + extra.length + crowdFor}개 보기`)}
                 </button>
               )}
               {open && (
                 <div className="mt-1 border-l pl-2.5" style={{ borderColor: c.line }}>
                   {replies.map((r, j) => renderReply(key, r, j))}
-                  {extra.map((r, j) => (
-                    <div key={r.id} className="mt-1.5 flex gap-1.5">
-                      <MineAvatar small />
-                      <div className="min-w-0 flex-1">
-                        <div className="font-medium" style={{ fontSize: size.meta, color: c.body, opacity: 0.75 }}>{L(lang, 'You', '나')} <span className="opacity-50">· {L(lang, 'just now', '방금')}</span></div>
-                        <div className="mt-0.5 leading-relaxed" style={{ fontSize: size.reply, color: c.body }}>{r.text}</div>
+                  {extra.map((r) => (
+                    <div key={r.id}>
+                      <div className="mt-1.5 flex gap-1.5">
+                        <MineAvatar small />
+                        <div className="min-w-0 flex-1">
+                          <div className="font-medium" style={{ fontSize: size.meta, color: c.body, opacity: 0.75 }}>{L(lang, 'You', '나')} <span className="opacity-50">· {L(lang, 'just now', '방금')}</span></div>
+                          <div className="mt-0.5 leading-relaxed" style={{ fontSize: size.reply, color: c.body }}>{r.text}</div>
+                          <div className="mt-1 flex items-center" style={{ fontSize: size.act, color: c.sub }}>{myLikes(r.id)}</div>
+                        </div>
                       </div>
+                      {(crowd[r.id] || []).map((a) => renderAuto(`${r.id}:${a.id}`, a))}
                     </div>
                   ))}
                 </div>

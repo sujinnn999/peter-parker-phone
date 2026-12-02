@@ -95,15 +95,30 @@ export default function PhoneApp({ era, onCall, onBack }) {
     )
   }
 
+  /* the keypad dials a real call: a saved number rings its contact, anything
+     else rings out through the same Calling screen and then goes unanswered */
   const callNumber = () => {
     if (!num) return
     const hit = contactsFor(era).find((c) => c.phone.replace(/\D/g, '').endsWith(num.slice(-4)) && num.length >= 4)
-    if (hit) {
-      const rec = calls.find((c) => c.person === hit.id)
-      if (rec) return openCall(rec)
-    }
-    setToast(L('Call failed · number not in the call log', '발신 실패 · 통화 기록에 없는 번호입니다'))
-    setTimeout(() => setToast(''), 2200)
+    if (hit) return startContactCall(hit)
+    const baseDate = era === '2030' ? '2030-06-25' : era === '2024' ? '2024-06-17' : '2016-09-09'
+    return onCall(
+      {
+        id: `dialed-${Date.now()}`,
+        person: `dialed-${num}`,
+        dialName: num,
+        phone: num,
+        kind: 'outgoing',
+        date: baseDate,
+        time: clockNow(),
+        duration: 0,
+        note: '연결되지 않음',
+        noteEn: 'No answer',
+        cues: [],
+        noAnswer: true,
+      },
+      'outgoing',
+    )
   }
 
   const filtered = selected ? calls.filter((c) => c.person === selected) : calls

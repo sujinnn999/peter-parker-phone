@@ -13,6 +13,7 @@ const DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 import { LangToggle, useLang, tr, L } from './Lang'
 import { VIDEOS_KO, SAFARI_KO, NOTES_KO } from '../data/translations'
 import { VIDEO_COMMENTS, SAFARI_COMMENTS } from '../data/comments'
+import { MIDTOWN_POSTS } from '../data/community'
 import CommentThread from './Comments'
 
 /* --------------------------------------------------------------- helpers */
@@ -324,10 +325,15 @@ export function SafariApp({ era, onBack }) {
   const data = SAFARI[era]
   const [article, setArticle] = useState(null)
   const [query, setQuery] = useState(null)
+  const [board, setBoard] = useState(false)
   const is16 = era === '2016'
   const is30 = era === '2030'
   const list = data.articles
   const trending = TRENDING[era] || []
+
+  if (board) {
+    return <MidtownBoard era={era} onBack={() => setBoard(false)} />
+  }
 
   if (article) {
     return (
@@ -352,7 +358,7 @@ export function SafariApp({ era, onBack }) {
             <span>© {article.source} · {era}</span>
             <span>{L(lang, 'Reader comments', '독자 댓글')}</span>
           </div>
-          <CommentThread era={era} comments={SAFARI_COMMENTS[article.id] || []} heading={L(lang, 'Reader comments', '독자 댓글')} />
+          <CommentThread era={era} comments={SAFARI_COMMENTS[article.id] || []} heading={L(lang, 'Reader comments', '독자 댓글')} source="Safari" />
         </div>
       </Screen>
     )
@@ -411,6 +417,28 @@ export function SafariApp({ era, onBack }) {
         </div>
       </div>
       <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
+        {(is16 || era === '2024') && (
+          <button
+            type="button"
+            onClick={() => setBoard(true)}
+            className="tap mb-2 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left"
+            style={{
+              background: 'linear-gradient(120deg,#8a1c2b 0%,#4a0d18 100%)',
+              color: '#fff',
+              border: is16 ? '1px solid #5c1120' : '0.5px solid #5c1120',
+              boxShadow: '0 4px 12px rgba(74,13,24,0.28)',
+            }}
+          >
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[15px]" style={{ background: 'rgba(255,255,255,0.16)' }}>🏫</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[6.5px] tracking-[0.2em] opacity-70">MIDTOWN HIGH</span>
+              <span className="block truncate text-[11px] font-semibold">{L(lang, 'Midtown High Community', '미드타운 고교 커뮤니티')}</span>
+              <span className="block truncate text-[7.5px] opacity-75">{L(lang, 'Anonymous board · new posts every period', '익명 게시판 · 매 교시 새 글')}</span>
+            </span>
+            <span className="shrink-0 rounded-full px-1.5 py-0.5 text-[7px] font-bold" style={{ background: 'rgba(255,255,255,0.18)' }}>6</span>
+            <ChevronRight size={13} className="shrink-0 opacity-75" />
+          </button>
+        )}
         <div className="mb-2 rounded-md p-2" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e5e5ea' }}>
           <div className="mb-1 flex items-center justify-between">
             <span className="text-[8px] tracking-[0.14em] opacity-45">{L(lang, 'TRENDING NOW', '실시간 검색어')}</span>
@@ -460,6 +488,140 @@ export function SafariApp({ era, onBack }) {
               </span>
             </button>
           ))}
+        </div>
+      </div>
+    </Screen>
+  )
+}
+
+/* ---------------------------------------------------------- MIDTOWN BOARD */
+function MidtownBoard({ era, onBack }) {
+  const { lang } = useLang()
+  const theme = T[era]
+  const is16 = era === '2016'
+  const is30 = era === '2030'
+  const [openId, setOpenId] = useState(null)
+  const [liked, setLiked] = useState({})
+  const school = '#8a1c2b'
+  const card = is16 ? '#fff' : is30 ? '#0a1422' : '#fff'
+  const edge = is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e5e5ea'
+  const ink = is30 ? '#f2f4f8' : '#1a1a1a'
+  const sub = is30 ? 'rgba(168,200,255,0.62)' : 'rgba(60,60,67,0.55)'
+  const para = is30 ? '#bfe8f4' : '#333'
+  const bg = is16 ? '#e9edf1' : is30 ? theme.bg : '#f2f2f7'
+
+  const Mark = ({ post, size = 22 }) => (
+    <span
+      className="grid shrink-0 place-items-center rounded-full font-bold text-white"
+      style={{ width: size, height: size, fontSize: size * 0.42, background: post.anon ? (is30 ? '#2b3442' : '#8a8f98') : post.hue }}
+    >
+      {post.anon ? '?' : post.author.replace('@', '').slice(0, 1).toUpperCase()}
+    </span>
+  )
+
+  const post = openId ? MIDTOWN_POSTS.find((p) => p.id === openId) : null
+
+  if (post) {
+    return (
+      <Screen
+        era={era}
+        showLang
+        title={L(lang, 'Midtown Community', '미드타운 커뮤니티')}
+        sub={L(lang, 'Student board', '학생 게시판')}
+        onBack={() => setOpenId(null)}
+        bg={bg}
+      >
+        <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
+          <div className="rounded-md p-2.5" style={{ background: card, border: edge }}>
+            <div className="flex items-center gap-1.5">
+              <span className="rounded px-1.5 py-0.5 text-[7px] font-bold tracking-wide" style={{ background: 'rgba(138,28,43,0.10)', color: school }}>{post.tag}</span>
+              <Mark post={post} />
+              <span className="truncate text-[8.5px] font-semibold" style={{ color: ink }}>
+                {post.anon ? L(lang, 'Anonymous', '익명') : post.handle}
+              </span>
+              <span className="shrink-0 text-[7.5px]" style={{ color: sub }}>· {L(lang, post.agoEn, post.agoKo)}</span>
+            </div>
+            <h2 className="mt-1.5 text-[13px] font-bold leading-snug" style={{ color: ink }}>
+              {L(lang, post.titleEn, post.titleKo)}
+            </h2>
+            {(lang === 'ko' ? post.bodyKo : post.bodyEn).map((p, i) => (
+              <p key={i} className="mt-1.5 text-[10.5px] leading-[1.75]" style={{ color: para }}>{p}</p>
+            ))}
+            <div className="mt-2.5 flex items-center gap-3.5 text-[9px]" style={{ color: sub }}>
+              <button
+                type="button"
+                onClick={() => setLiked((m) => ({ ...m, [post.id]: !m[post.id] }))}
+                className="tap flex items-center gap-1"
+                style={{ color: liked[post.id] ? school : sub }}
+                aria-pressed={!!liked[post.id]}
+                aria-label={L(lang, 'Like', '좋아요')}
+              >
+                <ThumbsUp size={11} />{post.likes + (liked[post.id] ? 1 : 0)}
+              </button>
+              <span className="flex items-center gap-1"><MessageSquare size={11} />{post.comments.length}</span>
+              <span className="ml-auto opacity-70">{post.role}</span>
+            </div>
+          </div>
+
+          <div className="mt-1">
+            <CommentThread era={era} comments={post.comments} heading={L(lang, 'Comments', '댓글')} source="Midtown" />
+          </div>
+        </div>
+      </Screen>
+    )
+  }
+
+  return (
+    <Screen
+      era={era}
+      showLang
+      title="Safari"
+      sub="midtownhigh.edu/community"
+      onBack={onBack}
+      bg={bg}
+    >
+      <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
+        <div className="mb-2 rounded-md px-2.5 py-2.5 text-white" style={{ background: `linear-gradient(135deg, ${school} 0%, #4a0d18 100%)`, boxShadow: '0 6px 16px rgba(74,13,24,0.22)' }}>
+          <div className="text-[6.5px] tracking-[0.22em] opacity-70">MIDTOWN SCHOOL OF SCIENCE &amp; TECHNOLOGY</div>
+          <div className="mt-0.5 text-[14px] font-bold leading-tight">🏫 {L(lang, 'Midtown Community', '미드타운 커뮤니티')}</div>
+          <div className="mt-1 text-[8px] leading-relaxed opacity-80">
+            {L(lang, 'Anonymous student board · 2,148 members · the faculty does not know this exists', '익명 학생 게시판 · 2,148명 · 선생님들은 이거 있는지 모름')}
+          </div>
+        </div>
+
+        <div className="mb-1 flex items-center justify-between px-0.5">
+          <span className="text-[8px] tracking-[0.14em]" style={{ color: sub }}>{L(lang, 'TODAY ON THE BOARD', '오늘의 게시판')}</span>
+          <span className="text-[7.5px]" style={{ color: sub }}>HOT · {MIDTOWN_POSTS.length}</span>
+        </div>
+
+        {MIDTOWN_POSTS.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            onClick={() => setOpenId(p.id)}
+            className="tap mb-1.5 block w-full rounded-md p-2 text-left"
+            style={{ background: card, border: edge }}
+          >
+            <span className="flex items-center gap-1.5">
+              <Mark post={p} size={18} />
+              <span className="rounded px-1.5 py-0.5 text-[6.5px] font-bold tracking-wide" style={{ background: 'rgba(138,28,43,0.10)', color: school }}>{p.tag}</span>
+              <span className="truncate text-[8px] font-medium" style={{ color: ink }}>{p.anon ? L(lang, 'Anonymous', '익명') : p.handle}</span>
+              <span className="shrink-0 text-[7.5px]" style={{ color: sub }}>· {L(lang, p.agoEn, p.agoKo)}</span>
+            </span>
+            <span className="mt-1 block text-[11px] font-semibold leading-snug" style={{ color: ink }}>{L(lang, p.titleEn, p.titleKo)}</span>
+            <span className="mt-0.5 line-clamp-2 block text-[9px] leading-relaxed" style={{ color: is30 ? 'rgba(191,232,244,0.7)' : 'rgba(60,60,67,0.5)' }}>
+              {L(lang, p.bodyEn[0], p.bodyKo[0])}
+            </span>
+            <span className="mt-1.5 flex items-center gap-3 text-[8px]" style={{ color: sub }}>
+              <span className="flex items-center gap-1"><ThumbsUp size={9} />{p.likes}</span>
+              <span className="flex items-center gap-1"><MessageSquare size={9} />{p.comments.length}</span>
+              <span className="ml-auto opacity-70">{p.role}</span>
+            </span>
+          </button>
+        ))}
+
+        <div className="mt-2 rounded px-2 py-1.5 text-[7.5px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.7)' : is30 ? 'rgba(90,169,255,0.04)' : '#fff', color: sub, border: is16 ? '1px solid #d5dde5' : 'none' }}>
+          {L(lang, 'Posts are anonymous unless you sign them. Screenshots travel faster than you think.', '글은 서명하지 않으면 익명입니다. 스크린샷은 생각보다 빨리 퍼집니다.')}
         </div>
       </div>
     </Screen>

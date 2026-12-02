@@ -449,7 +449,7 @@ export const SAFARI = {
         caption: 'Avengers Compound, upstate New York · Saturday, 10:41 a.m. Photo: Daily Bugle pool',
         captionKo: '어벤져스 컴파운드(북부 뉴욕) · 토요일 오전 10:41. 사진: 데일리 뷰글 공동취재단',
         body: [
-          'By BETTY BRANT, Staff Reporter',
+          'By ROBBIE ROBERTSON, Managing Editor',
           'Tony Stark summoned the press corps to the Avengers Compound on Saturday morning for what his office billed as a “major Avengers announcement.” Every network sent a crew. Two of them sent a second crew.',
           'What they got, at 10:41 a.m., was a proposal. Mr. Stark walked out twenty minutes late with Pepper Potts, asked his head of security for “the thing,” and watched Happy Hogan fish a small black box out of his jacket pocket, fumble it, and nearly drop it on the stage.',
           '“Happy has been carrying this around since 2008,” Mr. Stark told the room. “I kept forgetting.”',
@@ -470,7 +470,7 @@ export const SAFARI = {
         accent: '#c8102e',
         thumb: 'assets/safari/ironman-spidey-patrol.jpg',
         body: [
-          'By BETTY BRANT, Staff Reporter',
+          'By EDDIE BROCK, Staff Reporter',
           'A reader-submitted photo appears to show Iron Man flying low over Queens with the masked vigilante known as Spider-Man keeping pace along the wall of a building. The image is shaky, grainy, and was taken from a fire escape at 6:12 p.m. on Monday.',
           '“They were just… moving together. Like it was normal,” said the tipster, who asked not to be named. “Iron Man waved at me. At least I think it was him.”',
           'Stark Industries declined to comment. A source close to the company would only say that “Mr. Stark has been taking a personal interest in local outreach lately.”',
@@ -526,11 +526,11 @@ export const SAFARI = {
         dek: 'Mysterio’s final message names the wall-crawler: “Peter Parker.”',
         accent: '#c8102e',
         body: [
-          'By J. JONAH JAMESON',
-          'I told you. I TOLD YOU. For years I have been saying that the masked menace was hiding something, and today, from beyond the grave, a hero named Mysterio has handed us the truth on a silver platter.',
+          'By KEN ELLIS, Staff Reporter',
+          'We told you. WE TOLD YOU. For years this paper has been saying that the masked menace was hiding something, and today, from beyond the grave, a hero named Mysterio has handed us the truth on a silver platter.',
           'The man behind the mask is Peter Parker. A teenager. From Queens.',
           'We have obtained footage of the incident in London, where Mysterio — a hero who gave his life fighting the elementals — was struck down by Spider-Man himself.',
-          'Is this the face of a hero? Or the face of a kid who got lucky with a science experiment? You decide. I have already decided. Menace.',
+          'Is this the face of a hero? Or the face of a kid who got lucky with a science experiment? You decide. The Bugle has already decided. Menace.',
         ],
       },
       {
@@ -541,6 +541,7 @@ export const SAFARI = {
         dek: 'A masked figure with a magic ring is fighting crime in Hell’s Kitchen. Or is he?',
         accent: '#5b3fa8',
         body: [
+          'By SALLY FLOYD, Staff Reporter',
           'Residents of Hell’s Kitchen report a new vigilante: a man in a red suit who appears to teleport, or at least to be very good at stairs.',
           '“He told me to stay indoors and then he was gone,” said one witness. “Also he asked me if I had seen a lawyer.”',
           'The 12th Precinct declined to comment, other than to say that “the mask situation is getting out of hand.”',
@@ -554,6 +555,7 @@ export const SAFARI = {
         dek: '“The Class of 2029 is our most curious yet.”',
         accent: '#8b1a1a',
         body: [
+          'By MIT NEWS STAFF',
           'MIT has admitted 1,200 students in its early action round, including several from New York City public schools.',
           'Admissions officers noted a rise in applicants describing themselves as “self-taught” in fields ranging from robotics to “applied chemistry (kitchen).”',
           'One applicant’s essay reportedly began with the line: “I grew up in Queens, in an apartment where the radiator makes a sound like a distant train.”',
@@ -567,6 +569,7 @@ export const SAFARI = {
         dek: 'What does it mean to return to a world that kept living without you?',
         accent: '#1f4e79',
         body: [
+          'By CHRISTINE EVERHART, Contributing Writer',
           'Five years after the Blip, New York is still counting. The returned found their apartments rented, their jobs filled, their siblings older than them.',
           '“I missed my daughter’s whole childhood,” one Queens resident said. “She missed my whole death. We’re even, I guess.”',
           'The city has a word for the returned now: “blipped.” It is not a kind word, but it is a shared one.',
@@ -592,6 +595,7 @@ export const SAFARI = {
         dek: 'A masked man with no name. Again.',
         accent: '#c8102e',
         body: [
+          'By PHIL URICH, Staff Reporter',
           'A six-story building on West 44th caught fire just after midnight. Twelve residents were carried out. The man who carried them did not stay for pictures.',
           '“He kept saying ‘go, go, go’ and then he was on the roof,” said firefighter Angela Ruiz. “I’ve been doing this nineteen years. I’ve never seen anyone move like that.”',
           'No one has confirmed the identity of the vigilante. No one has confirmed that he exists at all. The Bugle has been asking the same question for fifteen years: who is Spider-Man?',
@@ -606,6 +610,7 @@ export const SAFARI = {
         dek: 'A story with no sources, no photographs, and no one who will confirm it.',
         accent: '#333333',
         body: [
+          'By BEN URICH, Staff Writer',
           'There is a story people tell in Queens, usually late, usually after a few drinks. It is about a kid who saved the world and then asked everyone to forget him.',
           'The story has no name in it. When you ask who the kid was, people shrug. “You know,” they say. “The one from the news.” But there is no one from the news.',
           'I spent six months looking for him. I found an apartment in Hell’s Kitchen with a camera on the table, a spare mask in a drawer, and a rent bill paid in cash. No name on the lease.',
@@ -636,6 +641,7 @@ export const SAFARI = {
         dek: 'Police scanners report “military-grade hardware” moving east toward the docks.',
         accent: '#8a1c1c',
         body: [
+          'By KAREN PAGE, Staff Reporter',
           'Sources inside the 12th Precinct say a series of armored-car thefts is connected to a network operating under the name of Wilson Fisk.',
           '“They’re not stealing money,” one detective said. “They’re stealing what moves the money.”',
           'The department has declined to comment on reports of a masked vigilante assisting with the investigation, other than to say that “we do not endorse vigilantes.”',

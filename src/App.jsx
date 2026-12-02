@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { ChevronDown, HelpCircle, Pause, X } from 'lucide-react'
+import { ChevronDown, HelpCircle, Pause, X, Minimize2, Home } from 'lucide-react'
 import { LangContext, LangToggle } from './components/Lang'
 import DeviceFrame from './components/Frame'
 import LockScreen from './components/LockScreen'
@@ -48,6 +48,34 @@ const HINT_EN = {
 const SEASON_EN = { '2016': 'Autumn', '2024': 'Summer', '2030': 'Summer' }
 const L = (lang, en, ko) => (lang === 'ko' ? ko : en)
 
+/* a two-note “띠링” for a reply notification — silent if audio is not unlocked */
+let chimeCtx = null
+const chime = () => {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext
+    if (!AC) return
+    if (!chimeCtx) chimeCtx = new AC()
+    if (chimeCtx.state === 'suspended') chimeCtx.resume().catch(() => {})
+    const t0 = chimeCtx.currentTime
+    ;[880, 1318.5].forEach((hz, i) => {
+      const osc = chimeCtx.createOscillator()
+      const gain = chimeCtx.createGain()
+      const at = t0 + i * 0.095
+      osc.type = 'sine'
+      osc.frequency.value = hz
+      gain.gain.setValueAtTime(0.0001, at)
+      gain.gain.exponentialRampToValueAtTime(0.045, at + 0.012)
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.24)
+      osc.connect(gain)
+      gain.connect(chimeCtx.destination)
+      osc.start(at)
+      osc.stop(at + 0.26)
+    })
+  } catch {
+    /* no sound is fine */
+  }
+}
+
 export default function App() {
   const [year, setYear] = useState('2016')
   const [unlocked, setUnlocked] = useState(false)
@@ -62,6 +90,7 @@ export default function App() {
   const [yearMenu, setYearMenu] = useState(false)
   const [lang, setLang] = useState('orig')
   const [sms, setSms] = useState(null)
+  const [push, setPush] = useState(null)
 
   const meta = ERAS[year]
   const theme = T[year]
@@ -77,6 +106,31 @@ export default function App() {
   const wfit = (vp.w - (mobile ? 20 : 40)) / f.w
   const hfit = (vp.h - (mobile ? 132 : 154)) / f.h
   const scale = zoom ? Math.min(1.3, wfit) : Math.min(1.3, wfit, Math.max(0.72, hfit))
+
+  /* full screen: show only the display itself, frame cropped away */
+  const zFit = Math.min(vp.w / f.sw, vp.h / f.sh)
+  const zCover = Math.max(vp.w / f.sw, vp.h / f.sh)
+  const zScale = zCover / zFit <= 1.08 ? zCover : zFit
+  const zBoxW = f.sw * zScale
+  const zBoxH = f.sh * zScale
+  const zBoxX = (vp.w - zBoxW) / 2
+  const zBoxY = (vp.h - zBoxH) / 2
+  const zFrameX = -f.left * zScale
+  const zFrameY = -f.top * zScale
+
+  /* no rubber-banding or page scroll behind the full screen phone */
+  useEffect(() => {
+    if (!zoom) return undefined
+    const html = document.documentElement
+    const prevHtml = html.style.overflow
+    const prevBody = document.body.style.overflow
+    html.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    return () => {
+      html.style.overflow = prevHtml
+      document.body.style.overflow = prevBody
+    }
+  }, [zoom])
 
   const unread = useMemo(() => {
     const out = {}
@@ -166,6 +220,22 @@ export default function App() {
     const id = setTimeout(() => setSms(null), 7000)
     return () => clearTimeout(id)
   }, [sms])
+
+  /* somebody answered my comment — chime, then a top banner */
+  useEffect(() => {
+    const onPush = (e) => {
+      setPush({ ...e.detail, id: Date.now() })
+      chime()
+    }
+    window.addEventListener('pp:comment-push', onPush)
+    return () => window.removeEventListener('pp:comment-push', onPush)
+  }, [])
+
+  useEffect(() => {
+    if (!push) return undefined
+    const id = setTimeout(() => setPush(null), 6500)
+    return () => clearTimeout(id)
+  }, [push])
 
   const renderApp = () => {
     if (!app) return <HomeScreen era={year} meta={meta} onOpen={setApp} badgeFor={badgeFor} />
@@ -275,9 +345,29 @@ export default function App() {
       </header>
 
       {/* device */}
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-2 pb-1 pt-2">
-        <div style={{ width: f.w * scale, height: f.h * scale }} className="phone-shadow relative shrink-0">
-          <div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: f.w, height: f.h }}>
+      <main
+        className={
+          zoom
+            ? 'fixed inset-0 z-[200] overflow-hidden bg-black'
+            : 'relative z-10 flex flex-1 flex-col items-center justify-center px-2 pb-1 pt-2'
+        }
+        style={zoom ? { overscrollBehavior: 'none', touchAction: 'manipulation' } : undefined}
+      >
+        <div
+          className={zoom ? undefined : 'phone-shadow relative shrink-0'}
+          style={
+            zoom
+              ? { position: 'absolute', left: zBoxX, top: zBoxY, width: zBoxW, height: zBoxH, overflow: 'hidden' }
+              : { width: f.w * scale, height: f.h * scale }
+          }
+        >
+          <div
+            style={
+              zoom
+                ? { position: 'absolute', left: 0, top: 0, width: f.w, height: f.h, transformOrigin: '0 0', transform: `translate(${zFrameX}px, ${zFrameY}px) scale(${zScale})` }
+                : { transform: `scale(${scale})`, transformOrigin: 'top left', width: f.w, height: f.h }
+            }
+          >
             <DeviceFrame era={year} onHome={() => { setCall(null); setApp(null) }}>
               <div
                 className={`era-${year} absolute inset-0 overflow-hidden bg-black`}
@@ -329,6 +419,43 @@ export default function App() {
                         </div>
                       </div>
                     )}
+                    {push && (
+                      <div className="pointer-events-none absolute inset-x-2 z-[116]" style={{ top: year === '2016' ? 26 : 36 }}>
+                        <div
+                          className="anim-fade-up flex items-start gap-2.5 rounded-[18px] px-3 py-2.5"
+                          style={{
+                            background: year === '2030' ? 'rgba(28,32,40,0.96)' : 'rgba(250,250,252,0.97)',
+                            color: year === '2030' ? '#eef2f8' : '#0b0b0d',
+                            border: year === '2030' ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.06)',
+                            boxShadow: '0 14px 34px rgba(0,0,0,0.38)',
+                            backdropFilter: 'blur(20px)',
+                          }}
+                        >
+                          <span
+                            className="grid h-8 w-8 shrink-0 place-items-center rounded-[9px] text-[13px] font-bold text-white"
+                            style={{
+                              background:
+                                push.source === 'Safari'
+                                  ? 'linear-gradient(155deg,#4aa3ff,#0a5bd6)'
+                                  : push.source === 'Midtown'
+                                    ? 'linear-gradient(155deg,#b0263c,#6a0f1c)'
+                                    : 'linear-gradient(155deg,#ff5347,#c00)',
+                            }}
+                          >
+                            {push.source === 'Safari' ? '🧭' : push.source === 'Midtown' ? '🏫' : '▶'}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="truncate text-[10px] font-semibold tracking-wide">{push.source} · {push.user}</span>
+                              <span className="shrink-0 text-[9px] opacity-45">{lang === 'ko' ? '지금' : 'now'}</span>
+                            </div>
+                            <div className="mt-0.5 line-clamp-2 text-[11px] leading-snug opacity-80">
+                              {lang === 'ko' ? `내 댓글에 답글: “${push.ko}”` : `replied to your comment: “${push.en}”`}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                     {player.playing && currentTrack && app !== 'music' && (
                       <button
                         type="button"
@@ -371,6 +498,67 @@ export default function App() {
           </div>
         </div>
       </main>
+
+      {/* floating controls while the phone fills the screen */}
+      {zoom && (
+        <div
+          className="fixed inset-x-0 top-0 z-[220] flex items-start justify-between gap-2 px-3"
+          style={{ paddingTop: 'max(env(safe-area-inset-top), 10px)' }}
+        >
+          <button
+            type="button"
+            onClick={() => setZoom(false)}
+            className="tap flex items-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-medium text-white"
+            style={{
+              background: 'rgba(10,13,20,0.62)',
+              border: '1px solid rgba(255,255,255,0.22)',
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+              boxShadow: '0 6px 18px rgba(0,0,0,0.35)',
+            }}
+            aria-label={L(lang, 'Fit to screen', '화면에 맞추기')}
+          >
+            <Minimize2 size={13} />
+            <span>{L(lang, 'Fit to screen', '화면에 맞추기')}</span>
+          </button>
+
+          <div
+            className="flex items-center gap-0.5 rounded-full p-1"
+            style={{
+              background: 'rgba(10,13,20,0.62)',
+              border: '1px solid rgba(255,255,255,0.18)',
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+              boxShadow: '0 6px 18px rgba(0,0,0,0.35)',
+            }}
+          >
+            {ORDER.map((y) => (
+              <button
+                key={y}
+                type="button"
+                onClick={() => goYear(y, 'glitch')}
+                className="tap rounded-full px-2 py-1 text-[10px] tabular-nums tracking-wide"
+                style={{
+                  background: y === year ? 'rgba(255,255,255,0.92)' : 'transparent',
+                  color: y === year ? '#0b0b0d' : 'rgba(255,255,255,0.72)',
+                }}
+                aria-pressed={y === year}
+              >
+                {y}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => { setCall(null); setApp(null) }}
+              className="tap ml-0.5 grid h-7 w-7 place-items-center rounded-full text-white/85"
+              style={{ background: 'rgba(255,255,255,0.12)' }}
+              aria-label={L(lang, 'Home', '홈')}
+            >
+              <Home size={12} />
+            </button>
+          </div>
+        </div>
+      )}
 
       <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 pb-4 pt-1 text-[7.5px] tracking-[0.14em] text-white/18 sm:px-9">
         <span>PETER PARKER · 3 TIMELINES</span>
