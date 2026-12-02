@@ -107,14 +107,17 @@ export default function App() {
   const hfit = (vp.h - (mobile ? 132 : 154)) / f.h
   const scale = zoom ? Math.min(1.3, wfit) : Math.min(1.3, wfit, Math.max(0.72, hfit))
 
-  /* full screen: show only the display itself, frame cropped away */
-  const zFit = Math.min(vp.w / f.sw, vp.h / f.sh)
-  const zCover = Math.max(vp.w / f.sw, vp.h / f.sh)
+  /* full screen: show only the display itself, frame cropped away.
+     The bottom strip is kept clear so the home button never sits on top of the screen. */
+  const ZOOM_GUTTER = 78
+  const zAvailH = Math.max(200, vp.h - ZOOM_GUTTER)
+  const zFit = Math.min(vp.w / f.sw, zAvailH / f.sh)
+  const zCover = Math.max(vp.w / f.sw, zAvailH / f.sh)
   const zScale = zCover / zFit <= 1.08 ? zCover : zFit
   const zBoxW = f.sw * zScale
   const zBoxH = f.sh * zScale
   const zBoxX = (vp.w - zBoxW) / 2
-  const zBoxY = (vp.h - zBoxH) / 2
+  const zBoxY = (zAvailH - zBoxH) / 2
   const zFrameX = -f.left * zScale
   const zFrameY = -f.top * zScale
 
@@ -563,8 +566,8 @@ export default function App() {
       {/* a home button that stays reachable while the phone fills the whole screen */}
       {zoom && (
         <div
-          className="fixed inset-x-0 z-[220] flex justify-center"
-          style={{ bottom: 0, paddingBottom: 'max(env(safe-area-inset-bottom), 12px)', pointerEvents: 'none' }}
+          className="fixed inset-x-0 z-[220] flex items-center justify-center"
+          style={{ bottom: 0, height: ZOOM_GUTTER, paddingBottom: 'max(env(safe-area-inset-bottom), 10px)', pointerEvents: 'none' }}
         >
           {year === '2016' ? (
             /* classic iPhone home button: small, round, a rounded square etched inside */
