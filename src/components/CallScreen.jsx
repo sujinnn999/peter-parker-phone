@@ -153,6 +153,8 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
   const initial = useMemo(() => {
     if (mode === 'missed') return 'missed'
     if (call.noAnswer) return 'dialing'
+    /* a message turned into a real call: ring first, the audio waits for Answer */
+    if (mode === 'ring') return 'incoming'
     if (mode === 'play' || call.kind === 'voicemail') return 'ready'
     if (mode === 'outgoing') return 'dialing'
     return 'incoming'
@@ -198,6 +200,29 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
     else audio.stopRing()
     return () => audio.stopRing()
   }, [phase, audio])
+
+  /* ring vibration — a handset buzzes while it rings, where the browser allows it */
+  useEffect(() => {
+    if (phase !== 'incoming') return undefined
+    if (typeof navigator === 'undefined' || !navigator.vibrate) return undefined
+    const buzz = () => {
+      try {
+        navigator.vibrate([420, 220, 420, 640])
+      } catch {
+        /* ignore */
+      }
+    }
+    buzz()
+    const id = setInterval(buzz, 2000)
+    return () => {
+      clearInterval(id)
+      try {
+        navigator.vibrate(0)
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [phase])
 
   /* timer + audio clock */
   useEffect(() => {
@@ -367,7 +392,10 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
 
   /* -------------------------------------------------------- 2016 screens */
   if (is16) {
-    const showPhoto = <Backdrop contact={contact} era={era} bright hero={call.kind === 'voicemail'} />
+    const ringing = phase === 'incoming'
+    /* a call that arrived from a message keeps the full portrait through the whole call */
+    const heroPhoto = call.kind === 'voicemail' && mode !== 'ring' && !ringing
+    const showPhoto = <Backdrop contact={contact} era={era} bright={ringing} hero={heroPhoto} />
     const name = contact.name.toUpperCase()
 
     if (phase === 'missed') {
@@ -400,20 +428,25 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
       return (
         <div className="absolute inset-0 z-[80] overflow-hidden" style={{ fontFamily: theme.font, background: '#000' }}>
           {mediaEl}
-          {showPhoto}
-          <div className="relative flex h-full flex-col items-center justify-between px-5 pb-8 pt-9 text-white">
+          <div className="absolute inset-0" style={{ animation: 'pp-ringpulse 2.6s ease-in-out infinite' }}>
+            {showPhoto}
+          </div>
+          <div className="relative flex h-full flex-col items-center justify-between px-5 pb-7 pt-8 text-white">
             <div className="absolute right-3 top-3 z-10">{langBtn}</div>
-            <div className="flex flex-1 flex-col items-center justify-center pb-4">
-              <div className="text-[12px] tracking-[0.05em] text-white/85" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.85)' }}>
+            <div className="flex flex-1 flex-col items-center justify-center pb-6">
+              <div
+                className="text-[11px] font-medium tracking-[0.2em] text-white/80"
+                style={{ textShadow: '0 1px 10px rgba(0,0,0,0.9)' }}
+              >
                 {L(lang, 'Incoming Call', '수신 전화')}
               </div>
               <div
-                className="mt-1 text-[42px] font-bold leading-none tracking-[0.01em]"
-                style={{ textShadow: '0 2px 16px rgba(0,0,0,0.8), 0 0 2px rgba(0,0,0,0.55)' }}
+                className="mt-2 text-[46px] font-bold leading-[0.95] tracking-[0.01em]"
+                style={{ textShadow: '0 2px 18px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.6)' }}
               >
                 {name}
               </div>
-              <div className="mt-2 text-[11px] tracking-[0.05em] text-white/60" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}>
+              <div className="mt-2 text-[10px] tracking-[0.12em] text-white/55" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}>
                 {contact.phone}
               </div>
             </div>
@@ -421,28 +454,30 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
               <button
                 type="button"
                 onClick={answer}
-                className="tap flex h-[58px] flex-1 items-center justify-center gap-2 rounded-[6px]"
+                className="tap flex h-[62px] flex-1 flex-col items-center justify-center rounded-[7px]"
                 style={{
-                  background: 'linear-gradient(180deg,#8fe06a 0%,#5fbe3a 50%,#3f9a22 100%)',
+                  background: 'linear-gradient(180deg,#93e46c 0%,#5fbe3a 52%,#3f9a22 100%)',
                   border: '1px solid #2c7318',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55)',
+                  boxShadow: '0 4px 14px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.6)',
                 }}
+                aria-label={L(lang, 'Answer', '받기')}
               >
-                <Phone size={20} />
-                <span className="text-[16px] font-semibold tracking-[0.01em]">{L(lang, 'Accept', '받기')}</span>
+                <Phone size={17} />
+                <span className="mt-0.5 text-[13px] font-semibold tracking-[0.04em]">{L(lang, 'Answer', '받기')}</span>
               </button>
               <button
                 type="button"
                 onClick={hangup}
-                className="tap grid h-[58px] w-[86px] place-items-center rounded-[6px]"
+                className="tap flex h-[62px] w-[92px] flex-col items-center justify-center rounded-[7px]"
                 style={{
-                  background: 'linear-gradient(180deg,#e6544b 0%,#cc2b22 50%,#a51c15 100%)',
+                  background: 'linear-gradient(180deg,#e6544b 0%,#cc2b22 52%,#a51c15 100%)',
                   border: '1px solid #7a110c',
-                  boxShadow: '0 4px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.4)',
+                  boxShadow: '0 4px 14px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.45)',
                 }}
                 aria-label={L(lang, 'Decline', '거절')}
               >
-                <PhoneOff size={24} />
+                <PhoneOff size={20} />
+                <span className="mt-0.5 text-[11px] tracking-[0.04em] text-white/90">{L(lang, 'Decline', '거절')}</span>
               </button>
             </div>
           </div>

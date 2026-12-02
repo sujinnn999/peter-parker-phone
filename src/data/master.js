@@ -543,8 +543,8 @@ export const CHATS = [
               M('them', '16:05', 'Can I try on the suit?', '슈트 한 번만 입어봐도 돼?', {
                 bold: true,
                 callTrigger: 'ned-suit',
-                triggerMode: 'play',
-                hint: '탭하면 네드의 음성사서함이 바로 재생됩니다',
+                triggerMode: 'ring',
+                hint: '탭하면 네드가 전화를 걸어옵니다 · 받기를 누르면 음성이 재생됩니다',
               }),
               M('me', '16:06', 'Only if you stop asking questions.', '질문 그만하는 조건이면.'),
               M('them', '16:07', 'Bad Ass!', '개쩐다!'),

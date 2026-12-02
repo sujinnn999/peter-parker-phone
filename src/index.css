@@ -116,6 +116,12 @@ button:focus-visible,
 }
 .anim-ring { animation: pp-ring 2.4s ease-out infinite; }
 
+/* incoming-call portrait breathes while the phone rings */
+@keyframes pp-ringpulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
 @keyframes pp-flicker {
   0%, 100% { opacity: 0.9; }
   45% { opacity: 0.65; }
