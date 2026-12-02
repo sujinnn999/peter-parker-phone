@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { ChevronRight, ChevronUp, Lock, MapPin, CloudSun, Siren } from 'lucide-react'
+import { ChevronRight, ChevronUp, Lock, MapPin, CloudSun, Siren, Bell } from 'lucide-react'
 import { StatusBar } from './Chrome'
 import { T } from './theme'
 import { useLang, L } from './Lang'
@@ -336,6 +336,32 @@ export default function LockScreen({ era, meta, onUnlock }) {
                 </div>
               </div>
               <span className="text-[10px]" style={{ color: 'rgba(255,255,255,0.4)' }}>00:03</span>
+            </div>
+
+            {/* a quiet calendar reminder — grey glass, no colour, no badge */}
+            <div
+              className="mt-2.5 flex items-start gap-3 rounded-[26px] px-4 py-3"
+              style={{
+                background: 'linear-gradient(150deg, rgba(255,255,255,0.075), rgba(255,255,255,0.022))',
+                border: '1px solid rgba(255,255,255,0.09)',
+                backdropFilter: 'blur(24px)',
+              }}
+            >
+              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full" style={{ background: 'linear-gradient(160deg,#5c6a80,#272f3d)', border: '1px solid rgba(255,255,255,0.10)' }}>
+                <Bell size={15} color="#dde5f1" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-2 text-[8.5px] tracking-[0.16em]" style={{ color: 'rgba(255,255,255,0.38)' }}>
+                  <span className="truncate">REMINDER · {L(lang, 'Yearly', '매년')}</span>
+                  <span className="shrink-0 tabular-nums">{L(lang, 'today', '오늘')} 09:00</span>
+                </div>
+                <div className="mt-1 text-[11.5px] font-medium" style={{ color: 'rgba(240,244,250,0.92)' }}>
+                  {L(lang, 'Buy flowers for Aunt May', '메이 숙모 꽃 사다 주기')}
+                </div>
+                <div className="mt-0.5 text-[10px]" style={{ color: 'rgba(255,255,255,0.42)' }}>
+                  {L(lang, 'Yearly · Memorial', '매년 · 기일')}
+                </div>
+              </div>
             </div>
           </div>
 

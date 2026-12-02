@@ -515,6 +515,60 @@ export const SAFARI_COMMENTS = {
     { user: "@transit_worker_blip", agoEn: "3 days ago", agoKo: "3일 전", en: "five years of empty platforms and then all of it back in one afternoon", ko: "5년 동안 텅 빈 승강장이었는데 어느 오후에 전부 돌아옴", likes: "4.1K", hue: "#2a4a6a" },
     { user: "@name_check", agoEn: "2 days ago", agoKo: "2일 전", en: "“blipped” is not a kind word, but there was no kind word, so people made one", ko: "“블립됨”은 친절한 말이 아니지만 친절한 말이 없어서 사람들이 만든 말임", likes: "2.6K", hue: "#5a3a6a" },
   ],
+  'tony-memorial-2024': [
+    {
+      user: 'corner_bodega', agoEn: '5 hours ago', agoKo: '5시간 전', likes: '4.8K', hue: '#8a1c2b',
+      en: 'I am the one who stopped asking people to move along. best decision I ever made in this store',
+      ko: '사람들한테 비키라고 안 하기로 한 사람이 나임. 이 가게에서 제일 잘한 결정임',
+      replies: [
+        { user: 'bugle_photo_desk', agoEn: '4 hours ago', agoKo: '4시간 전', likes: '1.9K', hue: '#6a2a2a', en: 'we noticed. that is why there is a photo on page three', ko: '우리가 봤음. 그래서 3면에 사진이 실렸음' },
+      ],
+    },
+    {
+      user: 'chalk_sunday', agoEn: '4 hours ago', agoKo: '4시간 전', likes: '6.2K', hue: '#3a4a6a',
+      en: 'I am the Sunday person. I have been doing it since November. I did not know anyone noticed',
+      ko: '일요일에 분필로 쓰는 사람이 나임. 11월부터 했는데 누가 알아본 줄 몰랐음',
+      replies: [
+        { user: 'washed_four_times', agoEn: '3 hours ago', agoKo: '3시간 전', likes: '2.4K', hue: '#2f6a5a', en: 'the city washes it and you rewrite it before the concrete dries. respect', ko: '시가 씻어내고 네가 콘크리트 마르기 전에 다시 쓰는 거. 존경함' },
+      ],
+    },
+    { user: 'midtown_junior', agoEn: '4 hours ago', agoKo: '4시간 전', likes: '5.1K', hue: '#3a5a7a',
+      en: 'the banner in our gym says NOT YET and nobody explains it and everybody knows exactly what it means',
+      ko: '우리 체육관 현수막에 NOT YET이라고 쓰여 있는데 아무도 설명 안 하고 다들 정확히 무슨 뜻인지 앎' },
+    {
+      user: 'iron_legacy_nyc', agoEn: '3 hours ago', agoKo: '3시간 전', likes: '9.7K', hue: '#7a4a2a',
+      en: 'he carried a nuke into a hole in the sky in 2012. some of us have been saying thank you since then',
+      ko: '2012년에 하늘에 뚫린 구멍으로 핵을 들고 날아갔음. 그때부터 고맙다고 말해온 사람도 있음',
+      replies: [
+        { user: 'starkwatchdaily', agoEn: '2 hours ago', agoKo: '2시간 전', likes: '3.3K', hue: '#6a4a2a', en: 'and he came back out of it. that is the part I keep thinking about', ko: '그리고 그 구멍에서 다시 나왔음. 그 부분이 계속 생각남' },
+      ],
+    },
+    {
+      user: 'cynic_on_8th', agoEn: '3 hours ago', agoKo: '3시간 전', likes: '3.6K', hue: '#4a5a3a',
+      en: 'the city washes the chalk four times and the rent still went up. grief is not a housing policy',
+      ko: '도시는 분필을 네 번 씻어냈고 집값은 그대로 올랐음. 애도는 주거 정책이 아님',
+      replies: [
+        { user: 'tenant_union_nyc', agoEn: '2 hours ago', agoKo: '2시간 전', likes: '1.5K', hue: '#3a4a6a', en: 'both can be true, and only one of them costs money', ko: '둘 다 사실일 수 있고, 둘 중 하나만 돈이 듦' },
+      ],
+    },
+    { user: 'flowers_wrapped', agoEn: '2 hours ago', agoKo: '2시간 전', likes: '7.4K', hue: '#6a3a4a',
+      en: 'the plastic-wrapped deli roses are the most honest tribute on that wall. nobody is selling anything',
+      ko: '비닐에 싸인 가게 장미가 그 벽에서 제일 정직한 추모임. 아무도 뭘 팔고 있지 않음' },
+    { user: 'school_parent_nyc', agoEn: '2 hours ago', agoKo: '2시간 전', likes: '5.8K', hue: '#3a5a4a',
+      en: 'my daughter came home and asked if we could go leave a note. we went. there were forty people there at 9 p.m.',
+      ko: '딸이 쪽지 남기러 가자고 해서 갔더니 밤 9시에 마흔 명이 있었음' },
+    {
+      user: 'avengers_watch_desk', agoEn: '1 hour ago', agoKo: '1시간 전', likes: '4.2K', hue: '#2a4a5a',
+      en: 'Rhodes at the UN twice in one month is not nothing. somebody is holding the door',
+      ko: '한 달에 두 번 UN에 간 로즈가 아무것도 아님? 누군가 문을 붙잡고 있음',
+      replies: [
+        { user: 'policy_nerd_qc', agoEn: '1 hour ago', agoKo: '1시간 전', likes: '2.1K', hue: '#5a3a6a', en: 'holding it open is not the same as walking through it', ko: '문을 열어주는 것과 걸어 들어가는 것은 다름' },
+      ],
+    },
+    { user: 'wall_washed', agoEn: '1 hour ago', agoKo: '1시간 전', likes: '6.6K', hue: '#2a4a4a',
+      en: 'the strand was gone by morning and the tape was still there. that is the part that got me',
+      ko: '줄은 아침에 사라졌는데 테이프는 남아 있었음. 그게 제일 마음에 남음' },
+  ],
   fire: [
     {
       user: 'west44_resident', agoEn: '7 hours ago', agoKo: '7시간 전', en: 'I live on the third floor. he came through my hallway twice. he did not look at me, he just counted doors', ko: '3층에 살아요. 그가 우리 복도에 두 번이나 지나갔어요. 나는 안 쳐다보고 문 개수만 셌어요', likes: 18400, hue: '#6a2a3a',
