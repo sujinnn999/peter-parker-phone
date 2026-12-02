@@ -438,7 +438,7 @@ export function SafariApp({ era, onBack }) {
             <span>© {article.source} · {era}</span>
             <span>{L(lang, 'Reader comments', '독자 댓글')}</span>
           </div>
-          <CommentThread era={era} comments={SAFARI_COMMENTS[article.id] || []} heading={L(lang, 'Reader comments', '독자 댓글')} source="Safari" />
+          <CommentThread era={era} comments={SAFARI_COMMENTS[article.id] || []} heading={article.commentCount ? L(lang, 'Comments', '댓글') : L(lang, 'Reader comments', '독자 댓글')} count={article.commentCount} source="Safari" />
         </div>
       </Screen>
     )

@@ -48,7 +48,7 @@ const between = (a, b) => a + Math.random() * (b - a)
  * - threaded replies with fold / unfold
  * - comment box and reply box that append to the visible thread
  */
-export default function CommentThread({ era, comments = [], heading, source = 'YouTube' }) {
+export default function CommentThread({ era, comments = [], heading, source = 'YouTube', count }) {
   const { lang } = useLang()
   const dark = era === '2030'
   const is16 = era === '2016'
@@ -104,6 +104,10 @@ export default function CommentThread({ era, comments = [], heading, source = 'Y
   const LH = 1.5
 
   const get = (key) => state[key] || {}
+  /* some threads carry only a handful of visible comments but a very large
+     real count (a breaking-news article with tens of thousands of replies) */
+  const totalCount = (typeof count === 'number' ? count : comments.length) + mine.length
+  const totalCountLabel = totalCount >= 1000 ? totalCount.toLocaleString('en-US') : String(totalCount)
   const isKo = (key) => (get(key).shown === undefined ? lang === 'ko' : get(key).shown === 'ko')
   const toggleShown = (key) => {
     const cur = get(key)
@@ -266,7 +270,7 @@ export default function CommentThread({ era, comments = [], heading, source = 'Y
       <div className="flex items-center justify-between border-t pt-2" style={{ borderColor: c.line }}>
         <div className="font-semibold" style={{ fontSize: is16 ? 13 : 14, color: c.body }}>
           {heading || L(lang, 'Comments', '댓글')}
-          <span className="ml-1 font-normal opacity-45">{comments.length + mine.length}</span>
+          <span className="ml-1 font-normal opacity-45">{totalCountLabel}</span>
         </div>
         <div className="flex items-center gap-2.5 opacity-45" style={{ color: c.body }}>
           <span className="leading-none" style={{ fontSize: 13 }}>≡</span>

@@ -271,6 +271,72 @@ export const VIDEO_COMMENTS = {
 
 /* Safari article comments — same shape as the YouTube threads. */
 export const SAFARI_COMMENTS = {
+  'spidey-manfredi': [
+    {
+      user: '@corona_bakery', agoEn: '6 hours ago', agoKo: '6시간 전', likes: '6.2K', hue: '#7a5a2a',
+      en: 'I was pulling bread out at 4 a.m. and there were four guys hanging off the lamppost outside. quietest morning in years',
+      ko: '새벽 4시에 빵 꺼내는데 가게 앞 가로등에 네 명이 매달려 있었음. 몇 년 만에 제일 조용한 아침이었음',
+      replies: [
+        { user: '@roosevelt_ave', agoEn: '5 hours ago', agoKo: '5시간 전', en: 'and the bread sold out by nine, right', ko: '그래서 빵은 아홉 시에 다 팔렸지?', likes: '880', hue: '#3a5a7a' },
+      ],
+    },
+    { user: '@roosevelt_ave', agoEn: '7 hours ago', agoKo: '7시간 전', en: 'finally. those guys have been on this avenue for years and everybody knew', ko: '드디어. 그 패거리 몇 년째 이 거리에 있었는데 다들 알고 있었음', likes: '4.8K', hue: '#3a5a7a' },
+    { user: '@queens_night_shift', agoEn: '7 hours ago', agoKo: '7시간 전', en: 'does this man ever sleep. 4 a.m. on a Wednesday', ko: '이 사람은 잠을 안 자나. 수요일 새벽 4시에', likes: '9.1K', hue: '#2f6a5a' },
+    { user: '@astoria_dad', agoEn: '8 hours ago', agoKo: '8시간 전', en: 'Queens is safe tonight. Again. Somebody should say thank you out loud', ko: '오늘 밤도 퀸즈는 무사하다. 또. 누군가는 고맙다고 소리 내서 말해야 함', likes: '7.4K', hue: '#5a3a6a' },
+    { user: '@7train_ghost', agoEn: '9 hours ago', agoKo: '9시간 전', en: 'rode the 7 past 111th this morning and saw two guys hanging from a fire escape. thought I was still asleep', ko: '오늘 아침 7호선 타고 111번가 지나는데 비상계단에 두 명이 매달려 있었음. 아직 자는 줄 알았음', likes: '5.5K', hue: '#5a3a6a' },
+    { user: '@deli_on_10th', agoEn: '10 hours ago', agoKo: '10시간 전', en: 'the funny part is they were all tied up before the cops even got the call. who pays this guy', ko: '웃긴 건 경찰이 신고 받기 전에 다 묶여 있었다는 거임. 이 사람 월급은 누가 주냐', likes: '4.1K', hue: '#6a2a2a' },
+    {
+      user: '@bugle_reader', agoEn: '11 hours ago', agoKo: '11시간 전', likes: '3.6K', hue: '#6a2a2a',
+      en: 'waiting for the Bugle to explain how this is somehow bad for the city',
+      ko: '데일리 뷰글이 이걸 또 어떻게 도시에 나쁜 일이라고 설명할지 기다리는 중',
+      replies: [
+        { user: '@midtown_candlelight', agoEn: '10 hours ago', agoKo: '10시간 전', en: 'they will say the webs are a litter problem', ko: '거미줄이 쓰레기 문제라고 하겠지', likes: '1.2K', hue: '#3a5a7a' },
+      ],
+    },
+    { user: '@maspeth_local', agoEn: '12 hours ago', agoKo: '12시간 전', en: 'I live two blocks from that lot. we stopped calling 311 about it in 2021', ko: '그 공터에서 두 블록 살아요. 2021년에 311에 신고하는 거 포기했음', likes: '3.2K', hue: '#4b3f7a' },
+  ],
+  'spidey-critical': [
+    { user: '@candle_queens', agoEn: '1 hour ago', agoKo: '1시간 전', en: '🙏🕯️', ko: '🙏🕯️', likes: '96K', hue: '#7a5a2a' },
+    { user: '@midtown_candlelight', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'Please wake up.', ko: '제발 깨어나줘.', likes: '74K', hue: '#3a5a7a' },
+    { user: '@nyc_stands_together', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'Our turn to save him. 🕯️', ko: '이번엔 우리가 구할 차례다. 🕯️', likes: '61K', hue: '#2f5a3a' },
+    {
+      user: '@queens_block_party', agoEn: '2 hours ago', agoKo: '2시간 전', likes: '48K', hue: '#8c3a3a',
+      en: 'The whole block is out on the sidewalk with candles in Queens. Nobody organized it. We just came down.',
+      ko: '퀸즈는 온 블록이 다 나와서 인도에 촛불 들고 서 있어요. 아무도 부른 사람 없음. 그냥 다 내려왔어요.',
+      replies: [
+        { user: '@7train_ghost', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'astoria too. the whole street', ko: '아스토리아도 똑같음. 거리 전체가 나옴', likes: '3.4K', hue: '#5a3a6a' },
+      ],
+    },
+    { user: '@foresthills_finn', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'my kid asked me how to pray tonight. I did not have a good answer', ko: '우리 애가 오늘 밤 기도하는 법을 물어봤음. 좋은 대답을 못 했음', likes: '35K', hue: '#7a5a2a' },
+    { user: '@nyc_er_nurse', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'eleven years of night shifts and I have never heard a waiting room this quiet', ko: '야간 근무 11년인데 대기실이 이렇게 조용한 건 처음 봄', likes: '29K', hue: '#2f6a5a' },
+    { user: '@7train_ghost', agoEn: '4 hours ago', agoKo: '4시간 전', en: '🕯️🕯️🕯️', ko: '🕯️🕯️🕯️', likes: '21K', hue: '#5a3a6a' },
+    { user: '@deli_on_10th', agoEn: '4 hours ago', agoKo: '4시간 전', en: 'we ran out of candles at 1 a.m. and gave the rest away for free. nobody asked for a receipt', ko: '새벽 1시에 촛불이 다 떨어져서 남은 건 그냥 나눠줬음. 영수증 달라는 사람도 없었음', likes: '18K', hue: '#6a2a2a' },
+    {
+      user: '@jameson_was_right', agoEn: '2 hours ago', agoKo: '2시간 전', likes: '233', hue: '#6a6a72',
+      en: 'play vigilante games, win vigilante prizes 🤷',
+      ko: '자경단원 주제에 언젠간 이렇게 될 줄 알았지 뭐 🤷',
+      replies: [
+        { user: '@queens_block_party', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'shut your mouth right now', ko: '야 너 지금 그 입 다물어라', likes: '9.2K', hue: '#8c3a3a' },
+        { user: '@mj_watcher', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'what did you just say? how many times did he save us', ko: '너 감히 방금 뭐라 했냐? 우리가 몇 번이나 살았는데', likes: '8.1K', hue: '#3a5a7a' },
+        { user: '@deli_on_10th', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'delete it and leave New York', ko: '당장 삭제하고 뉴욕 떠나라', likes: '6.7K', hue: '#6a2a2a' },
+        { user: '@foresthills_finn', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'people who write this are the worst thing in this city', ko: '이딴 글 쓰는 인간이 제일 역겨움', likes: '5.9K', hue: '#7a5a2a' },
+        { user: '@nyc_er_nurse', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'say that outside the hospital. once.', ko: '병원 앞에서 그 말 해봐. 한 번만.', likes: '5.2K', hue: '#2f6a5a' },
+        { user: '@7train_ghost', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'reported. actually.', ko: '신고했다. 진짜로.', likes: '4.4K', hue: '#5a3a6a' },
+      ],
+    },
+    {
+      user: '@bridge_and_tunnel', agoEn: '3 hours ago', agoKo: '3시간 전', likes: '148', hue: '#6a6a72',
+      en: 'not a cop, not a soldier, no training, no backup. sorry, but this was always going to happen',
+      ko: '경찰도 군인도 아니고 훈련도 없고 지원도 없음. 미안하지만 언젠가는 이렇게 될 일이었음',
+      replies: [
+        { user: '@queens_block_party', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'did it have to be you who said it', ko: '말해야 하는 사람이 꼭 너여야 했냐', likes: '3.8K', hue: '#8c3a3a' },
+        { user: '@nyc_er_nurse', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'you are calling that a sentence?', ko: '지금 그걸 말이라고 하냐', likes: '3.1K', hue: '#2f6a5a' },
+        { user: '@foresthills_finn', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'go to bed. please.', ko: '얼른 자러 가라', likes: '2.7K', hue: '#7a5a2a' },
+        { user: '@deli_on_10th', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'somebody carried you out of something too, and you know it', ko: '너도 누군가한테 구해진 적 있잖아', likes: '2.4K', hue: '#6a2a2a' },
+        { user: '@mj_watcher', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'delete it. please.', ko: '삭제해라 제발', likes: '1.9K', hue: '#3a5a7a' },
+      ],
+    },
+  ],
   'avengers-split': [
     {
       user: '@steve_did_nothing_wrong', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'he saved more than half the planet and now there is a federal warrant with his name on it. #teamcap', ko: '그 사람은 지구 절반 넘게 구했는데 지금은 이름이 적힌 연방 체포영장이 있음. #팀캡', likes: '12K', hue: '#2a4a5a',
