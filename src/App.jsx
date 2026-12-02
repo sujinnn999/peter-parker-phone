@@ -560,6 +560,69 @@ export default function App() {
         </div>
       )}
 
+      {/* a home button that stays reachable while the phone fills the whole screen */}
+      {zoom && (
+        <div
+          className="fixed inset-x-0 z-[220] flex justify-center"
+          style={{ bottom: 0, paddingBottom: 'max(env(safe-area-inset-bottom), 12px)', pointerEvents: 'none' }}
+        >
+          {year === '2016' ? (
+            /* classic iPhone home button: small, round, a rounded square etched inside */
+            <button
+              type="button"
+              onClick={() => { setCall(null); goHome() }}
+              className="tap grid place-items-center"
+              aria-label={L(lang, 'Home', '홈')}
+              style={{
+                pointerEvents: 'auto',
+                width: 44,
+                height: 44,
+                borderRadius: 9999,
+                background: 'radial-gradient(circle at 50% 32%, rgba(74,74,80,0.96) 0%, rgba(30,30,34,0.94) 58%, rgba(14,14,17,0.92) 100%)',
+                border: '1px solid rgba(255,255,255,0.3)',
+                boxShadow: '0 8px 22px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.26), inset 0 -1px 2px rgba(0,0,0,0.5)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)',
+              }}
+            >
+              <span
+                style={{
+                  width: 14,
+                  height: 14,
+                  borderRadius: 3.5,
+                  border: '1.6px solid rgba(255,255,255,0.78)',
+                  boxShadow: '0 0 6px rgba(255,255,255,0.18)',
+                }}
+              />
+            </button>
+          ) : (
+            /* 2024 · 2030: a wide, easy-to-hit home pill at the bottom edge */
+            <button
+              type="button"
+              onClick={() => { setCall(null); goHome() }}
+              className="tap flex items-center justify-center gap-1.5"
+              aria-label={L(lang, 'Home', '홈')}
+              style={{
+                pointerEvents: 'auto',
+                height: 40,
+                minWidth: year === '2030' ? 190 : 168,
+                paddingInline: 24,
+                borderRadius: 9999,
+                color: year === '2030' ? '#dcecff' : '#ffffff',
+                background: year === '2030' ? 'rgba(7,17,29,0.76)' : 'rgba(10,13,20,0.66)',
+                border: year === '2030' ? '1px solid rgba(120,190,255,0.45)' : '1px solid rgba(255,255,255,0.24)',
+                boxShadow: year === '2030' ? '0 8px 24px rgba(0,0,0,0.5), 0 0 18px rgba(90,169,255,0.22)' : '0 8px 22px rgba(0,0,0,0.45)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+              }}
+            >
+              <Home size={14} />
+              <span style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: '0.02em' }}>{L(lang, 'Home', '홈')}</span>
+            </button>
+          )}
+        </div>
+      )}
+
       <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 pb-4 pt-1 text-[7.5px] tracking-[0.14em] text-white/18 sm:px-9">
         <span>PETER PARKER · 3 TIMELINES</span>
         <span className="flex items-center gap-3">
