@@ -1,0 +1,159 @@
+import React from 'react'
+import { ChevronLeft } from 'lucide-react'
+import { T } from './theme'
+
+export function Battery({ pct = 60, color = '#111', w = 20, h = 9, charging = false }) {
+  return (
+    <span className="inline-flex items-center" style={{ gap: 1 }}>
+      <span
+        style={{
+          width: w,
+          height: h,
+          border: `1px solid ${color}`,
+          borderRadius: 2,
+          padding: 1,
+          display: 'inline-block',
+          opacity: 0.9,
+        }}
+      >
+        <span style={{ display: 'block', width: `${Math.max(6, Math.min(100, pct))}%`, height: '100%', background: color, borderRadius: 1 }} />
+      </span>
+      <span style={{ width: 2, height: h * 0.45, background: color, borderRadius: 1, opacity: 0.9 }} />
+      {charging && <span style={{ fontSize: h - 2, color, marginLeft: 1 }}>⚡</span>}
+    </span>
+  )
+}
+
+function SignalBars({ n = 3, color = '#111' }) {
+  return (
+    <span className="inline-flex items-end" style={{ gap: 1.5, height: 9 }}>
+      {[3, 5, 7, 9].map((h, i) => (
+        <span key={h} style={{ width: 2.5, height: h, background: color, opacity: i < n ? 1 : 0.3, borderRadius: 1 }} />
+      ))}
+    </span>
+  )
+}
+
+export function StatusBar({ era, light = false, tone }) {
+  if (era === '2030') {
+    return (
+      <div className="relative z-40 flex items-center justify-between px-4" style={{ height: 30, color: tone || '#7ef0ff', fontFamily: T['2030'].font, fontSize: 9.5, letterSpacing: '0.08em' }}>
+        <div className="flex items-center gap-1.5">
+          <span className="anim-blink" style={{ width: 5, height: 5, borderRadius: 99, background: '#ff2d78', boxShadow: '0 0 6px #ff2d78' }} />
+          <span style={{ color: '#ff7aa2' }}>NO SERVICE</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <span style={{ opacity: 0.7 }}>06.25 TUE</span>
+          <Battery pct={18} color={tone || '#7ef0ff'} w={17} h={8} />
+        </div>
+      </div>
+    )
+  }
+  const c = light ? '#ffffff' : era === '2016' ? '#111' : '#0b0b0d'
+  if (era === '2016') {
+    return (
+      <div className="relative z-40 flex items-center justify-between px-2" style={{ height: 20, color: c, fontSize: 10, fontWeight: 700, textShadow: light ? '0 1px 2px rgba(0,0,0,0.6)' : 'none' }}>
+        <div className="flex items-center gap-1">
+          <SignalBars n={3} color={c} />
+          <span style={{ opacity: 0.95 }}>AT&T</span>
+          <span style={{ opacity: 0.75 }}>3G</span>
+        </div>
+        <div className="flex items-center gap-1">
+          <span style={{ opacity: 0.9 }}>62%</span>
+          <Battery pct={62} color={c} w={18} h={8} />
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="relative z-40 flex items-center justify-between px-6" style={{ height: 44, color: c, fontSize: 12.5, fontWeight: 600 }}>
+      <span style={{ letterSpacing: 0.2 }}>23:41</span>
+      <div className="flex items-center gap-1.5">
+        <SignalBars n={4} color={c} />
+        <svg width="14" height="11" viewBox="0 0 16 12" fill={c} aria-hidden>
+          <path d="M8 10.2 10.4 7.6a3.4 3.4 0 0 0-4.8 0L8 10.2Zm0-4.4 2.4 2.6a6.8 6.8 0 0 0-4.8 0L8 5.8Zm0-4.4 2.4 2.6a10.2 10.2 0 0 0-4.8 0L8 1.4Z" />
+        </svg>
+        <Battery pct={34} color={c} w={19} h={9} />
+      </div>
+    </div>
+  )
+}
+
+export function AppHeader({ era, title, onBack, right, sub }) {
+  if (era === '2016') {
+    return (
+      <div className="relative z-30 flex shrink-0 items-center px-2" style={{ height: 42 }}>
+        <div className="skeuo-bar absolute inset-0" />
+        <button
+          type="button"
+          onClick={onBack}
+          className="skeuo-btn relative z-10 grid place-items-center rounded-[5px]"
+          style={{ width: 34, height: 24 }}
+          aria-label="뒤로"
+        >
+          <ChevronLeft size={14} color="#243447" strokeWidth={3} />
+        </button>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span style={{ color: '#fff', fontSize: 14, fontWeight: 700, textShadow: '0 -1px 1px rgba(0,0,0,0.8)' }}>{title}</span>
+          {sub && <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: 8 }}>{sub}</span>}
+        </div>
+        <div className="relative z-10 ml-auto flex items-center gap-1">{right}</div>
+      </div>
+    )
+  }
+  if (era === '2030') {
+    return (
+      <div className="relative z-30 flex shrink-0 items-center gap-2 px-3" style={{ height: 46, borderBottom: '1px solid rgba(0,229,255,0.18)', background: 'rgba(4,7,13,0.9)' }}>
+        <button type="button" onClick={onBack} className="tap grid place-items-center" style={{ width: 28, height: 28, color: '#7ef0ff' }} aria-label="뒤로">
+          <ChevronLeft size={18} />
+        </button>
+        <div className="min-w-0 flex-1">
+          <div style={{ fontSize: 8, letterSpacing: '0.24em', color: '#4b7a8c' }}>{sub || 'PETER OS // APP'}</div>
+          <div className="truncate" style={{ fontSize: 12.5, letterSpacing: '0.08em', color: '#d9f6ff', textShadow: '0 0 8px rgba(0,229,255,0.4)' }}>{title}</div>
+        </div>
+        <div className="flex items-center gap-2">{right}</div>
+        <div className="absolute bottom-0 left-0 h-px w-full" style={{ background: 'linear-gradient(90deg,#00e5ff,transparent 70%)' }} />
+      </div>
+    )
+  }
+  return (
+    <div className="relative z-30 flex shrink-0 items-center px-2" style={{ height: 50, background: 'rgba(250,250,252,0.9)', backdropFilter: 'blur(18px)', borderBottom: '0.5px solid #dcdce1' }}>
+      <button type="button" onClick={onBack} className="tap flex items-center gap-0.5" style={{ color: '#0a84ff', fontSize: 15 }} aria-label="뒤로">
+        <ChevronLeft size={22} strokeWidth={2.4} />
+        <span style={{ marginLeft: -4 }}>{title}</span>
+      </button>
+      <div className="ml-auto flex items-center">{right}</div>
+    </div>
+  )
+}
+
+export function HomeIndicator({ era }) {
+  if (era === '2016') return null
+  return (
+    <div className="pointer-events-none absolute bottom-1.5 left-0 right-0 z-[45] flex justify-center">
+      <span
+        style={{
+          width: era === '2030' ? 96 : 128,
+          height: era === '2030' ? 3 : 5,
+          borderRadius: 99,
+          background: era === '2030' ? 'rgba(0,229,255,0.5)' : 'rgba(0,0,0,0.28)',
+          boxShadow: era === '2030' ? '0 0 8px rgba(0,229,255,0.5)' : 'none',
+        }}
+      />
+    </div>
+  )
+}
+
+export function Toast({ text }) {
+  if (!text) return null
+  return (
+    <div className="pointer-events-none absolute bottom-16 left-1/2 z-[70] -translate-x-1/2">
+      <div
+        className="anim-fade-up rounded-full px-4 py-2 text-[11px]"
+        style={{ background: 'rgba(10,10,14,0.86)', color: '#fff', boxShadow: '0 8px 22px rgba(0,0,0,0.45)', maxWidth: 320, textAlign: 'center' }}
+      >
+        {text}
+      </div>
+    </div>
+  )
+}

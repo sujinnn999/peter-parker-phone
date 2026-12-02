@@ -1,0 +1,99 @@
+export const T = {
+  '2016': {
+    bg: '#dfe4ea',
+    bg2: '#cdd4dc',
+    panel: '#f4f6f9',
+    panel2: '#e6ebf1',
+    ink: '#15181d',
+    sub: '#5d6976',
+    nav: 'linear-gradient(180deg,#93a9c0 0%,#6b819a 48%,#4a6178 52%,#3c5065 100%)',
+    navText: '#ffffff',
+    accent: '#0f8f86',
+    accent2: '#1fb7a6',
+    accentInk: '#ffffff',
+    bubbleIn: '#4b5158',
+    bubbleOut: '#128d80',
+    bubbleTextIn: '#ffffff',
+    bubbleTextOut: '#ffffff',
+    border: '#a9b4c0',
+    soft: '#c9d2dc',
+    radius: 3,
+    font: '"Helvetica Neue", Helvetica, "Apple SD Gothic Neo", sans-serif',
+    dark: false,
+  },
+  '2024': {
+    bg: '#f2f2f7',
+    bg2: '#e8e8ee',
+    panel: '#ffffff',
+    panel2: '#f7f7fa',
+    ink: '#0b0b0d',
+    sub: '#8a8a8f',
+    nav: 'rgba(250,250,252,0.86)',
+    navText: '#0b0b0d',
+    accent: '#0a84ff',
+    accent2: '#0a84ff',
+    accentInk: '#ffffff',
+    bubbleIn: '#e9e9eb',
+    bubbleOut: '#0a84ff',
+    bubbleTextIn: '#0b0b0d',
+    bubbleTextOut: '#ffffff',
+    border: '#d6d6dc',
+    soft: '#ececf1',
+    radius: 14,
+    font: '"Helvetica Neue", Helvetica, "Apple SD Gothic Neo", sans-serif',
+    dark: false,
+  },
+  '2030': {
+    bg: '#04070d',
+    bg2: '#08101c',
+    panel: '#0a1422',
+    panel2: '#0d1b2c',
+    ink: '#d9f6ff',
+    sub: '#6c8ea3',
+    nav: 'rgba(4,7,13,0.88)',
+    navText: '#d9f6ff',
+    accent: '#00e5ff',
+    accent2: '#ff2d78',
+    accentInk: '#00151b',
+    bubbleIn: '#101d2d',
+    bubbleOut: '#0d4653',
+    bubbleTextIn: '#cfeeff',
+    bubbleTextOut: '#eafcff',
+    border: '#15384d',
+    soft: '#0b1a29',
+    radius: 16,
+    font: '"SF Mono", Menlo, Consolas, "Apple SD Gothic Neo", monospace',
+    dark: true,
+  },
+}
+
+export const FRAME = {
+  '2016': { w: 468, h: 1010, top: 60, left: 32, sw: 404, sh: 824 },
+  '2024': { w: 432, h: 862, top: 14, left: 14, sw: 404, sh: 824 },
+  '2030': { w: 424, h: 930, top: 12, left: 10, sw: 404, sh: 900 },
+}
+
+export const pad2 = (n) => String(n).padStart(2, '0')
+
+export const fmtDuration = (s) => `${pad2(Math.floor(s / 60))}:${pad2(Math.floor(s % 60))}`
+
+export const dateParts = (iso) => {
+  const [y, m, d] = iso.split('-')
+  return { y, m: Number(m), d: Number(d) }
+}
+
+const DOW = ['일', '월', '화', '수', '목', '금', '토']
+export const dayOfWeek = (iso) => {
+  const d = new Date(`${iso}T12:00:00`)
+  return DOW[d.getDay()]
+}
+
+export const dateLabel = (iso, withYear = true) => {
+  const { y, m, d } = dateParts(iso)
+  return `${withYear ? `${y}. ` : ''}${m}. ${d}. (${dayOfWeek(iso)})`
+}
+
+export const shortDate = (iso) => {
+  const { m, d } = dateParts(iso)
+  return `${m}/${d}`
+}
