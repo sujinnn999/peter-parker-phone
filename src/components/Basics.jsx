@@ -36,13 +36,14 @@ function Screen({ era, title, sub, onBack, children, bg, right, showLang }) {
 
 /* ---------------------------------------------------------------- PHOTOS */
 export function PhotosApp({ era, onBack }) {
+  const { lang } = useLang()
   const theme = T[era]
   const photos = PHOTOS[era]
   const [idx, setIdx] = useState(null)
   const is16 = era === '2016'
   const is30 = era === '2030'
   return (
-    <Screen era={era} title="사진" sub={is16 ? 'Photos' : is30 ? 'GALLERY // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#e6eaee' : is30 ? theme.bg : '#fff'}>
+    <Screen era={era} title={lang === 'ko' ? '사진' : 'Photos'} sub={is16 ? 'Photos' : is30 ? 'GALLERY // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#e6eaee' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center justify-between px-3 pb-2 pt-1">
         <div>
           <div className="text-[13px] font-semibold">최근 항목</div>
@@ -103,7 +104,7 @@ export function NotesApp({ era, onBack }) {
 
   if (note) {
     return (
-      <Screen era={era} showLang title="메모" sub={is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={() => setSel(null)} bg={is16 ? '#fbf7e4' : is30 ? theme.bg : '#fff'}>
+      <Screen era={era} showLang title={lang === 'ko' ? '메모' : 'Notes'} sub={is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={() => setSel(null)} bg={is16 ? '#fbf7e4' : is30 ? theme.bg : '#fff'}>
         <div className="flex-1 overflow-y-auto px-4 py-3 thin-scroll">
           <div className="text-[8.5px] opacity-50">{note.date}</div>
           <div className="mt-1 text-[17px] font-semibold leading-tight">{tr(lang, note.title, NOTES_KO[note.id]?.title)}</div>
@@ -116,7 +117,7 @@ export function NotesApp({ era, onBack }) {
   }
 
   return (
-    <Screen era={era} showLang title="메모" sub={is16 ? 'Notes' : is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={onBack} bg={is16 ? '#f8f4e2' : is30 ? theme.bg : '#fff'}>
+    <Screen era={era} showLang title={lang === 'ko' ? '메모' : 'Notes'} sub={is16 ? 'Notes' : is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={onBack} bg={is16 ? '#f8f4e2' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center justify-between px-3 pb-2 pt-1">
         <div className="text-[8.5px] opacity-50">{notes.length}개의 메모</div>
         <div className="text-[8px] opacity-50">{is30 ? '동기화 없음' : '전체'}</div>
@@ -169,7 +170,7 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
   const dayEvents = cal.events.filter((e) => e.day === selDay)
 
   return (
-    <Screen era={era} showLang title="캘린더" sub={is16 ? 'Calendar' : is30 ? 'SCHEDULE // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#eef1f5' : is30 ? theme.bg : '#fff'}>
+    <Screen era={era} showLang title={lang === 'ko' ? '캘린더' : 'Calendar'} sub={is16 ? 'Calendar' : is30 ? 'SCHEDULE // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#eef1f5' : is30 ? theme.bg : '#fff'}>
       <div className="flex-1 overflow-y-auto px-2 pb-3 thin-scroll">
         <div className="flex items-center justify-between px-2 py-1">
           <div className="text-[14px] font-semibold">{cal.monthLabel}</div>
@@ -545,6 +546,7 @@ export function YouTubeApp({ era, onBack }) {
 
 /* ------------------------------------------------------------ CALCULATOR */
 export function CalculatorApp({ era, onBack }) {
+  const { lang } = useLang()
   const theme = T[era]
   const is16 = era === '2016'
   const is30 = era === '2030'
@@ -606,7 +608,7 @@ export function CalculatorApp({ era, onBack }) {
   ]
 
   return (
-    <Screen era={era} title="계산기" sub={is30 ? 'UTILITY' : undefined} onBack={onBack} bg={is16 ? '#3a3f46' : is30 ? '#04070d' : '#000'}>
+    <Screen era={era} title={lang === 'ko' ? '계산기' : 'Calculator'} sub={is30 ? 'UTILITY' : undefined} onBack={onBack} bg={is16 ? '#3a3f46' : is30 ? '#04070d' : '#000'}>
       <div className="flex flex-1 flex-col px-3 pb-4 pt-2">
         <div
           className="mb-2 rounded-md px-3 py-2 text-right"
@@ -684,6 +686,7 @@ function MapCanvas({ era }) {
 }
 
 export function MapsApp({ era, onBack }) {
+  const { lang } = useLang()
   const theme = T[era]
   const data = MAPS[era]
   const [sel, setSel] = useState(null)
@@ -691,7 +694,7 @@ export function MapsApp({ era, onBack }) {
   const is30 = era === '2030'
   const pin = sel ? data.pins.find((p) => p.id === sel) : null
   return (
-    <Screen era={era} title="지도" sub={is16 ? 'Maps' : is30 ? 'TACTICAL MAP // OFFLINE' : undefined} onBack={onBack} bg={is30 ? '#040a12' : '#e9e4d6'}>
+    <Screen era={era} title={lang === 'ko' ? '지도' : 'Maps'} sub={is16 ? 'Maps' : is30 ? 'TACTICAL MAP // OFFLINE' : undefined} onBack={onBack} bg={is30 ? '#040a12' : '#e9e4d6'}>
       <div className="relative flex-1 overflow-hidden">
         <MapCanvas era={era} />
         {is30 && <div className="scanlines pointer-events-none absolute inset-0 opacity-40" />}
@@ -741,6 +744,7 @@ export function MapsApp({ era, onBack }) {
 
 /* ----------------------------------------------------------------- MUSIC */
 export function MusicApp({ era, onBack, player, setPlayer }) {
+  const { lang } = useLang()
   const theme = T[era]
   const data = MUSIC[era]
   const is30 = era === '2030'
@@ -761,7 +765,7 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
   }
 
   return (
-    <Screen era={era} title="음악" sub={is30 ? 'AUDIO // LOCAL' : undefined} onBack={onBack} bg={is30 ? '#04070d' : '#f7f7fa'}>
+    <Screen era={era} title={lang === 'ko' ? '음악' : 'Music'} sub={is30 ? 'AUDIO // LOCAL' : undefined} onBack={onBack} bg={is30 ? '#04070d' : '#f7f7fa'}>
       <div className="flex-1 overflow-y-auto px-3 pb-3 thin-scroll">
         <div className="mb-3 rounded-xl p-3" style={{ background: is30 ? 'linear-gradient(160deg,#0a1c28,#0b1422)' : 'linear-gradient(160deg,#fdf1f6,#eef1fb)', border: is30 ? '1px solid rgba(0,229,255,0.18)' : '0.5px solid #e6e6ee' }}>
           <div className="flex items-center gap-2.5">

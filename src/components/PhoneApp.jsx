@@ -4,6 +4,7 @@ import { AppHeader, StatusBar } from './Chrome'
 import { Avatar } from './Art'
 import { CALLS, CONTACTS, callsFor } from '../data/master'
 import { T, dateLabel, fmtDuration } from './theme'
+import { useLang } from './Lang'
 
 const KIND_ICON = {
   missed: PhoneMissed,
@@ -15,6 +16,8 @@ const KIND_ICON = {
 
 export default function PhoneApp({ era, onCall, onBack }) {
   const theme = T[era]
+  const { lang } = useLang()
+  const L = (en, ko) => (lang === 'ko' ? ko : en)
   const is16 = era === '2016'
   const is30 = era === '2030'
   const [tab, setTab] = useState('recent')
@@ -59,15 +62,15 @@ export default function PhoneApp({ era, onCall, onBack }) {
       {selContact ? (
         <AppHeader era={era} title={selContact.name} sub={selContact.phone} onBack={() => setSelected(null)} />
       ) : (
-        <AppHeader era={era} title="전화" sub={is16 ? 'Phone' : is30 ? 'PETER OS // COMMS' : undefined} onBack={onBack} />
+        <AppHeader era={era} title={L('Phone', '전화')} sub={is16 ? 'Phone' : is30 ? 'PETER OS // COMMS' : undefined} onBack={onBack} />
       )}
 
       {!selContact && (
         <div className="flex shrink-0 items-center gap-1 px-3 pb-2 pt-1">
           {[
-            { k: 'recent', l: '최근 통화' },
-            { k: 'contacts', l: '연락처' },
-            { k: 'keypad', l: '키패드' },
+            { k: 'recent', l: L('Recents', '최근 통화') },
+            { k: 'contacts', l: L('Contacts', '연락처') },
+            { k: 'keypad', l: L('Keypad', '키패드') },
           ].map((t) => (
             <button
               key={t.k}
@@ -89,8 +92,8 @@ export default function PhoneApp({ era, onCall, onBack }) {
       <div className="relative flex-1 overflow-y-auto thin-scroll">
         {tab === 'recent' && !calls.length && (
           <div className="flex flex-col items-center justify-center px-8 py-16 text-center">
-            <div className="text-[11px] opacity-55">통화 기록이 없습니다</div>
-            <div className="mt-1 text-[9px] leading-relaxed opacity-35">2016년 기기의 아카이브에만 남아 있어요.</div>
+            <div className="text-[11px] opacity-55">{L('No call history', '통화 기록이 없습니다')}</div>
+            <div className="mt-1 text-[9px] leading-relaxed opacity-35">{L('Only kept in the 2016 archive.', '2016년 기기의 아카이브에만 남아 있어요.')}</div>
           </div>
         )}
         {tab === 'recent' && (
@@ -131,7 +134,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
                 </button>
               )
             })}
-            {!filtered.length && <div className="px-4 py-12 text-center text-[10px] opacity-50">통화 기록이 없습니다.</div>}
+            {!filtered.length && <div className="px-4 py-12 text-center text-[10px] opacity-50">{L('No calls.', '통화 기록이 없습니다.')}</div>}
             {is30 && (
               <div className="mx-2 mt-4 rounded-md border px-3 py-2 text-[8.5px] leading-relaxed" style={{ borderColor: 'rgba(0,229,255,0.18)', color: '#6c8ea3', background: 'rgba(0,229,255,0.03)' }}>
                 12관할 연계 채널만 활성화되어 있습니다. 개인 통화 기록은 존재하지 않습니다.
