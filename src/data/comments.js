@@ -131,6 +131,37 @@ export const VIDEO_COMMENTS = {
 
 /* Safari article comments — same shape as the YouTube threads. */
 export const SAFARI_COMMENTS = {
+  'tony-pepper-marriage': [
+    {
+      user: '@dailybuglefan', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'a MAJOR AVENGERS announcement and it turns out to be a ring?! did somebody drop out of the lineup or what', ko: '중대한 어벤져스 발표라더니 결혼 발표였어?! 누가 빠진 거 아님?', likes: '4.2K', hue: '#6a2a2a',
+      replies: [
+        { user: '@compound_insider', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'the badge had NEW MEMBER BRIEFING printed on the back. I am keeping mine', ko: '출입증 뒷면에 “신규 멤버 브리핑”이라고 찍혀 있었음. 나는 그거 안 돌려줄 거임', likes: '1.9K', hue: '#3a5a7a' },
+        { user: '@dailybuglefan', agoEn: '48 minutes ago', agoKo: '48분 전', en: '@compound_insider that is a better story than the wedding and nobody is asking it', ko: '@compound_insider 그게 결혼식보다 기사감인데 아무도 안 물어봄', likes: 640, hue: '#6a2a2a' },
+      ],
+    },
+    {
+      user: '@starkwatchdaily', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'the look on Happy’s face when he pulled that box out of his jacket. apparently he has been carrying it since 2008 lol', ko: '해피 주머니에서 반지 꺼낼 때 표정 진짜 웃기던데 2008년부터 들고 다녔대 ㅋㅋ', likes: '6.8K', hue: '#7a4a2a',
+      replies: [
+        { user: '@happyhogan_stan', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'eight years. that ring has been through three countries and one Senate hearing', ko: '8년임. 그 반지는 나라 세 개랑 상원 청문회 한 번을 거쳤음', likes: '2.4K', hue: '#2f6a5a' },
+        { user: '@notbiasedatall', agoEn: '40 minutes ago', agoKo: '40분 전', en: 'Happy looked more nervous than either of them. somebody give that man a raise', ko: '해피가 두 사람보다 더 떨던데. 누가 저 사람 월급 좀 올려줘', likes: '890', hue: '#4b3f7a' },
+      ],
+    },
+    {
+      user: '@queensnighthawk', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'cool. so when are they announcing Spider-Man joining the Avengers', ko: '그래서 스파이더맨 어벤져스 합류 발표는 언제 함?', likes: '5.4K', hue: '#3b5b8c',
+      replies: [
+        { user: '@avengersstangirl', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'right?? I watched a man adjust his cuff for forty minutes for this', ko: '그러니까?? 나는 한 남자가 소맷단 만지는 걸 40분 봤음', likes: '2.7K', hue: '#5a3a7a' },
+        { user: '@dailybugleintern', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'we asked twice in the room. both times the next question was already being shouted', ko: '현장에서 두 번 물었음. 두 번 다 다음 질문이 이미 외쳐지고 있었음', likes: '1.2K', hue: '#6a2a2a' },
+      ],
+    },
+    {
+      user: '@potts_watch', agoEn: '4 hours ago', agoKo: '4시간 전', en: 'Pepper found out about her own engagement at a press conference and still handled it better than everyone in that building', ko: '페퍼는 자기 약혼을 기자회견에서 알았는데도 그 건물에 있던 누구보다 침착했음', likes: '9.1K', hue: '#2f5a3a',
+      replies: [
+        { user: '@si_hr_desk', agoEn: '3 hours ago', agoKo: '3시간 전', en: '“I would like to note that we had not discussed this,” and then a smile. terrifying. flawless', ko: '“이건 논의된 적 없다는 점을 남기고 싶어요” 그리고 미소. 소름 돋고 완벽했음', likes: '3.5K', hue: '#5a4a7a' },
+      ],
+    },
+    {
+      user: '@ringsandthings', agoEn: '5 hours ago', agoKo: '5시간 전', en: 'he could have asked her over dinner. instead he booked a press conference and made his bodyguard hold the ring for eight years', ko: '저녁 먹으면서 물어볼 수도 있었잖아. 그런데 기자회견을 예약하고 경호원한테 8년 동안 반지를 들려놨음', likes: '3.3K', hue: '#3a4a6a' },
+  ],
   'ironman-patrol': [
     {
       user: '@queensnighthawk', agoEn: '18 minutes ago', agoKo: '18분 전', en: 'somebody ask Tony Stark if Queens got a new intern', ko: '누가 토니 스타크한테 물어봐 줘. 퀸즈에 새 인턴 들어온 거냐고', likes: '3.1K', hue: '#3b5b8c',

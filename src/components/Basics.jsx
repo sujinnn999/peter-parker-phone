@@ -340,7 +340,7 @@ export function SafariApp({ era, onBack }) {
             <figure className="mt-3 overflow-hidden rounded-md" style={{ border: is30 ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e3e3e8' }}>
               <img src={`${BASE}${article.thumb}`} alt="" className="block w-full" style={{ aspectRatio: '912 / 446', objectFit: 'cover' }} loading="lazy" />
               <figcaption className="px-2 py-1 text-[8px] opacity-45" style={{ background: is30 ? 'rgba(255,255,255,0.03)' : '#fafafa' }}>
-                {L(lang, 'Reader submission · Forest Hills, Queens, 6:12 p.m.', '독자 제보 · 퀸즈 포레스트 힐스, 오후 6:12')}
+                {L(lang, article.caption || 'Reader submission · Forest Hills, Queens, 6:12 p.m.', article.captionKo || '독자 제보 · 퀸즈 포레스트 힐스, 오후 6:12')}
               </figcaption>
             </figure>
           )}
