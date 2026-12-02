@@ -65,7 +65,7 @@ export function PhotosApp({ era, onBack }) {
           <div className="text-[13px] font-semibold">{L(lang, 'Recents', '최근 항목')}</div>
           <div className="text-[8.5px] opacity-50">{L(lang, `${photos.length} items · ${era}`, `${photos.length}개 · ${era}`)}</div>
         </div>
-        <div className="text-[8px] opacity-50">{is30 ? 'ENCRYPTED' : L(lang, 'See all', '모두 보기')}</div>
+        <div className="text-[8px] opacity-50">{L(lang, 'See all', '모두 보기')}</div>
       </div>
       <div className="flex-1 overflow-y-auto px-1 pb-3 thin-scroll">
         <div className="grid grid-cols-3 gap-[3px]">
@@ -88,7 +88,7 @@ export function PhotosApp({ era, onBack }) {
             </button>
           ))}
         </div>
-        <div className="px-2 py-3 text-center text-[8px]" style={{ color: is30 ? '#4b7a8c' : '#9aa3ad' }}>{is30 ? L(lang, 'Some photos were not restored from the original device.', '일부 사진은 원본 기기에서 복원되지 않았습니다.') : L(lang, '2016 album · May’s old phone', '2016년 사진첩 · May의 헌 폰')}</div>
+        <div className="px-2 py-3 text-center text-[8px]" style={{ color: is30 ? '#7d8697' : '#9aa3ad' }}>{is30 ? L(lang, 'Some photos were not restored from the original device.', '일부 사진은 원본 기기에서 복원되지 않았습니다.') : L(lang, '2016 album · May’s old phone', '2016년 사진첩 · May의 헌 폰')}</div>
       </div>
 
       {cur && (
@@ -150,7 +150,7 @@ export function NotesApp({ era, onBack }) {
         <div className="flex-1 overflow-y-auto px-4 py-3 thin-scroll">
           <div className="text-[8.5px] opacity-50">{note.date}</div>
           <div className="mt-1 text-[17px] font-semibold leading-tight">{tr(lang, note.title, NOTES_KO[note.id]?.title)}</div>
-          <div className="my-3 h-px" style={{ background: is16 ? '#e3d9b5' : is30 ? 'rgba(0,229,255,0.2)' : '#ececf0' }} />
+          <div className="my-3 h-px" style={{ background: is16 ? '#e3d9b5' : is30 ? 'rgba(90,169,255,0.2)' : '#ececf0' }} />
           <pre className="whitespace-pre-wrap text-[11.5px] leading-[1.75]" style={{ fontFamily: is16 ? '"Marker Felt","Apple SD Gothic Neo",cursive' : is30 ? T['2030'].font : undefined, color: is30 ? '#bfe8f4' : '#2a2a2a' }}>{L(lang, note.body, NOTES_KO[note.id]?.body || note.body)}</pre>
           {is30 && <div className="mt-6 text-[8px] tracking-[0.16em]" style={{ color: '#3f6b7c' }}>NO SYNC · NO CONTACTS · LOCAL ENCRYPTION</div>}
         </div>
@@ -173,7 +173,7 @@ export function NotesApp({ era, onBack }) {
             className="tap mb-1.5 block w-full rounded-md px-3 py-2 text-left"
             style={{
               background: is16 ? 'linear-gradient(180deg,#fffdf2,#f4edd3)' : is30 ? '#0a1422' : '#fff',
-              border: is16 ? '1px solid #ddd2ab' : is30 ? '1px solid rgba(0,229,255,0.15)' : '0.5px solid #e5e5ea',
+              border: is16 ? '1px solid #ddd2ab' : is30 ? '1px solid rgba(90,169,255,0.15)' : '0.5px solid #e5e5ea',
               boxShadow: is16 ? 'inset 0 1px 0 #fff' : 'none',
             }}
           >
@@ -186,7 +186,7 @@ export function NotesApp({ era, onBack }) {
           </button>
         ))}
         {is30 && (
-          <div className="mx-1 mt-3 rounded border px-2.5 py-2 text-[8px] leading-relaxed" style={{ borderColor: 'rgba(255,45,120,0.25)', color: '#c98a9e' }}>
+          <div className="mx-1 mt-3 rounded border px-2.5 py-2 text-[8px] leading-relaxed" style={{ borderColor: 'rgba(255,45,120,0.25)', color: '#d3a2ae' }}>
             {L(lang, 'Warning: the notes on this device are not synced to any account. If it’s lost, they can’t be recovered.', '경고: 이 기기의 메모는 어떤 계정과도 동기화되지 않습니다. 분실 시 복구할 수 없습니다.')}
           </div>
         )}
@@ -241,8 +241,8 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
           </button>
         )}
 
-        <div className="rounded-lg px-1.5 py-2" style={{ background: is16 ? 'linear-gradient(180deg,#fbfcfe,#e7ecf2)' : is30 ? '#08111c' : '#fff', border: is16 ? '1px solid #c3ccd6' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea' }}>
-          <div className="grid grid-cols-7 text-center text-[7.5px]" style={{ color: is30 ? '#4b7a8c' : '#8b939d' }}>
+        <div className="rounded-lg px-1.5 py-2" style={{ background: is16 ? 'linear-gradient(180deg,#fbfcfe,#e7ecf2)' : is30 ? '#08111c' : '#fff', border: is16 ? '1px solid #c3ccd6' : is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e5e5ea' }}>
+          <div className="grid grid-cols-7 text-center text-[7.5px]" style={{ color: is30 ? '#7d8697' : '#8b939d' }}>
             {(lang === 'ko' ? DOW_KO : DOW_EN).map((d, i) => (
               <div key={d} className="py-0.5" style={{ color: i === 0 ? '#e0384a' : i === 6 ? '#3a6ea8' : undefined }}>{d}</div>
             ))}
@@ -260,14 +260,14 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
                   onClick={() => setSelDay(d)}
                   className="tap relative mx-auto grid h-7 w-7 place-items-center rounded-full text-[9.5px]"
                   style={{
-                    background: selected ? (is30 ? '#00e5ff' : is16 ? '#3a5a80' : '#0a84ff') : today ? (is30 ? 'rgba(0,229,255,0.12)' : 'rgba(10,132,255,0.10)') : 'transparent',
+                    background: selected ? (is30 ? '#5aa9ff' : is16 ? '#3a5a80' : '#0a84ff') : today ? (is30 ? 'rgba(90,169,255,0.12)' : 'rgba(10,132,255,0.10)') : 'transparent',
                     color: selected ? (is30 ? '#00151b' : '#fff') : is30 ? '#bfe8f4' : '#2a2a2a',
                     fontWeight: selected || today ? 700 : 400,
                   }}
                 >
                   {d}
                   {evs.length > 0 && (
-                    <span className="absolute bottom-0.5 h-1 w-1 rounded-full" style={{ background: selected ? (is30 ? '#00151b' : '#fff') : evs.some((e) => e.call) ? '#ff2d78' : is30 ? '#00e5ff' : '#0a84ff' }} />
+                    <span className="absolute bottom-0.5 h-1 w-1 rounded-full" style={{ background: selected ? (is30 ? '#00151b' : '#fff') : evs.some((e) => e.call) ? '#ff6b81' : is30 ? '#5aa9ff' : '#0a84ff' }} />
                   )}
                 </button>
               )
@@ -277,7 +277,7 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
 
         <div className="mt-3 px-1">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[9px] font-semibold tracking-wide" style={{ color: is30 ? '#7ef0ff' : '#4a5a68' }}>{L(lang, `${MONTH_EN[cal.month - 1]} ${selDay} · Schedule`, `${cal.month}월 ${selDay}일 일정`)}</span>
+            <span className="text-[9px] font-semibold tracking-wide" style={{ color: is30 ? '#a8c8ff' : '#4a5a68' }}>{L(lang, `${MONTH_EN[cal.month - 1]} ${selDay} · Schedule`, `${cal.month}월 ${selDay}일 일정`)}</span>
             <span className="text-[7.5px] opacity-40">{L(lang, `${dayEvents.length} events`, `${dayEvents.length}건`)}</span>
           </div>
           {dayEvents.map((e) => (
@@ -286,11 +286,11 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
               type="button"
               onClick={() => e.call && onCall(e.call, 'incoming')}
               className="tap mb-1 flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left"
-              style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#f7f7fa', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(0,229,255,0.14)' : 'none' }}
+              style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#f7f7fa', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(90,169,255,0.14)' : 'none' }}
             >
-              <span className="mt-0.5 h-6 w-0.5 shrink-0 rounded" style={{ background: e.call ? '#ff2d78' : is30 ? '#00e5ff' : '#0a84ff' }} />
+              <span className="mt-0.5 h-6 w-0.5 shrink-0 rounded" style={{ background: e.call ? '#ff6b81' : is30 ? '#5aa9ff' : '#0a84ff' }} />
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] font-semibold">{L(lang, e.title, e.titleKo)} {e.call && <span className="text-[7px] text-[#ff2d78]">{L(lang, '· radio link', '· 무전 연결')}</span>}</span>
+                <span className="block text-[10px] font-semibold">{L(lang, e.title, e.titleKo)} {e.call && <span className="text-[7px] text-[#ff6b81]">{L(lang, '· radio link', '· 무전 연결')}</span>}</span>
                 <span className="block truncate text-[8.5px] opacity-55">{L(lang, e.desc, e.descKo)}</span>
               </span>
               <span className="shrink-0 text-[8px] tabular-nums opacity-45">{e.time}</span>
@@ -301,11 +301,11 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
 
         <div className="mt-3 px-1 pb-2">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[9px] font-semibold tracking-wide" style={{ color: is30 ? '#7ef0ff' : '#4a5a68' }}>{L(lang, 'All events this month', '이번 달 전체 일정')}</span>
+            <span className="text-[9px] font-semibold tracking-wide" style={{ color: is30 ? '#a8c8ff' : '#4a5a68' }}>{L(lang, 'All events this month', '이번 달 전체 일정')}</span>
             <span className="text-[7.5px] opacity-40">{L(lang, `${cal.events.length} events`, `${cal.events.length}건`)}</span>
           </div>
           {cal.events.map((e) => (
-            <div key={`m-${e.day}-${e.title}`} className="flex items-baseline gap-1.5 border-b py-1 last:border-0" style={{ borderColor: is30 ? 'rgba(0,229,255,0.08)' : 'rgba(0,0,0,0.06)' }}>
+            <div key={`m-${e.day}-${e.title}`} className="flex items-baseline gap-1.5 border-b py-1 last:border-0" style={{ borderColor: is30 ? 'rgba(90,169,255,0.08)' : 'rgba(0,0,0,0.06)' }}>
               <span className="w-4 shrink-0 text-right text-[8px] tabular-nums opacity-45">{e.day}</span>
               <span className="truncate text-[9px] font-medium">{L(lang, e.title, e.titleKo)}</span>
               <span className="ml-auto shrink-0 text-[7.5px] tabular-nums opacity-40">{e.time}</span>
@@ -334,9 +334,17 @@ export function SafariApp({ era, onBack }) {
       <Screen era={era} showLang title={is30 ? 'READER' : is16 ? 'Safari' : 'Safari'} sub={article.source} onBack={() => setArticle(null)} bg={is16 ? '#fff' : is30 ? '#050a12' : '#fff'}>
         <div className="flex-1 overflow-y-auto px-4 py-3 thin-scroll">
           <div className="text-[8px] tracking-[0.18em]" style={{ color: article.accent }}>{article.source} · {article.date}</div>
-          <h1 className="mt-1 text-[19px] font-bold leading-tight" style={{ color: is30 ? '#d9f6ff' : '#111' }}>{tr(lang, article.headline, SAFARI_KO[article.id]?.headline)}</h1>
+          <h1 className="mt-1 text-[19px] font-bold leading-tight" style={{ color: is30 ? '#f2f4f8' : '#111' }}>{tr(lang, article.headline, SAFARI_KO[article.id]?.headline)}</h1>
           <div className="mt-1 text-[10px] leading-relaxed opacity-60">{tr(lang, article.dek, SAFARI_KO[article.id]?.dek)}</div>
-          <div className="my-3 h-px" style={{ background: is30 ? 'rgba(0,229,255,0.2)' : '#e6e6ea' }} />
+          {article.thumb && (
+            <figure className="mt-3 overflow-hidden rounded-md" style={{ border: is30 ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e3e3e8' }}>
+              <img src={`${BASE}${article.thumb}`} alt="" className="block w-full" style={{ aspectRatio: '912 / 446', objectFit: 'cover' }} loading="lazy" />
+              <figcaption className="px-2 py-1 text-[8px] opacity-45" style={{ background: is30 ? 'rgba(255,255,255,0.03)' : '#fafafa' }}>
+                {L(lang, 'Reader submission · Forest Hills, Queens, 6:12 p.m.', '독자 제보 · 퀸즈 포레스트 힐스, 오후 6:12')}
+              </figcaption>
+            </figure>
+          )}
+          <div className="my-3 h-px" style={{ background: is30 ? 'rgba(90,169,255,0.2)' : '#e6e6ea' }} />
           {(lang === 'ko' && SAFARI_KO[article.id]?.body ? SAFARI_KO[article.id].body : article.body).map((p, i) => (
             <p key={i} className="mb-3 text-[11px] leading-[1.8]" style={{ color: is30 ? '#bfe8f4' : '#2b2b2b' }}>{p}</p>
           ))}
@@ -354,15 +362,15 @@ export function SafariApp({ era, onBack }) {
     return (
       <Screen era={era} showLang title="Safari" sub={is30 ? 'BROWSER // TOR' : undefined} onBack={() => setQuery(null)} bg={is16 ? '#dfe4ea' : is30 ? theme.bg : '#f2f2f7'}>
         <div className="px-2 pb-2">
-          <div className="flex items-center gap-2 rounded-md px-2 py-1.5" style={{ background: is16 ? 'linear-gradient(180deg,#fff,#dfe5ec)' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #aab5c1' : is30 ? '1px solid rgba(0,229,255,0.2)' : '0.5px solid #dcdce2' }}>
+          <div className="flex items-center gap-2 rounded-md px-2 py-1.5" style={{ background: is16 ? 'linear-gradient(180deg,#fff,#dfe5ec)' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #aab5c1' : is30 ? '1px solid rgba(90,169,255,0.2)' : '0.5px solid #dcdce2' }}>
             <span className="text-[8px] opacity-40">🔍</span>
-            <span className="flex-1 truncate text-[9.5px]" style={{ color: is30 ? '#7ef0ff' : '#333' }}>{L(lang, query.en, query.ko)}</span>
+            <span className="flex-1 truncate text-[9.5px]" style={{ color: is30 ? '#a8c8ff' : '#333' }}>{L(lang, query.en, query.ko)}</span>
             <button type="button" onClick={() => setQuery(null)} className="tap text-[8px] opacity-45" aria-label={L(lang, 'Clear', '지우기')}>✕</button>
           </div>
         </div>
         <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
           <div className="flex items-center gap-1.5 pb-1.5 pt-0.5">
-            <span className="rounded px-1.5 py-0.5 text-[7px] font-bold tracking-[0.1em]" style={{ background: is30 ? 'rgba(255,45,120,0.15)' : '#ffe8ec', color: is30 ? '#ff7aa2' : '#c8102e' }}>#{query.rank}</span>
+            <span className="rounded px-1.5 py-0.5 text-[7px] font-bold tracking-[0.1em]" style={{ background: is30 ? 'rgba(255,45,120,0.15)' : '#ffe8ec', color: is30 ? '#ff9aa9' : '#c8102e' }}>#{query.rank}</span>
             <span className="text-[7.5px] opacity-45">{L(lang, 'Trending search', '실시간 검색어')} · {era}</span>
           </div>
           <div className="pb-2 text-[7.5px] opacity-40">
@@ -376,16 +384,16 @@ export function SafariApp({ era, onBack }) {
                 type="button"
                 onClick={() => { if (linked) setArticle(linked) }}
                 className="tap mb-1.5 block w-full rounded-md p-2 text-left"
-                style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea', cursor: linked ? 'pointer' : 'default' }}
+                style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e5e5ea', cursor: linked ? 'pointer' : 'default' }}
               >
-                <span className="block truncate text-[7px] tracking-[0.08em]" style={{ color: is30 ? '#4b7a8c' : '#8a8a8e' }}>{r.src}</span>
-                <span className="mt-0.5 block text-[10.5px] font-semibold leading-tight" style={{ color: is30 ? '#d9f6ff' : '#1558b0' }}>{L(lang, r.title, r.titleKo)}</span>
+                <span className="block truncate text-[7px] tracking-[0.08em]" style={{ color: is30 ? '#7d8697' : '#8a8a8e' }}>{r.src}</span>
+                <span className="mt-0.5 block text-[10.5px] font-semibold leading-tight" style={{ color: is30 ? '#f2f4f8' : '#1558b0' }}>{L(lang, r.title, r.titleKo)}</span>
                 <span className="mt-0.5 block text-[9px] leading-relaxed opacity-60" style={{ whiteSpace: 'normal' }}>{L(lang, r.snippet, r.snippetKo)}</span>
-                {linked && <span className="mt-1 block text-[7.5px]" style={{ color: is30 ? '#7ef0ff' : '#0a84ff' }}>{L(lang, 'Open in Daily Bugle reader →', '데일리 뷰글 리더로 열기 →')}</span>}
+                {linked && <span className="mt-1 block text-[7.5px]" style={{ color: is30 ? '#a8c8ff' : '#0a84ff' }}>{L(lang, 'Open in Daily Bugle reader →', '데일리 뷰글 리더로 열기 →')}</span>}
               </button>
             )
           })}
-          <div className="mt-2 rounded px-2 py-1.5 text-[7.5px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.6)' : is30 ? 'rgba(0,229,255,0.03)' : '#fff', color: is30 ? '#4b7a8c' : '#8a8a8e' }}>
+          <div className="mt-2 rounded px-2 py-1.5 text-[7.5px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.6)' : is30 ? 'rgba(90,169,255,0.03)' : '#fff', color: is30 ? '#7d8697' : '#8a8a8e' }}>
             {L(lang, 'Results are a snapshot of the web archive for this era.', '이 시대의 웹 아카이브 스냅샷입니다.')}
           </div>
         </div>
@@ -396,26 +404,26 @@ export function SafariApp({ era, onBack }) {
   return (
     <Screen era={era} showLang title="Safari" sub={is30 ? 'BROWSER // TOR' : undefined} onBack={onBack} bg={is16 ? '#dfe4ea' : is30 ? theme.bg : '#f2f2f7'}>
       <div className="px-2 pb-2">
-        <div className="flex items-center gap-2 rounded-md px-2 py-1.5" style={{ background: is16 ? 'linear-gradient(180deg,#fff,#dfe5ec)' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #aab5c1' : is30 ? '1px solid rgba(0,229,255,0.2)' : '0.5px solid #dcdce2' }}>
+        <div className="flex items-center gap-2 rounded-md px-2 py-1.5" style={{ background: is16 ? 'linear-gradient(180deg,#fff,#dfe5ec)' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #aab5c1' : is30 ? '1px solid rgba(90,169,255,0.2)' : '0.5px solid #dcdce2' }}>
           <span className="text-[8px] opacity-40">🔒</span>
-          <span className="flex-1 truncate text-[9.5px]" style={{ color: is30 ? '#7ef0ff' : '#555' }}>{is30 ? 'dailybugle.net/2030/06/26' : is16 ? 'dailybugle.net' : 'dailybugle.net'}</span>
+          <span className="flex-1 truncate text-[9.5px]" style={{ color: is30 ? '#a8c8ff' : '#555' }}>{is30 ? 'dailybugle.net/2030/06/26' : is16 ? 'dailybugle.net' : 'dailybugle.net'}</span>
           <span className="text-[8px] opacity-40">↻</span>
         </div>
       </div>
       <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
-        <div className="mb-2 rounded-md p-2" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea' }}>
+        <div className="mb-2 rounded-md p-2" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e5e5ea' }}>
           <div className="mb-1 flex items-center justify-between">
             <span className="text-[8px] tracking-[0.14em] opacity-45">{L(lang, 'TRENDING NOW', '실시간 검색어')}</span>
             <span className="text-[7px] opacity-35">{is30 ? 'QUERY LOG' : '12:00'}</span>
           </div>
           {trending.map((t) => (
             <button key={t.rank} type="button" onClick={() => setQuery(t)} className="tap flex w-full items-center gap-1.5 py-[3px] text-left">
-              <span className="w-3 shrink-0 text-[9px] font-bold tabular-nums" style={{ color: t.rank <= 2 ? (is30 ? '#ff7aa2' : '#c8102e') : is30 ? '#4b7a8c' : '#9aa3ad' }}>{t.rank}</span>
-              <span className="min-w-0 flex-1 truncate text-[9.5px]" style={{ color: is30 ? '#d9f6ff' : '#1a1a1a' }}>{L(lang, t.en, t.ko)}</span>
+              <span className="w-3 shrink-0 text-[9px] font-bold tabular-nums" style={{ color: t.rank <= 2 ? (is30 ? '#ff9aa9' : '#c8102e') : is30 ? '#7d8697' : '#9aa3ad' }}>{t.rank}</span>
+              <span className="min-w-0 flex-1 truncate text-[9.5px]" style={{ color: is30 ? '#f2f4f8' : '#1a1a1a' }}>{L(lang, t.en, t.ko)}</span>
               {t.change === 'new' ? (
-                <span className="shrink-0 rounded px-1 text-[6px] font-bold" style={{ background: is30 ? 'rgba(255,45,120,0.18)' : '#ffe8ec', color: is30 ? '#ff7aa2' : '#c8102e' }}>NEW</span>
+                <span className="shrink-0 rounded px-1 text-[6px] font-bold" style={{ background: is30 ? 'rgba(255,45,120,0.18)' : '#ffe8ec', color: is30 ? '#ff9aa9' : '#c8102e' }}>NEW</span>
               ) : (
-                <span className="shrink-0 text-[7px]" style={{ color: t.change === 'up' ? (is30 ? '#7ef0ff' : '#1f9e3a') : t.change === 'down' ? '#b0b6bd' : 'transparent' }}>{t.change === 'up' ? '▲' : t.change === 'down' ? '▼' : '·'}</span>
+                <span className="shrink-0 text-[7px]" style={{ color: t.change === 'up' ? (is30 ? '#a8c8ff' : '#1f9e3a') : t.change === 'down' ? '#b0b6bd' : 'transparent' }}>{t.change === 'up' ? '▲' : t.change === 'down' ? '▼' : '·'}</span>
               )}
             </button>
           ))}
@@ -424,7 +432,7 @@ export function SafariApp({ era, onBack }) {
           <div className="mb-1 text-[8px] tracking-[0.14em] opacity-45">{L(lang, 'BOOKMARKS', '즐겨찾기')}</div>
           <div className="grid grid-cols-2 gap-1.5">
             {data.bookmarks.map((b) => (
-              <div key={b.url} className="rounded-md px-2 py-1.5" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea' }}>
+              <div key={b.url} className="rounded-md px-2 py-1.5" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e5e5ea' }}>
                 <div className="truncate text-[9.5px] font-medium">{b.label}</div>
                 <div className="truncate text-[7.5px] opacity-45">{b.url}</div>
               </div>
@@ -437,9 +445,13 @@ export function SafariApp({ era, onBack }) {
             <span className="text-[7px] opacity-35">DAILY BUGLE</span>
           </div>
           {list.map((a) => (
-            <button key={a.id} type="button" onClick={() => setArticle(a)} className="tap mb-1.5 flex w-full gap-2 rounded-md p-1.5 text-left" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea' }}>
+            <button key={a.id} type="button" onClick={() => setArticle(a)} className="tap mb-1.5 flex w-full gap-2 rounded-md p-1.5 text-left" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e5e5ea' }}>
               <span className="h-12 w-12 shrink-0 overflow-hidden rounded" style={{ background: a.accent }}>
-                <span className="grid h-full w-full place-items-center text-[13px] font-black text-white opacity-80">DB</span>
+                {a.thumb ? (
+                  <img src={`${BASE}${a.thumb}`} alt="" className="h-full w-full object-cover" loading="lazy" />
+                ) : (
+                  <span className="grid h-full w-full place-items-center text-[13px] font-black text-white opacity-80">DB</span>
+                )}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[7px] tracking-wide" style={{ color: a.accent }}>{a.source}</span>
@@ -540,7 +552,7 @@ export function YouTubeApp({ era, onBack }) {
             </div>
             <div className="mt-2 flex gap-1.5">
               {[L('Like', '좋아요'), L('Share', '공유'), L('Save', '저장')].map((label) => (
-                <span key={label} className="rounded-full px-2.5 py-0.5 text-[10px]" style={{ background: is30 ? 'rgba(0,229,255,0.08)' : '#f0f0f2' }}>{label}</span>
+                <span key={label} className="rounded-full px-2.5 py-0.5 text-[10px]" style={{ background: is30 ? 'rgba(90,169,255,0.08)' : '#f0f0f2' }}>{label}</span>
               ))}
             </div>
             <div className="mt-2 rounded-md p-2 text-[11px] leading-[1.5]" style={{ background: is30 ? '#0a1422' : '#f5f5f7' }}>
@@ -575,7 +587,7 @@ export function YouTubeApp({ era, onBack }) {
   return (
     <Screen era={era} showLang title="YouTube" sub={is30 ? 'STREAM // LOW DATA' : undefined} onBack={onBack} bg={is16 ? '#f4f4f4' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center gap-2 px-3 pb-2">
-        <div className="flex flex-1 items-center gap-1.5 rounded-full px-2 py-1" style={{ background: is30 ? '#0a1422' : '#f0f0f2', border: is30 ? '1px solid rgba(0,229,255,0.16)' : 'none' }}>
+        <div className="flex flex-1 items-center gap-1.5 rounded-full px-2 py-1" style={{ background: is30 ? '#0a1422' : '#f0f0f2', border: is30 ? '1px solid rgba(90,169,255,0.16)' : 'none' }}>
           <Search size={11} className="opacity-45" />
           <span className="text-[9px] opacity-45">{lang === 'ko' ? '검색' : 'Search'}</span>
         </div>
@@ -670,18 +682,18 @@ export function CalculatorApp({ era, onBack }) {
   ]
 
   return (
-    <Screen era={era} title={lang === 'ko' ? '계산기' : 'Calculator'} sub={is30 ? 'UTILITY' : undefined} onBack={onBack} bg={is16 ? '#3a3f46' : is30 ? '#04070d' : '#000'}>
+    <Screen era={era} title={lang === 'ko' ? '계산기' : 'Calculator'} sub={is30 ? 'UTILITY' : undefined} onBack={onBack} bg={is16 ? '#3a3f46' : is30 ? '#0a0b0e' : '#000'}>
       <div className="flex flex-1 flex-col px-3 pb-4 pt-2">
         <div
           className="mb-2 rounded-md px-3 py-2 text-right"
           style={{
             background: is16 ? 'linear-gradient(180deg,#c8d6a8,#9fb277)' : is30 ? '#061018' : '#111',
-            border: is16 ? '2px solid #6f7c56' : is30 ? '1px solid rgba(0,229,255,0.3)' : 'none',
-            boxShadow: is16 ? 'inset 0 2px 6px rgba(0,0,0,0.45)' : is30 ? '0 0 20px rgba(0,229,255,0.12)' : 'none',
+            border: is16 ? '2px solid #6f7c56' : is30 ? '1px solid rgba(90,169,255,0.3)' : 'none',
+            boxShadow: is16 ? 'inset 0 2px 6px rgba(0,0,0,0.45)' : is30 ? '0 0 20px rgba(90,169,255,0.12)' : 'none',
           }}
         >
           <div className="h-3 text-[9px] opacity-50">{acc !== null ? `${acc} ${op || ''}` : ''}</div>
-          <div className="truncate font-mono text-[30px] font-light tabular-nums" style={{ color: is16 ? '#26301a' : is30 ? '#7ef0ff' : '#fff', textShadow: is30 ? '0 0 10px rgba(0,229,255,0.5)' : 'none' }}>{display}</div>
+          <div className="truncate font-mono text-[30px] font-light tabular-nums" style={{ color: is16 ? '#26301a' : is30 ? '#a8c8ff' : '#fff', textShadow: is30 ? '0 0 10px rgba(90,169,255,0.5)' : 'none' }}>{display}</div>
         </div>
         <div className="grid flex-1 grid-cols-4 gap-1.5">
           {keys.flat().map((k) => (
@@ -692,12 +704,12 @@ export function CalculatorApp({ era, onBack }) {
               className={`tap grid place-items-center rounded-md text-[16px] font-medium active:scale-95 ${k === '0' ? 'col-span-2' : ''}`}
               style={{
                 background: ['÷', '×', '−', '+', '='].includes(k)
-                  ? is16 ? 'linear-gradient(180deg,#f0a340,#c97a1a)' : is30 ? 'rgba(0,229,255,0.14)' : '#ff9f0a'
+                  ? is16 ? 'linear-gradient(180deg,#f0a340,#c97a1a)' : is30 ? 'rgba(90,169,255,0.14)' : '#ff9f0a'
                   : ['C', '±', '%'].includes(k)
                     ? is16 ? 'linear-gradient(180deg,#8b929c,#5b626c)' : is30 ? 'rgba(255,255,255,0.06)' : '#a5a5a5'
-                    : is16 ? 'linear-gradient(180deg,#6a7078,#3b4047)' : is30 ? 'rgba(0,229,255,0.04)' : '#333',
-                color: is16 ? '#fff' : is30 ? (['÷', '×', '−', '+', '='].includes(k) ? '#7ef0ff' : '#d9f6ff') : '#fff',
-                border: is16 ? '1px solid rgba(0,0,0,0.35)' : is30 ? '1px solid rgba(0,229,255,0.14)' : 'none',
+                    : is16 ? 'linear-gradient(180deg,#6a7078,#3b4047)' : is30 ? 'rgba(90,169,255,0.04)' : '#333',
+                color: is16 ? '#fff' : is30 ? (['÷', '×', '−', '+', '='].includes(k) ? '#a8c8ff' : '#f2f4f8') : '#fff',
+                border: is16 ? '1px solid rgba(0,0,0,0.35)' : is30 ? '1px solid rgba(90,169,255,0.14)' : 'none',
                 boxShadow: is16 ? 'inset 0 1px 0 rgba(255,255,255,0.3)' : 'none',
                 fontFamily: is30 ? T['2030'].font : undefined,
               }}
@@ -723,11 +735,11 @@ function MapCanvas({ era }) {
         </linearGradient>
       </defs>
       <rect width="404" height="620" fill={is30 ? '#040a12' : '#e9e4d6'} />
-      {is30 && <g stroke="rgba(0,229,255,0.07)" strokeWidth="0.6">{Array.from({ length: 22 }).map((_, i) => <path key={`h${i}`} d={`M0 ${i * 30} L404 ${i * 30}`} />)}{Array.from({ length: 15 }).map((_, i) => <path key={`v${i}`} d={`M${i * 30} 0 L${i * 30} 620`} />)}</g>}
+      {is30 && <g stroke="rgba(90,169,255,0.07)" strokeWidth="0.6">{Array.from({ length: 22 }).map((_, i) => <path key={`h${i}`} d={`M0 ${i * 30} L404 ${i * 30}`} />)}{Array.from({ length: 15 }).map((_, i) => <path key={`v${i}`} d={`M${i * 30} 0 L${i * 30} 620`} />)}</g>}
       <rect x="0" y="380" width="404" height="240" fill={is30 ? '#061018' : '#dfe5d8'} opacity="0.8" />
       <path d="M404 0 L404 620 L300 620 C330 520 300 420 330 320 C356 220 330 120 360 0 Z" fill={`url(#water-${era})`} opacity="0.9" />
       <path d="M404 0 L404 620 L300 620 C330 520 300 420 330 320 C356 220 330 120 360 0 Z" fill="none" stroke={is30 ? '#0a4a5a' : '#7fb4cc'} strokeWidth="2" />
-      <g stroke={is30 ? 'rgba(0,229,255,0.22)' : '#c9c2ae'} strokeWidth={is30 ? 1.4 : 5} fill="none">
+      <g stroke={is30 ? 'rgba(90,169,255,0.22)' : '#c9c2ae'} strokeWidth={is30 ? 1.4 : 5} fill="none">
         <path d="M0 180 C90 176 150 200 240 190" />
         <path d="M0 300 C100 296 170 320 290 306" />
         <path d="M0 440 C110 430 180 452 296 440" />
@@ -735,14 +747,14 @@ function MapCanvas({ era }) {
         <path d="M150 0 C160 120 140 260 170 380 C190 470 180 540 190 620" />
         <path d="M240 20 C250 140 230 280 260 400" />
       </g>
-      <g fill={is30 ? '#0a1826' : '#d6dccb'} stroke={is30 ? 'rgba(0,229,255,0.12)' : '#c2c8b6'} strokeWidth="0.6">
+      <g fill={is30 ? '#0a1826' : '#d6dccb'} stroke={is30 ? 'rgba(90,169,255,0.12)' : '#c2c8b6'} strokeWidth="0.6">
         <rect x="80" y="80" width="52" height="70" />
         <rect x="92" y="212" width="42" height="60" />
         <rect x="196" y="120" width="58" height="54" />
         <rect x="190" y="330" width="70" height="80" />
         <rect x="88" y="470" width="60" height="70" />
       </g>
-      {is30 && <g fill="none" stroke="rgba(0,229,255,0.18)" strokeWidth="1"><path d="M20 520 L130 520 L130 580" /><path d="M300 60 L300 200 L260 200" /></g>}
+      {is30 && <g fill="none" stroke="rgba(90,169,255,0.18)" strokeWidth="1"><path d="M20 520 L130 520 L130 580" /><path d="M300 60 L300 200 L260 200" /></g>}
     </svg>
   )
 }
@@ -770,26 +782,26 @@ export function MapsApp({ era, onBack }) {
             aria-label={p.label}
           >
             <span className="relative block">
-              <span className="absolute -inset-3 rounded-full" style={{ border: is30 ? '1px solid rgba(0,229,255,0.35)' : '1px solid rgba(10,132,255,0.25)' }} />
-              <MapPin size={is30 ? 20 : 22} color={sel === p.id ? '#ff2d78' : is30 ? '#00e5ff' : '#e0384a'} fill={is30 ? 'rgba(0,229,255,0.25)' : '#fff'} style={{ filter: is30 ? 'drop-shadow(0 0 6px rgba(0,229,255,0.8))' : 'drop-shadow(0 2px 3px rgba(0,0,0,0.4))' }} />
+              <span className="absolute -inset-3 rounded-full" style={{ border: is30 ? '1px solid rgba(90,169,255,0.35)' : '1px solid rgba(10,132,255,0.25)' }} />
+              <MapPin size={is30 ? 20 : 22} color={sel === p.id ? '#ff6b81' : is30 ? '#5aa9ff' : '#e0384a'} fill={is30 ? 'rgba(90,169,255,0.25)' : '#fff'} style={{ filter: is30 ? 'drop-shadow(0 0 6px rgba(90,169,255,0.8))' : 'drop-shadow(0 2px 3px rgba(0,0,0,0.4))' }} />
             </span>
-            <span className="mt-0.5 block whitespace-nowrap rounded px-1 text-[7px]" style={{ background: is30 ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.8)', color: is30 ? '#7ef0ff' : '#444' }}>{L(lang, p.sub, p.subKo)}</span>
+            <span className="mt-0.5 block whitespace-nowrap rounded px-1 text-[7px]" style={{ background: is30 ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.8)', color: is30 ? '#a8c8ff' : '#444' }}>{L(lang, p.sub, p.subKo)}</span>
           </button>
         ))}
         <div className="absolute right-2 top-2 flex flex-col gap-1">
-          <span className="grid h-6 w-6 place-items-center rounded" style={{ background: is30 ? 'rgba(0,229,255,0.1)' : 'rgba(255,255,255,0.9)', border: is30 ? '1px solid rgba(0,229,255,0.3)' : '1px solid #ccc', color: is30 ? '#7ef0ff' : '#333' }}><Plus size={12} /></span>
-          <span className="grid h-6 w-6 place-items-center rounded" style={{ background: is30 ? 'rgba(0,229,255,0.1)' : 'rgba(255,255,255,0.9)', border: is30 ? '1px solid rgba(0,229,255,0.3)' : '1px solid #ccc', color: is30 ? '#7ef0ff' : '#333' }}><Minus size={12} /></span>
+          <span className="grid h-6 w-6 place-items-center rounded" style={{ background: is30 ? 'rgba(90,169,255,0.1)' : 'rgba(255,255,255,0.9)', border: is30 ? '1px solid rgba(90,169,255,0.3)' : '1px solid #ccc', color: is30 ? '#a8c8ff' : '#333' }}><Plus size={12} /></span>
+          <span className="grid h-6 w-6 place-items-center rounded" style={{ background: is30 ? 'rgba(90,169,255,0.1)' : 'rgba(255,255,255,0.9)', border: is30 ? '1px solid rgba(90,169,255,0.3)' : '1px solid #ccc', color: is30 ? '#a8c8ff' : '#333' }}><Minus size={12} /></span>
         </div>
         {is30 && (
-          <div className="absolute left-2 top-2 rounded px-1.5 py-0.5 text-[7px] tracking-[0.16em]" style={{ background: 'rgba(0,0,0,0.5)', color: '#ff7aa2', border: '1px solid rgba(255,45,120,0.3)' }}>LIVE · 5 TARGETS</div>
+          <div className="absolute left-2 top-2 rounded px-1.5 py-0.5 text-[7px] tracking-[0.16em]" style={{ background: 'rgba(0,0,0,0.5)', color: '#ff9aa9', border: '1px solid rgba(255,45,120,0.3)' }}>LIVE · 5 TARGETS</div>
         )}
       </div>
 
-      <div className="relative shrink-0 px-2 pb-2" style={{ background: is30 ? '#050a12' : '#f7f4ea', borderTop: is30 ? '1px solid rgba(0,229,255,0.2)' : '1px solid #cfc9b8' }}>
+      <div className="relative shrink-0 px-2 pb-2" style={{ background: is30 ? '#050a12' : '#f7f4ea', borderTop: is30 ? '1px solid rgba(90,169,255,0.2)' : '1px solid #cfc9b8' }}>
         {pin ? (
           <div className="anim-fade-up py-1.5">
             <div className="flex items-center gap-1.5">
-              <MapPin size={12} color={is30 ? '#ff2d78' : '#c8102e'} />
+              <MapPin size={12} color={is30 ? '#ff6b81' : '#c8102e'} />
               <span className="text-[11px] font-semibold">{pin.label}</span>
               <span className="text-[8px] opacity-45">{pin.sub}</span>
               <button type="button" onClick={() => setSel(null)} className="tap ml-auto text-[9px] opacity-40">{L(lang, 'Close', '닫기')}</button>
@@ -811,53 +823,60 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
   const data = MUSIC[era]
   const is30 = era === '2030'
   const tracks = data.tracks
-  const current = tracks.find((t) => t.id === player.id) || tracks[0]
-  const playing = player.playing && player.id === current.id
-  const audioRef = useRef(null)
-  const [realDur, setRealDur] = useState(current.dur)
-  const dur = realDur || current.dur
-  const pct = Math.min(100, (player.t / dur) * 100)
-
-  /* real audio file → drive play/pause from the element */
-  useEffect(() => {
-    setRealDur(current.dur)
-  }, [current.id, current.dur])
-
-  useEffect(() => {
-    const el = audioRef.current
-    if (!el || !current.src) return
-    if (playing) {
-      el.play().catch(() => {})
-    } else {
-      el.pause()
-    }
-  }, [playing, current.id, current.src])
+  const current = tracks.find((t) => t.id === player.id) || tracks[0] || null
+  const playing = !!current && player.playing && player.id === current.id
+  const dur = player.dur || (current ? current.dur : 0)
+  const pct = current ? Math.min(100, (player.t / dur) * 100) : 0
 
   const select = (t) => setPlayer({ id: t.id, playing: true, t: 0 })
   const toggle = () => {
+    if (!current) return undefined
     if (player.id !== current.id) return setPlayer({ id: current.id, playing: true, t: 0 })
     setPlayer((p) => ({ ...p, playing: !p.playing }))
+    return undefined
   }
   const skip = (dir) => {
+    if (!current) return
     const i = tracks.findIndex((t) => t.id === current.id)
     const n = tracks[(i + dir + tracks.length) % tracks.length]
     setPlayer({ id: n.id, playing: true, t: 0 })
   }
 
+  /* no audio on this phone — a clean empty playlist instead of a crash */
+  if (!tracks.length) {
+    return (
+      <Screen era={era} showLang title={lang === 'ko' ? '음악' : 'Music'} sub={is30 ? '음원 없음' : undefined} onBack={onBack} bg={is30 ? '#0c0e13' : '#f7f7fa'}>
+        <div className="flex flex-1 flex-col items-center justify-center px-8 pb-10 text-center">
+          <div
+            className="grid h-20 w-20 place-items-center rounded-[28px]"
+            style={{
+              background: is30 ? 'linear-gradient(150deg,#3a3f52,#191c26)' : 'linear-gradient(150deg,#ffe3ef,#e9ecfa)',
+              boxShadow: is30 ? '0 10px 24px rgba(0,0,0,0.45)' : '0 8px 20px rgba(0,0,0,0.10)',
+              border: is30 ? '1px solid rgba(255,255,255,0.10)' : '0.5px solid #e3e3ec',
+            }}
+          >
+            <Music2 size={30} style={{ color: is30 ? '#a8b4cc' : '#c2185b' }} />
+          </div>
+          <div className="mt-4 text-[14px] font-semibold">{L(lang, 'No tracks with audio', '저장된 음악 없음')}</div>
+          <div className="mt-1.5 max-w-[240px] text-[10.5px] leading-relaxed opacity-55">
+            {L(
+              lang,
+              'This phone kept the playlist names, but the audio files are gone.',
+              '이 기기에는 플레이리스트 이름만 남아 있고, 실제 음원 파일은 없어요.',
+            )}
+          </div>
+          <div className="mt-5 rounded-full px-3 py-1 text-[9px] tracking-[0.06em] opacity-45" style={{ border: is30 ? '1px solid rgba(255,255,255,0.14)' : '0.5px solid #dedee6' }}>
+            {data.playlist} · 0
+          </div>
+        </div>
+      </Screen>
+    )
+  }
+
   return (
-    <Screen era={era} showLang title={lang === 'ko' ? '음악' : 'Music'} sub={is30 ? 'AUDIO // LOCAL' : undefined} onBack={onBack} bg={is30 ? '#04070d' : '#f7f7fa'}>
-      {current.src && (
-        <audio
-          ref={audioRef}
-          src={`${BASE}${current.src}`}
-          preload="auto"
-          onTimeUpdate={(e) => setPlayer((p) => (p.id === current.id ? { ...p, t: e.target.currentTime } : p))}
-          onLoadedMetadata={(e) => setRealDur(e.target.duration)}
-          onEnded={() => skip(1)}
-        />
-      )}
+    <Screen era={era} showLang title={lang === 'ko' ? '음악' : 'Music'} sub={is30 ? 'AUDIO // LOCAL' : undefined} onBack={onBack} bg={is30 ? '#0a0b0e' : '#f7f7fa'}>
       <div className="flex-1 overflow-y-auto px-3 pb-3 thin-scroll">
-        <div className="mb-3 rounded-xl p-3" style={{ background: is30 ? 'linear-gradient(160deg,#0a1c28,#0b1422)' : 'linear-gradient(160deg,#fdf1f6,#eef1fb)', border: is30 ? '1px solid rgba(0,229,255,0.18)' : '0.5px solid #e6e6ee' }}>
+        <div className="mb-3 rounded-xl p-3" style={{ background: is30 ? 'linear-gradient(160deg,#0a1c28,#0b1422)' : 'linear-gradient(160deg,#fdf1f6,#eef1fb)', border: is30 ? '1px solid rgba(90,169,255,0.18)' : '0.5px solid #e6e6ee' }}>
           <div className="flex items-center gap-2.5">
             <div className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-md text-[24px]" style={{ background: `linear-gradient(150deg,${current.color},#14141c)`, boxShadow: '0 6px 18px rgba(0,0,0,0.3)' }}>
               {current.emoji}
@@ -867,14 +886,14 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
               <div className="mt-0.5 truncate text-[12px] font-semibold">{current.title}</div>
               <div className="truncate text-[9px] opacity-55">{current.artist}</div>
               <div className="mt-1.5 flex items-center gap-2">
-                <button type="button" onClick={toggle} className="tap grid h-8 w-8 place-items-center rounded-full text-white" style={{ background: is30 ? 'rgba(0,229,255,0.18)' : '#d6336c' }} aria-label={L(lang, 'Play', '재생')}>
+                <button type="button" onClick={toggle} className="tap grid h-8 w-8 place-items-center rounded-full text-white" style={{ background: is30 ? 'rgba(90,169,255,0.18)' : '#d6336c' }} aria-label={L(lang, 'Play', '재생')}>
                   {playing ? <Pause size={14} /> : <Play size={14} style={{ marginLeft: 1 }} />}
                 </button>
                 <div
                   className="h-[3px] flex-1 overflow-hidden rounded-full"
-                  style={{ background: is30 ? 'rgba(0,229,255,0.15)' : '#dcdce4' }}
+                  style={{ background: is30 ? 'rgba(90,169,255,0.15)' : '#dcdce4' }}
                 >
-                  <div style={{ width: `${pct}%`, height: '100%', background: is30 ? '#00e5ff' : '#d6336c' }} />
+                  <div style={{ width: `${pct}%`, height: '100%', background: is30 ? '#5aa9ff' : '#d6336c' }} />
                 </div>
                 <span className="text-[7.5px] tabular-nums opacity-50">{fmtDuration(player.t)} / {fmtDuration(dur)}</span>
               </div>
@@ -882,7 +901,7 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
           </div>
           <div className="mt-2 flex items-center justify-center gap-8">
             <button type="button" onClick={() => skip(-1)} className="tap opacity-60"><SkipBack size={16} /></button>
-            <button type="button" onClick={toggle} className="tap grid h-10 w-10 place-items-center rounded-full" style={{ background: is30 ? '#00e5ff' : '#111', color: is30 ? '#00151b' : '#fff' }}>
+            <button type="button" onClick={toggle} className="tap grid h-10 w-10 place-items-center rounded-full" style={{ background: is30 ? '#5aa9ff' : '#111', color: is30 ? '#00151b' : '#fff' }}>
               {playing ? <Pause size={18} /> : <Play size={18} style={{ marginLeft: 2 }} />}
             </button>
             <button type="button" onClick={() => skip(1)} className="tap opacity-60"><SkipForward size={16} /></button>
@@ -896,11 +915,11 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
         {tracks.map((t, i) => {
           const active = t.id === current.id
           return (
-            <button key={t.id} type="button" onClick={() => select(t)} className="tap mb-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left" style={{ background: active ? (is30 ? 'rgba(0,229,255,0.06)' : '#fff') : 'transparent', border: active ? (is30 ? '1px solid rgba(0,229,255,0.22)' : '0.5px solid #e2e2e8') : '1px solid transparent' }}>
+            <button key={t.id} type="button" onClick={() => select(t)} className="tap mb-1 flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left" style={{ background: active ? (is30 ? 'rgba(90,169,255,0.06)' : '#fff') : 'transparent', border: active ? (is30 ? '1px solid rgba(90,169,255,0.22)' : '0.5px solid #e2e2e8') : '1px solid transparent' }}>
               <span className="w-3 text-[8px] tabular-nums opacity-40">{i + 1}</span>
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded text-[13px]" style={{ background: `linear-gradient(150deg,${t.color},#111)`, color: '#fff' }}>{t.emoji}</span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[10px] font-medium" style={{ color: active ? (is30 ? '#7ef0ff' : '#c2185b') : undefined }}>{t.title}</span>
+                <span className="block truncate text-[10px] font-medium" style={{ color: active ? (is30 ? '#a8c8ff' : '#c2185b') : undefined }}>{t.title}</span>
                 <span className="block truncate text-[8px] opacity-45">{t.artist}{t.note ? ` · ${L(lang, t.note, t.noteKo)}` : ''}</span>
               </span>
               <span className="text-[7.5px] tabular-nums opacity-40">{fmtDuration(t.dur)}</span>

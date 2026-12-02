@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, Mic, Phone, PhoneMissed, Play } from 'lucide-react'
 import { AppHeader, StatusBar } from './Chrome'
 import { Avatar } from './Art'
-import { CHATS, CONTACTS, chatLastTs, getCall } from '../data/master'
+import { CHATS, CONTACTS, chatLastTs, getCall, extraMessagesFor } from '../data/master'
 import { CHAT_EN } from '../data/translations'
 import { T, fmtDuration } from './theme'
 import { L } from './Lang'
@@ -72,11 +72,14 @@ function VoiceRow({ callId, missed, onPlay, lang = 'ko' }) {
         boxShadow: 'inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.08)',
       }}
     >
-      <span
-        className="grid h-7 w-7 shrink-0 place-items-center rounded-full"
-        style={{ background: missed ? '#c8413a' : 'linear-gradient(180deg,#7f8b96,#4a5560)', color: '#fff' }}
-      >
-        {missed ? <PhoneMissed size={13} /> : <Mic size={13} />}
+      <span className="relative shrink-0">
+        <Avatar contact={c} size={30} era="2016" />
+        <span
+          className="absolute -bottom-1 -right-1 grid h-3.5 w-3.5 place-items-center rounded-full"
+          style={{ background: missed ? '#c8413a' : '#1a4e6c', color: '#fff', border: '1px solid #f7f7f7' }}
+        >
+          {missed ? <PhoneMissed size={8} /> : <Mic size={8} />}
+        </span>
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[11px] font-bold" style={{ color: missed ? '#8c2a25' : '#2a2a2a' }}>
@@ -199,6 +202,7 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
   const [toast, setToast] = useState('')
   const [draft, setDraft] = useState('')
   const [extra, setExtra] = useState([])
+  const [extraRev, setExtraRev] = useState(0)
   const [kbd, setKbd] = useState(false)
   const [dot, setDot] = useState(false)
   const [seq, setSeq] = useState(0)
@@ -228,6 +232,12 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
     setToast(m)
     timers.current.push(setTimeout(() => setToast(''), 1800))
   }
+  useEffect(() => {
+    const bump = () => setExtraRev((n) => n + 1)
+    window.addEventListener('pp:extra-message', bump)
+    return () => window.removeEventListener('pp:extra-message', bump)
+  }, [])
+
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
   const openChat = (id) => {
@@ -318,7 +328,7 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
                             lang={lang}
                             hearted={!!hearts[key]}
                             onHeart={() => setHearts((h) => ({ ...h, [key]: !h[key] }))}
-                            onTrigger={(id) => onCall(id, 'incoming')}
+                            onTrigger={(id) => onCall(id, item.triggerMode || 'incoming')}
                           />
                         )
                       })}
@@ -354,6 +364,11 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
             {extra.map((m) => (
               <div key={m.id} className="px-3">
                 <Bubble msg={m} lang="en" hearted={false} onHeart={() => {}} onTrigger={() => {}} />
+              </div>
+            ))}
+            {extraMessagesFor(chat.id, '2016').map((m, xi) => (
+              <div key={`x-${xi}`} className="px-3 pt-1">
+                <Bubble msg={m.item} lang={lang === 'both' ? 'ko' : lang} hearted={false} onHeart={() => {}} onTrigger={() => {}} />
               </div>
             ))}
             <div className="h-4" />

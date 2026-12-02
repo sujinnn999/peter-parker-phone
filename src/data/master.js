@@ -11,7 +11,7 @@ export const CONTACTS = {
   may: { id: 'may', name: 'May', full: 'May Parker', initial: 'M', phone: '+1 (718) 555-0108', role: 'family', hue: '#f0a536', hue2: '#7a4a08' },
   happy: { id: 'happy', name: 'Happy', full: 'Happy Hogan', initial: 'H', phone: '+1 (917) 555-0141', role: 'Stark Industries', hue: '#5878a8', hue2: '#1b2c46' },
   betty: { id: 'betty', name: 'Betty', full: 'Betty Brant', initial: 'B', phone: '+1 (718) 555-0192', role: 'Midtown TV', hue: '#2fb28a', hue2: '#0b4335' },
-  dewolff: { id: 'dewolff', name: 'DeWolff', full: 'Captain DeWolff', initial: 'DW', phone: '155.475 MHz', role: '12th Precinct', hue: '#ff2d78', hue2: '#4a0b24' },
+  dewolff: { id: 'dewolff', name: 'DeWolff', full: 'Captain DeWolff', initial: 'DW', phone: '155.475 MHz', role: '12th Precinct', hue: '#ff6b81', hue2: '#4a0b24' },
 }
 
 /* DeWolff exists only on the 2030 device. 2016/2024 phones never see that contact. */
@@ -517,11 +517,7 @@ export const CHATS = [
               M('them', '16:02', "i don't know how you're gonna react", '네가 어떻게 반응할지 모르겠는데'),
               M('me', '16:03', 'ok...', '어...'),
               M('me', '16:04', "what's up?", '뭔데?'),
-              M('them', '16:05', 'i...killed a spider this morning', '나 오늘 아침에... 거미 한 마리 죽였어', {
-                bold: true,
-                callTrigger: 'ned-spider',
-                hint: '탭하면 네드의 수신 전화',
-              }),
+              M('them', '16:05', 'i...killed a spider this morning', '나 오늘 아침에... 거미 한 마리 죽였어'),
               M('them', '16:06', "i don't know if you knew him", '혹시 네가 아는 애인지'),
               M('them', '16:07', 'or', '아니면'),
               M('them', '16:08', 'if you felt it somehow', '너한테 느낌이 전해졌는지 몰라서'),
@@ -544,7 +540,12 @@ export const CHATS = [
               M('them', '16:02', 'Can you summon an army of spiders?', '거미 군단 소환해?'),
               M('them', '16:03', 'Can you lay eggs?', '알 낳을 수 있어?'),
               M('me', '16:04', 'No, ned no', '아니, 네드 제발 아니야'),
-              M('them', '16:05', 'Can I try on the suit?', '슈트 한 번만 입어봐도 돼?'),
+              M('them', '16:05', 'Can I try on the suit?', '슈트 한 번만 입어봐도 돼?', {
+                bold: true,
+                callTrigger: 'ned-suit',
+                triggerMode: 'play',
+                hint: '탭하면 네드의 음성사서함이 바로 재생됩니다',
+              }),
               M('me', '16:06', 'Only if you stop asking questions.', '질문 그만하는 조건이면.'),
               M('them', '16:07', 'Bad Ass!', '개쩐다!'),
               M('them', '16:08', 'So when can I try it on???', '그래서 언제 입어볼 수 있는데???'),
@@ -786,8 +787,8 @@ const CALLS_RAW = [
     dow: '목',
     time: '15:40',
     duration: 0,
-    note: '수업 도중 사라진 피터에게 네드가 건 부재중 통화 (음성 없음 / 부재중 기록)',
-    noteEn: 'Ned’s missed call to Peter, who vanished during class (no audio)',
+    note: '부재중 전화',
+    noteEn: 'Missed call',
     cues: [],
   },
   {
@@ -799,8 +800,8 @@ const CALLS_RAW = [
     time: '13:40',
     duration: 10.99,
     audio: 'mj-keys.mp3',
-    note: '점심 식탁에 두고 간 열쇠를 챙겨두었다며 다른 행성에 사는 사람 같다는 미셸',
-    noteEn: 'Michelle kept the keys he left at lunch — says he lives on another planet',
+    note: '열쇠 보관 중',
+    noteEn: 'Keys at lunch',
     cues: [
       { t: 0.3, s: 'MJ', en: 'Hey loser, it’s Michelle.', ko: '안녕 찌질이, 나 미셸.' },
       { t: 2.76, s: 'MJ', en: 'Ned gave me your number.', ko: 'Ned가 너 번호 알려줬어.' },
@@ -819,8 +820,8 @@ const CALLS_RAW = [
     time: '16:15',
     duration: 8.45,
     audio: 'ned-decathlon.mp3',
-    note: '경시대회 모임 필수라며 복도에서 리즈가 찾고 있다고 재촉',
-    noteEn: 'The meeting is mandatory, and Liz is looking for him in the hall',
+    note: '경시대회 모임 필수',
+    noteEn: 'Decathlon meeting',
     cues: [
       { t: 0.3, s: 'Ned', en: "Pete. I've texted you 3 times!", ko: '피트. 나 너한테 문자 3번이나 보냈어!' },
       { t: 2.5, s: 'Ned', en: 'The Decathlon meeting is mandatory today.', ko: '오늘 학력 경시대회 모임 무조건 참석해야 돼.' },
@@ -837,8 +838,8 @@ const CALLS_RAW = [
     time: '16:20',
     duration: 11.02,
     audio: 'mj-mandatory.mp3',
-    note: '해링턴 선생님이 모임 필수라고 했다며 서둘러 오라는 미셸',
-    noteEn: 'Mr. Harrington says the meeting is mandatory — hurry, from Michelle',
+    note: '모임 필수, 서둘러',
+    noteEn: 'Meeting is mandatory',
     cues: [
       { t: 1.26, s: 'MJ', en: "Hey, it's Michelle. Again.", ko: '야, 나 미셸이야. 또 나야.' },
       { t: 3.8, s: 'MJ', en: 'Are you coming to the Decathlon meeting today because Mr. Harrington said that the meeting was mandatory', ko: '오늘 학력 경시대회 모임 올 거야? 해링턴 선생님이 오늘 모임 필수라고 하셨거든.' },
@@ -853,8 +854,8 @@ const CALLS_RAW = [
     dow: '수',
     time: '15:50',
     duration: 5.6,
-    note: '오늘 또 빠졌다며 필기 필요하면 알려달라는 미셸',
-    noteEn: 'Skipped class again; she’ll share her notes if he wants them',
+    note: '오늘도 수업 빠짐',
+    noteEn: 'Skipped class again',
     cues: [
       { t: 0, s: 'MJ', en: 'Okay… you missed class again today.', ko: '야… 너 오늘 또 수업 빠졌더라.' },
       { t: 2.2, s: 'MJ', en: 'What’s up with you weirdo?', ko: '너 요즘 왜 그러냐, 이상한 녀석아?' },
@@ -870,8 +871,8 @@ const CALLS_RAW = [
     time: '22:15',
     duration: 13.84,
     audio: 'ned-spider.mp3',
-    note: '정체를 안 직후, 완전한 거미로 변신하는 것 아니냐며 슈퍼 의사에게 가보라는 네드',
-    noteEn: 'Right after learning the truth, Ned wonders if he’ll turn into a full spider',
+    note: '거미가 되어가는 중?',
+    noteEn: 'Turning into a spider?',
     cues: [
       { t: 0.3, s: 'Ned', en: 'Ok, sorry, last call.', ko: '아 맞다, 미안, 진짜 마지막 통화야.' },
       { t: 3.02, s: 'Ned', en: "But... do you think that over time, you'll transform into a full-blown spider?", ko: '근데... 시간이 지나면 너 진짜 완전한 거미로 변하는 거 아닐까?' },
@@ -888,8 +889,8 @@ const CALLS_RAW = [
     time: '21:00',
     duration: 17.52,
     audio: 'ned-party.mp3',
-    note: '토니 스타크 파티에 초대받으면 자기를 동반 1인(Plus 1)으로 데려가 달라는 네드',
-    noteEn: 'If Tony Stark ever invites him, Ned wants to be the plus one',
+    note: '토니 파티 +1 부탁',
+    noteEn: 'Tony party plus-one',
     cues: [
       { t: 0.3, s: 'Ned', en: 'Hey Pete.', ko: '야 피트.' },
       { t: 1.88, s: 'Ned', en: 'So, do you think your superhero friends throw parties?', ko: '그, 네 슈퍼히어로 친구들도 파티 같은 거 열까?' },
@@ -909,8 +910,8 @@ const CALLS_RAW = [
     time: '16:45',
     duration: 7.9,
     audio: 'mj-absence.mp3',
-    note: '2주 동안 3번 결석해서 워런 선생님이 네드를 들볶았다는 미셸의 경고',
-    noteEn: 'Michelle’s warning: three absences in two weeks, and Ms. Warren grilled Ned',
+    note: '3번 결석 경고',
+    noteEn: 'Three absences warning',
     cues: [
       { t: 0.3, s: 'MJ', en: "That's like, what... 3 absences in 2 weeks?", ko: '그러니까 그게... 2주 동안 결석이 3번이던가?' },
       { t: 2.5, s: 'MJ', en: 'Ms. Warren was not happy today.', ko: '오늘 워런 선생님 엄청 뿔났어.' },
@@ -927,8 +928,8 @@ const CALLS_RAW = [
     time: '18:20',
     duration: 6.68,
     audio: 'ned-antman.mp3',
-    note: '스파이더맨과 앤트맨 둘 다 곤충이니까 친척이냐고 묻는 네드',
-    noteEn: 'Ned asks whether he and Ant-Man are relatives, since they’re both bugs',
+    note: '앤트맨이 친척?',
+    noteEn: 'Ant-Man relatives?',
     cues: [
       { t: 0.3, s: 'Ned', en: 'Hey since you and Ant-Man are both bugs, does that make you relatives?', ko: '야, 너랑 앤트맨 둘 다 벌레(곤충)니까 친척 같은 건가?' },
       { t: 4.72, s: 'Ned', en: 'Text me back.', ko: '답장해 줘.' },
@@ -943,8 +944,9 @@ const CALLS_RAW = [
     time: '21:10',
     duration: 6.41,
     audio: 'ned-suit.mp3',
-    note: '내일 밤 슈트를 빌려도 되냐고 묻는 네드의 음성사서함',
-    noteEn: 'Ned’s voicemail asking to borrow the suit tomorrow night',
+    note: '슈트 대여 부탁',
+    noteEn: 'Suit borrowing ask',
+    autoPlay: true,
     cues: [
       { t: 0.3, s: 'Ned', en: "Dude, what if it's possible to borrow the suit like, tomorrow night?", ko: '야, 혹시 슈트를 내일 밤에 빌리는 거 가능할까?' },
       { t: 4.9, s: 'Ned', en: 'Let me know.', ko: '알려줘.' },
@@ -959,8 +961,8 @@ const CALLS_RAW = [
     time: '16:05',
     duration: 10.4,
     audio: 'mj-harrington.mp3',
-    note: '피터의 열정을 의심하는 해링턴 선생님이 자꾸 들볶는다며 직접 얘기하라는 미셸',
-    noteEn: 'Mr. Harrington doubts his commitment and keeps nagging them',
+    note: '해링턴이 널 찾아',
+    noteEn: 'Harrington looking for you',
     cues: [
       { t: 0.3, s: 'MJ', en: 'Hey, Mr. Harrington was asking me if I had seen you today.', ko: '야, 해링턴 선생님이 오늘 너 봤냐고 물어보시더라.' },
       { t: 3.76, s: 'MJ', en: "He's wondering if you're really committed to the Decathlon.", ko: '네가 학력 경시대회에 진짜 열정이 있는지가 의문이래.' },
@@ -976,8 +978,8 @@ const CALLS_RAW = [
     time: '19:45',
     duration: 14.59,
     audio: 'ned-voicemail.mp3',
-    note: '홈커밍 댄스 파티 결전 직전, 연락 두절된 피터를 애타게 찾는 네드의 음성 메시지',
-    noteEn: 'Right before the homecoming fight, Ned desperately trying to reach Peter',
+    note: '홈커밍 직전 연락',
+    noteEn: 'Homecoming night check-in',
     cues: [
       { t: 0.3, s: 'Ned', en: "Pete you've been ignoring my texts and direct messages.", ko: '피트, 너 내 문자랑 디엠 계속 씹고 있잖아.' },
       { t: 3.5, s: 'Ned', en: 'Michelle was looking for you again after class.', ko: '수업 끝나고 미셸이 또 너 찾더라.' },
@@ -996,8 +998,8 @@ const CALLS_RAW = [
     time: '15:50',
     duration: 11.44,
     audio: 'mj-projects.mp3',
-    note: '걸어 다니는 뇌 수준이면 뭐하냐며, 조별 과제 피하지 말고 나오라는 미셸',
-    noteEn: 'Being a walking brain is useless if he doesn’t show up for the group project',
+    note: '조별 과제 나와',
+    noteEn: 'Group project',
     cues: [
       { t: 0.3, s: 'MJ', en: 'Hey.', ko: '야.' },
       { t: 1.04, s: 'MJ', en: 'Did you know people like you are the reason everyone hates group projects so much?', ko: '너 같은 사람들 때문에 다들 조별 과제를 그렇게 싫어하는 거 아냐?' },
@@ -1014,8 +1016,8 @@ const CALLS_RAW = [
     time: '17:10',
     duration: 8.92,
     audio: 'mj-library.mp3',
-    note: '도서관 밖에서 1시간째 폰 보는 척 기다렸다며 전화하라는 미셸',
-    noteEn: 'She’s waited an hour outside the library pretending to check her phone',
+    note: '도서관에서 대기 중',
+    noteEn: 'Waiting at the library',
     cues: [
       { t: 0.3, s: 'MJ', en: 'Okay Peter, where are you?', ko: '야 피터, 너 어디야?' },
       { t: 2.08, s: 'MJ', en: "I've been standing outside the library for almost an hour and I can only pretend to look at my phone for so long.", ko: '도서관 밖에서 거의 한 시간째 서 있는데, 휴대폰 보는 척하는 것도 이제 한계거든.' },
@@ -1031,8 +1033,8 @@ const CALLS_RAW = [
     time: '12:35',
     duration: 9.4,
     audio: 'ned-party-rep.mp3',
-    note: '스파이더맨이 파티에 나타나야 한다며 평판이 걸렸다고 재촉하는 네드',
-    noteEn: 'Ned insists Spider-Man has to show up at the party — for their reputation',
+    note: '파티 출연 재촉',
+    noteEn: 'Party appearance',
     cues: [
       { t: 0.25, s: 'Ned', en: 'Yo Pete! Answer your texts, man!', ko: '피트! 문자 좀 답해줘, 임마!' },
       { t: 2.65, s: 'Ned', en: 'Listen, Spider-Man has to make an appearance at the party!', ko: '있잖아, 스파이더맨이 파티에 꼭 나타나야 해!' },
@@ -1049,8 +1051,8 @@ const CALLS_RAW = [
     time: '10:22',
     duration: 9.2,
     audio: 'ned-stark-internship.mp3',
-    note: '스타크 인더스트리 여름 인턴십에 자기 이름을 넣어달라는 네드',
-    noteEn: 'Ned asks Peter to put in a word for a Stark internship this summer',
+    note: '스타크 인턴십 부탁',
+    noteEn: 'Stark internship ask',
     cues: [
       { t: 0.75, s: 'Ned', en: 'Hey, so... you think maybe you can put in a word for me with Stark?', ko: '있잖아... 혹시 스타크 쪽에 나 대신 말 좀 해줄 수 있어?' },
       { t: 4.75, s: 'Ned', en: 'I mean, my dad would be so happy if I could get an internship there this summer.', ko: '내 말은, 거기서 여름 인턴십을 하게 되면 우리 아빠가 엄청 기뻐하실 거야.' },
@@ -1066,8 +1068,8 @@ const CALLS_RAW = [
     time: '11:25',
     duration: 8.55,
     audio: 'mj-ned-weird.mp3',
-    note: '요즘 네드가 뭔가 숨기는 것 같다며 피터에게 전화해 달라는 미셸',
-    noteEn: 'Michelle says Ned has been acting weird — asks Peter to call her',
+    note: '네드가 이상해',
+    noteEn: 'Ned acting weird',
     cues: [
       { t: 0.3, s: 'MJ', en: 'Hey loser, gimme a call.', ko: '야 루저, 전화 좀 해줘.' },
       { t: 1.8, s: 'MJ', en: 'Ned\'s been acting super weird lately.', ko: '네드가 요즘 완전 이상해.' },
@@ -1085,8 +1087,8 @@ const CALLS_RAW = [
     time: '16:07',
     duration: 9.15,
     audio: 'mj-austin-72nd.mp3',
-    note: '오스틴가 72번가에서 급하게 움직이던 피터를 봤다며 안부를 묻는 미셸',
-    noteEn: 'Michelle thinks she saw Peter hurrying through Austin and 72nd',
+    note: '오스틴가에서 널 봤어',
+    noteEn: 'Saw you on Austin',
     cues: [
       { t: 0.85, s: 'MJ', en: 'Hey, um... you were out on Austin and 72nd, right?', ko: '야, 어... 너 오스틴이랑 72번가에 있었지?' },
       { t: 5.45, s: 'MJ', en: '\'Cause I thought I saw you.', ko: '내가 본 것 같아서.' },
@@ -1103,8 +1105,8 @@ const CALLS_RAW = [
     time: '16:13',
     duration: 9.9,
     audio: 'ned-warren-busted.mp3',
-    note: '수업 시간에 스파이더맨 영상 본 게 들켰다며 워런 선생님이 찾았다는 네드',
-    noteEn: 'Ms. Warren was looking for Peter — busted for Spider-Man videos in class',
+    note: '워런 선생님이 찾아',
+    noteEn: 'Warren is looking for you',
     cues: [
       { t: 0.95, s: 'Ned', en: 'Dude, Ms. Warren was looking for you after class,', ko: '야, 워런 선생님이 수업 끝나고 너 찾으셨는데' },
       { t: 4.25, s: 'Ned', en: 'but you\'d already taken off.', ko: '너는 벌써 튀었더라.' },
@@ -1120,8 +1122,8 @@ const CALLS_RAW = [
     time: '17:18',
     duration: 11.45,
     audio: 'mj-stress-case.mp3',
-    note: '리즈와 팀이 피터를 기다린다며 플래시보다 책임감 있으라고 한 미셸',
-    noteEn: 'Liz is stressed about whether Peter is in or out — the team needs him',
+    note: '리즈가 널 기다려',
+    noteEn: 'Liz is waiting',
     cues: [
       { t: 0.3, s: 'MJ', en: 'Peter. Liz is a stress case about whether you\'re in or out.', ko: '피터. 리즈가 네가 들어올지 빠질지 때문에 스트레스 받고 있어.' },
       { t: 3.9, s: 'MJ', en: 'The decathlon team needs you even if you\'ve been a flake.', ko: '네가 자꾸 빠져도 경시대회 팀엔 네가 필요해.' },
@@ -1138,8 +1140,8 @@ const CALLS_RAW = [
     time: '14:01',
     duration: 10.55,
     audio: 'ned-telepathy.mp3',
-    note: '거미를 소환하는 텔레파시를 배워보라며 온라인 강의까지 찾은 네드',
-    noteEn: 'Ned thinks Peter should learn telepathy — there are online classes',
+    note: '거미 텔레파시 강의',
+    noteEn: 'Spider telepathy class',
     cues: [
       { t: 0.3, s: 'Ned', en: 'Dude, I really think you should try the whole telepathy thing.', ko: '야, 나 진짜 텔레파시 그거 해봐야 한다고 생각해.' },
       { t: 3.6, s: 'Ned', en: 'Imagine how cool it would be if you could summon spiders!', ko: '거미들을 불러 모을 수 있으면 얼마나 멋질지 상상해 봐!' },
@@ -1156,8 +1158,8 @@ const CALLS_RAW = [
     time: '14:48',
     duration: 11.7,
     audio: 'mj-butt-dial.mp3',
-    note: '매일 걸려오는 엉뚱한 전화지만 이번엔 누가 곤란한 것 같았다는 미셸',
-    noteEn: 'Peter butt-dials her every day, but this time someone sounded in trouble',
+    note: '또 엉뚱한 전화',
+    noteEn: 'Butt dial again',
     cues: [
       { t: 0.35, s: 'MJ', en: 'Hey. Uh, you butt dial me like every other day,', ko: '야. 어, 너 매일같이 나한테 엉뚱하게 전화 걸잖아.' },
       { t: 4.25, s: 'MJ', en: 'but this time it kinda sounded like someone was in trouble.', ko: '근데 이번엔 누가 곤란한 상황인 것처럼 들려서.' },
@@ -1174,8 +1176,8 @@ const CALLS_RAW = [
     time: '16:34',
     duration: 6.0,
     audio: 'mj-flash-busted.mp3',
-    note: '모리타 선생님께 플래시가 망신당한 걸 피터가 놓쳤다며 아쉬워하는 미셸',
-    noteEn: 'Peter missed Flash getting busted by Mr. Morita — it was amazing',
+    note: '플래시 망신 놓침',
+    noteEn: 'Flash getting busted',
     cues: [
       { t: 1.25, s: 'MJ', en: 'Peter! You totally missed Flash getting busted by Mr. Morita today.', ko: '피터! 너 오늘 모리타 선생님한테 플래시 망신당한 거 완전 놓쳤어.' },
       { t: 5.15, s: 'MJ', en: 'It was amazing.', ko: '진짜 대박이었는데.' },
@@ -1190,8 +1192,8 @@ const CALLS_RAW = [
     time: '17:08',
     duration: 15.6,
     audio: 'mj-stop-liz.mp3',
-    note: '리즈한테 정신 팔리는 걸 그만하라며 코브웰 선생님 수업 소식을 전하는 미셸',
-    noteEn: 'Michelle tells Peter to stop falling all over Liz — and to call her',
+    note: '리즈는 그만',
+    noteEn: 'Stop falling over Liz',
     cues: [
       { t: 0.3, s: 'MJ', en: 'Hey Peter. Not that this is any of my business,', ko: '피터, 내가 상관할 일은 아닌데,' },
       { t: 3.5, s: 'MJ', en: 'but you\'ve gotta stop falling all over Liz.', ko: '리즈한테 정신 팔리는 거 그만해야 해.' },
@@ -1212,8 +1214,8 @@ const CALLS_RAW = [
     time: '19:17',
     duration: 4.5,
     audio: 'ned-ferry-split.mp3',
-    note: '페리가 두 동강 났다는 영상이 소셜 미디어에 퍼졌다며 흥분한 네드',
-    noteEn: 'The ferry splitting in half is all over social media — Ned is hyped',
+    note: '페리 두 동강 영상',
+    noteEn: 'Ferry split video',
     cues: [
       { t: 0.35, s: 'Ned', en: 'Peter! The ferry splitting in half is all over social media!', ko: '피터! 페리가 두 동강 났다는 게 소셜 미디어에 다 퍼졌어!' },
       { t: 3.55, s: 'Ned', en: 'Text me!', ko: '문자해!' },
@@ -1228,8 +1230,8 @@ const CALLS_RAW = [
     time: '18:26',
     duration: 8.55,
     audio: 'mj-math-chem.mp3',
-    note: '수학 시험 A를 받은 걸 놀라워하며 화학 질문이 있다고 전화해 달라는 미셸',
-    noteEn: 'How did Peter get an A on a math test? She has a chem question',
+    note: '수학 A, 화학 질문',
+    noteEn: 'Math A, chem question',
     cues: [
       { t: 0.25, s: 'MJ', en: 'How the hell did you get an A on a math test?', ko: '수학 시험에서 어떻게 A를 받은 거야?' },
       { t: 3.15, s: 'MJ', en: 'You barely show up to class.', ko: '너 수업 거의 안 나오잖아.' },
@@ -1246,8 +1248,8 @@ const CALLS_RAW = [
     time: '23:50',
     duration: 12.25,
     audio: 'ned-hats.mp3',
-    note: '짐 싸다가 모자 상자가 캐리어를 다 차지했다며 고급 캐리어를 빌려달라는 네드',
-    noteEn: 'Ned can\'t fit his hats — asks to borrow a high-tech suitcase',
+    note: '캐리어 좀 빌려줘',
+    noteEn: 'Borrow a suitcase',
     cues: [
       { t: 0.3, s: 'Ned', en: 'I\'m having a hard time fitting all my hats in my bag.', ko: '가방에 모자를 다 넣기 힘들어서.' },
       { t: 3.2, s: 'Ned', en: 'My hat boxes are eating up my whole suitcase.', ko: '모자 상자들이 캐리어를 다 차지하고 있어.' },
@@ -1265,8 +1267,8 @@ const CALLS_RAW = [
     time: '17:14',
     duration: 13.35,
     audio: 'mj-plane.mp3',
-    note: '비행기에서 뭐 할지 묻고 자기는 영화를 볼 거라고 하는 미셸',
-    noteEn: 'Michelle asks what Peter\'s plan is for the long flight — she\'s doing movies',
+    note: '비행기에서 뭐 해?',
+    noteEn: 'Plans on the plane?',
     cues: [
       { t: 0.35, s: 'MJ', en: 'Hey, so we\'re gonna be on a plane for like ever.', ko: '야, 우리 비행기에서 엄청 오래 있을 거잖아.' },
       { t: 3.95, s: 'MJ', en: 'What\'s your plan for it?', ko: '뭐 할 계획이야?' },
@@ -1285,8 +1287,8 @@ const CALLS_RAW = [
     time: '16:01',
     duration: 9.25,
     audio: 'ned-bachelors.mp3',
-    note: 'MJ와 시간 보내라면서도 유럽에서 총각으로 노는 기회라며 모자를 챙겨주겠다는 네드',
-    noteEn: 'Ned supports the MJ plan but reminds him: bachelors in Europe',
+    note: '유럽 총각 모자 챙겨',
+    noteEn: 'Europe bachelor hats',
     cues: [
       { t: 0.3, s: 'Ned', en: 'I know you\'re hoping to spend some time with MJ on the trip—and I fully support you—', ko: '네가 여행에서 MJ랑 시간 보내고 싶어 하는 거 알아—완전 응원해—' },
       { t: 3.5, s: 'Ned', en: 'but don\'t forget this is our opportunity to be bachelors in Europe too.', ko: '근데 잊지 마, 이건 우리가 유럽에서 총각으로 노는 기회이기도 해.' },
@@ -1302,8 +1304,8 @@ const CALLS_RAW = [
     time: '18:07',
     duration: 6.8,
     audio: 'mj-callback.mp3',
-    note: '전화를 걸었다가 끊고 문자로 하겠다며 어색하게 끝낸 미셸',
-    noteEn: 'Michelle calls back, then decides to text instead — it\'s weird',
+    note: '역시 문자로 할래',
+    noteEn: 'Never mind, texting',
     cues: [
       { t: 1.25, s: 'MJ', en: 'Hey — just calling you back...', ko: '야— 그냥 전화 받으러 걸었어...' },
       { t: 3.45, s: 'MJ', en: 'I\'m hanging up and I\'m just going to text you.', ko: '끊고 그냥 문자할게.' },
@@ -1319,8 +1321,8 @@ const CALLS_RAW = [
     time: '14:44',
     duration: 13.95,
     audio: 'mj-churros.mp3',
-    note: '수학여행 회의에서 빠진 피터에게 정보값으로 츄러스 두 개를 요구하는 미셸',
-    noteEn: 'Michelle has the class-trip info — it\'ll cost him two fresh churros',
+    note: '정보값 츄러스 둘',
+    noteEn: 'Two churros for info',
     cues: [
       { t: 1.05, s: 'MJ', en: 'Um, Harrington saw you ditch out of the class trip meeting.', ko: '어, 해링턴 선생님이 수학여행 회의에서 네가 빠져나가는 거 봤대.' },
       { t: 4.35, s: 'MJ', en: 'You missed critical info.', ko: '중요한 정보를 놓쳤는데,' },
@@ -1339,8 +1341,8 @@ const CALLS_RAW = [
     time: '23:37',
     duration: 12.1,
     audio: 'ned-pizza-italy.mp3',
-    note: '한밤중에 피자 한 조각 먹자며 이탈리아 피자를 기대하는 네드',
-    noteEn: 'Ned wants a late-night slice and can\'t wait for pizza in Italy',
+    note: '자정 피자 한 조각',
+    noteEn: 'Midnight pizza slice',
     cues: [
       { t: 0.35, s: 'Ned', en: 'I know it\'s the middle of the night,', ko: '한밤중인 건 알지만,' },
       { t: 1.75, s: 'Ned', en: 'but I thought you might be up and wanted to see if you wanted to grab a slice.', ko: '혹시 깨어 있을까 봐. 피자 한 조각 먹을래?' },
@@ -1359,8 +1361,8 @@ const CALLS_RAW = [
     time: '20:13',
     duration: 3.1,
     audio: 'happy-fury.mp3',
-    note: '퓨리가 전화하면 꼭 받으라며 짧게 경고하는 해피',
-    noteEn: 'Happy warns Peter to pick up when Fury calls',
+    note: '퓨리 전화 꼭 받아',
+    noteEn: 'Pick up for Fury',
     cues: [
       { t: 0.35, s: 'Happy', en: 'I\'m not kidding, Peter. You better pick up when Fury calls.', ko: '농담 아니야, 피터. 퓨리가 전화하면 꼭 받아.' },
     ],
@@ -1374,8 +1376,8 @@ const CALLS_RAW = [
     time: '07:44',
     duration: 3.5,
     audio: 'happy-ghost-fury.mp3',
-    note: '닉 퓨리 연락을 무시하지 말라며 마지막으로 당부하는 해피',
-    noteEn: 'Happy, last time: do not ghost Nick Fury',
+    note: '퓨리 연락 무시하지 마',
+    noteEn: 'Do not ghost Fury',
     cues: [
       { t: 0.25, s: 'Happy', en: 'Peter, for the last time. You do not ghost Nick Fury.', ko: '피터, 마지막으로 말하는데. 닉 퓨리 연락을 무시하지 마.' },
     ],
@@ -1389,8 +1391,8 @@ const CALLS_RAW = [
     time: '22:02',
     duration: 3.65,
     audio: 'ned-packing.mp3',
-    note: '짐 다 쌌냐고 묻고 여행이 기대된다는 네드',
-    noteEn: 'Ned checks if Peter finished packing — he can\'t wait for the trip',
+    note: '짐 다 쌌어?',
+    noteEn: 'Packing done?',
     cues: [
       { t: 0.75, s: 'Ned', en: 'Have you finished packing up? I can\'t wait for the trip.', ko: '짐 다 쌌어? 여행 너무 기대된다.' },
       { t: 3.25, s: 'Ned', en: 'Call me back.', ko: '전화해.' },
@@ -1404,8 +1406,8 @@ const CALLS_RAW = [
     dow: '화',
     time: '00:03',
     duration: 26,
-    note: '경찰 무전 1WPR1 — 맨해튼 시가지 고속 추격전 및 총격전. 인근 자경단(스파이더맨)의 즉각 개입 요청.',
-    noteEn: 'Police radio 1WPR1 — high-speed pursuit and shootout in Manhattan. Immediate vigilante assistance requested.',
+    note: '44번가 추격전, 즉시 개입',
+    noteEn: '44th pursuit, respond now',
     cues: [
       { t: 0.0, s: 'DeWolff', en: 'Spider. You on this frequency?', ko: '스파이더. 이 주파수 듣고 있나?' },
       { t: 2.5, s: 'Spider-Man', en: "Always, Captain. What's the fire?", ko: '언제나요, 경위님. 무슨 불이라도 났나요?' },
@@ -1454,4 +1456,23 @@ export const chatPreview = (chat, era, lang) => {
   if (last.kind === 'summary') return last.text
   if (lang !== 'ko' && last.en) return last.en
   return last.ko
+}
+
+/* ---------------------------------------------------- runtime extras
+   Messages that only appear after something happens in the session
+   (for example Happy declining a call and texting instead).
+   Kept outside the static master document so it still matches the source. */
+export const EXTRA_MESSAGES = []
+
+export const addExtraMessage = (chatId, era, item) => {
+  EXTRA_MESSAGES.push({ chatId, era, item, at: Date.now() })
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('pp:extra-message'))
+}
+
+export const extraMessagesFor = (chatId, era) =>
+  EXTRA_MESSAGES.filter((m) => m.chatId === chatId && (era === '2024' ? m.era === '2016' || m.era === '2024' : m.era === era))
+
+export const clockNow = () => {
+  const d = new Date()
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { ChevronDown, HelpCircle, Pause, X } from 'lucide-react'
-import { LangContext } from './components/Lang'
+import { LangContext, LangToggle } from './components/Lang'
 import DeviceFrame from './components/Frame'
 import LockScreen from './components/LockScreen'
 import HomeScreen from './components/HomeScreen'
@@ -12,8 +12,10 @@ import { PhotosApp, NotesApp, CalendarApp, SafariApp, YouTubeApp, CalculatorApp,
 import { TrackerApp, InstagramApp, DispatchApp } from './components/Future'
 import { AshFX, SpellFX, GlitchFX } from './components/FX'
 import { ERAS, MUSIC } from './data/world'
-import { CALLS } from './data/master'
+import { CALLS, CONTACTS, addExtraMessage, clockNow } from './data/master'
+import { Avatar } from './components/Art'
 import { FRAME, T, fmtDuration } from './components/theme'
+import { unlockAudio } from './lib/audioUnlock'
 
 const ORDER = ['2016', '2024', '2030']
 
@@ -31,13 +33,20 @@ const HAPPY_NO_ANSWER = {
   noAnswer: true,
 }
 
-const ACCENT = { '2016': '#7fb8ad', '2024': '#7db4ff', '2030': '#00e5ff' }
+const ACCENT = { '2016': '#7fb8ad', '2024': '#7db4ff', '2030': '#5aa9ff' }
 const SEASON = { '2016': '가을', '2024': '여름', '2030': '여름' }
 const HINT = {
   '2016': '캘린더 어딘가에 문이 있다',
   '2024': '빛이 새는 자리에 문이 있다',
   '2030': '지워진 기억에도 문은 남는다',
 }
+const HINT_EN = {
+  '2016': 'There is a door somewhere in the calendar',
+  '2024': 'The door is where the light leaks in',
+  '2030': 'Even erased memories keep a door',
+}
+const SEASON_EN = { '2016': 'Autumn', '2024': 'Summer', '2030': 'Summer' }
+const L = (lang, en, ko) => (lang === 'ko' ? ko : en)
 
 export default function App() {
   const [year, setYear] = useState('2016')
@@ -52,6 +61,7 @@ export default function App() {
   const [player, setPlayer] = useState({ id: null, playing: false, t: 0 })
   const [yearMenu, setYearMenu] = useState(false)
   const [lang, setLang] = useState('orig')
+  const [sms, setSms] = useState(null)
 
   const meta = ERAS[year]
   const theme = T[year]
@@ -96,6 +106,8 @@ export default function App() {
   const next = ORDER[ORDER.indexOf(year) + 1]
 
   const openCall = (idOrCall, mode = 'incoming') => {
+    unlockAudio()
+    setPlayer((p) => (p.playing ? { ...p, playing: false } : p))
     const c = typeof idOrCall === 'string' ? CALLS.find((x) => x.id === idOrCall) || (idOrCall === 'happy-noanswer' ? HAPPY_NO_ANSWER : null) : idOrCall
     if (!c) return
     setCall({ call: c, mode })
@@ -106,6 +118,8 @@ export default function App() {
     if (!player.playing) return undefined
     const tracks = MUSIC[year].tracks
     const cur = tracks.find((t) => t.id === player.id) || tracks[0]
+    /* nothing to tick: an empty era, or a track from another timeline */
+    if (!cur) return undefined
     /* tracks with a real audio file are driven by the <audio> element, not this ticker */
     if (cur.src) return undefined
     const id = setInterval(() => {
@@ -139,6 +153,20 @@ export default function App() {
     setApp(null)
   }
 
+  /* Happy declines most calls and texts instead — banner + a new chat message */
+  const showSms = (personId) => {
+    const ko = '업무 중이라 통화 불가합니다.'
+    const en = 'In a meeting — can’t take calls right now.'
+    addExtraMessage('happy', '2016', { kind: 'msg', from: 'them', t: clockNow(), en, ko })
+    setSms({ person: personId, ko, en, id: Date.now() })
+  }
+
+  useEffect(() => {
+    if (!sms) return undefined
+    const id = setTimeout(() => setSms(null), 7000)
+    return () => clearTimeout(id)
+  }, [sms])
+
   const renderApp = () => {
     if (!app) return <HomeScreen era={year} meta={meta} onOpen={setApp} badgeFor={badgeFor} />
     if (app === 'messages') {
@@ -163,6 +191,28 @@ export default function App() {
 
   const tracks = MUSIC[year].tracks
   const currentTrack = player.id ? tracks.find((t) => t.id === player.id) : null
+  const musicSrc = currentTrack && currentTrack.src ? `${import.meta.env.BASE_URL || './'}${currentTrack.src}` : null
+  const musicRef = React.useRef(null)
+
+  /* one <audio> lives at the app root so music keeps playing in the background */
+  useEffect(() => {
+    const el = musicRef.current
+    if (!el || !musicSrc) return
+    if (player.playing) {
+      el.play().catch(() => {})
+    } else {
+      el.pause()
+    }
+  }, [musicSrc, player.playing])
+
+  /* a video or a call takes the stage — pause the music */
+  useEffect(() => {
+    const onPlay = (e) => {
+      if (e.target && e.target.tagName === 'VIDEO') setPlayer((p) => (p.playing ? { ...p, playing: false } : p))
+    }
+    document.addEventListener('play', onPlay, true)
+    return () => document.removeEventListener('play', onPlay, true)
+  }, [])
 
   return (
     <LangContext.Provider value={{ lang, setLang }}>
@@ -191,7 +241,7 @@ export default function App() {
           >
             <span className="text-[13px] tabular-nums tracking-[0.3em]">{year}</span>
             <span className="text-[10px] opacity-35">·</span>
-            <span className="text-[12px] tracking-[0.12em]">{SEASON[year]}</span>
+            <span className="text-[12px] tracking-[0.12em]">{L(lang, SEASON_EN[year], SEASON[year])}</span>
             <ChevronDown size={11} className="ml-0.5 opacity-35 transition-opacity group-hover:opacity-80" />
           </button>
 
@@ -208,7 +258,7 @@ export default function App() {
                   >
                     <span className="flex items-baseline gap-2">
                       <span className="text-[13px] tabular-nums tracking-[0.16em]" style={{ color: y === year ? '#e9eef5' : 'rgba(255,255,255,0.55)' }}>{y}</span>
-                      <span className="text-[9px] tracking-[0.04em] text-white/25">{SEASON[y]} · {ERAS[y].device}</span>
+                      <span className="text-[9px] tracking-[0.04em] text-white/25">{L(lang, SEASON_EN[y], SEASON[y])} · {ERAS[y].device}</span>
                     </span>
                     {y === year && <span className="h-1 w-1 rounded-full bg-white/60" />}
                   </button>
@@ -218,7 +268,10 @@ export default function App() {
           )}
         </div>
 
-        <div className="hidden text-[11px] tracking-[0.05em] text-white/22 sm:block">{HINT[year]}</div>
+        <div className="flex items-center gap-2.5">
+          <div className="hidden text-[11px] tracking-[0.05em] text-white/22 sm:block">{L(lang, HINT_EN[year], HINT[year])}</div>
+          <LangToggle era={year} />
+        </div>
       </header>
 
       {/* device */}
@@ -237,7 +290,45 @@ export default function App() {
                   <LockScreen era={year} meta={meta} onUnlock={() => setUnlocked(true)} />
                 ) : (
                   <>
+                    {musicSrc && (
+                      <audio
+                        ref={musicRef}
+                        src={musicSrc}
+                        preload="auto"
+                        onTimeUpdate={(e) => setPlayer((p) => (p.id === currentTrack?.id ? { ...p, t: e.target.currentTime } : p))}
+                        onLoadedMetadata={(e) => setPlayer((p) => ({ ...p, dur: e.target.duration }))}
+                        onEnded={() => {
+                          const list = MUSIC[year].tracks
+                          const i = list.findIndex((x) => x.id === player.id)
+                          const nx = list.length > 1 ? list[(i + 1) % list.length] : null
+                          setPlayer(nx ? { id: nx.id, playing: true, t: 0 } : { id: player.id, playing: false, t: 0 })
+                        }}
+                      />
+                    )}
                     {renderApp()}
+                    {sms && (
+                      <div className="pointer-events-none absolute inset-x-2 z-[115]" style={{ top: year === '2016' ? 26 : 36 }}>
+                        <div
+                          className="anim-fade-up flex items-center gap-2.5 rounded-[18px] px-3 py-2.5"
+                          style={{
+                            background: year === '2030' ? 'rgba(28,32,40,0.96)' : 'rgba(250,250,252,0.97)',
+                            color: year === '2030' ? '#eef2f8' : '#0b0b0d',
+                            border: year === '2030' ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(0,0,0,0.06)',
+                            boxShadow: '0 14px 34px rgba(0,0,0,0.38)',
+                            backdropFilter: 'blur(20px)',
+                          }}
+                        >
+                          <Avatar contact={CONTACTS[sms.person]} size={32} era={year} />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="text-[11px] font-semibold">{CONTACTS[sms.person].name}</span>
+                              <span className="text-[9px] opacity-45">{lang === 'ko' ? '지금' : 'now'}</span>
+                            </div>
+                            <div className="truncate text-[11px] leading-snug opacity-80">{lang === 'ko' ? sms.ko : sms.en}</div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
                     {player.playing && currentTrack && app !== 'music' && (
                       <button
                         type="button"
@@ -247,14 +338,14 @@ export default function App() {
                           bottom: year === '2016' ? 52 : 16,
                           background: year === '2030' ? 'rgba(4,12,20,0.86)' : 'rgba(28,28,32,0.82)',
                           backdropFilter: 'blur(12px)',
-                          border: year === '2030' ? '1px solid rgba(0,229,255,0.28)' : '1px solid rgba(255,255,255,0.14)',
+                          border: year === '2030' ? '1px solid rgba(90,169,255,0.28)' : '1px solid rgba(255,255,255,0.14)',
                           color: '#fff',
                           boxShadow: '0 8px 20px rgba(0,0,0,0.4)',
                         }}
                       >
                         <span className="grid h-6 w-6 place-items-center rounded text-[10px]" style={{ background: `linear-gradient(150deg,${currentTrack.color},#111)` }}>{currentTrack.emoji}</span>
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate text-[8px]" style={{ color: year === '2030' ? '#7ef0ff' : '#fff' }}>{currentTrack.title}</span>
+                          <span className="block truncate text-[8px]" style={{ color: year === '2030' ? '#a8c8ff' : '#fff' }}>{currentTrack.title}</span>
                           <span className="block text-[6.5px] opacity-55">{currentTrack.artist} · {fmtDuration(player.t)}</span>
                         </span>
                         <span
@@ -274,7 +365,7 @@ export default function App() {
                 {fx?.kind === 'ash' && <AshFX onSwitch={() => applyYear(fx.to)} onDone={() => setFx(null)} />}
                 {fx?.kind === 'spell' && <SpellFX onSwitch={() => applyYear(fx.to)} onDone={() => setFx(null)} />}
                 {fx?.kind === 'glitch' && <GlitchFX onSwitch={() => applyYear(fx.to)} onDone={() => setFx(null)} />}
-                {call && <CallScreen era={year} call={call.call} mode={call.mode} onClose={() => setCall(null)} />}
+                {call && <CallScreen era={year} call={call.call} mode={call.mode} onClose={() => setCall(null)} onSms={showSms} />}
               </div>
             </DeviceFrame>
           </div>
@@ -285,33 +376,55 @@ export default function App() {
         <span>PETER PARKER · 3 TIMELINES</span>
         <span className="flex items-center gap-3">
           <button type="button" onClick={() => setZoom((z) => !z)} className="tap hover:text-white/45">
-            {zoom ? '화면에 맞추기' : '기기 크게 보기'}
+            {L(lang, zoom ? 'Fit to screen' : 'Zoom in', zoom ? '화면에 맞추기' : '기기 크게 보기')}
           </button>
-          <button type="button" onClick={() => setHelp(true)} className="tap hover:text-white/45">조작 가이드</button>
+          <button type="button" onClick={() => setHelp(true)} className="tap hover:text-white/45">{L(lang, 'Controls', '조작 가이드')}</button>
+          <button type="button" onClick={() => setLang(lang === 'ko' ? 'orig' : 'ko')} className="tap hover:text-white/45" aria-pressed={lang === 'ko'}>
+            {lang === 'ko' ? '가 ⇄ A' : 'A ⇄ 가'}
+          </button>
         </span>
       </footer>
 
       {help && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center px-4" style={{ background: 'rgba(3,3,6,0.78)', backdropFilter: 'blur(8px)' }} onClick={() => setHelp(false)}>
           <div className="max-h-[86vh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-[#0c0d13] p-5 text-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="text-[8px] tracking-[0.26em] text-white/35">HOW TO PEEK</div>
-                <div className="mt-1 text-[16px] font-semibold">조작 가이드</div>
+                <div className="mt-1 text-[16px] font-semibold">{L(lang, 'Controls', '조작 가이드')}</div>
               </div>
-              <button type="button" onClick={() => setHelp(false)} className="tap grid h-8 w-8 place-items-center rounded-full bg-white/10" aria-label="닫기"><X size={15} /></button>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={() => setLang(lang === 'ko' ? 'orig' : 'ko')} className="tap rounded-md border border-white/15 px-2 py-1 text-[10px] text-white/70" aria-pressed={lang === 'ko'}>
+                  {lang === 'ko' ? '가 ⇄ A' : 'A ⇄ 가'}
+                </button>
+                <button type="button" onClick={() => setHelp(false)} className="tap grid h-8 w-8 place-items-center rounded-full bg-white/10" aria-label={L(lang, 'Close', '닫기')}><X size={15} /></button>
+              </div>
             </div>
             <ol className="mt-4 space-y-2.5 text-[10.5px] leading-relaxed text-white/65">
-              <li><b className="text-white/85">1. 잠금 해제</b> — 슬라이드/탭 후 4자리 암호를 입력하세요. 세 기기 모두 <b className="text-[#f0b45a]">내 생일(MMDD)</b>이며, 키패드의 ‘힌트’ 버튼에서 확인할 수 있습니다.</li>
-              <li><b className="text-white/85">2. 메시지</b> — 상단 <b>A ⇄ 가</b>로 영어 원문/한국어 번역을 전환합니다. 말풍선을 두 번 탭하면 ❤️ 반응이 남습니다.</li>
-              <li><b className="text-white/85">3. 음성/통화</b> — 대화방의 음성사서함 카드나 전화 앱의 기록을 누르면 자막과 함께 재생됩니다. 네드의 굵은 메시지를 탭하면 수신 전화가 옵니다.</li>
-              <li><b className="text-white/85">4. 타임슬립</b> — 캘린더의 <b className="text-[#ffcf7a]">TIMESLIP</b> 카드를 누르면 2016 → 2024 → 2030으로 넘어갑니다. 상단의 년도 칩과 ‘← 이전 년도로 돌아가기’로도 이동할 수 있습니다.</li>
-              <li><b className="text-white/85">5. 2030</b> — 스파이디 트래커는 실제 사이트(spideytracker.net)를 iframe으로 띄웁니다. 차단 시 HUD/새 창 버튼을 사용하세요. 범죄 알림 → 스캐너 → DeWolff 통화로 이어집니다.</li>
+              {lang === 'ko' ? (
+                <>
+                  <li><b className="text-white/85">1. 잠금 해제</b> — 슬라이드/탭하면 바로 홈 화면이 열립니다. 암호 입력은 없습니다. 기기 상단 메뉴에서 2016 · 2024 · 2030을 오갈 수 있어요.</li>
+                  <li><b className="text-white/85">2. 메시지</b> — 앱 안의 <b>A ⇄ 가</b>로 영어 원문/한국어 번역을 전환합니다. 말풍선을 두 번 탭하면 ❤️ 반응이 남습니다.</li>
+                  <li><b className="text-white/85">3. 음성/통화</b> — 음성사서함 카드나 전화 앱의 기록을 누르면 자막과 함께 재생됩니다. 연락처를 누르면 그 사람에게 전화가 걸리고 실제 음성이 재생됩니다. 네드의 굵은 ‘슈트’ 문자를 탭하면 슈트 음성사서함이 바로 재생됩니다.</li>
+                  <li><b className="text-white/85">4. 타임슬립</b> — 캘린더의 <b className="text-[#ffcf7a]">TIMESLIP</b> 카드를 누르면 2016 → 2024 → 2030으로 넘어갑니다. 상단의 년도 칩으로도 이동할 수 있습니다.</li>
+                  <li><b className="text-white/85">5. 2030</b> — 스파이디 트래커는 실제 사이트(spideytracker.net)를 iframe으로 띄웁니다. 차단 시 HUD/새 창 버튼을 사용하세요. 범죄 알림 → 스캐너 → DeWolff 통화로 이어집니다.</li>
+                </>
+              ) : (
+                <>
+                  <li><b className="text-white/85">1. Unlock</b> — slide or tap and the home screen opens right away. No passcode. Jump between 2016 · 2024 · 2030 from the year menu at the top.</li>
+                  <li><b className="text-white/85">2. Messages</b> — switch between the English original and a Korean translation with <b>A ⇄ 가</b>. Double-tap a bubble to leave a ❤️.</li>
+                  <li><b className="text-white/85">3. Calls &amp; voicemail</b> — open a voicemail card or a call in the Phone app to hear it with synced captions. Tap a contact to call them and hear a real recording. Tap Ned’s bold “suit” message to play that voicemail instantly.</li>
+                  <li><b className="text-white/85">4. Timeslip</b> — tap the <b className="text-[#ffcf7a]">TIMESLIP</b> card in Calendar to move 2016 → 2024 → 2030. The year chip at the top works too.</li>
+                  <li><b className="text-white/85">5. 2030</b> — the Spidey tracker embeds the real spideytracker.net. If it is blocked, use the HUD / new-window buttons. Crime alert → scanner → call with DeWolff.</li>
+                </>
+              )}
             </ol>
             <div className="mt-4 rounded-lg border border-white/10 bg-white/5 p-3 text-[9px] leading-relaxed text-white/45">
-              이 앱은 팬메이드 가상 갤러리입니다. 모든 문자·통화 대사는 사용자가 제공한 마스터 문서를 그대로 옮겼으며, 일부 메모·기사·사진은 세계관을 채우기 위한 창작입니다.
+              {lang === 'ko'
+                ? '이 앱은 팬메이드 가상 갤러리입니다. 모든 문자·통화 대사는 사용자가 제공한 마스터 문서를 그대로 옮겼으며, 일부 메모·기사·사진은 세계관을 채우기 위한 창작입니다.'
+                : 'A fan-made, fictional gallery. All texts and call lines follow the master document the user provided; some notes, articles and photos are invented to fill out the world.'}
             </div>
-            <button type="button" onClick={() => setHelp(false)} className="tap mt-4 w-full rounded-lg bg-white py-2.5 text-[11px] font-semibold text-black">알겠습니다</button>
+            <button type="button" onClick={() => setHelp(false)} className="tap mt-4 w-full rounded-lg bg-white py-2.5 text-[11px] font-semibold text-black">{L(lang, 'Got it', '알겠습니다')}</button>
           </div>
         </div>
       )}

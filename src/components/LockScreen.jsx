@@ -1,7 +1,6 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Delete, Lock, Fingerprint, ChevronUp, ChevronRight } from 'lucide-react'
+import React, { useRef, useState } from 'react'
+import { ChevronRight, ChevronUp, Lock, MapPin, CloudSun, Siren } from 'lucide-react'
 import { StatusBar } from './Chrome'
-import { SpiderEmblem } from './Art'
 import { T } from './theme'
 import { useLang, L } from './Lang'
 import Wall2016 from './Wall2016'
@@ -12,16 +11,37 @@ const LOCK16 = { clock: '11:42', date: 'Friday, October 14', dateKo: '10월 14�
 function Wallpaper({ era }) {
   if (era === '2016') return <Wall2016 />
   if (era === '2030') {
+    /* One UI-style "fluid metal" wallpaper: midnight blue, silver light, no grid. */
     return (
-      <div className="absolute inset-0 overflow-hidden" style={{ background: 'radial-gradient(100% 70% at 50% 12%, #12243a 0%, #060a12 50%, #02040a 100%)' }}>
-        <div className="hud-grid absolute inset-0 opacity-60" />
-        <div className="absolute -left-16 top-24 h-56 w-56 rounded-full" style={{ background: 'radial-gradient(circle, rgba(0,229,255,0.22), transparent 65%)' }} />
-        <div className="absolute -right-10 top-64 h-64 w-64 rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,45,120,0.18), transparent 65%)' }} />
-        <div className="absolute inset-x-0 top-[38%] flex justify-center opacity-30">
-          <SpiderEmblem size={190} color="#00e5ff" />
-        </div>
-        <div className="scanlines absolute inset-0 opacity-50" />
-        <div className="absolute inset-x-0 bottom-0 h-40" style={{ background: 'linear-gradient(180deg,transparent,rgba(0,0,0,0.7))' }} />
+      <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(168deg,#1c2536 0%,#101726 38%,#090d16 68%,#05070c 100%)' }}>
+        <div
+          className="absolute"
+          style={{
+            left: '-40%',
+            top: '-18%',
+            width: '150%',
+            height: '72%',
+            background:
+              'conic-gradient(from 205deg at 52% 46%, rgba(146,180,255,0.30) 0deg, rgba(214,228,255,0.10) 58deg, rgba(60,86,140,0.26) 128deg, rgba(8,12,22,0) 210deg)',
+            filter: 'blur(38px)',
+            transform: 'rotate(-8deg)',
+          }}
+        />
+        <div
+          className="absolute rounded-full"
+          style={{
+            right: '-34%',
+            top: '34%',
+            width: '120%',
+            height: '54%',
+            background: 'radial-gradient(closest-side, rgba(150,175,215,0.20), rgba(20,28,44,0) 72%)',
+            filter: 'blur(26px)',
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0"
+          style={{ height: '46%', background: 'linear-gradient(180deg, rgba(4,6,11,0) 0%, rgba(4,6,11,0.55) 68%, rgba(3,4,8,0.86) 100%)' }}
+        />
       </div>
     )
   }
@@ -182,125 +202,16 @@ function SlideToUnlock({ compact = false, label, onUnlock }) {
   )
 }
 
-function Dots({ n }) {
-  return (
-    <div className="flex items-center justify-center gap-3.5">
-      {[0, 1, 2, 3].map((i) => (
-        <span
-          key={i}
-          style={{
-            width: 12,
-            height: 12,
-            borderRadius: 99,
-            border: '1.5px solid currentColor',
-            background: i < n ? 'currentColor' : 'transparent',
-            transition: 'background 120ms, transform 120ms',
-            transform: i < n ? 'scale(1.06)' : 'scale(1)',
-            opacity: i < n ? 1 : 0.55,
-          }}
-        />
-      ))}
-    </div>
-  )
-}
-
 export default function LockScreen({ era, meta, onUnlock }) {
   const theme = T[era]
   const { lang } = useLang()
-  const [stage, setStage] = useState('cover')
-  const [pin, setPin] = useState('')
-  const [error, setError] = useState(false)
-  const [showHint, setShowHint] = useState(false)
   const [slid, setSlid] = useState(false)
 
-  const press = useCallback(
-    (k) => {
-      if (k === 'del') {
-        setPin((p) => p.slice(0, -1))
-        return
-      }
-      if (pin.length >= 4) return
-      const next = pin + k
-      setPin(next)
-      if (next.length === 4) {
-        if (next === meta.passcode) {
-          setTimeout(() => onUnlock(), 320)
-        } else {
-          setError(true)
-          setTimeout(() => {
-            setError(false)
-            setPin('')
-          }, 600)
-        }
-      }
-    },
-    [pin, meta.passcode, onUnlock],
-  )
-
-  useEffect(() => {
-    if (stage !== 'keypad') return undefined
-    const onKey = (e) => {
-      if (/^[0-9]$/.test(e.key)) press(e.key)
-      else if (e.key === 'Backspace') press('del')
-      else if (e.key === 'Escape') setStage('cover')
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [stage, press])
-
-  const unlockCover = () => {
+  /* No passcode on any of the three phones: unlocking goes straight home. */
+  const unlock = () => {
+    if (slid) return
     setSlid(true)
-    setTimeout(() => setStage('keypad'), 280)
-  }
-
-  /* ------------------------------------------------------------- keypad */
-  if (stage === 'keypad') {
-    const is16 = era === '2016'
-    const is30 = era === '2030'
-    return (
-      <div className={`absolute inset-0 z-20 flex flex-col ${error ? 'anim-shake' : ''}`}>
-        <Wallpaper era={era} />
-        {is16 && (
-          <div className="absolute inset-0 z-[1]" style={{ background: 'linear-gradient(180deg, rgba(2,8,26,0.55) 0%, rgba(2,8,26,0.72) 45%, rgba(1,4,14,0.82) 100%)' }} />
-        )}
-        <div className={`relative z-10 flex flex-1 flex-col ${is16 ? 'text-white' : is30 ? 'text-[#d9f6ff]' : 'text-white'}`}>
-          <StatusBar era={era} light />
-          <div className="mt-4 flex flex-col items-center">
-            <div className="mb-1 text-[10px] tracking-[0.2em] opacity-70">{is16 ? 'ENTER PASSCODE' : is30 ? 'DECRYPT // 4-DIGIT' : L(lang, 'ENTER PASSCODE', '암호 입력')}</div>
-            <div className={`mb-3 text-[26px] font-light ${is30 ? 'neon-text' : ''}`}>{meta.clock}</div>
-            <div style={{ color: error ? '#ff5a6a' : undefined }}>
-              <Dots n={pin.length} />
-            </div>
-            <div className="mt-2 h-4 text-[10px]" style={{ color: error ? '#ff8a95' : 'rgba(255,255,255,0.65)' }}>
-              {error ? L(lang, 'Wrong passcode', '암호가 틀렸습니다') : pin.length === 4 ? L(lang, 'Unlocking…', '해제 중…') : ''}
-            </div>
-          </div>
-
-          <div className="mt-auto px-4 pb-6">
-            {showHint && (
-              <div className="anim-fade-up mx-auto mb-3 max-w-[260px] rounded-lg px-3 py-2 text-center text-[10.5px]" style={{ background: 'rgba(0,0,0,0.45)', color: '#ffe8a8' }}>
-                {L(lang, `Hint · ${meta.hint}`, `힌트 · ${meta.hintKo || meta.hint}`)}
-              </div>
-            )}
-            <div className="grid grid-cols-3 gap-x-6 gap-y-3">
-              {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((k) => (
-                <KeyBtn key={k} era={era} onClick={() => press(k)}>{k}</KeyBtn>
-              ))}
-              <button type="button" onClick={() => setShowHint((v) => !v)} className="tap mx-auto text-[11px] opacity-80" style={{ width: 68, height: 56 }}>
-                {L(lang, 'Hint', '힌트')}
-              </button>
-              <KeyBtn era={era} onClick={() => press('0')}>0</KeyBtn>
-              <button type="button" onClick={() => press('del')} className="tap mx-auto grid place-items-center opacity-90" style={{ width: 68, height: 56 }} aria-label={L(lang, 'Delete', '지우기')}>
-                <DeleteBar era={era} />
-              </button>
-            </div>
-            <button type="button" onClick={() => { setStage('cover'); setPin('') }} className="tap mx-auto mt-3 block text-[10.5px] opacity-60">
-              {L(lang, 'Cancel', '취소')}
-            </button>
-          </div>
-        </div>
-      </div>
-    )
+    setTimeout(onUnlock, era === '2030' ? 160 : 240)
   }
 
   /* -------------------------------------------------------------- cover */
@@ -341,11 +252,11 @@ export default function LockScreen({ era, meta, onUnlock }) {
           {/* slide to unlock — drag the knob all the way right */}
           <div className="px-3 pb-5">
             <SlideToUnlock
-              onUnlock={unlockCover}
+              onUnlock={unlock}
               label={L(lang, 'Slide to unlock', '밀어서 잠금해제')}
             />
             <div className="mt-2.5 text-center" style={{ fontSize: 9.5, letterSpacing: '0.02em', color: 'rgba(220,230,245,0.55)' }}>
-              {L(lang, 'Aunt May’s old phone · the passcode is my birthday', '메이 이모의 헌 폰 · 암호는 내 생일')}
+              {L(lang, 'Aunt May’s old phone', '메이 이모의 헌 폰')}
             </div>
           </div>
         </div>
@@ -353,115 +264,143 @@ export default function LockScreen({ era, meta, onUnlock }) {
     )
   }
 
+  /* -------------------------------------------------- 2024 / One UI 2030 */
+  if (era === '2030') {
+    return (
+      <div className="absolute inset-0 z-20 overflow-hidden">
+        <Wallpaper era={era} />
+        <div className="relative z-10 flex h-full flex-col text-white" style={{ fontFamily: T['2030'].font }}>
+          <StatusBar era={era} light />
+
+          {/* One UI lock: date above a large, light clock */}
+          <div className="flex flex-col items-center px-8 pt-10">
+            <div className="text-[13px] font-medium" style={{ color: 'rgba(235,242,255,0.78)' }}>
+              {L(lang, 'Tuesday, June 25', '6월 25일 화요일')}
+            </div>
+            <div
+              style={{
+                fontSize: 84,
+                lineHeight: '92px',
+                fontWeight: 300,
+                letterSpacing: '-0.045em',
+                color: '#ffffff',
+                textShadow: '0 8px 28px rgba(0,0,0,0.35)',
+              }}
+            >
+              {meta.clock}
+            </div>
+            <div className="mt-1 flex items-center gap-1.5 text-[11.5px]" style={{ color: 'rgba(214,226,246,0.62)' }}>
+              <MapPin size={12} />
+              {L(lang, 'Hell’s Kitchen, New York', '헬스키친, 뉴욕')}
+            </div>
+          </div>
+
+          {/* clean glass widgets */}
+          <div className="mt-8 px-5">
+            <div
+              className="flex items-center gap-3 rounded-[26px] px-4 py-3.5"
+              style={{
+                background: 'linear-gradient(150deg, rgba(255,255,255,0.14), rgba(255,255,255,0.055))',
+                border: '1px solid rgba(255,255,255,0.16)',
+                backdropFilter: 'blur(24px)',
+                boxShadow: '0 14px 34px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.18)',
+              }}
+            >
+              <div className="grid h-11 w-11 place-items-center rounded-full" style={{ background: 'linear-gradient(160deg,#8fbcff,#4c7bd6)' }}>
+                <CloudSun size={22} color="#ffffff" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="text-[26px] font-light leading-none">21°</span>
+                  <span className="text-[11px]" style={{ color: 'rgba(255,255,255,0.62)' }}>{L(lang, 'Partly cloudy', '구름 조금')}</span>
+                </div>
+                <div className="mt-1 text-[10.5px]" style={{ color: 'rgba(255,255,255,0.5)' }}>{L(lang, 'Queens · low 18° / high 24°', '퀸즈 · 최저 18° / 최고 24°')}</div>
+              </div>
+            </div>
+
+            <div
+              className="mt-2.5 flex items-center gap-3 rounded-[26px] px-4 py-3"
+              style={{
+                background: 'linear-gradient(150deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04))',
+                border: '1px solid rgba(255,255,255,0.13)',
+                backdropFilter: 'blur(24px)',
+              }}
+            >
+              <div className="grid h-9 w-9 place-items-center rounded-full" style={{ background: 'linear-gradient(160deg,#ff7f9c,#c8324d)' }}>
+                <Siren size={17} color="#ffffff" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="text-[11.5px] font-semibold">{L(lang, 'Police scanner', '경찰 무전')}</div>
+                <div className="mt-0.5 truncate text-[10.5px]" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                  {L(lang, '44th St · armored vehicle pursuit · 0.4 mi', '44번가 · 장갑차 추격 · 0.4마일')}
+                </div>
+              </div>
+              <span className="text-[10px]" style={{ color: 'rgba(255,255,255,0.4)' }}>00:03</span>
+            </div>
+          </div>
+
+          <div className="flex-1" />
+
+          {/* One UI bottom: swipe up to open, fingerprint hint */}
+          <div className="px-6 pb-5">
+            <button type="button" onClick={unlock} className="tap mx-auto flex w-full flex-col items-center gap-2.5" aria-label={L(lang, 'Swipe up to unlock', '밀어 올려 잠금 해제')}>
+              <span className="anim-float grid h-11 w-11 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.10)', border: '1px solid rgba(255,255,255,0.18)' }}>
+                <Lock size={17} color="#ffffff" />
+              </span>
+              <span className="flex flex-col items-center gap-1 text-[11.5px]" style={{ color: 'rgba(255,255,255,0.72)' }}>
+                <ChevronUp size={16} className="anim-pulse-soft" />
+                {L(lang, 'Swipe up to unlock', '밀어 올려 잠금 해제')}
+              </span>
+            </button>
+            <div className="mt-3 text-center text-[10px]" style={{ color: 'rgba(255,255,255,0.34)' }}>
+              {L(lang, 'NIGHT SHIFT · 00:03', '나이트 시프트 · 00:03')}
+            </div>
+          </div>
+        </div>
+        {slid && <div className="pointer-events-none absolute inset-0 z-30" style={{ background: '#05070c', animation: 'pp-fade-up 160ms ease-out both' }} />}
+      </div>
+    )
+  }
+
   return (
     <div className="absolute inset-0 z-20 overflow-hidden">
       <Wallpaper era={era} />
-      <div className={`relative z-10 flex h-full flex-col ${era === '2030' ? 'text-[#d9f6ff]' : 'text-white'}`}>
+      <div className="relative z-10 flex h-full flex-col text-white">
         <StatusBar era={era} light />
         <div className="flex flex-1 flex-col items-center justify-center px-6 pb-10">
-          {era === '2024' && <Lock size={15} className="mb-2 opacity-70" />}
-          {era === '2030' && <div className="mb-3 text-[9px] tracking-[0.5em] text-[#7ef0ff] opacity-80">PETER OS 3.0</div>}
+          <Lock size={15} className="mb-2 opacity-70" />
           <div
-            className={era === '2030' ? 'neon-text' : ''}
             style={{
-              fontSize: era === '2016' ? 66 : 74,
+              fontSize: 74,
               lineHeight: 1,
-              fontWeight: era === '2016' ? 300 : 200,
+              fontWeight: 200,
               letterSpacing: '-0.03em',
-              textShadow: era === '2030' ? '0 0 14px rgba(0,229,255,0.6)' : '0 2px 18px rgba(0,0,0,0.45)',
-              fontFamily: era === '2030' ? T[era].font : undefined,
+              textShadow: '0 2px 18px rgba(0,0,0,0.45)',
             }}
           >
             {meta.clock}
           </div>
           <div className="mt-2 text-[13px] tracking-wide opacity-90">{L(lang, meta.dateLabel, meta.dateLabelKo)}</div>
-          {era === '2030' && (
-            <div className="mt-1 text-[9px] tracking-[0.28em] text-[#6c8ea3]">HELL’S KITCHEN · 00:03:12</div>
-          )}
-          {era === '2024' && (
-            <div className="mt-5 flex items-center gap-2 text-[10px] opacity-75">
-              <span className="h-px w-8 bg-white/40" />
-              <span>{L(lang, 'EXPOSED D+1 · QUEENS', '정체 폭로 D+1 · QUEENS')}</span>
-              <span className="h-px w-8 bg-white/40" />
-            </div>
-          )}
+          <div className="mt-5 flex items-center gap-2 text-[10px] opacity-75">
+            <span className="h-px w-8 bg-white/40" />
+            <span>{L(lang, 'EXPOSED D+1 · QUEENS', '정체 폭로 D+1 · QUEENS')}</span>
+            <span className="h-px w-8 bg-white/40" />
+          </div>
         </div>
 
-        {/* slide to unlock */}
         <div className="px-5 pb-5">
-          {era === '2016' ? (
-            <SlideToUnlock compact onUnlock={unlockCover} label={L(lang, 'Slide to unlock', '밀어서 잠금 해제')} />
-          ) : era === '2030' ? (
-            <button type="button" onClick={unlockCover} className="tap group mx-auto mb-2 flex flex-col items-center gap-2">
-              <span className="relative grid h-14 w-14 place-items-center rounded-full" style={{ border: '1px solid rgba(0,229,255,0.35)', background: 'rgba(0,229,255,0.05)', boxShadow: '0 0 24px rgba(0,229,255,0.18)' }}>
-                <span className="anim-ring absolute inset-0 rounded-full" style={{ border: '1px solid rgba(0,229,255,0.4)' }} />
-                <Fingerprint size={26} color="#7ef0ff" />
-              </span>
-              <span className="text-[9px] tracking-[0.32em] text-[#7ef0ff]">TAP TO DECRYPT</span>
-            </button>
-          ) : (
-            <div className="mb-1">
-              <SlideToUnlock
-                compact
-                onUnlock={unlockCover}
-                label={L(lang, 'Slide to unlock', '밀어서 잠금 해제')}
-              />
-            </div>
-          )}
-          <div className="mt-3 text-center text-[9px]" style={{ color: era === '2030' ? 'rgba(126,240,255,0.5)' : 'rgba(255,255,255,0.45)' }}>
-            {era === '2016' ? L(lang, 'Aunt May’s old phone · the passcode is my birthday', '메이 이모의 헌 폰 · 암호는 내 생일') : era === '2024' ? L(lang, 'The passcode is still my birthday', '암호는 아직 내 생일') : L(lang, 'A number kept so I wouldn’t forget', '잊지 않기 위해 남겨둔 번호')}
+          <div className="mb-1">
+            <SlideToUnlock
+              compact
+              onUnlock={unlock}
+              label={L(lang, 'Slide to unlock', '밀어서 잠금 해제')}
+            />
+          </div>
+          <div className="mt-3 text-center text-[9px]" style={{ color: 'rgba(255,255,255,0.45)' }}>
+            {L(lang, 'Queens, New York', '뉴욕 퀸즈')}
           </div>
         </div>
       </div>
-      {stage === 'cover' && (
-        <div className="pointer-events-none absolute bottom-[92px] left-0 right-0 z-10 text-center">
-          <span className="rounded-full px-2 py-1 text-[8.5px] tracking-[0.18em]" style={{ background: 'rgba(0,0,0,0.3)', color: 'rgba(255,255,255,0.55)' }}>
-            {era === '2030' ? 'TAP TO DECRYPT' : 'DRAG TO UNLOCK'}
-          </span>
-        </div>
-      )}
     </div>
-  )
-}
-
-function KeyBtn({ era, children, onClick }) {
-  const is16 = era === '2016'
-  const is30 = era === '2030'
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="tap mx-auto grid place-items-center rounded-full transition-transform active:scale-95"
-      style={{
-        width: 68,
-        height: 56,
-        fontSize: is30 ? 20 : 24,
-        fontWeight: is16 ? 600 : 300,
-        color: is30 ? '#d8f6ff' : '#fff',
-        background: is16
-          ? 'linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0.10))'
-          : is30
-            ? 'rgba(0,229,255,0.05)'
-            : 'rgba(255,255,255,0.16)',
-        border: is16 ? '1px solid rgba(255,255,255,0.32)' : is30 ? '1px solid rgba(0,229,255,0.22)' : '0.5px solid rgba(255,255,255,0.18)',
-        boxShadow: is16 ? 'inset 0 1px 0 rgba(255,255,255,0.3), 0 1px 2px rgba(0,0,0,0.4)' : is30 ? 'inset 0 0 12px rgba(0,229,255,0.08)' : 'none',
-        backdropFilter: 'blur(10px)',
-        fontFamily: is30 ? T[era].font : undefined,
-      }}
-    >
-      {children}
-    </button>
-  )
-}
-
-function DeleteBar({ era }) {
-  if (era === '2030') return <Delete size={20} color="#7ef0ff" />
-  return (
-    <span className="flex items-center gap-1" style={{ color: '#fff' }}>
-      <span style={{ width: 22, height: 13, border: '1px solid currentColor', borderRadius: 2, display: 'inline-block', opacity: 0.8, position: 'relative' }}>
-        <span style={{ position: 'absolute', left: 4, top: 5, width: 12, height: 1.5, background: 'currentColor' }} />
-      </span>
-      <Delete size={14} />
-    </span>
   )
 }

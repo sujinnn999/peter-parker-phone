@@ -58,14 +58,15 @@ export function StatusBar({ era, light = false, tone }) {
   }
   if (era === '2030') {
     return (
-      <div className="relative z-40 flex shrink-0 items-center justify-between px-4" style={{ height: 30, color: tone || '#7ef0ff', fontFamily: T['2030'].font, fontSize: 9.5, letterSpacing: '0.08em' }}>
+      <div className="relative z-40 flex shrink-0 items-center justify-between px-4" style={{ height: 32, color: tone || '#ffffff', fontFamily: T['2030'].font, fontSize: 12 }}>
         <div className="flex items-center gap-1.5">
-          <span className="anim-blink" style={{ width: 5, height: 5, borderRadius: 99, background: '#ff2d78', boxShadow: '0 0 6px #ff2d78' }} />
-          <span style={{ color: '#ff7aa2' }}>NO SERVICE</span>
+          <span style={{ fontWeight: 600, letterSpacing: '0.01em' }}>00:03</span>
+          <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.38)', letterSpacing: '0.02em' }}>{L(lang, 'NO SERVICE', '서비스 없음')}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <span style={{ opacity: 0.7 }}>06.25 TUE</span>
-          <Battery pct={18} color={tone || '#7ef0ff'} w={17} h={8} />
+        <div className="flex items-center gap-1.5">
+          <SignalBars n={1} color={tone || '#ffffff'} />
+          <span style={{ opacity: 0.55, fontSize: 10 }}>18%</span>
+          <Battery pct={18} color={tone || '#ffffff'} w={18} h={9} />
         </div>
       </div>
     )
@@ -86,6 +87,7 @@ export function StatusBar({ era, light = false, tone }) {
 }
 
 export function AppHeader({ era, title, onBack, right, sub, variant, avatar, left, titleSize }) {
+  const { lang } = useLang()
   if (era === '2016') {
     /* messages list: Edit / Messages / compose */
     if (variant === 'list') {
@@ -134,16 +136,15 @@ export function AppHeader({ era, title, onBack, right, sub, variant, avatar, lef
 
   if (era === '2030') {
     return (
-      <div className="relative z-30 flex shrink-0 items-center gap-2 px-3" style={{ height: 46, borderBottom: '1px solid rgba(0,229,255,0.14)', background: 'rgba(4,7,13,0.9)' }}>
-        <button type="button" onClick={onBack} className="tap grid place-items-center" style={{ width: 28, height: 28, color: '#7ef0ff' }} aria-label="뒤로">
-          <ChevronLeft size={18} />
+      <div className="relative z-30 flex shrink-0 items-center gap-1.5 px-2.5" style={{ height: 54, background: 'rgba(10,11,14,0.92)', borderBottom: '1px solid rgba(255,255,255,0.07)', backdropFilter: 'blur(16px)' }}>
+        <button type="button" onClick={onBack} className="tap grid place-items-center rounded-full" style={{ width: 34, height: 34, color: '#f2f4f8' }} aria-label={L(lang, 'Back', '뒤로')}>
+          <ChevronLeft size={22} strokeWidth={2.2} />
         </button>
         <div className="min-w-0 flex-1">
-          <div style={{ fontSize: 8, letterSpacing: '0.24em', color: '#4b7a8c' }}>{sub || 'PETER OS // APP'}</div>
-          <div className="truncate" style={{ fontSize: titleSize || 12.5, letterSpacing: '0.08em', color: '#d9f6ff' }}>{title}</div>
+          {sub && <div style={{ fontSize: 10.5, color: 'rgba(255,255,255,0.42)' }}>{sub}</div>}
+          <div className="truncate" style={{ fontSize: titleSize || 17, fontWeight: 600, color: '#f2f4f8', letterSpacing: '-0.01em' }}>{title}</div>
         </div>
         <div className="flex items-center gap-2">{right}</div>
-        <div className="absolute bottom-0 left-0 h-px w-full" style={{ background: 'linear-gradient(90deg,rgba(0,229,255,0.65),transparent 70%)' }} />
       </div>
     )
   }
@@ -160,7 +161,7 @@ export function AppHeader({ era, title, onBack, right, sub, variant, avatar, lef
 }
 
 export function HomeIndicator({ era }) {
-  if (era === '2016') return null
+  if (era === '2016' || era === '2030') return null
   return (
     <div className="pointer-events-none absolute bottom-1.5 left-0 right-0 z-[45] flex justify-center">
       <span
@@ -168,8 +169,8 @@ export function HomeIndicator({ era }) {
           width: era === '2030' ? 96 : 128,
           height: era === '2030' ? 3 : 5,
           borderRadius: 99,
-          background: era === '2030' ? 'rgba(0,229,255,0.5)' : 'rgba(0,0,0,0.28)',
-          boxShadow: era === '2030' ? '0 0 8px rgba(0,229,255,0.5)' : 'none',
+          background: 'rgba(0,0,0,0.28)',
+          boxShadow: 'none',
         }}
       />
     </div>

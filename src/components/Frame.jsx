@@ -257,19 +257,22 @@ function Frame2024({ children }) {
   )
 }
 
-/* ---------------------------------------------------------- 2030 Z Flip */
-function Frame2030({ children }) {
+/* ----------------------------------------------------- 2030 Galaxy Z Flip */
+function Frame2030({ children, onHome }) {
   const f = FRAME['2030']
   return (
     <div className="relative select-none" style={{ width: f.w, height: f.h }}>
+      {/* matte Armor Aluminum body — flat sides, soft graphite/silver */}
       <div
         className="absolute inset-0"
         style={{
-          borderRadius: 38,
-          background: 'linear-gradient(145deg,#2a3542 0%,#0b121a 35%,#05090e 65%,#22303c 100%)',
-          boxShadow: '0 0 26px rgba(0,229,255,0.10), 0 30px 80px rgba(0,0,0,0.85), inset 0 1px 0 rgba(120,240,255,0.18)',
+          borderRadius: 30,
+          background:
+            'linear-gradient(100deg,#5a6069 0%,#3a3f47 6%,#22262c 16%,#171a1f 50%,#1d2126 84%,#3c424a 95%,#666d77 100%)',
+          boxShadow: '0 34px 80px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.6)',
         }}
       />
+      {/* flat inner frame, slightly darker with a hairline highlight */}
       <div
         className="absolute"
         style={{
@@ -277,14 +280,36 @@ function Frame2030({ children }) {
           top: 3,
           width: f.w - 6,
           height: f.h - 6,
-          borderRadius: 35,
-          border: '1px solid rgba(0,229,255,0.22)',
-          boxShadow: 'inset 0 0 22px rgba(0,229,255,0.08)',
+          borderRadius: 27,
+          background: 'linear-gradient(180deg,#14161a,#0c0e11)',
+          boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
         }}
       />
-      {/* side button */}
-      <div className="absolute" style={{ right: -2, top: 180, width: 3, height: 74, borderRadius: 2, background: 'linear-gradient(180deg,#3b6b78,#0a1a20)' }} />
-      {/* screen */}
+      {/* hinge spine on the left edge */}
+      <div
+        className="absolute"
+        style={{
+          left: -1,
+          top: '34%',
+          width: 4,
+          height: '32%',
+          borderRadius: 3,
+          background: 'linear-gradient(180deg,#7b838d 0%,#464c54 30%,#2b3036 70%,#6b727c 100%)',
+          boxShadow: '0 0 6px rgba(0,0,0,0.5)',
+        }}
+      />
+      {/* right side: volume rocker + power/fingerprint key */}
+      <div className="absolute" style={{ right: -2.5, top: 176, width: 3.5, height: 66, borderRadius: 2, background: 'linear-gradient(180deg,#8a919b,#454b53)' }} />
+      <div className="absolute" style={{ right: -2.5, top: 258, width: 3.5, height: 40, borderRadius: 2, background: 'linear-gradient(180deg,#8a919b,#3c424a)' }} />
+      {/* bottom: USB-C, speaker, antenna lines */}
+      <div className="absolute left-1/2 h-[3px] w-[54px] -translate-x-1/2 rounded-full" style={{ bottom: 2.5, background: '#0a0c0f', boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.12)' }} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <span key={i} className="absolute rounded-full" style={{ bottom: 3.5, left: `calc(50% + ${34 + i * 6}px)`, width: 3, height: 3, background: '#0a0c0f' }} />
+      ))}
+      <span className="absolute" style={{ bottom: 1, left: 46, width: 26, height: 2, background: 'rgba(255,255,255,0.12)', borderRadius: 2 }} />
+      <span className="absolute" style={{ top: 1, right: 46, width: 26, height: 2, background: 'rgba(255,255,255,0.12)', borderRadius: 2 }} />
+
+      {/* main display — thin, symmetrical bezels */}
       <div
         className="absolute overflow-hidden"
         style={{
@@ -292,23 +317,34 @@ function Frame2030({ children }) {
           top: f.top,
           width: f.sw,
           height: f.sh,
-          borderRadius: 26,
-          background: '#04070d',
-          boxShadow: 'inset 0 0 0 1px rgba(0,229,255,0.2)',
+          borderRadius: 23,
+          background: '#000',
+          boxShadow: '0 0 0 1px rgba(0,0,0,0.9), 0 0 0 2px rgba(255,255,255,0.06)',
         }}
       >
         {children}
-        {/* punch hole */}
+        {/* centred punch-hole selfie camera */}
         <div
-          className="pointer-events-none absolute left-1/2 top-[10px] z-[62] h-[10px] w-[10px] -translate-x-1/2 rounded-full"
-          style={{ background: '#010204', boxShadow: '0 0 0 1.5px #0a121a, 0 0 0 2.5px rgba(0,229,255,0.18), inset 0 0 3px rgba(90,180,255,0.6)' }}
+          className="pointer-events-none absolute left-1/2 top-[9px] z-[62] h-[9px] w-[9px] -translate-x-1/2 rounded-full"
+          style={{ background: '#020305', boxShadow: '0 0 0 1.5px #05070a, inset 0 0 2px rgba(120,160,255,0.45)' }}
         />
-        {/* hinge crease */}
-        <div className="pointer-events-none absolute left-0 right-0 z-[61]" style={{ top: '49.7%' }}>
-          <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, rgba(0,229,255,0.18) 18%, rgba(255,255,255,0.10) 50%, rgba(0,229,255,0.18) 82%, transparent)' }} />
-          <div style={{ height: 8, background: 'linear-gradient(180deg, rgba(0,0,0,0.42), rgba(0,0,0,0) 55%, rgba(0,0,0,0.28))' }} />
-          <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, rgba(0,229,255,0.12) 22%, rgba(255,255,255,0.06) 50%, rgba(0,229,255,0.12) 78%, transparent)' }} />
+        {/* fold crease — barely there, like the Flip 6 */}
+        <div className="pointer-events-none absolute left-0 right-0 z-[61]" style={{ top: '49.9%' }}>
+          <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.055) 30%, rgba(0,0,0,0.25) 50%, rgba(255,255,255,0.045) 70%, transparent)' }} />
+          <div style={{ height: 7, background: 'linear-gradient(180deg, rgba(0,0,0,0.16), rgba(0,0,0,0) 55%, rgba(0,0,0,0.1))' }} />
         </div>
+        {/* glass reflection */}
+        <div className="pointer-events-none absolute inset-0 z-[60]" style={{ background: 'linear-gradient(118deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 20%, transparent 40%)' }} />
+        {/* gesture bar (tap = home) */}
+        <button
+          type="button"
+          onClick={onHome}
+          aria-label="Home"
+          className="absolute inset-x-0 z-[63] flex h-6 items-center justify-center"
+          style={{ bottom: 0, background: 'transparent' }}
+        >
+          <span style={{ width: 108, height: 3.5, borderRadius: 99, background: 'rgba(255,255,255,0.55)' }} />
+        </button>
       </div>
     </div>
   )
@@ -316,6 +352,6 @@ function Frame2030({ children }) {
 
 export default function DeviceFrame({ era, children, onHome }) {
   if (era === '2016') return <Frame2016 onHome={onHome}>{children}</Frame2016>
-  if (era === '2030') return <Frame2030>{children}</Frame2030>
+  if (era === '2030') return <Frame2030 onHome={onHome}>{children}</Frame2030>
   return <Frame2024>{children}</Frame2024>
 }

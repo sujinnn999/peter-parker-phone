@@ -291,7 +291,7 @@ export function SpellFX({ onSwitch, onDone }) {
       {/* names dissolving */}
       <div className="absolute inset-x-0 top-[36%] z-20 flex flex-col items-center py-4" style={{ opacity: step >= 2 ? 1 : 0, transition: 'opacity 500ms', background: 'linear-gradient(180deg, transparent, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0.6) 70%, transparent)' }}>
         <div className="text-[7px] tracking-[0.44em] text-[#ffcf7a]/60">FORGET</div>
-        <div key={nameIdx} className="anim-glitch-a mt-3 text-[30px] font-light tracking-[0.2em]" style={{ color: '#ffe0ae', textShadow: '0 0 18px rgba(255,180,90,0.6), 2px 0 rgba(255,45,120,0.5), -2px 0 rgba(0,229,255,0.4)' }}>
+        <div key={nameIdx} className="anim-glitch-a mt-3 text-[30px] font-light tracking-[0.2em]" style={{ color: '#ffe0ae', textShadow: '0 0 18px rgba(255,180,90,0.6), 2px 0 rgba(255,45,120,0.5), -2px 0 rgba(90,169,255,0.4)' }}>
           …{SPELL_NAMES[nameIdx]}…
         </div>
         <div className="mt-2 text-[9px] tracking-[0.14em] text-white/35">{L(lang, 'Memory erases the name first', '기억이 이름부터 지워진다')}</div>
@@ -362,7 +362,7 @@ export function GlitchFX({ onSwitch, onDone }) {
           style={{
             top: `${i * 15}%`,
             height: 6 + (i % 4) * 6,
-            background: i % 2 ? 'rgba(255,45,120,0.55)' : 'rgba(0,229,255,0.5)',
+            background: i % 2 ? 'rgba(255,45,120,0.55)' : 'rgba(90,169,255,0.5)',
             mixBlendMode: 'screen',
             animation: `pp-glitch-${i % 2 ? 'a' : 'b'} ${0.12 + i * 0.02}s steps(2) infinite`,
           }}

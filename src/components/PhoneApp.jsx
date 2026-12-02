@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react'
 import { Phone, PhoneMissed, PhoneIncoming, Mic, Radio, Delete, ChevronRight, User } from 'lucide-react'
 import { AppHeader, StatusBar } from './Chrome'
 import { Avatar } from './Art'
-import { CALLS, CONTACTS, callsFor, contactsFor } from '../data/master'
+import { CALLS, CONTACTS, callsFor, contactsFor, clockNow } from '../data/master'
 import { T, dateLabel, fmtDuration } from './theme'
 import { useLang, LangToggle } from './Lang'
 
@@ -42,6 +42,59 @@ export default function PhoneApp({ era, onCall, onBack }) {
     else if (num.length < 12) setNum((n) => n + k)
   }
 
+  const randomOf = (arr) => arr[Math.floor(Math.random() * arr.length)]
+
+  /* Tap a contact to dial: a short Calling… screen, then one of their real
+     recordings. Happy only picks up one time in six and texts otherwise. */
+  const startContactCall = (ct) => {
+    const withAudio = CALLS.filter((c) => c.person === ct.id && c.audio && c.date.startsWith(era))
+    const anyAudio = CALLS.filter((c) => c.person === ct.id && c.audio)
+    const withCues = callsFor(era).filter((c) => c.person === ct.id && !c.audio && (c.cues || []).length)
+    const baseDate = era === '2030' ? '2030-06-25' : era === '2024' ? '2024-06-17' : '2016-09-09'
+
+    if (ct.id === 'happy') {
+      if (anyAudio.length && Math.random() < 1 / 6) {
+        return onCall({ ...randomOf(anyAudio), id: `contact-${ct.id}-${Date.now()}`, autoAnswer: true }, 'outgoing')
+      }
+      return onCall(
+        {
+          id: `happy-declined-${Date.now()}`,
+          person: 'happy',
+          kind: 'outgoing',
+          date: baseDate,
+          time: clockNow(),
+          duration: 0,
+          note: '업무 중',
+          noteEn: 'At work',
+          cues: [],
+          noAnswer: true,
+          smsOnMiss: true,
+        },
+        'outgoing',
+      )
+    }
+
+    const pick = withAudio.length ? randomOf(withAudio) : anyAudio.length ? randomOf(anyAudio) : withCues.length ? randomOf(withCues) : null
+    if (pick) return onCall({ ...pick, id: `contact-${ct.id}-${Date.now()}`, autoAnswer: true }, 'outgoing')
+
+    /* nobody on this number has a recording — ring out cleanly */
+    return onCall(
+      {
+        id: `contact-${ct.id}-${Date.now()}`,
+        person: ct.id,
+        kind: 'outgoing',
+        date: baseDate,
+        time: clockNow(),
+        duration: 0,
+        note: '응답 없음',
+        noteEn: 'No answer',
+        cues: [],
+        noAnswer: true,
+      },
+      'outgoing',
+    )
+  }
+
   const callNumber = () => {
     if (!num) return
     const hit = contactsFor(era).find((c) => c.phone.replace(/\D/g, '').endsWith(num.slice(-4)) && num.length >= 4)
@@ -62,7 +115,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
       {selContact ? (
         <AppHeader era={era} title={selContact.name} sub={selContact.phone} onBack={() => setSelected(null)} right={<LangToggle era={era} />} />
       ) : (
-        <AppHeader era={era} title={L('Phone', '전화')} sub={is16 ? 'Phone' : is30 ? 'PETER OS // COMMS' : undefined} onBack={onBack} right={<LangToggle era={era} />} />
+        <AppHeader era={era} title={L('Phone', '전화')} sub={is16 ? 'Phone' : undefined} onBack={onBack} right={<LangToggle era={era} />} />
       )}
 
       {!selContact && (
@@ -78,9 +131,9 @@ export default function PhoneApp({ era, onCall, onBack }) {
               onClick={() => setTab(t.k)}
               className="tap flex-1 rounded-md py-1.5 text-[10px] font-semibold transition-colors"
               style={{
-                background: tab === t.k ? (is16 ? 'linear-gradient(180deg,#fff,#cfd8e2)' : is30 ? 'rgba(0,229,255,0.10)' : '#fff') : 'transparent',
-                border: tab === t.k ? (is16 ? '1px solid #97a4b2' : is30 ? '1px solid rgba(0,229,255,0.35)' : '0.5px solid #dcdce2') : '1px solid transparent',
-                color: tab === t.k ? (is30 ? '#7ef0ff' : is16 ? '#243447' : '#0a0a0a') : is30 ? '#55788a' : '#7a828c',
+                background: tab === t.k ? (is16 ? 'linear-gradient(180deg,#fff,#cfd8e2)' : is30 ? 'rgba(90,169,255,0.16)' : '#fff') : 'transparent',
+                border: tab === t.k ? (is16 ? '1px solid #97a4b2' : is30 ? '1px solid rgba(90,169,255,0.35)' : '0.5px solid #dcdce2') : '1px solid transparent',
+                color: tab === t.k ? (is30 ? '#cfe0ff' : is16 ? '#243447' : '#0a0a0a') : is30 ? '#8b93a1' : '#7a828c',
               }}
             >
               {t.l}
@@ -114,17 +167,27 @@ export default function PhoneApp({ era, onCall, onBack }) {
                   type="button"
                   onClick={() => openCall(c)}
                   className="tap flex w-full items-center gap-2 rounded-md px-2 py-2 text-left"
-                  style={{ borderBottom: is16 ? '1px solid #c4ccd5' : '0.5px solid #e3e3e8' }}
+                  style={{ borderBottom: is16 ? '1px solid #c4ccd5' : is30 ? '1px solid rgba(255,255,255,0.07)' : '0.5px solid #e3e3e8' }}
                 >
-                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: missed ? (is30 ? 'rgba(255,45,120,0.12)' : '#fdeaea') : is30 ? 'rgba(0,229,255,0.08)' : '#eef2f8', color: missed ? '#e0384a' : is30 ? '#7ef0ff' : '#3a5a80' }}>
-                    <Icon size={13} />
+                  <span className="relative shrink-0">
+                    <Avatar contact={ct} size={32} era={era} />
+                    <span
+                      className="absolute -bottom-1 -right-1 grid h-4 w-4 place-items-center rounded-full"
+                      style={{
+                        background: missed ? '#e0384a' : is30 ? '#3d8bfd' : '#3a5a80',
+                        color: '#fff',
+                        border: is16 ? '1px solid #f2f4f7' : '1.5px solid #fff',
+                      }}
+                    >
+                      <Icon size={8} />
+                    </span>
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-1.5">
                       <span className="text-[11.5px] font-semibold" style={{ color: missed ? (is30 ? '#ff8aa8' : '#c8102e') : undefined }}>{ct.name}</span>
                       <span className="text-[8px] opacity-45">{c.kind === 'voicemail' ? L('Voicemail', '음성사서함') : c.kind === 'radio' ? L('Radio', '무전') : c.kind === 'missed' ? L('Missed', '부재중') : L('Incoming', '수신')}</span>
                     </span>
-                    <span className="block truncate text-[9px] opacity-60">{L(c.noteEn || c.note, c.note)}</span>
+                    <span className="block truncate text-[11px] leading-relaxed opacity-65">{L(c.noteEn || c.note, c.note)}</span>
                   </span>
                   <span className="shrink-0 text-right text-[8px] opacity-50">
                     <span className="block">{dateLabel(c.date, false, lang)}</span>
@@ -136,7 +199,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
             })}
             {!filtered.length && <div className="px-4 py-12 text-center text-[10px] opacity-50">{L('No calls.', '통화 기록이 없습니다.')}</div>}
             {is30 && (
-              <div className="mx-2 mt-4 rounded-md border px-3 py-2 text-[8.5px] leading-relaxed" style={{ borderColor: 'rgba(0,229,255,0.18)', color: '#6c8ea3', background: 'rgba(0,229,255,0.03)' }}>
+              <div className="mx-2 mt-4 rounded-md border px-3 py-2 text-[8.5px] leading-relaxed" style={{ borderColor: 'rgba(90,169,255,0.18)', color: '#8b93a1', background: 'rgba(90,169,255,0.03)' }}>
                 {L('Only the 12th Precinct channel is active. There is no personal call history.', '12관할 연계 채널만 활성화되어 있습니다. 개인 통화 기록은 존재하지 않습니다.')}
               </div>
             )}
@@ -149,16 +212,18 @@ export default function PhoneApp({ era, onCall, onBack }) {
               <button
                 key={ct.id}
                 type="button"
-                onClick={() => { setSelected(ct.id); setTab('recent') }}
+                onClick={() => startContactCall(ct)}
                 className="tap flex w-full items-center gap-2.5 px-2 py-2 text-left"
-                style={{ borderBottom: is16 ? '1px solid #c4ccd5' : '0.5px solid #e3e3e8' }}
+                style={{ borderBottom: is16 ? '1px solid #c4ccd5' : is30 ? '1px solid rgba(255,255,255,0.07)' : '0.5px solid #e3e3e8' }}
               >
-                <Avatar contact={ct} size={32} era={era} />
+                <Avatar contact={ct} size={34} era={era} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[11.5px] font-semibold">{ct.full}</span>
                   <span className="block text-[8.5px] opacity-55">{ct.phone} · {ct.role}</span>
                 </span>
-                <ChevronRight size={12} className="opacity-30" />
+                <span className="grid h-7 w-7 place-items-center rounded-full" style={{ background: is16 ? '#e8f0e9' : is30 ? 'rgba(61,139,253,0.14)' : '#e9f7ec', color: is16 ? '#2f7a3d' : '#2ea44f' }}>
+                  <Phone size={13} />
+                </span>
               </button>
             ))}
           </div>
@@ -166,7 +231,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
 
         {tab === 'keypad' && (
           <div className="flex flex-col items-center px-4 pb-4">
-            <div className="mb-2 mt-1 h-8 text-[22px] tracking-wider" style={{ minHeight: 32, color: is30 ? '#d9f6ff' : '#1a1a1a', fontFamily: is30 ? T['2030'].font : undefined }}>
+            <div className="mb-2 mt-1 h-8 text-[22px] tracking-wider" style={{ minHeight: 32, color: is30 ? '#f2f4f8' : '#1a1a1a', fontFamily: is30 ? T['2030'].font : undefined }}>
               {num || <span className="text-[10px] opacity-40">{L('Enter a number', '번호 입력')}</span>}
             </div>
             <div className="grid w-full max-w-[240px] grid-cols-3 gap-2">
@@ -176,7 +241,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
                   type="button"
                   onClick={() => dial(k)}
                   className="tap grid h-11 place-items-center rounded-full text-[17px] active:scale-95"
-                  style={{ background: is16 ? 'linear-gradient(180deg,#fff,#dbe2ea)' : is30 ? 'rgba(0,229,255,0.05)' : '#fff', border: is16 ? '1px solid #a9b4c0' : is30 ? '1px solid rgba(0,229,255,0.2)' : '0.5px solid #e0e0e5', color: is30 ? '#d9f6ff' : '#1a1a1a', boxShadow: is16 ? 'inset 0 1px 0 #fff' : 'none' }}
+                  style={{ background: is16 ? 'linear-gradient(180deg,#fff,#dbe2ea)' : is30 ? 'rgba(90,169,255,0.05)' : '#fff', border: is16 ? '1px solid #a9b4c0' : is30 ? '1px solid rgba(90,169,255,0.2)' : '0.5px solid #e0e0e5', color: is30 ? '#f2f4f8' : '#1a1a1a', boxShadow: is16 ? 'inset 0 1px 0 #fff' : 'none' }}
                 >
                   {k}
                 </button>

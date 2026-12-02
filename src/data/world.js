@@ -84,7 +84,7 @@ export const ERAS = {
     width: 404,
     height: 900,
     apps: ['messages', 'phone', 'photos', 'notes', 'calendar', 'safari', 'youtube', 'calculator', 'maps', 'music', 'tracker', 'instagram', 'dispatch'],
-    dock: [],
+    dock: ['phone', 'messages', 'safari', 'tracker'],
     unread: {},
   },
 }
@@ -420,6 +420,23 @@ export const SAFARI = {
     history: ['dailybugle.net', 'queenslibrary.org', 'midtownscience.edu'],
     articles: [
       {
+        id: 'ironman-patrol',
+        source: 'DAILY BUGLE',
+        date: '2016.09.20',
+        headline: 'IRON MAN & SPIDER-MAN SPOTTED PATROLLING QUEENS TOGETHER',
+        dek: '“A blur of red and gold over Forest Hills. Is the Avengers’ newest recruit already on the payroll?”',
+        accent: '#c8102e',
+        thumb: 'assets/safari/ironman-spidey-patrol.jpg',
+        body: [
+          'By BETTY BRANT, Staff Reporter',
+          'A reader-submitted photo appears to show Iron Man flying low over Queens with the masked vigilante known as Spider-Man keeping pace along the wall of a building. The image is shaky, grainy, and was taken from a fire escape at 6:12 p.m. on Monday.',
+          '“They were just… moving together. Like it was normal,” said the tipster, who asked not to be named. “Iron Man waved at me. At least I think it was him.”',
+          'Stark Industries declined to comment. A source close to the company would only say that “Mr. Stark has been taking a personal interest in local outreach lately.”',
+          'If the two really are working together, it raises an obvious question: is Spider-Man being considered for the Avengers — or is this another audition that ends badly?',
+          'The Daily Bugle will keep asking. Somebody in this city has to.',
+        ],
+      },
+      {
         id: 'menace',
         source: 'DAILY BUGLE',
         date: '2016.10.07',
@@ -690,35 +707,20 @@ export const MAPS = {
 
 /* ----------------------------------------------------------------- MUSIC */
 export const MUSIC = {
+  /* Only tracks with a real audio file (src) are kept — the rest were placeholders. */
   '2016': {
     playlist: 'Peter’s Junk Drawer',
     tracks: [
-      { id: 't1', title: 'Blitzkrieg Bop', artist: 'Ramones', album: 'Ramones', dur: 136, color: '#c8102e', emoji: '⚡', note: 'Ringtone', noteKo: '벨소리' },
-      { id: 't2', title: 'A-Punk', artist: 'Vampire Weekend', album: 'Vampire Weekend', dur: 139, color: '#e0a030', emoji: '🎸' },
-      { id: 't3', title: 'Space Oddity', artist: 'David Bowie', album: 'Space Oddity', dur: 316, color: '#4a6fa5', emoji: '🚀' },
       { id: 't4', title: 'Back In Black', artist: 'AC/DC', album: 'Back In Black', dur: 253, color: '#222222', emoji: '🕶', src: 'audio/back-in-black.mp3' },
-      { id: 't5', title: 'Should I Stay or Should I Go', artist: 'The Clash', album: 'Combat Rock', dur: 187, color: '#7a1f2b', emoji: '🥁' },
     ],
   },
   '2024': {
     playlist: 'Peter’s Junk Drawer (Restored)',
-    tracks: [
-      { id: 'u1', title: 'I Wanna Be Your Boyfriend', artist: 'Ramones', album: 'Ramones', dur: 142, color: '#c8102e', emoji: '💌' },
-      { id: 'u2', title: 'Mr. Blue Sky', artist: 'Electric Light Orchestra', album: 'Out of the Blue', dur: 303, color: '#4a9fd8', emoji: '☀️' },
-      { id: 'u3', title: 'Heroes', artist: 'David Bowie', album: '“Heroes”', dur: 371, color: '#3d4a6b', emoji: '🌌' },
-      { id: 'u4', title: 'Under Pressure', artist: 'Queen & David Bowie', album: 'Hot Space', dur: 248, color: '#5c4a8a', emoji: '🌡' },
-      { id: 'u5', title: 'Blitzkrieg Bop', artist: 'Ramones', album: 'Ramones', dur: 136, color: '#c8102e', emoji: '⚡' },
-    ],
+    tracks: [],
   },
   '2030': {
     playlist: 'NO SIGNAL',
-    tracks: [
-      { id: 'v1', title: 'Sling Shot', artist: 'NIGHTSHIFT', album: 'Borrowed Light', dur: 214, color: '#00b3c8', emoji: '🌐' },
-      { id: 'v2', title: 'Five Years', artist: 'DUST & ECHO', album: 'Dust', dur: 268, color: '#7a2f4a', emoji: '🌫' },
-      { id: 'v3', title: 'No Signal', artist: 'K.O.', album: 'Static', dur: 198, color: '#2f4a7a', emoji: '📡' },
-      { id: 'v4', title: 'Blitzkrieg Bop', artist: 'Ramones', album: 'Ramones (2016 rip)', dur: 136, color: '#c8102e', emoji: '⚡', note: 'Downloaded · 2016', noteKo: '다운로드됨 · 2016' },
-      { id: 'v5', title: 'Leave The Light On', artist: 'M. JONES', album: 'unreleased', dur: 231, color: '#8a6a2f', emoji: '💡', note: 'Unknown source', noteKo: '출처 불명' },
-    ],
+    tracks: [],
   },
 }
 

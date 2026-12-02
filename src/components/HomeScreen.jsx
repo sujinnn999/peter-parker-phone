@@ -1,5 +1,6 @@
 import React from 'react'
 import { AppIcon, SpiderEmblem, PhotoArt, PixelSpider } from './Art'
+import { Radar } from 'lucide-react'
 import { StatusBar } from './Chrome'
 import { HomeIndicator } from './Chrome'
 import { T } from './theme'
@@ -12,11 +13,22 @@ function HomeWallpaper({ era }) {
   if (era === '2016') return <Wall2016 />
   if (era === '2030') {
     return (
-      <div className="absolute inset-0" style={{ background: 'radial-gradient(90% 60% at 50% 0%, #102033 0%, #050a12 55%, #02040a 100%)' }}>
-        <div className="hud-grid absolute inset-0 opacity-50" />
-        <div className="absolute -left-10 top-40 h-48 w-48 rounded-full" style={{ background: 'radial-gradient(circle, rgba(255,45,120,0.15), transparent 65%)' }} />
-        <div className="absolute -right-14 top-10 h-56 w-56 rounded-full" style={{ background: 'radial-gradient(circle, rgba(0,229,255,0.14), transparent 65%)' }} />
-        <div className="scanlines absolute inset-0 opacity-40" />
+      <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(170deg,#1d2637 0%,#121a29 36%,#0b101a 66%,#070a10 100%)' }}>
+        <div
+          className="absolute"
+          style={{
+            left: '-34%',
+            top: '-10%',
+            width: '150%',
+            height: '66%',
+            background:
+              'conic-gradient(from 200deg at 52% 44%, rgba(150,184,255,0.28) 0deg, rgba(226,235,255,0.10) 62deg, rgba(66,92,140,0.24) 132deg, rgba(9,13,22,0) 214deg)',
+            filter: 'blur(34px)',
+            transform: 'rotate(-6deg)',
+          }}
+        />
+        <div className="absolute rounded-full" style={{ right: '-30%', top: '42%', width: '110%', height: '46%', background: 'radial-gradient(closest-side, rgba(160,182,216,0.16), rgba(20,28,44,0) 72%)', filter: 'blur(24px)' }} />
+        <div className="absolute inset-x-0 bottom-0" style={{ height: '38%', background: 'linear-gradient(180deg, rgba(6,8,12,0) 0%, rgba(6,8,12,0.42) 60%, rgba(4,6,10,0.72) 100%)' }} />
       </div>
     )
   }
@@ -43,24 +55,42 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
       <HomeWallpaper era={era} />
       <div className="relative z-10 flex h-full flex-col text-white">
         <StatusBar era={era} light />
-        {/* widget / clock */}
+        {/* One UI clock + weather */}
         {is30 && (
-          <div className="px-5 pt-4">
-            <div className="flex items-end justify-between">
+          <div className="px-5 pt-2">
+            <div className="flex items-start justify-between">
               <div>
-                <div className="text-[9px] tracking-[0.32em] text-[#6c8ea3]">PETER OS // NIGHT SHIFT</div>
-                <div className="neon-text mt-1 text-[38px] font-light leading-none" style={{ fontFamily: T['2030'].font }}>00:03</div>
-                <div className="mt-1 text-[10px] text-[#8ab9c9]">{L(lang, 'Tuesday, June 25 · HELL’S KITCHEN', '6월 25일 화요일 · HELL’S KITCHEN')}</div>
+                <div style={{ fontSize: 46, lineHeight: '50px', fontWeight: 300, letterSpacing: '-0.035em', color: '#ffffff' }}>00:03</div>
+                <div className="mt-0.5 text-[13px]" style={{ color: 'rgba(255,255,255,0.72)' }}>{L(lang, 'Tuesday, June 25', '6월 25일 화요일')}</div>
               </div>
-              <div className="mb-1 flex flex-col items-end gap-1 text-[8.5px] tracking-[0.15em] text-[#6c8ea3]">
-                <span className="rounded border border-[#ff2d78]/40 px-1.5 py-0.5 text-[#ff7aa2]">ALERT · DISPATCH</span>
-                <span>18% · CHARGE NOW</span>
+              <div className="mt-1 flex flex-col items-end">
+                <div className="flex items-baseline gap-1">
+                  <span style={{ fontSize: 30, fontWeight: 300 }}>21°</span>
+                </div>
+                <div className="text-[11px]" style={{ color: 'rgba(255,255,255,0.58)' }}>{L(lang, 'Partly cloudy', '구름 조금')}</div>
+                <div className="text-[10px]" style={{ color: 'rgba(255,255,255,0.38)' }}>{L(lang, 'Queens · 18° / 24°', '퀸즈 · 18° / 24°')}</div>
               </div>
             </div>
-            <div className="mt-3 flex items-center gap-2">
-              <div className="h-px flex-1" style={{ background: 'linear-gradient(90deg,#00e5ff00,#00e5ff66,#00e5ff00)' }} />
-              <span className="text-[8px] tracking-[0.28em] text-[#00e5ff]/70">SPIDER-MAN · ACTIVE</span>
-              <div className="h-px flex-1" style={{ background: 'linear-gradient(90deg,#00e5ff00,#00e5ff66,#00e5ff00)' }} />
+
+            <div
+              className="mt-3 flex items-center gap-3 rounded-[24px] px-4 py-3"
+              style={{ background: 'linear-gradient(150deg, rgba(255,255,255,0.13), rgba(255,255,255,0.05))', border: '1px solid rgba(255,255,255,0.14)', backdropFilter: 'blur(22px)' }}
+            >
+              <div className="grid h-10 w-10 place-items-center" style={{ borderRadius: 999, background: 'linear-gradient(160deg,#8fbcff,#4c7bd6)' }}>
+                <Radar size={17} color="#ffffff" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="text-[11.5px] font-semibold">{L(lang, 'Spider-sense', '스파이더 센스')}</div>
+                <div className="mt-0.5 truncate text-[10.5px]" style={{ color: 'rgba(255,255,255,0.56)' }}>
+                  {L(lang, '2 hostiles · 44th St · 0.4 mi', '적성 2명 · 44번가 · 0.4마일')}
+                </div>
+              </div>
+              <div className="relative h-10 w-10 shrink-0">
+                <div className="absolute inset-0 rounded-full" style={{ border: '1px solid rgba(120,170,255,0.35)' }} />
+                <div className="absolute inset-2 rounded-full" style={{ border: '1px solid rgba(120,170,255,0.22)' }} />
+                <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: '#ff6b81' }} />
+                <div className="anim-radar absolute inset-0 rounded-full" style={{ background: 'conic-gradient(from 0deg, rgba(120,170,255,0.28), transparent 92deg)' }} />
+              </div>
             </div>
           </div>
         )}
@@ -99,38 +129,25 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
             </button>
           )}
           {is30 && (
-            <div className="mt-4 mx-1">
-              <div className="rounded-md border px-2 py-2" style={{ borderColor: 'rgba(0,229,255,0.18)', background: 'rgba(0,229,255,0.03)' }}>
-                <div className="flex items-center justify-between text-[7px] tracking-[0.2em] text-[#6c8ea3]">
-                  <span>SPIDER-SENSE</span>
-                  <span className="text-[#7ef0ff]">47%</span>
+            <div className="mt-4 space-y-2.5 px-1 pb-2">
+              <div className="rounded-[22px] px-4 py-3" style={{ background: 'linear-gradient(150deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04))', border: '1px solid rgba(255,255,255,0.11)' }}>
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold">{L(lang, 'Threat level', '위협 수준')}</span>
+                  <span className="text-[10.5px]" style={{ color: '#ff9aa9' }}>{L(lang, 'Elevated', '주의')}</span>
                 </div>
-                <div className="relative mt-1.5 h-[104px] overflow-hidden rounded" style={{ background: 'radial-gradient(circle at 60% 50%, #06283a, #020a12)' }}>
-                  <div className="hud-grid absolute inset-0 opacity-60" />
-                  <div className="absolute left-[58%] top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full border" style={{ borderColor: 'rgba(0,229,255,0.25)' }} />
-                  <div className="absolute left-[58%] top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full border" style={{ borderColor: 'rgba(0,229,255,0.18)' }} />
-                  <div className="anim-radar absolute left-[58%] top-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: 'conic-gradient(from 0deg, rgba(0,229,255,0.35), transparent 90deg)' }} />
-                  <div className="absolute left-[58%] top-1/2 -translate-x-1/2 -translate-y-1/2"><PixelSpider size={18} color="#ff3b4e" /></div>
-                  <span className="absolute left-[22%] top-[34%] h-1.5 w-1.5 rounded-full" style={{ background: '#00e5ff', boxShadow: '0 0 6px #00e5ff' }} />
-                  <span className="absolute right-[16%] top-[66%] h-1.5 w-1.5 rounded-full" style={{ background: '#ff2d78', boxShadow: '0 0 6px #ff2d78' }} />
-                  <span className="absolute right-[12%] top-[20%] text-[6px] text-[#7ef0ff]/70">2 HOSTILE</span>
+                <div className="mt-2 h-[5px] overflow-hidden rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }}>
+                  <div style={{ width: '62%', height: '100%', background: 'linear-gradient(90deg,#5aa9ff,#ff6b81)', borderRadius: 99 }} />
                 </div>
               </div>
-              <div className="mt-2 flex items-center gap-2 rounded-md border px-2 py-1.5" style={{ borderColor: 'rgba(255,45,120,0.22)', background: 'rgba(255,45,120,0.04)' }}>
-                <span className="text-[7px] tracking-[0.2em] text-[#c98a9e]">THREAT</span>
-                <div className="h-[3px] flex-1 overflow-hidden rounded-full" style={{ background: 'rgba(255,45,120,0.15)' }}>
-                  <div style={{ width: '62%', height: '100%', background: 'linear-gradient(90deg,#00e5ff,#ff2d78)' }} />
+              <div className="rounded-[22px] px-4 py-3" style={{ background: 'linear-gradient(150deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03))', border: '1px solid rgba(255,255,255,0.09)' }}>
+                <div className="flex items-center justify-between text-[11px] font-semibold">
+                  <span>{L(lang, 'Tonight', '오늘 밤')}</span>
+                  <span style={{ color: 'rgba(255,255,255,0.4)', fontWeight: 400 }}>00:03</span>
                 </div>
-                <span className="text-[7px] text-[#ff7aa2]">ELEVATED</span>
-              </div>
-              <div className="mt-2 rounded-md border px-2 py-1.5" style={{ borderColor: 'rgba(0,229,255,0.14)', background: 'rgba(0,0,0,0.25)' }}>
-                <div className="flex items-center justify-between text-[6px] tracking-[0.2em] text-[#4b7a8c]">
-                  <span>NIGHT LOG</span><span>00:03</span>
-                </div>
-                <div className="mt-1 space-y-0.5 text-[7px] text-[#8ab9c9]">
-                  <div>· 22:41 · 44th St · 10-33 pursuit</div>
-                  <div>· 23:58 · Midtown · structure fire</div>
-                  <div style={{ color: '#ff7aa2' }}>· 00:03 · DeWolff · scanner ping</div>
+                <div className="mt-1.5 space-y-1 text-[10.5px]" style={{ color: 'rgba(255,255,255,0.58)' }}>
+                  <div className="flex justify-between"><span>{L(lang, '44th St · pursuit', '44번가 · 추격')}</span><span>22:41</span></div>
+                  <div className="flex justify-between"><span>{L(lang, 'Midtown · structure fire', '미드타운 · 화재')}</span><span>23:58</span></div>
+                  <div className="flex justify-between" style={{ color: '#ff9aa9' }}><span>{L(lang, 'DeWolff · scanner ping', '드울프 · 무전 수신')}</span><span>00:03</span></div>
                 </div>
               </div>
             </div>
@@ -150,23 +167,13 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
               </div>
             </div>
           )}
-          {is30 && (
-            <div className="mt-5 px-1 pb-2">
-              <div className="rounded-md border px-3 py-2" style={{ borderColor: 'rgba(0,229,255,0.2)', background: 'rgba(0,229,255,0.04)' }}>
-                <div className="flex items-center justify-between text-[8px] tracking-[0.2em] text-[#6c8ea3]">
-                  <span>NIGHT PATROL</span>
-                  <span className="text-[#ff7aa2]">1 UNREAD ALERT</span>
-                </div>
-                <div className="mt-1 text-[9px] text-[#9ad9e8]">44th St · armored vehicle pursuit · 0.4 mi</div>
-              </div>
-            </div>
-          )}
+
         </div>
 
         {/* page dots + language */}
-        <div className="relative flex justify-center gap-1.5 pb-2 pt-1">
+        <div className="relative flex justify-center gap-1.5 pb-1.5 pt-1">
           <span className="h-1.5 w-1.5 rounded-full bg-white" />
-          <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
+          {!is30 && <span className="h-1.5 w-1.5 rounded-full bg-white/35" />}
           <div className="absolute right-2 -top-[7px]">
             <LangToggle era={era} variant="wall" />
           </div>
@@ -212,6 +219,19 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
             >
               {(meta.dock || []).map((id) => (
                 <AppIcon key={id} app={id} era={era} size={50} onClick={() => onOpen(id)} badge={badgeFor?.(id)} />
+              ))}
+            </div>
+          </div>
+        )}
+        {/* One UI dock */}
+        {is30 && (
+          <div className="px-3 pb-2">
+            <div
+              className="flex items-center justify-around rounded-[30px] px-2 py-2.5"
+              style={{ background: 'rgba(255,255,255,0.10)', backdropFilter: 'blur(24px)', border: '1px solid rgba(255,255,255,0.10)' }}
+            >
+              {(meta.dock || []).map((id) => (
+                <AppIcon key={id} app={id} era={era} size={50} label={false} onClick={() => onOpen(id)} badge={badgeFor?.(id)} />
               ))}
             </div>
           </div>

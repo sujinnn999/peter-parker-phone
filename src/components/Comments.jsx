@@ -39,7 +39,7 @@ export default function CommentThread({ era, comments = [], heading }) {
   const [inbox, setInbox] = useState('') // pending text for new top-level comment
 
   const c = dark
-    ? { body: '#d9f6ff', sub: '#6c8ea3', faint: '#4b7a8c', line: 'rgba(0,229,255,0.16)', field: '#0a1422', chip: 'rgba(0,229,255,0.07)', btn: '#7ef0ff' }
+    ? { body: '#f2f4f8', sub: '#8b93a1', faint: '#7d8697', line: 'rgba(90,169,255,0.16)', field: '#0a1422', chip: 'rgba(90,169,255,0.07)', btn: '#a8c8ff' }
     : { body: '#1f1f22', sub: 'rgba(60,60,67,0.55)', faint: 'rgba(60,60,67,0.4)', line: is16 ? 'rgba(0,0,0,0.1)' : 'rgba(0,0,0,0.07)', field: is16 ? '#fff' : '#f2f2f5', chip: is16 ? '#f0f2f4' : '#f5f5f7', btn: '#0a84ff' }
 
   const size = is16

@@ -85,10 +85,41 @@ function useCallAudio(muted) {
 }
 
 /* ---------------------------------------------------------- shared photo */
-function Backdrop({ contact, era, dim = 0.55, bright = false }) {
-  const src = era !== '2030' ? photoSrc(contact.id) : null
+function Backdrop({ contact, era, dim = 0.55, bright = false, hero = false }) {
+  /* every timeline uses the real person photo when the asset exists */
+  const src = photoSrc(contact.id)
   const pos = bright ? (contact.id === 'happy' ? '52% 22%' : contact.id === 'ned' ? '50% 26%' : '50% 26%') : contact.id === 'happy' ? '52% 26%' : '50% 30%'
   const zoom = bright ? (contact.id === 'happy' ? 1.16 : 1.06) : 1.02
+
+  /* voicemail: a clean portrait band up top instead of a face stretched over the whole phone */
+  if (hero && src) {
+    return (
+      <div className="absolute inset-0 overflow-hidden" style={{ background: '#05060a' }}>
+        <div className="absolute inset-x-0 top-0" style={{ height: '47%' }}>
+          <img
+            src={src}
+            alt=""
+            draggable={false}
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: contact.id === 'happy' ? '52% 16%' : '50% 18%' }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.10) 26%, rgba(0,0,0,0.18) 56%, rgba(5,6,10,0.92) 86%, #05060a 100%)',
+            }}
+          />
+        </div>
+        <div
+          className="absolute inset-0"
+          style={{ background: 'linear-gradient(180deg, rgba(5,6,10,0) 34%, rgba(5,6,10,0.55) 56%, rgba(5,6,10,0.96) 76%, #05060a 100%)' }}
+        />
+        {era === '2030' && <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(10,16,28,0.18), rgba(5,6,10,0.5))' }} />}
+      </div>
+    )
+  }
+
   const overlay = bright
     ? 'linear-gradient(180deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0.05) 15%, rgba(0,0,0,0) 44%, rgba(0,0,0,0.04) 64%, rgba(0,0,0,0.44) 100%)'
     : `linear-gradient(180deg, rgba(0,0,0,${dim + 0.22}) 0%, rgba(0,0,0,0.10) 26%, rgba(0,0,0,0.12) 58%, rgba(0,0,0,${dim + 0.35}) 100%)`
@@ -106,12 +137,11 @@ function Backdrop({ contact, era, dim = 0.55, bright = false }) {
         <Silhouette contact={contact} />
       )}
       <div className="absolute inset-0" style={{ background: overlay }} />
-      {era === '2030' && <div className="hud-grid absolute inset-0 opacity-30" />}
     </div>
   )
 }
 
-export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
+export default function CallScreen({ era, call, mode = 'incoming', onClose, onSms }) {
   const theme = T[era]
   const { lang } = useLang()
   const is16 = era === '2016'
@@ -237,14 +267,27 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
   const startMedia = () => {
     const el = mediaRef.current
     if (!el) return false
-    try {
-      el.currentTime = 0
-      const p = el.play()
-      if (p && p.catch) p.catch(() => {})
-      return true
-    } catch {
-      return false
+    const kick = () => {
+      try {
+        if (el.readyState >= 1) el.currentTime = 0
+        const p = el.play()
+        if (p && p.catch) p.catch(() => {})
+      } catch {
+        /* the visible Play button remains as the fallback */
+      }
     }
+    if (el.readyState >= 1) {
+      kick()
+    } else {
+      /* metadata not ready yet: wait for it, then start from the top */
+      const onReady = () => {
+        el.removeEventListener('loadedmetadata', onReady)
+        kick()
+      }
+      el.addEventListener('loadedmetadata', onReady)
+      try { el.load() } catch { /* ignore */ }
+    }
+    return true
   }
 
   const answer = () => {
@@ -263,7 +306,54 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
     setElapsed(0)
     startMedia()
     setPhase('voicemail')
+    /* if the browser blocked playback, go back to the tappable Play state */
+    setTimeout(() => {
+      const el = mediaRef.current
+      if (el && el.paused && (el.error || el.readyState >= 2)) setPhase('ready')
+    }, 1100)
   }
+
+  /* contact-dialled calls: show Calling… for a beat, then connect and play */
+  const autoRef = useRef(false)
+  useEffect(() => {
+    if (autoRef.current || !call.autoAnswer) return undefined
+    if (phase !== 'dialing' && phase !== 'ready') return undefined
+    autoRef.current = true
+    const id = setTimeout(() => {
+      if (call.kind === 'voicemail') playVoicemail()
+      else answer()
+    }, call.autoAnswer === 'instant' ? 120 : 1300)
+    return () => clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, call.autoAnswer, call.kind])
+
+  /* opening a voicemail starts it; iOS can still need the visible button */
+  const openPlayRef = useRef(false)
+  useEffect(() => {
+    if (openPlayRef.current || mode !== 'play' || call.kind !== 'voicemail' || phase !== 'ready') return undefined
+    openPlayRef.current = true
+    const id = setTimeout(() => playVoicemail(), 260)
+    return () => clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, call.kind, phase])
+
+  /* a voicemail opened from a message can start right away (Ned: the suit) */
+  const autoPlayRef = useRef(false)
+  useEffect(() => {
+    if (!call.autoPlay || autoPlayRef.current || phase !== 'ready') return undefined
+    autoPlayRef.current = true
+    const id = setTimeout(() => playVoicemail(), 420)
+    return () => clearTimeout(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, call.autoPlay])
+
+  /* a declined call can text back instead (Happy: 5 out of 6) */
+  const smsRef = useRef(false)
+  useEffect(() => {
+    if (phase !== 'noanswer' || !call.smsOnMiss || smsRef.current) return
+    smsRef.current = true
+    onSms?.(call.person)
+  }, [phase, call.smsOnMiss, call.person, onSms])
 
   const hangup = () => {
     if (mediaRef.current) mediaRef.current.pause()
@@ -277,7 +367,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
 
   /* -------------------------------------------------------- 2016 screens */
   if (is16) {
-    const showPhoto = <Backdrop contact={contact} era={era} bright />
+    const showPhoto = <Backdrop contact={contact} era={era} bright hero={call.kind === 'voicemail'} />
     const name = contact.name.toUpperCase()
 
     if (phase === 'missed') {
@@ -369,7 +459,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
             <div className="text-[9px] tracking-[0.24em] opacity-60">CALL ENDED</div>
             <div className="text-[21px] font-semibold tracking-[0.05em]">{name}</div>
             <div className="mt-1 font-mono text-[24px] tabular-nums opacity-90">{fmtDuration(elapsed)}</div>
-            <div className="mt-1 max-w-[270px] text-[10px] leading-relaxed opacity-55">{L(lang, call.noteEn || call.note, call.note)}</div>
+            <div className="mt-1 max-w-[270px] text-[12px] leading-relaxed opacity-70">{L(lang, call.noteEn || call.note, call.note)}</div>
             <div className="mt-7 flex items-center gap-2">
               {langBtn}
               <button type="button" onClick={onClose} className="tap rounded-full px-8 py-2.5 text-[12px]" style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
@@ -516,7 +606,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
           <div className="text-center">
             <div className="text-[13px] opacity-80">{L(lang, 'Missed call', '부재중 전화')}</div>
             <div className="mt-1 text-[11px] opacity-55">{call.date} {call.time} · {L(lang, 'no audio', '음성 없음')}</div>
-            <div className="mt-4 rounded-lg px-4 py-3 text-[10px] leading-relaxed" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)' }}>
+            <div className="mt-4 rounded-lg px-4 py-3 text-[12px] leading-relaxed" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)' }}>
               {L(lang, call.noteEn || call.note, call.note)}
             </div>
           </div>
@@ -564,7 +654,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
           <div className="text-[9px] tracking-[0.24em] opacity-60">{call.kind === 'voicemail' ? 'VOICEMAIL ENDED' : 'CALL ENDED'}</div>
           <div className="text-[20px] font-semibold">{contact.name.toUpperCase()}</div>
           <div className="font-mono text-[26px] font-light tabular-nums">{fmtDuration(elapsed)}</div>
-          <div className="mt-1 text-[10px] opacity-60">{L(lang, call.noteEn || call.note, call.note)}</div>
+          <div className="mt-1 text-[12px] leading-relaxed opacity-70">{L(lang, call.noteEn || call.note, call.note)}</div>
           <div className="mt-6 flex items-center gap-2">
             {langBtn}
             <button type="button" onClick={onClose} className="tap rounded-full px-8 py-3 text-[12px]" style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
@@ -616,12 +706,12 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
   return (
     <div className="absolute inset-0 z-[80] overflow-hidden" style={{ fontFamily: theme.font, background: '#05060a' }}>
       {mediaEl}
-      <Backdrop contact={contact} era={era} />
+      <Backdrop contact={contact} era={era} hero={call.kind === 'voicemail'} />
       <div className="relative flex h-full flex-col text-white">
         <div className="flex items-center justify-between px-4 pt-3 text-[9px] tracking-[0.14em]">
           <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: isDial ? '#ffcf5a' : is30 ? '#00e5ff' : '#5ee27a' }} />
-            <span style={{ color: is30 ? '#7ef0ff' : '#fff', opacity: 0.85 }}>
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: isDial ? '#ffcf5a' : is30 ? '#5aa9ff' : '#5ee27a' }} />
+            <span style={{ color: is30 ? '#a8c8ff' : '#fff', opacity: 0.85 }}>
               {isDial ? 'CALLING…' : call.kind === 'radio' ? 'POLICE BAND · 155.475' : 'NO SERVICE'}
             </span>
           </div>
@@ -632,11 +722,23 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
         </div>
 
         <div className="mt-1 flex flex-col items-center">
-          <div className={`text-[18px] font-semibold tracking-[0.08em] ${is30 ? 'neon-text' : ''}`}>{contact.name.toUpperCase()}</div>
-          <div className="text-[9px] opacity-60">{isVM ? L(lang, 'Playing voicemail', '음성사서함 재생 중') : isDial ? L(lang, 'Connecting…', '연결 중…') : call.kind === 'radio' ? L(lang, 'Encrypted radio link', '암호화 무전 연결') : L(lang, 'In call', '통화 중')}</div>
+          <div className={`text-[18px] font-semibold tracking-[0.08em] `}>{contact.name.toUpperCase()}</div>
+          <div className="text-[9px] opacity-60">{isVM ? L(lang, 'Playing voicemail', '음성사서함 재생 중') : phase === 'ready' ? L(lang, 'Voicemail', '음성사서함') : isDial ? L(lang, 'Connecting…', '연결 중…') : call.kind === 'radio' ? L(lang, 'Encrypted radio link', '암호화 무전 연결') : L(lang, 'In call', '통화 중')}</div>
+          {phase === 'ready' && call.kind === 'voicemail' && (
+            <button
+              type="button"
+              onClick={playVoicemail}
+              className="tap mt-3 flex items-center gap-2 rounded-full px-4 py-2"
+              style={{ background: is30 ? 'rgba(61,139,253,0.22)' : 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.32)', color: '#fff', backdropFilter: 'blur(8px)' }}
+              aria-label={L(lang, 'Play voicemail', '음성사서함 재생')}
+            >
+              <Play size={14} fill="#fff" />
+              <span className="text-[11px] font-medium">{L(lang, 'Play voicemail', '음성사서함 재생')}</span>
+            </button>
+          )}
           {isVM && (
             <div className="mt-2 h-[3px] w-40 overflow-hidden rounded-full bg-white/20">
-              <div style={{ width: `${Math.min(100, (elapsed / Math.max(1, total)) * 100)}%`, height: '100%', background: is30 ? '#00e5ff' : '#fff' }} />
+              <div style={{ width: `${Math.min(100, (elapsed / Math.max(1, total)) * 100)}%`, height: '100%', background: is30 ? '#5aa9ff' : '#fff' }} />
             </div>
           )}
         </div>
@@ -657,12 +759,12 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
                     className="rounded-xl px-3 py-2"
                     style={{
                       background: on ? (is30 ? '#000a10' : '#101014') : is30 ? '#04070b' : '#06080c',
-                      border: on ? (is30 ? '1px solid rgba(0,229,255,0.55)' : '1px solid rgba(255,255,255,0.28)') : '1px solid rgba(255,255,255,0.08)',
-                      boxShadow: on ? (is30 ? '0 0 22px rgba(0,229,255,0.18)' : '0 8px 24px rgba(0,0,0,0.45)') : 'none',
+                      border: on ? (is30 ? '1px solid rgba(90,169,255,0.55)' : '1px solid rgba(255,255,255,0.28)') : '1px solid rgba(255,255,255,0.08)',
+                      boxShadow: on ? (is30 ? '0 0 22px rgba(90,169,255,0.18)' : '0 8px 24px rgba(0,0,0,0.45)') : 'none',
                       color: '#fff',
                     }}
                   >
-                    <div className="flex items-center gap-1.5 text-[7.5px] tracking-[0.16em]" style={{ color: on ? (is30 ? '#7ef0ff' : 'rgba(255,255,255,0.65)') : 'rgba(255,255,255,0.45)' }}>
+                    <div className="flex items-center gap-1.5 text-[7.5px] tracking-[0.16em]" style={{ color: on ? (is30 ? '#a8c8ff' : 'rgba(255,255,255,0.65)') : 'rgba(255,255,255,0.45)' }}>
                       <span className="tabular-nums">{fmtDuration(c.t)}</span>
                       <span>·</span>
                       <span>{c.s}</span>

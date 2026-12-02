@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Search, Mic, Phone, PhoneMissed } from 'lucide-react'
 import { AppHeader, StatusBar } from '../components/Chrome'
 import { Avatar, PhotoArt } from '../components/Art'
-import { CHATS, CONTACTS, chatLastTs, chatPreview, getCall } from '../data/master'
+import { CHATS, CONTACTS, chatLastTs, chatPreview, getCall, extraMessagesFor } from '../data/master'
 import { CHAT_EN } from '../data/translations'
 import { L } from './Lang'
 import { T, dateLabel, fmtDuration } from '../components/theme'
@@ -75,13 +75,19 @@ function VoiceCard({ era, callId, onPlay, missed = false, lang = 'en' }) {
       className="tap mx-auto my-1.5 flex w-[88%] items-center gap-2 rounded-md px-3 py-2 text-left"
       style={{
         background: missed ? (is30 ? 'rgba(255,45,120,0.08)' : '#fdeceb') : is16 ? 'linear-gradient(180deg,#fbfcfd,#e5eaf0)' : is30 ? '#0d1a28' : '#fff',
-        border: missed ? '1px solid rgba(255,60,60,0.34)' : is16 ? '1px solid #b3bec9' : is30 ? '1px solid rgba(0,229,255,0.18)' : '0.5px solid #dcdce2',
-        color: is16 ? '#243244' : is30 ? '#9ad9e8' : '#222',
+        border: missed ? '1px solid rgba(255,60,60,0.34)' : is16 ? '1px solid #b3bec9' : is30 ? '1px solid rgba(90,169,255,0.18)' : '0.5px solid #dcdce2',
+        color: is16 ? '#243244' : is30 ? '#c9d3e3' : '#222',
         boxShadow: is16 ? 'inset 0 1px 0 #fff' : 'none',
       }}
     >
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full" style={{ background: missed ? '#ff3b30' : is30 ? 'rgba(0,229,255,0.12)' : '#e8f0fb', color: missed ? '#fff' : is30 ? '#7ef0ff' : '#0a84ff' }}>
-        {missed ? <PhoneMissed size={15} /> : <Mic size={15} />}
+      <span className="relative shrink-0">
+        <Avatar contact={c} size={34} era={era} />
+        <span
+          className="absolute -bottom-1 -right-1 grid h-4 w-4 place-items-center rounded-full"
+          style={{ background: missed ? '#ff3b30' : is30 ? '#3d8bfd' : '#0a84ff', color: '#fff', border: '1.5px solid #fff' }}
+        >
+          {missed ? <PhoneMissed size={9} /> : <Mic size={9} />}
+        </span>
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[13px] font-semibold">
@@ -90,7 +96,7 @@ function VoiceCard({ era, callId, onPlay, missed = false, lang = 'en' }) {
         <span className="block truncate text-[11.5px] opacity-70">{L(lang, call.noteEn || call.note, call.note)}</span>
       </span>
       {!missed && <span className="shrink-0 text-[9px] tabular-nums opacity-70">{fmtDuration(call.duration)}</span>}
-      <span className="ml-1 grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ background: missed ? '#ff3b30' : is30 ? 'rgba(0,229,255,0.15)' : '#0a84ff', color: missed ? '#fff' : '#fff' }}>
+      <span className="ml-1 grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ background: missed ? '#ff3b30' : is30 ? 'rgba(90,169,255,0.15)' : '#0a84ff', color: missed ? '#fff' : '#fff' }}>
         <Phone size={11} />
       </span>
     </button>
@@ -117,8 +123,8 @@ function MessageBubble({ era, msg, lang, hearted, onHeart, onTrigger, keyId }) {
       : { background: 'linear-gradient(180deg,#4b5158,#3a3f45)', border: '1px solid #26292d', color: '#fff', borderRadius: 3 }
     : is30
       ? mine
-        ? { background: 'linear-gradient(180deg,#0d4653,#0a2f3a)', border: '1px solid rgba(0,229,255,0.35)', color: '#eafcff', borderRadius: 14 }
-        : { background: '#101d2d', border: '1px solid rgba(0,229,255,0.14)', color: '#cfeeff', borderRadius: 14 }
+        ? { background: 'linear-gradient(180deg,#0d4653,#0a2f3a)', border: '1px solid rgba(90,169,255,0.35)', color: '#eafcff', borderRadius: 14 }
+        : { background: '#101d2d', border: '1px solid rgba(90,169,255,0.14)', color: '#cfeeff', borderRadius: 14 }
       : mine
         ? { background: '#0a84ff', color: '#fff', borderRadius: 18 }
         : { background: '#e9e9eb', color: '#111', borderRadius: 18 }
@@ -277,8 +283,15 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
   const [choice, setChoice] = useState(null)
   const [choiceReply, setChoiceReply] = useState(null)
   const [toast, setToast] = useState('')
+  const [extraRev, setExtraRev] = useState(0)
   const scrollRef = useRef(null)
   const timers = useRef([])
+
+  useEffect(() => {
+    const bump = () => setExtraRev((n) => n + 1)
+    window.addEventListener('pp:extra-message', bump)
+    return () => window.removeEventListener('pp:extra-message', bump)
+  }, [])
 
   const chatList = useMemo(() => {
     const list = CHATS.filter((c) => c.contact !== 'dewolff' && c.sections.some((s) => (era === '2024' ? s.era === '2016' || s.era === '2024' : s.era === era)))
@@ -338,26 +351,26 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
     return (
       <div className="absolute inset-0 flex flex-col" style={{ background: theme.bg, color: theme.ink, fontFamily: theme.font }}>
         <StatusBar era={era} />
-        <AppHeader era={era} title="MESSAGES" sub="PETER OS // MESSAGES" onBack={onBack} />
+        <AppHeader era={era} title={L(lang, 'Messages', '메시지')} onBack={onBack} />
         <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-          <div className="mb-4 grid h-16 w-16 place-items-center rounded-full" style={{ border: '1px solid rgba(0,229,255,0.25)', background: 'rgba(0,229,255,0.04)' }}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7ef0ff" strokeWidth="1.4" aria-hidden>
+          <div className="mb-4 grid h-16 w-16 place-items-center rounded-full" style={{ border: '1px solid rgba(90,169,255,0.25)', background: 'rgba(90,169,255,0.04)' }}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#a8c8ff" strokeWidth="1.4" aria-hidden>
               <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4.2-1L3 20l1.2-4.6A8.4 8.4 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3 8.4 8.4 0 0 1 21 11.5Z" opacity="0.6" />
               <path d="M9 11h6" opacity="0.4" />
             </svg>
           </div>
-          <div className="text-[14px] tracking-[0.08em]" style={{ color: '#d9f6ff' }}>{L(lang, 'No messages', '메시지 없음')}</div>
-          <div className="mt-2 text-[11.5px] leading-relaxed" style={{ color: '#6c8ea3' }}>
+          <div className="text-[14px] tracking-[0.08em]" style={{ color: '#f2f4f8' }}>{L(lang, 'No messages', '메시지 없음')}</div>
+          <div className="mt-2 text-[11.5px] leading-relaxed" style={{ color: '#8b93a1' }}>
             {L(lang, 'Nobody knows this number.', '이 번호를 아는 사람이 없습니다.')}
             <br />
             {L(lang, '1 unidentified spam message was blocked.', '발신자 표시 없는 스팸 1건이 차단되었습니다.')}
           </div>
           {onJump2024 && (
-            <button type="button" onClick={onJump2024} className="tap mt-6 rounded-full px-4 py-2 text-[10px]" style={{ border: '1px solid rgba(0,229,255,0.3)', color: '#7ef0ff' }}>
+            <button type="button" onClick={onJump2024} className="tap mt-6 rounded-full px-4 py-2 text-[10px]" style={{ border: '1px solid rgba(90,169,255,0.3)', color: '#a8c8ff' }}>
               {L(lang, '← View messages on the 2024 phone', '← 2024년 기기 대화 보기')}
             </button>
           )}
-          <div className="mt-8 text-[8px] tracking-[0.2em]" style={{ color: '#2f4a5a' }}>ARCHIVE 0 · BLOCKED 1</div>
+          <div className="mt-8 text-[8px] tracking-[0.2em]" style={{ color: '#6b7382' }}>0 messages</div>
         </div>
       </div>
     )
@@ -373,7 +386,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
           era={era}
           title={contact.name}
           titleSize={17}
-          sub={is16 ? 'Messages' : is30 ? 'ENCRYPTED THREAD' : undefined}
+          sub={is16 ? 'Messages' : undefined}
           onBack={closeChat}
           right={
             <div className="flex items-center gap-2">
@@ -430,7 +443,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
                           keyId={`${chat.id}:${g.date}:${ii}`}
                           hearted={!!hearts[`${chat.id}:${g.date}:${ii}`]}
                           onHeart={toggleHeart}
-                          onTrigger={(id) => onCall(id, 'incoming')}
+                          onTrigger={(id) => onCall(id, item.triggerMode || 'incoming')}
                         />
                       )
                     })}
@@ -500,6 +513,24 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
                 {seq === 0 && <div className="py-2 text-center text-[11px] text-[#8b939d]">{L(lang, 'Reading…', '읽는 중…')}</div>}
               </div>
             )}
+            {extraMessagesFor(chat.id, era).map((m, xi) => (
+              <React.Fragment key={`extra-${xi}`}>
+                <div className="px-4 pt-3 text-center">
+                  <span className="rounded-full px-2.5 py-1 text-[10.5px]" style={{ background: is16 ? 'linear-gradient(180deg,#f7f9fb,#dfe4ea)' : 'rgba(120,120,128,0.10)', color: is16 ? '#4f5b68' : '#777', border: is16 ? '1px solid #b9c3ce' : 'none' }}>
+                    {dateLabel(new Date(m.at).toISOString().slice(0, 10), true, lang)}
+                  </span>
+                </div>
+                <MessageBubble
+                  era={era}
+                  msg={m.item}
+                  lang={lang}
+                  keyId={`extra:${chat.id}:${xi}:${extraRev}`}
+                  hearted={!!hearts[`extra:${chat.id}:${xi}`]}
+                  onHeart={() => toggleHeart(`extra:${chat.id}:${xi}`)}
+                  onTrigger={(id) => onCall(id, m.item.triggerMode || 'incoming')}
+                />
+              </React.Fragment>
+            ))}
             <div className="h-4" />
           </div>
         </div>

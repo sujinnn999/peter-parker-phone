@@ -24,6 +24,23 @@ export const PERSON_PHOTO = { ned: 'ned.jpg', may: 'may.jpg', happy: 'happy.jpg'
 const PHOTO_POS = { happy: '50% 30%', ned: '50% 32%', mj: '52% 30%', may: '50% 26%' }
 export const photoSrc = (id) => (id && PERSON_PHOTO[id] ? `${BASE}assets/people/${PERSON_PHOTO[id]}` : null)
 
+/* One UI (Galaxy) icon palette: squircle, rich gradient, white glyph. */
+export const ONEUI_ICONS = {
+  phone: { g1: '#3ecf6b', g2: '#0a8f3c', fg: '#ffffff' },
+  messages: { g1: '#5aa9ff', g2: '#1e63d6', fg: '#ffffff' },
+  photos: { g1: '#ffb36b', g2: '#e5484d', fg: '#ffffff' },
+  notes: { g1: '#ffd15c', g2: '#e8a200', fg: '#ffffff' },
+  calendar: { g1: '#ffffff', g2: '#eceff4', fg: '#e5484d' },
+  safari: { g1: '#5fb8ff', g2: '#1f6fd0', fg: '#ffffff' },
+  youtube: { g1: '#ff6a6a', g2: '#d0232b', fg: '#ffffff' },
+  calculator: { g1: '#7b8595', g2: '#2b3038', fg: '#ffffff' },
+  maps: { g1: '#7ed7a5', g2: '#1f9e5b', fg: '#ffffff' },
+  music: { g1: '#c07bff', g2: '#6a35d6', fg: '#ffffff' },
+  tracker: { g1: '#ff7b8f', g2: '#c02648', fg: '#ffffff' },
+  instagram: { g1: '#feda75', g2: '#962fbf', fg: '#ffffff' },
+  dispatch: { g1: '#ff8fa6', g2: '#d13757', fg: '#ffffff' },
+}
+
 export const APP_META = {
   messages: { icon: MessageSquare, label: '메시지', labelEn: 'Messages', g1: '#5fd36a', g2: '#1f9e3a', fg: '#fff' },
   phone: { icon: Phone, label: '전화', labelEn: 'Phone', g1: '#6ee27a', g2: '#1f9e3a', fg: '#fff' },
@@ -37,7 +54,7 @@ export const APP_META = {
   music: { icon: Music, label: '음악', labelEn: 'Music', g1: '#ff5f8f', g2: '#c2185b', fg: '#fff' },
   tracker: { icon: Radar, label: '트래커', labelEn: 'Tracker', g1: '#ff3b4e', g2: '#5a0010', fg: '#fff' },
   instagram: { icon: Instagram, label: 'Instagram', labelEn: 'Instagram', g1: '#f9ce34', g2: '#6228d7', fg: '#fff', multi: true },
-  dispatch: { icon: Siren, label: '범죄 알림', labelEn: 'Dispatch', g1: '#ff2d78', g2: '#4a0016', fg: '#fff' },
+  dispatch: { icon: Siren, label: '범죄 알림', labelEn: 'Dispatch', g1: '#ff6b81', g2: '#4a0016', fg: '#fff' },
 }
 
 export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
@@ -49,9 +66,12 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
   const skeuo = is16 && !!HAS_ICON2016[app]
   const { lang } = useLang()
   const labelText = lang === 'ko' ? meta.label : app === 'music' && is16 ? 'iPod' : meta.labelEn || meta.label
-  const r = is16 ? Math.round(size * 0.2) : is30 ? Math.round(size * 0.24) : Math.round(size * 0.26)
+  const r = is16 ? Math.round(size * 0.2) : is30 ? Math.round(size * 0.33) : Math.round(size * 0.26)
+  const one = ONEUI_ICONS[app]
   const bg = is30
-    ? 'linear-gradient(160deg, rgba(16,34,50,0.96) 0%, rgba(5,11,19,0.99) 100%)'
+    ? app === 'instagram'
+      ? 'linear-gradient(140deg,#ffd76e 0%,#ff7a59 28%,#e1457f 56%,#9a3bbd 78%,#4f5bd5 100%)'
+      : `linear-gradient(155deg, ${one ? one.g1 : '#5d6470'} 0%, ${one ? one.g2 : '#22262e'} 100%)`
     : meta.multi
       ? app === 'instagram'
         ? 'linear-gradient(135deg,#feda75 0%,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5 100%)'
@@ -73,13 +93,13 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
           height: size,
           borderRadius: r,
           background: skeuo ? 'transparent' : bg,
-          border: skeuo ? 'none' : is16 ? '1px solid rgba(0,0,0,0.45)' : is30 ? '1px solid rgba(0,229,255,0.25)' : '1px solid rgba(0,0,0,0.06)',
+          border: skeuo ? 'none' : is16 ? '1px solid rgba(0,0,0,0.45)' : is30 ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(0,0,0,0.06)',
           boxShadow: skeuo
             ? '0 2px 4px rgba(0,0,0,0.42), 0 1px 1px rgba(0,0,0,0.3)'
             : is16
               ? 'inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 4px rgba(0,0,0,0.25), 0 2px 4px rgba(0,0,0,0.35)'
               : is30
-                ? '0 0 12px rgba(0,229,255,0.12), inset 0 0 14px rgba(0,229,255,0.08)'
+                ? '0 6px 14px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.28)'
                 : '0 6px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35)',
           overflow: 'hidden',
         }}
@@ -98,39 +118,23 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
           />
         )}
         {is30 && (
-          <>
-            <span
-              aria-hidden
-              style={{
-                position: 'absolute',
-                left: 8,
-                right: 8,
-                top: 5,
-                height: 2,
-                borderRadius: 2,
-                background: app === 'calculator' ? '#7ef0ff' : app === 'calendar' ? '#ff6b7a' : meta.g1,
-                opacity: 0.85,
-                boxShadow: `0 0 8px ${app === 'calculator' ? '#7ef0ff' : meta.g1}`,
-              }}
-            />
-            <span
-              aria-hidden
-              style={{
-                position: 'absolute',
-                inset: 4,
-                border: '1px solid rgba(0,229,255,0.12)',
-                borderRadius: Math.max(4, r - 5),
-                pointerEvents: 'none',
-              }}
-            />
-          </>
+          <span
+            aria-hidden
+            style={{
+              position: 'absolute',
+              inset: '1px 1px 52% 1px',
+              borderRadius: `${r - 1}px ${r - 1}px 42% 42%`,
+              background: 'linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0.02))',
+              pointerEvents: 'none',
+            }}
+          />
         )}
         {!skeuo && (
           <Icon
-            size={Math.round(size * 0.52)}
-            strokeWidth={is30 ? 1.6 : 2}
-            color={is30 ? (app === 'calculator' ? '#7ef0ff' : app === 'calendar' ? '#ff6b7a' : meta.g1) : meta.fg}
-            style={is30 ? { filter: 'drop-shadow(0 0 5px rgba(0,229,255,0.7))' } : undefined}
+            size={Math.round(size * (is30 ? 0.48 : 0.52))}
+            strokeWidth={is30 ? 1.9 : 2}
+            color={is30 ? (one ? one.fg : '#ffffff') : meta.fg}
+            style={is30 ? { filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.25))' } : undefined}
           />
         )}
         {badge ? (
@@ -158,10 +162,10 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
       {label && (
         <span
           style={{
-            fontSize: is16 ? 10.5 : is30 ? 8.5 : 10.5,
+            fontSize: is16 ? 10.5 : is30 ? 9.5 : 10.5,
             lineHeight: 1.1,
-            color: is30 ? '#9ad9e8' : '#fff',
-            textShadow: is30 ? '0 0 6px rgba(0,229,255,0.35)' : '0 1px 3px rgba(0,0,0,0.85)',
+            color: is30 ? 'rgba(255,255,255,0.82)' : '#fff',
+            textShadow: is30 ? 'none' : '0 1px 3px rgba(0,0,0,0.85)',
             maxWidth: size + 12,
             textAlign: 'center',
             letterSpacing: is30 ? '0.02em' : 0,
@@ -180,7 +184,7 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
 /* --------------------------------------------------------------- avatar */
 export function Avatar({ contact, size = 40, era = '2024', square = false, ring = false }) {
   const r = square ? (era === '2016' ? 2 : Math.round(size * 0.28)) : 99
-  const src = era !== '2030' ? photoSrc(contact.id) : null
+  const src = photoSrc(contact.id)
   return (
     <span
       className="relative grid shrink-0 place-items-center overflow-hidden"
@@ -198,9 +202,9 @@ export function Avatar({ contact, size = 40, era = '2024', square = false, ring 
           : era === '2016'
             ? '1px solid #8f8f8f'
             : era === '2030'
-              ? '1px solid rgba(0,229,255,0.3)'
+              ? '1px solid rgba(255,255,255,0.14)'
               : 'none',
-        boxShadow: era === '2030' ? '0 0 12px rgba(0,229,255,0.18)' : 'inset 0 1px 0 rgba(255,255,255,0.3)',
+        boxShadow: era === '2030' ? '0 2px 6px rgba(0,0,0,0.35)' : 'inset 0 1px 0 rgba(255,255,255,0.3)',
       }}
     >
       {src ? (
@@ -492,32 +496,32 @@ export function PhotoArt({ kind, id = 'a' }) {
         <svg {...common} aria-hidden>
           <defs>
             <linearGradient id={`n-${uid}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#04070d" />
+              <stop offset="0%" stopColor="#0a0b0e" />
               <stop offset="100%" stopColor="#101a2e" />
             </linearGradient>
           </defs>
           <rect width="300" height="300" fill={`url(#n-${uid})`} />
-          <g stroke="#00e5ff" strokeWidth="2" opacity="0.8" fill="none">
+          <g stroke="#5aa9ff" strokeWidth="2" opacity="0.8" fill="none">
             <rect x="26" y="110" width="60" height="40" />
             <rect x="196" y="80" width="70" height="52" />
             <rect x="120" y="180" width="52" height="30" />
           </g>
-          <g stroke="#ff2d78" strokeWidth="2" opacity="0.8" fill="none">
+          <g stroke="#ff6b81" strokeWidth="2" opacity="0.8" fill="none">
             <rect x="60" y="190" width="40" height="60" />
             <rect x="220" y="170" width="44" height="80" />
           </g>
-          <g stroke="#00e5ff" strokeWidth="1" opacity="0.25">
+          <g stroke="#5aa9ff" strokeWidth="1" opacity="0.25">
             <path d="M0 250 L300 250 M0 270 L300 270 M0 290 L300 290" />
             <path d="M60 0 L60 300 M140 0 L140 300 M230 0 L230 300" />
           </g>
-          <circle cx="150" cy="150" r="4" fill="#ff2d78" />
+          <circle cx="150" cy="150" r="4" fill="#ff6b81" />
         </svg>
       )
     case 'rooftop':
       return (
         <svg {...common} aria-hidden>
           <rect width="300" height="300" fill="#070b14" />
-          <circle cx="228" cy="66" r="22" fill="#ff2d78" opacity="0.5" />
+          <circle cx="228" cy="66" r="22" fill="#ff6b81" opacity="0.5" />
           <g fill="#0d1524">
             <rect x="0" y="170" width="46" height="130" />
             <rect x="50" y="140" width="36" height="160" />
@@ -531,7 +535,7 @@ export function PhotoArt({ kind, id = 'a' }) {
               <rect key={i} x={8 + ((i * 41) % 284)} y={160 + ((i * 29) % 120)} width="4" height="6" />
             ))}
           </g>
-          <g stroke="#00e5ff" strokeWidth="1" opacity="0.25">
+          <g stroke="#5aa9ff" strokeWidth="1" opacity="0.25">
             <path d="M0 230 L300 230" />
           </g>
         </svg>

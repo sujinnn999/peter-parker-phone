@@ -131,6 +131,36 @@ export const VIDEO_COMMENTS = {
 
 /* Safari article comments — same shape as the YouTube threads. */
 export const SAFARI_COMMENTS = {
+  'ironman-patrol': [
+    {
+      user: '@queensnighthawk', agoEn: '18 minutes ago', agoKo: '18분 전', en: 'somebody ask Tony Stark if Queens got a new intern', ko: '누가 토니 스타크한테 물어봐 줘. 퀸즈에 새 인턴 들어온 거냐고', likes: '3.1K', hue: '#3b5b8c',
+      replies: [
+        { user: '@starkwatchdaily', agoEn: '11 minutes ago', agoKo: '11분 전', en: 'that is a weird way to spell “probationary Avenger”', ko: '그거 “수습 어벤져스”라고 쓰는 이상한 방식인데', likes: 842, hue: '#6a4a2a' },
+        { user: '@queensnighthawk', agoEn: '4 minutes ago', agoKo: '4분 전', en: '@starkwatchdaily probationary is doing a lot of work in that sentence', ko: '@starkwatchdaily 그 문장에서 “수습”이 혼자 일 다 하고 있네', likes: 219, hue: '#3b5b8c' },
+      ],
+    },
+    {
+      user: '@skepticalsam', agoEn: '26 minutes ago', agoKo: '26분 전', en: 'is this photoshop? wait. hang on. that is Mark 46 right??', ko: '이거 합성 아님? 잠깐. 저거 마크 46 맞지??', likes: '2.4K', hue: '#7a4a2a',
+      replies: [
+        { user: '@photoeditor_nyc', agoEn: '20 minutes ago', agoKo: '20분 전', en: 'ran it through three filters. the reflection on the wing lines up with the building. not fake', ko: '필터 세 개 돌려봤음. 날개에 비친 반사가 건물이랑 맞아떨어짐. 합성 아님', likes: '1.1K', hue: '#2f6a5a' },
+        { user: '@skepticalsam', agoEn: '14 minutes ago', agoKo: '14분 전', en: '@photoeditor_nyc okay I believe the suit. I still do not believe the kid', ko: '@photoeditor_nyc 좋아 슈트는 믿을게. 그래도 그 애는 아직 못 믿겠음', likes: 187, hue: '#7a4a2a' },
+      ],
+    },
+    {
+      user: '@avengersstangirl', agoEn: '31 minutes ago', agoKo: '31분 전', en: 'AVENGERS ROOKIE CONFIRMED??? someone check the tower parking lot', ko: '어벤져스 신입 확정??? 누가 타워 주차장 좀 확인해 봐', likes: '4.6K', hue: '#5a3a7a',
+      replies: [
+        { user: '@tonyfromflushing', agoEn: '22 minutes ago', agoKo: '22분 전', en: 'he does not park. he lands. and he never lands anywhere legal', ko: '저분은 주차 안 함. 착륙함. 그것도 항상 불법인 곳에', likes: 355, hue: '#7a4a2a' },
+      ],
+    },
+    {
+      user: '@dailybuglefan', agoEn: '40 minutes ago', agoKo: '40분 전', en: 'Jameson is going to have a stroke. front page tomorrow, guaranteed', ko: '제임슨 편집장 뇌경색 오겠네. 내일 1면 확정', likes: '980', hue: '#6a2a2a' },
+    {
+      user: '@friendlyneighborwatch', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'he helped an old lady cross the street last week. just saying. patrolling with Iron Man does not change that', ko: '지난주에 할머니 길 건너게 도와줬음. 그냥 말해보는 거임. 아이언맨이랑 같이 돌아다닌다고 그게 달라지는 건 아니잖아', likes: '1.7K', hue: '#2f5a3a',
+      replies: [
+        { user: '@skepticalsam', agoEn: '48 minutes ago', agoKo: '48분 전', en: 'that is literally what a publicist would say', ko: '그거 완전 홍보 담당자가 할 법한 말인데', likes: 96, hue: '#7a4a2a' },
+      ],
+    },
+  ],
   menace: [
     {
       user: 'eddie_okoro', agoEn: '6 hours ago', agoKo: '6시간 전', en: '“I am not saying he is a menace, I am saying he is a MENACE.” journalism is dead and Jameson killed it', ko: '“골칫거리라고 말하는 게 아니다. 그는 골칫거리(MENACE)다.” 저널리즘이 죽었는데 제임슨이 죽인 듯', likes: 3120, hue: '#3b5b8c',
