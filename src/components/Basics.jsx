@@ -559,7 +559,7 @@ function MidtownBoard({ era, onBack }) {
                 <ThumbsUp size={11} />{post.likes + (liked[post.id] ? 1 : 0)}
               </button>
               <span className="flex items-center gap-1"><MessageSquare size={11} />{post.comments.length}</span>
-              <span className="ml-auto opacity-70">{post.role}</span>
+              {!post.anon && <span className="ml-auto opacity-70">{post.role}</span>}
             </div>
           </div>
 
@@ -615,7 +615,7 @@ function MidtownBoard({ era, onBack }) {
             <span className="mt-1.5 flex items-center gap-3 text-[8px]" style={{ color: sub }}>
               <span className="flex items-center gap-1"><ThumbsUp size={9} />{p.likes}</span>
               <span className="flex items-center gap-1"><MessageSquare size={9} />{p.comments.length}</span>
-              <span className="ml-auto opacity-70">{p.role}</span>
+              {!p.anon && <span className="ml-auto opacity-70">{p.role}</span>}
             </span>
           </button>
         ))}
