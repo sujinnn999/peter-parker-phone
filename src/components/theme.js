@@ -82,15 +82,16 @@ export const dateParts = (iso) => {
   return { y, m: Number(m), d: Number(d) }
 }
 
-const DOW = ['일', '월', '화', '수', '목', '금', '토']
-export const dayOfWeek = (iso) => {
+const DOW_KO = ['일', '월', '화', '수', '목', '금', '토']
+const DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+export const dayOfWeek = (iso, lang = 'orig') => {
   const d = new Date(`${iso}T12:00:00`)
-  return DOW[d.getDay()]
+  return (lang === 'ko' ? DOW_KO : DOW_EN)[d.getDay()]
 }
 
-export const dateLabel = (iso, withYear = true) => {
+export const dateLabel = (iso, withYear = true, lang = 'orig') => {
   const { y, m, d } = dateParts(iso)
-  return `${withYear ? `${y}. ` : ''}${m}. ${d}. (${dayOfWeek(iso)})`
+  return `${withYear ? `${y}. ` : ''}${m}. ${d}. (${dayOfWeek(iso, lang)})`
 }
 
 export const shortDate = (iso) => {

@@ -131,25 +131,227 @@ export const VIDEOS_KO = {
   y12: { title: '현관등을 켜두는 일', desc: '오지 않을 누군가를 기다리는 이야기.' },
 }
 
+/* Notes: the English original lives in world.js; this holds the 한국어 번역. */
 export const NOTES_KO = {
-  web3: { title: '거미줄 액체 — v3' },
-  stark: { title: '스타크 인턴십 — 체크리스트' },
-  homecoming: { title: '홈커밍 — 10/08' },
-  decathlon: { title: '경시대회 — 대표 문제' },
-  may: { title: '메이에게' },
-  suit: { title: '슈트 점검 — MK IV' },
-  web4: { title: '거미줄 액체 — v4.2' },
-  mit: { title: 'MIT 에세이 — 초안 3' },
-  maylist: { title: '메이의 목록' },
-  mj: { title: 'MJ' },
-  rent: { title: '월세 · 6월' },
-  web9: { title: '거미줄 v9 — 예산판' },
-  remember: { title: '잊지 말 것' },
-  shoot: { title: '촬영 마감' },
-  dewolff: { title: '드울프' },
+  web3: {
+    title: '거미줄 액체 — v3',
+    body: `배치 #7 — 점도가 아직 부족함. 내일 다시.
+
+• 살리실산 12g
+• 톨루엔 40ml (창문 열 것, 진짜로)
+• 고무 시멘트 3방울
+• 증류수 200ml
+
+메이 이모가 화장실에서 찾으면 → "숙제"라고 하기.
+냉장고에 넣지 말 것. 지난번에 May가 샐러드 드레싱으로 오해함.
+
+※ 슈트 웹슈터 압력 42psi. 45 넘기면 카트리지 터짐 (9/28 교훈)`,
+  },
+  stark: {
+    title: '스타크 인턴십 — 체크리스트',
+    body: `☐ 해피에게 문자 보내기 — 보냄 (32통, 답장 0)
+☐ 슈트 수선 (왼쪽 겨드랑이)
+☐ 트래커 배터리 교체
+☐ 미션 보고서 쓰기 — 안 씀
+☑ 밴드부 그만두기 — 범죄 소탕에 집중
+
+"Focus on school." — H.H.
+학교도 하고 있어요. 두 개 다요.`,
+  },
+  homecoming: {
+    title: '홈커밍 — 10/08',
+    body: `리즈랑 같이 감.
+넥타이 어디 있지 → May가 빌려준 거 (클립온)
+7시에 픽업. 늦으면 안 됨. 진짜로.
+
+스파이더맨으로 가면 안 됨.
+스파이더맨으로 가면 안 됨.
+...아마도.
+
+돌아오는 길에 8번가 순찰. 30분만.`,
+  },
+  decathlon: {
+    title: '경시대회 — 대표 문제',
+    body: `Q. Who is the founder of quantum theory?
+A. Max Planck. (막스 플랑크)
+
+Q. What is the powerhouse of the cell?
+A. Mitochondria. 이건 알아.
+
+Q. 리즈가 웃을 때 오른쪽 볼이 먼저 올라간다.
+→ 문제 아님. 그냥 적어봄.`,
+  },
+  may: {
+    title: '메이에게',
+    body: `생일 선물 뭐 사지.
+스카프? 커피? 새 접시? (지난주에 하나 깼음)
+
+...집에 일찍 들어가기. 이게 제일 좋아하실 듯.
+랍 한 번 더 먹자고 하기.`,
+  },
+  suit: {
+    title: '슈트 점검 — MK IV',
+    body: `☑ 웹 카트리지 x6 (가슴, 양 손목, 양 발목, 예비 1)
+☑ HUD 재보정 — 시야 3도 어긋남
+☐ 글라이더 웹 교체
+☐ 나노 슈트 충전 (60%)
+☑ 응급 키트 — May가 넣어줌
+
+ARC REACTOR?
+— Mr. Stark's. 가슴에 작은 태양. 내 건 그냥 배터리.
+— 배터리로 충분함. 진짜로.
+
+※ 유럽에는 슈트 안 가져감. 이번엔 진짜로.`,
+  },
+  web4: {
+    title: '거미줄 액체 — v4.2',
+    body: `v3보다 인장강도 18% 향상. 건조 0.4초.
+
+• 살리실산 14g
+• 톨루엔 45ml
+• 고무 시멘트 4방울
+• 증류수 220ml
+
+실패한 배치:
+#12 — 너무 묽음 (비 오는 날)
+#15 — 너무 끈적임 (신발에 붙어서 20분 잡혀 있었음)
+#18 — 냄새. 학교 사물함에서 냄새남. 폐기.
+
+다음엔 발수 코팅 테스트.`,
+  },
+  mit: {
+    title: 'MIT 에세이 — 초안 3',
+    body: `"I grew up in Queens, in an apartment where the radiator makes a sound like a distant train..."
+
+...no. 너무 예쁘게 쓰려고 함.
+
+진짜 쓸 것:
+나는 남을 돕는 일을 선택했다. 어떤 날은 숙제를 못 끝냈다. 어떤 날은 약속에 늦었다. 그 선택이 옳았는지는 아직 모른다.
+
+...이 문장이 너무 솔직한가. 그게 좋은 건가.
+
+MJ는 "그냥 네가 한 일을 쓰라"고 했다. 내가 한 일은 대부분 아무도 모른다.`,
+  },
+  maylist: {
+    title: '메이의 목록',
+    body: `우유
+계란
+세제
+생일 촛불 (초 3개짜리)
+— 그리고 피터, 네가 뭘 하든 엄마는 네 편이야.
+
+내가 쓴 거 아님. May가 폰에 남겨둔 메모.
+지우지 말자.`,
+  },
+  mj: {
+    title: 'MJ',
+    body: `커피: 블랙. 설탕 없음. (한 번 잘못 시켜서 하루 종일 눈치 봄)
+웃을 때 왼쪽 볼이 먼저 올라감.
+무서운 영화에서 무서운 척 안 함. 진짜로 무서워함.
+"Don't text and swing." — 진심으로 걱정해서 한 말.
+
+...이걸 왜 적고 있지.
+잊지 않으려고.`,
+  },
+  rent: {
+    title: '월세 · 6월',
+    body: `월세 1,850
+전기 92
+인터넷 60
+웹 원료 140 (톨루엔 값 올랐음)
+필름 2롤 36
+
+수입:
+데일리 뷰글 프리랜스 — 900 (지난달 1,200, 컷당 단가 내림)
+경찰 스캐너 수리 — 0 (고장남)
+
+남은 돈: 212
+라면 12봉 사두기.`,
+  },
+  web9: {
+    title: '거미줄 v9 — 예산판',
+    body: `살리실산 대신 아스피린 (순도 낮음, 2배 넣기)
+톨루엔 대신 라커 신나 (냄새 심함, 옥상에서 작업)
+고무 시멘트는 그대로
+
+인장강도 v4.2의 78%. 짧은 이동용으로만.
+건물 사이는 2줄. 1줄은 끊어짐 (6/17, 왼쪽 어깨).
+
+다음 달엔 제대로 된 원료 사기. 진짜로.`,
+  },
+  remember: {
+    title: '잊지 말 것',
+    body: `MJ — 커피는 블랙. 웃을 때 왼쪽 볼.
+NED — 레고 데스스타, 아직 지하실에 있음. 생일 6/27.
+MAY — 8월 10일. "우리 생일"이라고 했던 말. 랍.
+HAPPY — "You did good, kid." 마지막으로 들은 칭찬.
+
+나는 기억해.
+그거면 돼.
+
+...그거면 돼?`,
+  },
+  shoot: {
+    title: '촬영 마감',
+    body: `6/26 05:00 — 미드타운 화재 현장 (데일리 뷰글)
+렌즈 35mm, 조리개 2.8, ISO 1600
+필름 두 롤. 디지털 백업.
+
+현장 도착 20분 전에 도착할 것.
+소방관에게 "프레스"라고 말하면 통과됨. (프레스 아님. 미안.)
+
+사진 6장 중 1장만 쓸 수 있으면 성공.`,
+  },
+  dewolff: {
+    title: '드울프',
+    body: `무전 주파수 155.475
+12관할. 21:30 정기 연락 (가끔 00:03)
+커피는 블랙, 설탕 두 개. 아이러니.
+
+"수면은 경찰 무전기 없는 사람들이나 하는 거죠."
+— 말해놓고 그날 밤 4시간 잤다.
+
+Kinpin 쪽 움직임: 44번가, 부두, 12번가.
+계속 지켜볼 것.`,
+  },
 }
 
-export const CAL_KO = {
-  '2016': { timeslipTitle: '크리스마스', timeslipSub: '블립 · 5년의 공백' },
-  '2024': { timeslipTitle: '크리스마스: 홀로서기', timeslipSub: '망각 주문 · 모두가 나를 잊는다' },
+/* Korean → English for the timeline labels that live inline in the data and screens. */
+export const CHAT_EN = {
+  /* section labels */
+  '2016년 홈커밍': '2016 · HOMECOMING',
+  '2024년 파 프롬 홈': '2024 · FAR FROM HOME',
+  '2016년 홈커밍 · 시빌 워 직후 & 개학 직전': '2016 HOMECOMING · JUST AFTER THE CIVIL WAR',
+  '2024년 7월 2일 · 해피와 메이의 썸 & 정체 폭로': 'JULY 2, 2024 · HAPPY & MAY, AND THE EXPOSURE',
+  '2024년 7월 2일 · 귀국 & 정체 폭로': 'JULY 2, 2024 · BACK FROM EUROPE & EXPOSED',
+  '2024년 6월 · 유럽 여행 전야': 'JUNE 2024 · THE NIGHT BEFORE EUROPE',
+  '2024년 7월 2일 · 정체 폭로 당일': 'JULY 2, 2024 · THE DAY OF THE EXPOSURE',
+  '2024년 파 프롬 홈 · 유럽 여행 전야 & 정체 폭로': '2024 FAR FROM HOME · BEFORE EUROPE & THE EXPOSURE',
+  /* group notes */
+  '시빌 워 직후 & 개학 직전': 'Right after the Civil War & before school',
+  '해피와 메이의 썸': 'Happy and May, maybe',
+  '런던 격려 및 정체 폭로 긴급 수습': 'London praise, then damage control',
+  '개학 직전': 'Right before school starts',
+  '학력 경시대회 모임': 'Decathlon meeting',
+  '음성사서함': 'Voicemail',
+  '부재중 전화': 'Missed call',
+  '설레는 데이트 약속': 'A date, still on',
+  '폭로 다음 날 · 패닉 속 남긴 음성메시지 해명': 'The day after — explaining the panic voicemail',
+  '페리 사건 직후': 'Just after the ferry',
+  '워싱턴 D.C. 기념탑 엘리베이터 폭발 구출 직후': 'Just after the Washington Monument rescue',
+  '정체 폭로 당일 아침': 'Morning of the exposure',
+  '교내 방송국 앵커의 긴급 인터뷰 요청': 'An urgent interview request from the school anchor',
+  '2학년 1학기 개학일': 'First day of sophomore year',
+  '학력 경시대회 모임 · 필수': 'Decathlon meeting · mandatory',
+  '네드가 스파이더맨 정체를 알게 된 날': 'The day Ned found out',
+  '워싱턴 D.C. 출발 전날': 'The night before Washington, D.C.',
+  '워싱턴 D.C. 경시대회 당일': 'Decathlon day in Washington, D.C.',
+  '홈커밍 댄스 전날': 'The night before homecoming',
+  '홈커밍 결전 및 에필로그 직후': 'Right after the homecoming fight',
+  '새 폰 · 유명인 놀이': 'New phone · famous-person games',
+  '새 번호': 'New number',
+  '정체를 아는 유일한 친구': 'The only friend who knows',
+  '여행 짐 싸기 & 슈트 고민': 'Packing, and the suit problem',
+  '비행기 좌석': 'Airplane seats',
+  '정체 폭로 · 타임스퀘어 전광판': 'Exposed · Times Square billboard',
 }

@@ -7,8 +7,11 @@ import { CONTACTS, getCall } from '../data/master'
 import { T, dateLabel, fmtDuration } from '../components/theme'
 
 const BASE = import.meta.env.BASE_URL || './'
-import { LangToggle, useLang, tr } from './Lang'
-import { VIDEOS_KO, SAFARI_KO, NOTES_KO, CAL_KO } from '../data/translations'
+const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const DOW_KO = ['일', '월', '화', '수', '목', '금', '토']
+const DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+import { LangToggle, useLang, tr, L } from './Lang'
+import { VIDEOS_KO, SAFARI_KO, NOTES_KO } from '../data/translations'
 import { VIDEO_COMMENTS } from '../data/comments'
 
 /* --------------------------------------------------------------- helpers */
@@ -46,27 +49,27 @@ export function PhotosApp({ era, onBack }) {
     <Screen era={era} title={lang === 'ko' ? '사진' : 'Photos'} sub={is16 ? 'Photos' : is30 ? 'GALLERY // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#e6eaee' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center justify-between px-3 pb-2 pt-1">
         <div>
-          <div className="text-[13px] font-semibold">최근 항목</div>
-          <div className="text-[8.5px] opacity-50">{photos.length}장 · {era}</div>
+          <div className="text-[13px] font-semibold">{L(lang, 'Recents', '최근 항목')}</div>
+          <div className="text-[8.5px] opacity-50">{L(lang, `${photos.length} photos · ${era}`, `${photos.length}장 · ${era}`)}</div>
         </div>
-        <div className="text-[8px] opacity-50">{is30 ? 'ENCRYPTED' : '모두 보기'}</div>
+        <div className="text-[8px] opacity-50">{is30 ? 'ENCRYPTED' : L(lang, 'See all', '모두 보기')}</div>
       </div>
       <div className="flex-1 overflow-y-auto px-1 pb-3 thin-scroll">
         <div className="grid grid-cols-3 gap-[3px]">
           {photos.map((p, i) => (
             <button key={p.id} type="button" onClick={() => setIdx(i)} className="tap relative aspect-square overflow-hidden" style={{ borderRadius: is16 ? 2 : is30 ? 4 : 6 }}>
               <PhotoArt kind={p.kind} id={p.id} />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-1 pb-0.5 pt-3 text-left text-[7px] text-white opacity-0 hover:opacity-100">{p.title}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-1 pb-0.5 pt-3 text-left text-[7px] text-white opacity-0 hover:opacity-100">{L(lang, p.title, p.titleKo)}</span>
             </button>
           ))}
         </div>
-        <div className="px-2 py-3 text-center text-[8px]" style={{ color: is30 ? '#4b7a8c' : '#9aa3ad' }}>{is30 ? '일부 사진은 원본 기기에서 복원되지 않았습니다.' : '2016년 사진첩 · May의 헌 폰'}</div>
+        <div className="px-2 py-3 text-center text-[8px]" style={{ color: is30 ? '#4b7a8c' : '#9aa3ad' }}>{is30 ? L(lang, 'Some photos were not restored from the original device.', '일부 사진은 원본 기기에서 복원되지 않았습니다.') : L(lang, '2016 album · May’s old phone', '2016년 사진첩 · May의 헌 폰')}</div>
       </div>
 
       {idx !== null && (
         <div className="absolute inset-0 z-40 flex flex-col" style={{ background: is30 ? '#02040a' : '#0a0a0c' }}>
           <div className="flex items-center justify-between px-3 py-2 text-white">
-            <button type="button" onClick={() => setIdx(null)} className="tap grid h-8 w-8 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }} aria-label="닫기">
+            <button type="button" onClick={() => setIdx(null)} className="tap grid h-8 w-8 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }} aria-label={L(lang, 'Close', '닫기')}>
               <X size={16} />
             </button>
             <div className="text-[10px] opacity-70">{idx + 1} / {photos.length}</div>
@@ -74,17 +77,17 @@ export function PhotosApp({ era, onBack }) {
           </div>
           <div className="relative flex-1">
             <PhotoArt kind={photos[idx].kind} id={photos[idx].id} />
-            <button type="button" onClick={() => setIdx((i) => (i - 1 + photos.length) % photos.length)} className="tap absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white" aria-label="이전">
+            <button type="button" onClick={() => setIdx((i) => (i - 1 + photos.length) % photos.length)} className="tap absolute left-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white" aria-label={L(lang, 'Previous', '이전')}>
               <ChevronLeft size={18} />
             </button>
-            <button type="button" onClick={() => setIdx((i) => (i + 1) % photos.length)} className="tap absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white" aria-label="다음">
+            <button type="button" onClick={() => setIdx((i) => (i + 1) % photos.length)} className="tap absolute right-2 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-black/40 text-white" aria-label={L(lang, 'Next', '다음')}>
               <ChevronRight size={18} />
             </button>
           </div>
           <div className="px-4 py-4 text-white">
-            <div className="text-[12px] font-semibold">{photos[idx].title}</div>
-            <div className="mt-1 text-[10px] leading-relaxed opacity-70">{photos[idx].caption}</div>
-            <div className="mt-1 text-[8px] opacity-45">{photos[idx].date}{is30 ? ' · 원본 없음' : ''}</div>
+            <div className="text-[12px] font-semibold">{L(lang, photos[idx].title, photos[idx].titleKo)}</div>
+            <div className="mt-1 text-[10px] leading-relaxed opacity-70">{L(lang, photos[idx].caption, photos[idx].captionKo)}</div>
+            <div className="mt-1 text-[8px] opacity-45">{photos[idx].date}{is30 ? L(lang, ' · original missing', ' · 원본 없음') : ''}</div>
           </div>
         </div>
       )}
@@ -109,7 +112,7 @@ export function NotesApp({ era, onBack }) {
           <div className="text-[8.5px] opacity-50">{note.date}</div>
           <div className="mt-1 text-[17px] font-semibold leading-tight">{tr(lang, note.title, NOTES_KO[note.id]?.title)}</div>
           <div className="my-3 h-px" style={{ background: is16 ? '#e3d9b5' : is30 ? 'rgba(0,229,255,0.2)' : '#ececf0' }} />
-          <pre className="whitespace-pre-wrap text-[11.5px] leading-[1.75]" style={{ fontFamily: is16 ? '"Marker Felt","Apple SD Gothic Neo",cursive' : is30 ? T['2030'].font : undefined, color: is30 ? '#bfe8f4' : '#2a2a2a' }}>{note.body}</pre>
+          <pre className="whitespace-pre-wrap text-[11.5px] leading-[1.75]" style={{ fontFamily: is16 ? '"Marker Felt","Apple SD Gothic Neo",cursive' : is30 ? T['2030'].font : undefined, color: is30 ? '#bfe8f4' : '#2a2a2a' }}>{L(lang, note.body, NOTES_KO[note.id]?.body || note.body)}</pre>
           {is30 && <div className="mt-6 text-[8px] tracking-[0.16em]" style={{ color: '#3f6b7c' }}>NO SYNC · NO CONTACTS · LOCAL ENCRYPTION</div>}
         </div>
       </Screen>
@@ -119,8 +122,8 @@ export function NotesApp({ era, onBack }) {
   return (
     <Screen era={era} showLang title={lang === 'ko' ? '메모' : 'Notes'} sub={is16 ? 'Notes' : is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={onBack} bg={is16 ? '#f8f4e2' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center justify-between px-3 pb-2 pt-1">
-        <div className="text-[8.5px] opacity-50">{notes.length}개의 메모</div>
-        <div className="text-[8px] opacity-50">{is30 ? '동기화 없음' : '전체'}</div>
+        <div className="text-[8.5px] opacity-50">{L(lang, `${notes.length} notes`, `${notes.length}개의 메모`)}</div>
+        <div className="text-[8px] opacity-50">{is30 ? L(lang, 'No sync', '동기화 없음') : L(lang, 'All', '전체')}</div>
       </div>
       <div className="flex-1 overflow-y-auto px-2 pb-4">
         {notes.map((n) => (
@@ -140,12 +143,12 @@ export function NotesApp({ era, onBack }) {
               <span className="truncate text-[11.5px] font-semibold">{tr(lang, n.title, NOTES_KO[n.id]?.title)}</span>
               <span className="ml-auto shrink-0 text-[7.5px] opacity-45">{n.date}</span>
             </div>
-            <div className="mt-1 line-clamp-2 text-[9px] leading-relaxed opacity-60" style={{ whiteSpace: 'pre-line' }}>{n.body.split('\n').filter(Boolean)[0]}</div>
+            <div className="mt-1 line-clamp-2 text-[9px] leading-relaxed opacity-60" style={{ whiteSpace: 'pre-line' }}>{L(lang, n.body, NOTES_KO[n.id]?.body || n.body).split('\n').filter(Boolean)[0]}</div>
           </button>
         ))}
         {is30 && (
           <div className="mx-1 mt-3 rounded border px-2.5 py-2 text-[8px] leading-relaxed" style={{ borderColor: 'rgba(255,45,120,0.25)', color: '#c98a9e' }}>
-            경고: 이 기기의 메모는 어떤 계정과도 동기화되지 않습니다. 분실 시 복구할 수 없습니다.
+            {L(lang, 'Warning: the notes on this device are not synced to any account. If it’s lost, they can’t be recovered.', '경고: 이 기기의 메모는 어떤 계정과도 동기화되지 않습니다. 분실 시 복구할 수 없습니다.')}
           </div>
         )}
       </div>
@@ -173,7 +176,7 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
     <Screen era={era} showLang title={lang === 'ko' ? '캘린더' : 'Calendar'} sub={is16 ? 'Calendar' : is30 ? 'SCHEDULE // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#eef1f5' : is30 ? theme.bg : '#fff'}>
       <div className="flex-1 overflow-y-auto px-2 pb-3 thin-scroll">
         <div className="flex items-center justify-between px-2 py-1">
-          <div className="text-[14px] font-semibold">{cal.monthLabel}</div>
+          <div className="text-[14px] font-semibold">{L(lang, cal.monthLabel, cal.monthLabelKo)}</div>
           <div className="flex gap-2 text-[10px] opacity-50"><span>‹</span><span>›</span></div>
         </div>
 
@@ -192,16 +195,16 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
               <span>◈ TIMESLIP · TIMELINE EVENT</span>
               <span style={{ color: '#ffb0c8' }}>TAP TO JUMP →</span>
             </div>
-            <div className="mt-1 text-[15px] font-semibold text-white">{tr(lang, cal.timeslip.title, CAL_KO[era]?.timeslipTitle)}</div>
-            <div className="text-[9px] text-white/65">{cal.timeslip.dateLabel} · {tr(lang, cal.timeslip.sub, CAL_KO[era]?.timeslipSub)}</div>
-            <div className="mt-1 text-[8px] leading-relaxed text-white/50">{cal.timeslip.detail}</div>
+            <div className="mt-1 text-[15px] font-semibold text-white">{L(lang, cal.timeslip.title, cal.timeslip.titleKo)}</div>
+            <div className="text-[9px] text-white/65">{cal.timeslip.dateLabel} · {L(lang, cal.timeslip.sub, cal.timeslip.subKo)}</div>
+            <div className="mt-1 text-[8px] leading-relaxed text-white/50">{L(lang, cal.timeslip.detail, cal.timeslip.detailKo)}</div>
             <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full" style={{ background: 'radial-gradient(circle,rgba(255,207,122,0.35),transparent 70%)' }} />
           </button>
         )}
 
         <div className="rounded-lg px-1.5 py-2" style={{ background: is16 ? 'linear-gradient(180deg,#fbfcfe,#e7ecf2)' : is30 ? '#08111c' : '#fff', border: is16 ? '1px solid #c3ccd6' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea' }}>
           <div className="grid grid-cols-7 text-center text-[7.5px]" style={{ color: is30 ? '#4b7a8c' : '#8b939d' }}>
-            {['일', '월', '화', '수', '목', '금', '토'].map((d, i) => (
+            {(lang === 'ko' ? DOW_KO : DOW_EN).map((d, i) => (
               <div key={d} className="py-0.5" style={{ color: i === 0 ? '#e0384a' : i === 6 ? '#3a6ea8' : undefined }}>{d}</div>
             ))}
           </div>
@@ -235,8 +238,8 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
 
         <div className="mt-3 px-1">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[9px] font-semibold tracking-wide" style={{ color: is30 ? '#7ef0ff' : '#4a5a68' }}>{cal.month}월 {selDay}일 일정</span>
-            <span className="text-[7.5px] opacity-40">{dayEvents.length}건</span>
+            <span className="text-[9px] font-semibold tracking-wide" style={{ color: is30 ? '#7ef0ff' : '#4a5a68' }}>{L(lang, `${MONTH_EN[cal.month - 1]} ${selDay} · Schedule`, `${cal.month}월 ${selDay}일 일정`)}</span>
+            <span className="text-[7.5px] opacity-40">{L(lang, `${dayEvents.length} events`, `${dayEvents.length}건`)}</span>
           </div>
           {dayEvents.map((e) => (
             <button
@@ -248,24 +251,24 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
             >
               <span className="mt-0.5 h-6 w-0.5 shrink-0 rounded" style={{ background: e.call ? '#ff2d78' : is30 ? '#00e5ff' : '#0a84ff' }} />
               <span className="min-w-0 flex-1">
-                <span className="block text-[10px] font-semibold">{e.title} {e.call && <span className="text-[7px] text-[#ff2d78]">· 무전 연결</span>}</span>
-                <span className="block truncate text-[8.5px] opacity-55">{e.desc}</span>
+                <span className="block text-[10px] font-semibold">{L(lang, e.title, e.titleKo)} {e.call && <span className="text-[7px] text-[#ff2d78]">{L(lang, '· radio link', '· 무전 연결')}</span>}</span>
+                <span className="block truncate text-[8.5px] opacity-55">{L(lang, e.desc, e.descKo)}</span>
               </span>
               <span className="shrink-0 text-[8px] tabular-nums opacity-45">{e.time}</span>
             </button>
           ))}
-          {!dayEvents.length && <div className="py-6 text-center text-[9px] opacity-40">일정 없음</div>}
+          {!dayEvents.length && <div className="py-6 text-center text-[9px] opacity-40">{L(lang, 'No events', '일정 없음')}</div>}
         </div>
 
         <div className="mt-3 px-1 pb-2">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[9px] font-semibold tracking-wide" style={{ color: is30 ? '#7ef0ff' : '#4a5a68' }}>이번 달 전체 일정</span>
-            <span className="text-[7.5px] opacity-40">{cal.events.length}건</span>
+            <span className="text-[9px] font-semibold tracking-wide" style={{ color: is30 ? '#7ef0ff' : '#4a5a68' }}>{L(lang, 'All events this month', '이번 달 전체 일정')}</span>
+            <span className="text-[7.5px] opacity-40">{L(lang, `${cal.events.length} events`, `${cal.events.length}건`)}</span>
           </div>
           {cal.events.map((e) => (
             <div key={`m-${e.day}-${e.title}`} className="flex items-baseline gap-1.5 border-b py-1 last:border-0" style={{ borderColor: is30 ? 'rgba(0,229,255,0.08)' : 'rgba(0,0,0,0.06)' }}>
               <span className="w-4 shrink-0 text-right text-[8px] tabular-nums opacity-45">{e.day}</span>
-              <span className="truncate text-[9px] font-medium">{e.title}</span>
+              <span className="truncate text-[9px] font-medium">{L(lang, e.title, e.titleKo)}</span>
               <span className="ml-auto shrink-0 text-[7.5px] tabular-nums opacity-40">{e.time}</span>
             </div>
           ))}
@@ -313,7 +316,7 @@ export function SafariApp({ era, onBack }) {
       </div>
       <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
         <div className="mb-2">
-          <div className="mb-1 text-[8px] tracking-[0.14em] opacity-45">즐겨찾기</div>
+          <div className="mb-1 text-[8px] tracking-[0.14em] opacity-45">{L(lang, 'BOOKMARKS', '즐겨찾기')}</div>
           <div className="grid grid-cols-2 gap-1.5">
             {data.bookmarks.map((b) => (
               <div key={b.url} className="rounded-md px-2 py-1.5" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea' }}>
@@ -325,7 +328,7 @@ export function SafariApp({ era, onBack }) {
         </div>
         <div className="mt-3">
           <div className="mb-1 flex items-center justify-between">
-            <span className="text-[8px] tracking-[0.14em] opacity-45">데일리 뷰글 · 최신</span>
+            <span className="text-[8px] tracking-[0.14em] opacity-45">{L(lang, 'DAILY BUGLE · LATEST', '데일리 뷰글 · 최신')}</span>
             <span className="text-[7px] opacity-35">DAILY BUGLE</span>
           </div>
           {list.map((a) => (
@@ -386,7 +389,7 @@ export function YouTubeApp({ era, onBack }) {
       <Screen era={era} showLang title="YouTube" sub={is30 ? 'STREAM // LOW DATA' : undefined} onBack={() => { setSel(null); setProg(0); setPlaying(true) }} bg={is16 ? '#f4f4f4' : is30 ? theme.bg : '#fff'}>
         <div className="flex-1 overflow-y-auto thin-scroll">
           {video.video ? (
-            <div className="relative w-full overflow-hidden bg-black" style={{ aspectRatio: '446 / 636' }}>
+            <div className="relative w-full shrink-0 overflow-hidden bg-black" style={{ height: is16 ? 148 : 195 }}>
               <video
                 ref={videoRef}
                 src={`${BASE}${video.video}`}
@@ -428,25 +431,25 @@ export function YouTubeApp({ era, onBack }) {
               </div>
             </div>
           )}
-          <div className="px-3 py-2">
+          <div className="px-3 pb-2 pt-1.5">
             <div className="text-[13px] font-semibold leading-snug">{tr(lang, video.title, VIDEOS_KO[video.id]?.title)}</div>
-            <div className="mt-1.5 text-[10.5px] opacity-55">
+            <div className="mt-1 text-[10.5px] opacity-55">
               {L(video.channelEn || video.channel, video.channelKo || video.channel)} · {L('Views', '조회수')} {video.views}
             </div>
-            <div className="mt-2.5 flex gap-1.5">
+            <div className="mt-2 flex gap-1.5">
               {[L('Like', '좋아요'), L('Share', '공유'), L('Save', '저장')].map((label) => (
-                <span key={label} className="rounded-full px-2.5 py-1 text-[10px]" style={{ background: is30 ? 'rgba(0,229,255,0.08)' : '#f0f0f2' }}>{label}</span>
+                <span key={label} className="rounded-full px-2.5 py-0.5 text-[10px]" style={{ background: is30 ? 'rgba(0,229,255,0.08)' : '#f0f0f2' }}>{label}</span>
               ))}
             </div>
-            <div className="mt-3 rounded-md p-2.5 text-[11px] leading-relaxed" style={{ background: is30 ? '#0a1422' : '#f5f5f7' }}>
-              <div className="mb-1 text-[10px] font-semibold opacity-60">{L('Description', '설명')}</div>
+            <div className="mt-2 rounded-md p-2 text-[11px] leading-[1.5]" style={{ background: is30 ? '#0a1422' : '#f5f5f7' }}>
+              <div className="mb-0.5 text-[10px] font-semibold opacity-60">{L('Description', '설명')}</div>
               {tr(lang, video.desc, VIDEOS_KO[video.id]?.desc)}
             </div>
           </div>
 
           {comments.length > 0 && (
-            <div className="mt-1 px-3 pb-2">
-              <div className="flex items-center justify-between border-t pt-2.5" style={{ borderColor: is30 ? 'rgba(0,229,255,0.14)' : 'rgba(0,0,0,0.08)' }}>
+            <div className="mt-0.5 px-3 pb-2">
+              <div className="flex items-center justify-between border-t pt-2" style={{ borderColor: is30 ? 'rgba(0,229,255,0.14)' : 'rgba(0,0,0,0.08)' }}>
                 <div className="text-[12.5px] font-semibold">
                   {L('Comments', '댓글')} <span className="ml-0.5 font-normal opacity-45">{comments.length}</span>
                 </div>
@@ -458,7 +461,7 @@ export function YouTubeApp({ era, onBack }) {
               {comments.map((c, i) => {
                 const ko = isKo(i)
                 return (
-                  <div key={`${c.user}-${i}`} className="mt-3 flex gap-2">
+                  <div key={`${c.user}-${i}`} className="mt-2.5 flex gap-2">
                     <span
                       className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[9px] font-bold text-white"
                       style={{ background: c.hue }}
@@ -711,7 +714,7 @@ export function MapsApp({ era, onBack }) {
               <span className="absolute -inset-3 rounded-full" style={{ border: is30 ? '1px solid rgba(0,229,255,0.35)' : '1px solid rgba(10,132,255,0.25)' }} />
               <MapPin size={is30 ? 20 : 22} color={sel === p.id ? '#ff2d78' : is30 ? '#00e5ff' : '#e0384a'} fill={is30 ? 'rgba(0,229,255,0.25)' : '#fff'} style={{ filter: is30 ? 'drop-shadow(0 0 6px rgba(0,229,255,0.8))' : 'drop-shadow(0 2px 3px rgba(0,0,0,0.4))' }} />
             </span>
-            <span className="mt-0.5 block whitespace-nowrap rounded px-1 text-[7px]" style={{ background: is30 ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.8)', color: is30 ? '#7ef0ff' : '#444' }}>{p.sub}</span>
+            <span className="mt-0.5 block whitespace-nowrap rounded px-1 text-[7px]" style={{ background: is30 ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.8)', color: is30 ? '#7ef0ff' : '#444' }}>{L(lang, p.sub, p.subKo)}</span>
           </button>
         ))}
         <div className="absolute right-2 top-2 flex flex-col gap-1">
@@ -730,12 +733,12 @@ export function MapsApp({ era, onBack }) {
               <MapPin size={12} color={is30 ? '#ff2d78' : '#c8102e'} />
               <span className="text-[11px] font-semibold">{pin.label}</span>
               <span className="text-[8px] opacity-45">{pin.sub}</span>
-              <button type="button" onClick={() => setSel(null)} className="tap ml-auto text-[9px] opacity-40">닫기</button>
+              <button type="button" onClick={() => setSel(null)} className="tap ml-auto text-[9px] opacity-40">{L(lang, 'Close', '닫기')}</button>
             </div>
-            <div className="mt-1 text-[9px] leading-relaxed opacity-70">{pin.desc}</div>
+            <div className="mt-1 text-[9px] leading-relaxed opacity-70">{L(lang, pin.desc, pin.descKo)}</div>
           </div>
         ) : (
-          <div className="py-1.5 text-center text-[8.5px] opacity-45">핀을 탭하면 장소 정보가 표시됩니다</div>
+          <div className="py-1.5 text-center text-[8.5px] opacity-45">{L(lang, 'Tap a pin to see place details', '핀을 탭하면 장소 정보가 표시됩니다')}</div>
         )}
       </div>
     </Screen>
@@ -777,7 +780,7 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
               <div className="mt-0.5 truncate text-[12px] font-semibold">{current.title}</div>
               <div className="truncate text-[9px] opacity-55">{current.artist}</div>
               <div className="mt-1.5 flex items-center gap-2">
-                <button type="button" onClick={toggle} className="tap grid h-8 w-8 place-items-center rounded-full text-white" style={{ background: is30 ? 'rgba(0,229,255,0.18)' : '#d6336c' }} aria-label="재생">
+                <button type="button" onClick={toggle} className="tap grid h-8 w-8 place-items-center rounded-full text-white" style={{ background: is30 ? 'rgba(0,229,255,0.18)' : '#d6336c' }} aria-label={L(lang, 'Play', '재생')}>
                   {playing ? <Pause size={14} /> : <Play size={14} style={{ marginLeft: 1 }} />}
                 </button>
                 <div className="h-[3px] flex-1 overflow-hidden rounded-full" style={{ background: is30 ? 'rgba(0,229,255,0.15)' : '#dcdce4' }}>
@@ -797,7 +800,7 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
         </div>
 
         <div className="mb-1 flex items-center justify-between px-1">
-          <span className="text-[9px] font-semibold opacity-60">재생 목록 · {tracks.length}</span>
+          <span className="text-[9px] font-semibold opacity-60">{L(lang, `Playlist · ${tracks.length}`, `재생 목록 · ${tracks.length}`)}</span>
           <span className="text-[7.5px] opacity-40">{is30 ? 'DOWNLOADED' : '2016 MIX'}</span>
         </div>
         {tracks.map((t, i) => {
@@ -808,7 +811,7 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded text-[13px]" style={{ background: `linear-gradient(150deg,${t.color},#111)`, color: '#fff' }}>{t.emoji}</span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[10px] font-medium" style={{ color: active ? (is30 ? '#7ef0ff' : '#c2185b') : undefined }}>{t.title}</span>
-                <span className="block truncate text-[8px] opacity-45">{t.artist}{t.note ? ` · ${t.note}` : ''}</span>
+                <span className="block truncate text-[8px] opacity-45">{t.artist}{t.note ? ` · ${L(lang, t.note, t.noteKo)}` : ''}</span>
               </span>
               <span className="text-[7.5px] tabular-nums opacity-40">{fmtDuration(t.dur)}</span>
             </button>

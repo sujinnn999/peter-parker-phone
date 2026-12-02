@@ -4,6 +4,7 @@ import { StatusBar } from './Chrome'
 import { HomeIndicator } from './Chrome'
 import { T } from './theme'
 import { LangToggle } from './Lang'
+import { useLang, L } from './Lang'
 import { APP_META } from './Art'
 import Wall2016 from './Wall2016'
 
@@ -30,6 +31,7 @@ function HomeWallpaper({ era }) {
 
 export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
   const theme = T[era]
+  const { lang } = useLang()
   const gridApps = meta.apps.filter((a) => !(meta.dock || []).includes(a))
   const is16 = era === '2016'
   const is30 = era === '2030'
@@ -48,7 +50,7 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
               <div>
                 <div className="text-[9px] tracking-[0.32em] text-[#6c8ea3]">PETER OS // NIGHT SHIFT</div>
                 <div className="neon-text mt-1 text-[38px] font-light leading-none" style={{ fontFamily: T['2030'].font }}>00:03</div>
-                <div className="mt-1 text-[10px] text-[#8ab9c9]">6월 25일 화요일 · HELL’S KITCHEN</div>
+                <div className="mt-1 text-[10px] text-[#8ab9c9]">{L(lang, 'Tuesday, June 25 · HELL’S KITCHEN', '6월 25일 화요일 · HELL’S KITCHEN')}</div>
               </div>
               <div className="mb-1 flex flex-col items-end gap-1 text-[8.5px] tracking-[0.15em] text-[#6c8ea3]">
                 <span className="rounded border border-[#ff2d78]/40 px-1.5 py-0.5 text-[#ff7aa2]">ALERT · DISPATCH</span>
@@ -65,11 +67,11 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
         {!is16 && !is30 && (
           <div className="px-6 pt-5">
             <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">Wednesday, July 3</div>
-            <div className="mt-1 text-[26px] font-light leading-tight text-white">7월 3일 수요일</div>
+            <div className="mt-1 text-[26px] font-light leading-tight text-white">{L(lang, 'Wednesday, July 3', '7월 3일 수요일')}</div>
             <div className="mt-3 rounded-2xl px-4 py-3" style={{ background: 'rgba(255,255,255,0.12)', backdropFilter: 'blur(12px)', border: '0.5px solid rgba(255,255,255,0.18)' }}>
-              <div className="text-[9px] uppercase tracking-[0.16em] text-white/55">다음 일정</div>
+              <div className="text-[9px] uppercase tracking-[0.16em] text-white/55">{L(lang, 'Up next', '다음 일정')}</div>
               <div className="mt-0.5 flex items-center justify-between text-[12px] text-white">
-                <span>MJ에게 설명하기</span>
+                <span>{L(lang, 'Explain it to MJ', 'MJ에게 설명하기')}</span>
                 <span className="text-white/60">16:30</span>
               </div>
             </div>
@@ -91,8 +93,8 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
               <PhotoArt kind="sunset" id="home24" />
               <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.72))' }} />
               <div className="absolute inset-x-3 bottom-2.5">
-                <div className="text-[7px] tracking-[0.2em] text-white/60">최근 항목 · 6월 24일</div>
-                <div className="mt-0.5 text-[12px] font-medium text-white">집으로 돌아온 날 · Queens</div>
+                <div className="text-[7px] tracking-[0.2em] text-white/60">{L(lang, 'Recents · June 24', '최근 항목 · 6월 24일')}</div>
+                <div className="mt-0.5 text-[12px] font-medium text-white">{L(lang, 'The day I came home · Queens', '집으로 돌아온 날 · Queens')}</div>
               </div>
             </button>
           )}
@@ -139,12 +141,12 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
                 <div className="absolute -top-1.5 left-1/2 h-3 w-12 -translate-x-1/2 rotate-1 bg-white/35" />
                 <div className="text-[7px] tracking-[0.18em] text-[#8a7c46]">10 / 08 · SAT</div>
                 <div className="mt-0.5 text-[11px] font-bold text-[#4a4326]">HOMECOMING</div>
-                <div className="text-[8.5px] leading-snug text-[#6a5f38]">7시 픽업 · 넥타이(클립온) · 리즈<br />끝나고 8번가 순찰 30분만.</div>
+                <div className="text-[8.5px] leading-snug text-[#6a5f38]">{L(lang, 'Pickup at 7 · tie (clip-on) · Liz', '7시 픽업 · 넥타이(클립온) · 리즈')}<br />{L(lang, 'Patrol 8th Ave for 30 minutes after.', '끝나고 8번가 순찰 30분만.')}</div>
               </div>
               <div className="relative mx-auto mt-4 w-[204px] rotate-1 rounded-[2px] px-3 pb-2 pt-2.5" style={{ background: 'linear-gradient(180deg,#cfe8d8,#a9cdb8)', boxShadow: '0 8px 18px rgba(0,0,0,0.4)' }}>
                 <div className="absolute -top-1.5 left-1/2 h-3 w-10 -translate-x-1/2 bg-white/30" />
                 <div className="text-[8px] font-semibold text-[#2f4a3a]">MAY</div>
-                <div className="text-[8.5px] leading-snug text-[#3f5a48]">“10시까지. 진짜로.”<br />— 그리고 랍 먹자고 하기</div>
+                <div className="text-[8.5px] leading-snug text-[#3f5a48]">{L(lang, '“Home by 10. For real.”', '“10시까지. 진짜로.”')}<br />{L(lang, '— and ask her to get shawarma', '— 그리고 랍 먹자고 하기')}</div>
               </div>
             </div>
           )}

@@ -1,6 +1,7 @@
 import React from 'react'
 import { ChevronLeft } from 'lucide-react'
 import { T } from './theme'
+import { useLang, L } from './Lang'
 
 export function Battery({ pct = 60, color = '#111', w = 20, h = 9, charging = false }) {
   return (
@@ -35,6 +36,7 @@ function SignalBars({ n = 3, color = '#111' }) {
 }
 
 export function StatusBar({ era, light = false, tone }) {
+  const { lang } = useLang()
   if (era === '2016') {
     return (
       <div
@@ -46,7 +48,7 @@ export function StatusBar({ era, light = false, tone }) {
           <span style={{ opacity: 0.95 }}>SKT</span>
           <span style={{ opacity: 0.8 }}>3G</span>
         </div>
-        <div className="absolute left-1/2 -translate-x-1/2" style={{ opacity: 0.95 }}>오전 11:42</div>
+        <div className="absolute left-1/2 -translate-x-1/2" style={{ opacity: 0.95 }}>{L(lang, '11:42 AM', '오전 11:42')}</div>
         <div className="flex items-center gap-1">
           <span style={{ opacity: 0.9, fontSize: 10 }}>62%</span>
           <Battery pct={62} color="#ffffff" w={20} h={9} />
@@ -83,7 +85,7 @@ export function StatusBar({ era, light = false, tone }) {
   )
 }
 
-export function AppHeader({ era, title, onBack, right, sub, variant, avatar, left }) {
+export function AppHeader({ era, title, onBack, right, sub, variant, avatar, left, titleSize }) {
   if (era === '2016') {
     /* messages list: Edit / Messages / compose */
     if (variant === 'list') {
@@ -111,7 +113,7 @@ export function AppHeader({ era, title, onBack, right, sub, variant, avatar, lef
             <span className="overflow-hidden" style={{ width: 30, height: 30, border: '1px solid #9b9b9b', borderRadius: 2, boxShadow: '0 1px 1px rgba(0,0,0,0.15)' }}>
               {avatar}
             </span>
-            <span className="max-w-[150px] truncate" style={{ fontSize: 12, fontWeight: 700, color: '#111', lineHeight: '15px' }}>{title}</span>
+            <span className="max-w-[150px] truncate" style={{ fontSize: titleSize || 12, fontWeight: 700, color: '#111', lineHeight: '15px' }}>{title}</span>
           </div>
           <div className="relative z-10 ml-auto flex items-center gap-1.5">{right}</div>
         </div>
@@ -138,7 +140,7 @@ export function AppHeader({ era, title, onBack, right, sub, variant, avatar, lef
         </button>
         <div className="min-w-0 flex-1">
           <div style={{ fontSize: 8, letterSpacing: '0.24em', color: '#4b7a8c' }}>{sub || 'PETER OS // APP'}</div>
-          <div className="truncate" style={{ fontSize: 12.5, letterSpacing: '0.08em', color: '#d9f6ff' }}>{title}</div>
+          <div className="truncate" style={{ fontSize: titleSize || 12.5, letterSpacing: '0.08em', color: '#d9f6ff' }}>{title}</div>
         </div>
         <div className="flex items-center gap-2">{right}</div>
         <div className="absolute bottom-0 left-0 h-px w-full" style={{ background: 'linear-gradient(90deg,rgba(0,229,255,0.65),transparent 70%)' }} />
@@ -148,9 +150,9 @@ export function AppHeader({ era, title, onBack, right, sub, variant, avatar, lef
 
   return (
     <div className="relative z-30 flex shrink-0 items-center px-2" style={{ height: 50, background: 'rgba(250,250,252,0.92)', backdropFilter: 'blur(18px)', borderBottom: '0.5px solid #dcdce1' }}>
-      <button type="button" onClick={onBack} className="tap flex items-center gap-0.5" style={{ color: '#0a84ff', fontSize: 15 }} aria-label="뒤로">
+      <button type="button" onClick={onBack} className="tap flex items-center gap-0.5" style={{ color: '#0a84ff', fontSize: 15 }} aria-label={L('Back', '뒤로')}>
         <ChevronLeft size={22} strokeWidth={2.4} />
-        <span style={{ marginLeft: -4 }}>{title}</span>
+        <span style={{ marginLeft: -4, fontSize: titleSize || 15 }}>{title}</span>
       </button>
       <div className="ml-auto flex items-center">{right}</div>
     </div>

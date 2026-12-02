@@ -173,7 +173,7 @@ function Frame2016({ children, onHome }) {
       <button
         type="button"
         onClick={onHome}
-        aria-label="홈 버튼"
+        aria-label="Home button"
         className="absolute left-1/2 -translate-x-1/2 rounded-full"
         style={{
           top: f.h - 76,

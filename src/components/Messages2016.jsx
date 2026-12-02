@@ -3,7 +3,9 @@ import { ChevronLeft, Mic, Phone, PhoneMissed, Play } from 'lucide-react'
 import { AppHeader, StatusBar } from './Chrome'
 import { Avatar } from './Art'
 import { CHATS, CONTACTS, chatLastTs, getCall } from '../data/master'
+import { CHAT_EN } from '../data/translations'
 import { T, fmtDuration } from './theme'
+import { L } from './Lang'
 
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -37,7 +39,7 @@ function LangToggle({ lang, setLang }) {
         letterSpacing: '0.02em',
         boxShadow: 'inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.12)',
       }}
-      title={lang === 'both' ? '원문 + 번역' : lang === 'en' ? '원문만' : '번역만'}
+      title={lang === 'both' ? L(lang, 'Original + translation', '원문 + 번역') : lang === 'en' ? L(lang, 'Original only', '원문만') : L(lang, 'Translation only', '번역만')}
     >
       {label}
     </button>
@@ -54,7 +56,7 @@ function ComposeIcon() {
 }
 
 /* ------------------------------------------------------------ voicemail */
-function VoiceRow({ callId, missed, onPlay }) {
+function VoiceRow({ callId, missed, onPlay, lang = 'ko' }) {
   const call = getCall(callId)
   if (!call) return null
   const c = CONTACTS[call.person]
@@ -78,9 +80,9 @@ function VoiceRow({ callId, missed, onPlay }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[11px] font-bold" style={{ color: missed ? '#8c2a25' : '#2a2a2a' }}>
-          {missed ? '부재중 전화' : '음성사서함'} · {c.name}
+          {missed ? L(lang, 'Missed call', '부재중 전화') : L(lang, 'Voicemail', '음성사서함')} · {c.name}
         </span>
-        <span className="block truncate text-[9px]" style={{ color: missed ? '#a4635e' : '#7c7c7c' }}>{call.note}</span>
+        <span className="block truncate text-[9px]" style={{ color: missed ? '#a4635e' : '#7c7c7c' }}>{L(lang, call.noteEn || call.note, call.note)}</span>
       </span>
       {!missed && <span className="shrink-0 text-[9px] tabular-nums text-black/40">{fmtDuration(call.duration)}</span>}
       <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ background: missed ? '#c8413a' : '#1a4e6c', color: '#fff' }}>
@@ -256,7 +258,7 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
     const h = d.getHours()
     const am = h < 12
     const hh = h % 12 === 0 ? 12 : h % 12
-    return `${am ? '오전' : '오후'} ${hh}:${String(d.getMinutes()).padStart(2, '0')}`
+    return `${am ? L(lang, 'AM', '오전') : L(lang, 'PM', '오후')} ${hh}:${String(d.getMinutes()).padStart(2, '0')}`
   }
 
   const send = () => {
@@ -296,13 +298,13 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
                       <span style={{ fontSize: 10.5, fontWeight: 700, color: '#8a8a8e' }}>
                         {enDate(g.date)} · {enWeekday(g.date)}
                       </span>
-                      {g.note && !['음성사서함', '부재중 전화'].includes(g.note) && <span style={{ fontSize: 9, color: '#b1b1b5', marginTop: 1 }}>{g.note}</span>}
+                      {g.note && !['음성사서함', '부재중 전화'].includes(g.note) && <span style={{ fontSize: 9, color: '#b1b1b5', marginTop: 1 }}>{L(lang, CHAT_EN[g.note] || g.note, g.note)}</span>}
                     </div>
                     <div className="px-3">
                       {g.items.map((item, ii) => {
                         const key = `${g.date}-${ii}`
-                        if (item.kind === 'vm') return <VoiceRow key={key} callId={item.call} onPlay={onCall} />
-                        if (item.kind === 'missed') return <VoiceRow key={key} callId={item.call} missed onPlay={onCall} />
+                        if (item.kind === 'vm') return <VoiceRow key={key} callId={item.call} lang={lang} onPlay={onCall} />
+                        if (item.kind === 'missed') return <VoiceRow key={key} callId={item.call} lang={lang} missed onPlay={onCall} />
                         if (item.kind === 'summary')
                           return (
                             <div key={key} className="mx-2 my-2 px-2.5 py-2 text-center" style={{ fontSize: 9, lineHeight: 1.5, color: '#8a8a8e', background: '#f4f4f4', borderRadius: 4 }}>
@@ -332,18 +334,18 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
                   <div className="anim-fade-up mb-2 flex items-center gap-2 px-2.5 py-2" style={{ background: '#fdeceb', border: '1px solid #e0b3af', borderRadius: 4 }}>
                     <PhoneMissed size={14} color="#b8332c" />
                     <div className="flex-1" style={{ fontSize: 10, color: '#8c2a25' }}>
-                      <div className="font-bold">부재중 전화 · Happy Hogan</div>
-                      <div style={{ opacity: 0.7 }}>오늘 16:32 · 벨 5회</div>
+                      <div className="font-bold">{L(lang, 'Missed call', '부재중 전화')} · Happy Hogan</div>
+                      <div style={{ opacity: 0.7 }}>{L(lang, 'Today 16:32 · 5 rings', '오늘 16:32 · 벨 5회')}</div>
                     </div>
                     <button type="button" onClick={() => onCall('happy-noanswer', 'outgoing')} className="tap px-2 py-1 text-[9px] font-bold text-white" style={{ background: '#b8332c', borderRadius: 3 }}>
-                      다시 걸기
+                      {L(lang, 'Call back', '다시 걸기')}
                     </button>
                   </div>
                 )}
                 {seq >= 2 && (
                   <div className="anim-fade-up px-2.5 py-2" style={{ background: '#f7f7f7', border: '1px dashed #c3c3c3', borderRadius: 4, fontSize: 10, color: '#555' }}>
-                    <div style={{ fontSize: 8, letterSpacing: '0.12em', color: '#9a9a9a' }}>자동 응답 · 시스템</div>
-                    <div className="mt-1">지금은 통화할 수 없습니다. 문자로 연락 주세요.</div>
+                    <div style={{ fontSize: 8, letterSpacing: '0.12em', color: '#9a9a9a' }}>{L(lang, 'AUTO REPLY · SYSTEM', '자동 응답 · 시스템')}</div>
+                    <div className="mt-1">{L(lang, 'Can’t take your call right now. Please text me.', '지금은 통화할 수 없습니다. 문자로 연락 주세요.')}</div>
                   </div>
                 )}
               </div>
@@ -369,7 +371,7 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
               className="h-full w-full bg-transparent px-2 text-[13px] text-black placeholder:text-[#a8a8a8] focus:outline-none"
             />
           </div>
-          <button type="button" onClick={send} className="m16-teal-btn grid place-items-center" style={{ width: 40, height: 30, borderRadius: 3 }} aria-label="전송">
+          <button type="button" onClick={send} className="m16-teal-btn grid place-items-center" style={{ width: 40, height: 30, borderRadius: 3 }} aria-label={L(lang, 'Send', '전송')}>
             <svg width="10" height="14" viewBox="0 0 10 14" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M2 1.5L8 7l-6 5.5" />
             </svg>
@@ -388,7 +390,7 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
   /* ------------------------------------------------------------- list */
   const markAll = () => {
     chatList.forEach((c) => { if (unread[c.id]) onRead?.(c.id) })
-    showToast('모두 읽음으로 표시했어요')
+    showToast(L(lang, 'Marked everything as read', '모두 읽음으로 표시했어요'))
   }
 
   return (
@@ -399,7 +401,7 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
         variant="list"
         title="Messages"
         left={{ label: 'Edit', onClick: markAll }}
-        right={<button type="button" onClick={() => openChat('happy')} className="tap grid h-7 w-8 place-items-center" aria-label="새 메시지"><ComposeIcon /></button>}
+        right={<button type="button" onClick={() => openChat('happy')} className="tap grid h-7 w-8 place-items-center" aria-label={L(lang, 'New message', '새 메시지')}><ComposeIcon /></button>}
       />
 
       <div className="relative flex-1 overflow-y-auto thin-scroll">

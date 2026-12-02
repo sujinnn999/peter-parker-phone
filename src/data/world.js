@@ -7,18 +7,23 @@ export const ERAS = {
     device: 'iPhone 3GS',
     deviceShort: 'iPhone 3GS',
     tagline: 'HOMECOMING',
-    badge: '2016 · 가을',
+    badge: '2016 · FALL',
+    badgeKo: '2016 · 가을',
     owner: 'PETER PARKER',
     carrier: 'AT&T',
     clock: '23:12',
-    dateLabel: '10월 8일 토요일',
-    dateFull: '2016년 10월 8일 (토)',
+    dateLabel: 'Saturday, October 8',
+    dateLabelKo: '10월 8일 토요일',
+    dateFull: 'October 8, 2016 (Sat)',
+    dateFullKo: '2016년 10월 8일 (토)',
     passcode: '0810',
-    hint: '내 생일 — 8월 10일 (MMDD)',
+    hint: 'My birthday — August 10 (MMDD)',
+    hintKo: '내 생일 — 8월 10일 (MMDD)',
     battery: 62,
     signal: 3,
     location: 'FOREST HILLS, QUEENS',
-    subtitle: '시빌 워에서 돌아온 15세. 메이 이모의 헌 폰을 물려받았다.',
+    subtitle: 'Fifteen, home from the Civil War. Inherited Aunt May’s old phone.',
+    subtitleKo: '시빌 워에서 돌아온 15세. 메이 이모의 헌 폰을 물려받았다.',
     width: 404,
     height: 824,
     apps: ['messages', 'phone', 'photos', 'notes', 'calendar', 'safari', 'youtube', 'calculator', 'maps', 'music'],
@@ -31,18 +36,23 @@ export const ERAS = {
     device: 'iPhone 12 Pro',
     deviceShort: 'iPhone 12 Pro',
     tagline: 'FAR FROM HOME',
-    badge: '2024 · 6월',
+    badge: '2024 · JUNE',
+    badgeKo: '2024 · 6월',
     owner: 'PETER PARKER',
     carrier: 'Verizon',
     clock: '23:41',
-    dateLabel: '7월 3일 수요일',
-    dateFull: '2024년 7월 3일 (수)',
+    dateLabel: 'Wednesday, July 3',
+    dateLabelKo: '7월 3일 수요일',
+    dateFull: 'July 3, 2024 (Wed)',
+    dateFullKo: '2024년 7월 3일 (수)',
     passcode: '0810',
-    hint: '아직도 내 생일. 8월 10일 (MMDD)',
+    hint: 'Still my birthday. August 10 (MMDD)',
+    hintKo: '아직도 내 생일. 8월 10일 (MMDD)',
     battery: 34,
     signal: 4,
     location: 'FOREST HILLS, QUEENS',
-    subtitle: '블립에서 돌아온 23세. 정체가 전 세계에 폭로된 다음 날.',
+    subtitle: 'Twenty-three, back from the Blip. The day after his identity went public.',
+    subtitleKo: '블립에서 돌아온 23세. 정체가 전 세계에 폭로된 다음 날.',
     width: 404,
     height: 824,
     apps: ['messages', 'phone', 'photos', 'notes', 'calendar', 'safari', 'youtube', 'calculator', 'maps', 'music'],
@@ -59,14 +69,18 @@ export const ERAS = {
     owner: 'PETER PARKER',
     carrier: 'NO SERVICE',
     clock: '00:03',
-    dateLabel: '6월 25일 화요일',
-    dateFull: '2030년 6월 25일 (화)',
+    dateLabel: 'Tuesday, June 25',
+    dateLabelKo: '6월 25일 화요일',
+    dateFull: 'June 25, 2030 (Tue)',
+    dateFullKo: '2030년 6월 25일 (화)',
     passcode: '0810',
-    hint: '잊지 않으려고 남겨둔 번호 — 8월 10일 (MMDD)',
+    hint: 'A number I kept so I wouldn’t forget — August 10 (MMDD)',
+    hintKo: '잊지 않으려고 남겨둔 번호 — 8월 10일 (MMDD)',
     battery: 18,
     signal: 0,
     location: 'HELL’S KITCHEN, NYC',
-    subtitle: '모두가 그를 잊은 뒤. 아무도 모르는 채로 계속 지키는 중.',
+    subtitle: 'After everyone forgot him. Still watching, with no one knowing.',
+    subtitleKo: '모두가 그를 잊은 뒤. 아무도 모르는 채로 계속 지키는 중.',
     width: 404,
     height: 900,
     apps: ['messages', 'phone', 'photos', 'notes', 'calendar', 'safari', 'youtube', 'calculator', 'maps', 'music', 'tracker', 'instagram', 'dispatch'],
@@ -99,67 +113,67 @@ export const NOTES = {
       title: 'WEB FLUID — v3',
       date: '2016.10.06',
       pinned: true,
-      body: `배치 #7 — 점도가 아직 부족함. 내일 다시.
+      body: `Batch #7 — viscosity still off. Again tomorrow.
 
-• 살리실산 12g
-• 톨루엔 40ml (창문 열 것, 진짜로)
-• 고무 시멘트 3방울
-• 증류수 200ml
+• Salicylic acid 12g
+• Toluene 40ml (open a window, seriously)
+• Rubber cement 3 drops
+• Distilled water 200ml
 
-메이 이모가 화장실에서 찾으면 → "숙제"라고 하기.
-냉장고에 넣지 말 것. 지난번에 May가 샐러드 드레싱으로 오해함.
+If Aunt May finds this in the bathroom → say it’s "homework."
+Do not put it in the fridge. Last time May mistook it for salad dressing.
 
-※ 슈트 웹슈터 압력 42psi. 45 넘기면 카트리지 터짐 (9/28 교훈)`,
+※ Suit web-shooter pressure 42psi. Past 45 and the cartridge blows (lesson learned 9/28)`,
     },
     {
       id: 'stark',
-      title: 'STARK INTERNSHIP — 체크리스트',
+      title: 'STARK INTERNSHIP — CHECKLIST',
       date: '2016.09.29',
-      body: `☐ 해피에게 문자 보내기 — 보냄 (32통, 답장 0)
-☐ 슈트 수선 (왼쪽 겨드랑이)
-☐ 트래커 배터리 교체
-☐ 미션 보고서 쓰기 — 안 씀
-☑ 밴드부 그만두기 — 범죄 소탕에 집중
+      body: `☐ Text Happy — sent (32 texts, 0 replies)
+☐ Fix the suit (left armpit)
+☐ Replace tracker battery
+☐ Write the mission report — didn’t
+☑ Quit band practice — focus on crime
 
 "Focus on school." — H.H.
-학교도 하고 있어요. 두 개 다요.`,
+I’m doing school too. Both.`,
     },
     {
       id: 'homecoming',
       title: 'HOMECOMING — 10/08',
       date: '2016.10.07',
-      body: `리즈랑 같이 감.
-넥타이 어디 있지 → May가 빌려준 거 (클립온)
-7시에 픽업. 늦으면 안 됨. 진짜로.
+      body: `Going with Liz.
+Where’s the tie → the one May lent me (clip-on)
+Pickup at 7. Can’t be late. Seriously.
 
-스파이더맨으로 가면 안 됨.
-스파이더맨으로 가면 안 됨.
-...아마도.
+Do not go as Spider-Man.
+Do not go as Spider-Man.
+...probably.
 
-돌아오는 길에 8번가 순찰. 30분만.`,
+Patrol 8th Ave on the way back. Thirty minutes.`,
     },
     {
       id: 'decathlon',
-      title: 'DECATHLON — 대표 문제',
+      title: 'DECATHLON — SAMPLE QUESTIONS',
       date: '2016.09.21',
       body: `Q. Who is the founder of quantum theory?
-A. Max Planck. (막스 플랑크)
+A. Max Planck.
 
 Q. What is the powerhouse of the cell?
-A. Mitochondria. 이건 알아.
+A. Mitochondria. I know this one.
 
-Q. 리즈가 웃을 때 오른쪽 볼이 먼저 올라간다.
-→ 문제 아님. 그냥 적어봄.`,
+Q. Liz’s right cheek lifts first when she smiles.
+→ Not a question. Just writing it down.`,
     },
     {
       id: 'may',
-      title: 'MAY에게',
+      title: 'TO MAY',
       date: '2016.10.01',
-      body: `생일 선물 뭐 사지.
-스카프? 커피? 새 접시? (지난주에 하나 깼음)
+      body: `What do I get her for her birthday.
+A scarf? Coffee? A new plate? (broke one last week)
 
-...집에 일찍 들어가기. 이게 제일 좋아하실 듯.
-랍 한 번 더 먹자고 하기.`,
+...Be home early. That’s the one she’d like most.
+Ask her to get shawarma again.`,
     },
   ],
   '2024': [
@@ -168,35 +182,35 @@ Q. 리즈가 웃을 때 오른쪽 볼이 먼저 올라간다.
       title: 'SUIT CHECK — MK IV',
       date: '2024.06.14',
       pinned: true,
-      body: `☑ 웹 카트리지 x6 (가슴, 양 손목, 양 발목, 예비 1)
-☑ HUD 재보정 — 시야 3도 어긋남
-☐ 글라이더 웹 교체
-☐ 나노 슈트 충전 (60%)
-☑ 응급 키트 — May가 넣어줌
+      body: `☑ Web cartridges x6 (chest, both wrists, both ankles, 1 spare)
+☑ Recalibrate HUD — view off by 3 degrees
+☐ Replace glider web
+☐ Nano suit charge (60%)
+☑ Emergency kit — May packed it
 
 ARC REACTOR?
-— Mr. Stark's. 가슴에 작은 태양. 내 건 그냥 배터리.
-— 배터리로 충분함. 진짜로.
+— Mr. Stark’s. A small sun in his chest. Mine’s just a battery.
+— A battery is enough. Seriously.
 
-※ 유럽에는 슈트 안 가져감. 이번엔 진짜로.`,
+※ Not taking the suit to Europe. This time for real.`,
     },
     {
       id: 'web4',
       title: 'WEB FLUID — v4.2',
       date: '2024.06.11',
-      body: `v3보다 인장강도 18% 향상. 건조 0.4초.
+      body: `18% stronger than v3. Dries in 0.4s.
 
-• 살리실산 14g
-• 톨루엔 45ml
-• 고무 시멘트 4방울
-• 증류수 220ml
+• Salicylic acid 14g
+• Toluene 45ml
+• Rubber cement 4 drops
+• Distilled water 220ml
 
-실패한 배치:
-#12 — 너무 묽음 (비 오는 날)
-#15 — 너무 끈적임 (신발에 붙어서 20분 잡혀 있었음)
-#18 — 냄새. 학교 사물함에서 냄새남. 폐기.
+Failed batches:
+#12 — too thin (rainy day)
+#15 — too sticky (stuck to my shoe for 20 minutes)
+#18 — the smell. School locker smelled. Binned.
 
-다음엔 발수 코팅 테스트.`,
+Next: water-repellent coating test.`,
     },
     {
       id: 'mit',
@@ -204,113 +218,113 @@ ARC REACTOR?
       date: '2024.05.30',
       body: `"I grew up in Queens, in an apartment where the radiator makes a sound like a distant train..."
 
-...no. 너무 예쁘게 쓰려고 함.
+...no. I’m trying too hard to sound pretty.
 
-진짜 쓸 것:
-나는 남을 돕는 일을 선택했다. 어떤 날은 숙제를 못 끝냈다. 어떤 날은 약속에 늦었다. 그 선택이 옳았는지는 아직 모른다.
+What I actually want to say:
+I chose to help people. Some days I didn’t finish my homework. Some days I was late to things I promised. I still don’t know if that choice was right.
 
-...이 문장이 너무 솔직한가. 그게 좋은 건가.
+...is that too honest. Is that a good thing.
 
-MJ는 "그냥 네가 한 일을 쓰라"고 했다. 내가 한 일은 대부분 아무도 모른다.`,
+MJ said "just write what you did." Most of what I did, nobody knows.`,
     },
     {
       id: 'maylist',
       title: "MAY'S LIST",
       date: '2024.06.08',
-      body: `우유
-계란
-세제
-생일 촛불 (초 3개짜리)
-— 그리고 피터, 네가 뭘 하든 엄마는 네 편이야.
+      body: `Milk
+Eggs
+Detergent
+Birthday candles (the pack with 3)
+— and Peter, whatever you do, your aunt is on your side.
 
-내가 쓴 거 아님. May가 폰에 남겨둔 메모.
-지우지 말자.`,
+Not my handwriting. A note May left on her phone.
+Don’t delete it.`,
     },
     {
       id: 'mj',
       title: 'MJ',
       date: '2024.06.13',
-      body: `커피: 블랙. 설탕 없음. (한 번 잘못 시켜서 하루 종일 눈치 봄)
-웃을 때 왼쪽 볼이 먼저 올라감.
-무서운 영화에서 무서운 척 안 함. 진짜로 무서워함.
-"Don't text and swing." — 진심으로 걱정해서 한 말.
+      body: `Coffee: black. No sugar. (got it wrong once, paid for it all day)
+Left cheek lifts first when she smiles.
+Doesn’t pretend not to be scared in horror movies. She’s actually scared.
+"Don’t text and swing." — she meant it.
 
-...이걸 왜 적고 있지.
-잊지 않으려고.`,
+...why am I writing this down.
+So I don’t forget.`,
     },
   ],
   '2030': [
     {
       id: 'rent',
-      title: '월세 · 6월',
+      title: 'RENT · JUNE',
       date: '2030.06.20',
       pinned: true,
-      body: `월세 1,850
-전기 92
-인터넷 60
-웹 원료 140 (톨루엔 값 올랐음)
-필름 2롤 36
+      body: `Rent 1,850
+Electric 92
+Internet 60
+Web supplies 140 (toluene went up)
+Film, 2 rolls 36
 
-수입:
-데일리 뷰글 프리랜스 — 900 (지난달 1,200, 컷당 단가 내림)
-경찰 스캐너 수리 — 0 (고장남)
+Income:
+Daily Bugle freelance — 900 (1,200 last month, lower rate per shot)
+Police scanner repair — 0 (it broke)
 
-남은 돈: 212
-라면 12봉 사두기.`,
+Left: 212
+Buy 12 packs of ramen.`,
     },
     {
       id: 'web9',
-      title: '거미줄 v9 — 예산판',
+      title: 'WEB v9 — BUDGET CUT',
       date: '2030.06.18',
-      body: `살리실산 대신 아스피린 (순도 낮음, 2배 넣기)
-톨루엔 대신 라커 신나 (냄새 심함, 옥상에서 작업)
-고무 시멘트는 그대로
+      body: `Aspirin instead of salicylic acid (lower purity, use double)
+Lacquer thinner instead of toluene (smells awful, work on the roof)
+Rubber cement as usual
 
-인장강도 v4.2의 78%. 짧은 이동용으로만.
-건물 사이는 2줄. 1줄은 끊어짐 (6/17, 왼쪽 어깨).
+78% of v4.2’s tensile strength. Short trips only.
+Two lines between buildings. One line snapped (6/17, left shoulder).
 
-다음 달엔 제대로 된 원료 사기. 진짜로.`,
+Buy proper supplies next month. Seriously.`,
     },
     {
       id: 'remember',
-      title: '잊지 말 것',
+      title: 'DON’T FORGET',
       date: '2030.06.25',
-      body: `MJ — 커피는 블랙. 웃을 때 왼쪽 볼.
-NED — 레고 데스스타, 아직 지하실에 있음. 생일 6/27.
-MAY — 8월 10일. "우리 생일"이라고 했던 말. 랍.
-HAPPY — "You did good, kid." 마지막으로 들은 칭찬.
+      body: `MJ — coffee black. Left cheek when she smiles.
+NED — LEGO Death Star, still in the basement. Birthday 6/27.
+MAY — August 10. She called it "our birthday." Shawarma.
+HAPPY — "You did good, kid." The last compliment I heard.
 
-나는 기억해.
-그거면 돼.
+I remember.
+That’s enough.
 
-...그거면 돼?`,
+...is it enough?`,
     },
     {
       id: 'shoot',
-      title: '촬영 마감',
+      title: 'SHOOT DEADLINE',
       date: '2030.06.24',
-      body: `6/26 05:00 — 미드타운 화재 현장 (데일리 뷰글)
-렌즈 35mm, 조리개 2.8, ISO 1600
-필름 두 롤. 디지털 백업.
+      body: `6/26 05:00 — Midtown fire scene (Daily Bugle)
+35mm lens, f/2.8, ISO 1600
+Two rolls of film. Digital backup.
 
-현장 도착 20분 전에 도착할 것.
-소방관에게 "프레스"라고 말하면 통과됨. (프레스 아님. 미안.)
+Arrive 20 minutes before.
+Tell the firefighters you’re "press" and they let you through. (Not press. Sorry.)
 
-사진 6장 중 1장만 쓸 수 있으면 성공.`,
+One usable shot out of six is a win.`,
     },
     {
       id: 'dewolff',
       title: 'DEWOLFF',
       date: '2030.06.22',
-      body: `무전 주파수 155.475
-12관할. 21:30 정기 연락 (가끔 00:03)
-커피는 블랙, 설탕 두 개. 아이러니.
+      body: `Radio frequency 155.475
+12th Precinct. Regular contact 21:30 (sometimes 00:03)
+Coffee black, two sugars. Ironic.
 
-"수면은 경찰 무전기 없는 사람들이나 하는 거죠."
-— 말해놓고 그날 밤 4시간 잤다.
+"Sleep is for people without a police scanner."
+— said that, then slept four hours that night.
 
-Kinpin 쪽 움직임: 44번가, 부두, 12번가.
-계속 지켜볼 것.`,
+Kingpin movement: 44th, the docks, 12th.
+Keep watching.`,
     },
   ],
 }
@@ -320,65 +334,74 @@ export const CALENDARS = {
   '2016': {
     year: 2016,
     month: 10,
-    monthLabel: '2016년 10월',
+    monthLabel: 'October 2016',
+    monthLabelKo: '2016년 10월',
     firstDow: 6, // 0=Sun … 6=Sat
     days: 31,
     today: 8,
     events: [
-      { day: 1, time: '23:00', title: '웹 플루이드 배치 #7', desc: '점도 테스트. 창문 열기.' },
-      { day: 3, time: '15:30', title: '경시대회 연습', desc: '도서관 2층. 리즈가 기다림.' },
-      { day: 5, time: '18:00', title: '학교 신문 사진 마감', desc: '미드타운 TV — 베티에게 전달.' },
-      { day: 7, time: '21:00', title: '홈커밍 전야 — 슈트 점검', desc: '웹 카트리지, HUD, 넥타이.' },
-      { day: 8, time: '19:00', title: '홈커밍 댄스', desc: '리즈와 함께. 7시 픽업. 늦지 말 것.' },
-      { day: 9, time: '18:00', title: 'May와 저녁 (랍)', desc: '가족의 밤. 폰 내려놓기.' },
-      { day: 12, time: '16:00', title: '덤프스터 다이빙 연습', desc: '옥상. 30분만.' },
+      { day: 1, time: '23:00', title: 'Web fluid batch #7', titleKo: '웹 플루이드 배치 #7', desc: 'Viscosity test. Open a window.', descKo: '점도 테스트. 창문 열기.' },
+      { day: 3, time: '15:30', title: 'Decathlon practice', titleKo: '경시대회 연습', desc: 'Library, 2nd floor. Liz is waiting.', descKo: '도서관 2층. 리즈가 기다림.' },
+      { day: 5, time: '18:00', title: 'School paper photo deadline', titleKo: '학교 신문 사진 마감', desc: 'Midtown TV — deliver to Betty.', descKo: '미드타운 TV — 베티에게 전달.' },
+      { day: 7, time: '21:00', title: 'Homecoming eve — suit check', titleKo: '홈커밍 전야 — 슈트 점검', desc: 'Web cartridges, HUD, tie.', descKo: '웹 카트리지, HUD, 넥타이.' },
+      { day: 8, time: '19:00', title: 'Homecoming dance', titleKo: '홈커밍 댄스', desc: 'With Liz. Pickup at 7. Don’t be late.', descKo: '리즈와 함께. 7시 픽업. 늦지 말 것.' },
+      { day: 9, time: '18:00', title: 'Dinner with May (shawarma)', titleKo: 'May와 저녁 (랍)', desc: 'Family night. Put the phone down.', descKo: '가족의 밤. 폰 내려놓기.' },
+      { day: 12, time: '16:00', title: 'Dumpster diving practice', titleKo: '덤프스터 다이빙 연습', desc: 'Rooftop. Thirty minutes.', descKo: '옥상. 30분만.' },
     ],
     timeslip: {
       to: '2024',
       dateLabel: '2024. 12. 25.',
       title: 'CHRISTMAS',
-      sub: 'THE BLIP · 5년의 공백',
-      detail: '크리스마스. 타노스의 핑거 스냅 이후 처음으로 돌아온 겨울. 피터, 네드, MJ, 메이 — 그리고 세상의 절반.',
+      titleKo: '크리스마스',
+      sub: 'THE BLIP · FIVE YEARS GONE',
+      subKo: '블립 · 5년의 공백',
+      detail: 'Christmas. The first winter back after Thanos’s snap. Peter, Ned, MJ, May — and half the world.',
+      detailKo: '크리스마스. 타노스의 핑거 스냅 이후 처음으로 돌아온 겨울. 피터, 네드, MJ, 메이 — 그리고 세상의 절반.',
     },
   },
   '2024': {
     year: 2024,
     month: 7,
-    monthLabel: '2024년 7월',
+    monthLabel: 'July 2024',
+    monthLabelKo: '2024년 7월',
     firstDow: 1, // July 1 2024 = Monday
     days: 31,
     today: 3,
     events: [
-      { day: 1, time: '16:00', title: 'MJ와 커피', desc: '피터 팬 도넛. 블랙, 설탕 없음.' },
-      { day: 2, time: '06:30', title: '유럽에서 귀국', desc: '런던 → JFK. 6시간 비행. 잠 못 잠.' },
-      { day: 2, time: '16:03', title: '데일리 뷰글 생중계', desc: '타임스퀘어 전광판. 정체 폭로.' },
-      { day: 3, time: '16:30', title: 'MJ에게 설명하기', desc: '뭐라고 말해야 하지.' },
-      { day: 4, time: '19:00', title: 'May & Happy 저녁', desc: 'Happy가 요리한다고 함.' },
-      { day: 9, time: '10:00', title: 'MIT 기숙사 투어', desc: 'Ned랑. 기차 3시간.' },
-      { day: 15, time: '00:00', title: '성소 방문 (예정)', desc: '177A 블리커 스트리트. 닥터 스트레인지.' },
+      { day: 1, time: '16:00', title: 'Coffee with MJ', titleKo: 'MJ와 커피', desc: 'Peter Pan Donuts. Black, no sugar.', descKo: '피터 팬 도넛. 블랙, 설탕 없음.' },
+      { day: 2, time: '06:30', title: 'Back from Europe', titleKo: '유럽에서 귀국', desc: 'London → JFK. Six-hour flight. Didn’t sleep.', descKo: '런던 → JFK. 6시간 비행. 잠 못 잠.' },
+      { day: 2, time: '16:03', title: 'Daily Bugle live broadcast', titleKo: '데일리 뷰글 생중계', desc: 'Times Square billboard. Identity exposed.', descKo: '타임스퀘어 전광판. 정체 폭로.' },
+      { day: 3, time: '16:30', title: 'Explain it to MJ', titleKo: 'MJ에게 설명하기', desc: 'What do I even say.', descKo: '뭐라고 말해야 하지.' },
+      { day: 4, time: '19:00', title: 'Dinner with May & Happy', titleKo: 'May & Happy 저녁', desc: 'Happy says he’s cooking.', descKo: 'Happy가 요리한다고 함.' },
+      { day: 9, time: '10:00', title: 'MIT dorm tour', titleKo: 'MIT 기숙사 투어', desc: 'With Ned. Three-hour train.', descKo: 'Ned랑. 기차 3시간.' },
+      { day: 15, time: '00:00', title: 'Sanctum visit (planned)', titleKo: '성소 방문 (예정)', desc: '177A Bleecker Street. Doctor Strange.', descKo: '177A 블리커 스트리트. 닥터 스트레인지.' },
     ],
     timeslip: {
       to: '2030',
       dateLabel: '2024. 12. 25.',
-      title: 'CHRISTMAS: 홀로서기',
-      sub: 'FORGET SPELL · 모두가 나를 잊는다',
-      detail: '닥터 스트레인지의 망각 주문. 자유의 여신상 결전 이후, 세상은 피터 파커를 지운다. 남은 건 슈트와 이름뿐.',
+      title: 'CHRISTMAS: ON MY OWN',
+      titleKo: 'CHRISTMAS: 홀로서기',
+      sub: 'FORGET SPELL · EVERYONE FORGETS ME',
+      subKo: '망각 주문 · 모두가 나를 잊는다',
+      detail: 'Doctor Strange’s forgetting spell. After the battle at the Statue of Liberty, the world erases Peter Parker. All that’s left is the suit and a name.',
+      detailKo: '닥터 스트레인지의 망각 주문. 자유의 여신상 결전 이후, 세상은 피터 파커를 지운다. 남은 건 슈트와 이름뿐.',
     },
   },
   '2030': {
     year: 2030,
     month: 6,
-    monthLabel: '2030년 6월',
+    monthLabel: 'June 2030',
+    monthLabelKo: '2030년 6월',
     firstDow: 6, // June 1 2030 = Saturday
     days: 30,
     today: 25,
     events: [
-      { day: 20, time: '09:00', title: '월세 자동이체', desc: '1,850. 잔고 확인.' },
-      { day: 22, time: '12:00', title: '웹 원료 주문', desc: '아스피린, 라커 신나. 옥상 작업.' },
-      { day: 24, time: '05:00', title: '데일리 뷰글 촬영 마감', desc: '미드타운 화재 현장. 필름 2롤.' },
-      { day: 25, time: '00:03', title: 'DeWolff 정기 무전', call: 'dewolff-2030', desc: '155.475 MHz. 12관할.' },
-      { day: 27, time: '—', title: 'Ned 생일', desc: '축하 문자는 보내지 않기. 보내면 안 됨.' },
-      { day: 30, time: '21:00', title: '렌즈 클리닝', desc: '35mm. 곰팡이 조심.' },
+      { day: 20, time: '09:00', title: 'Rent autopay', titleKo: '월세 자동이체', desc: '1,850. Check the balance.', descKo: '1,850. 잔고 확인.' },
+      { day: 22, time: '12:00', title: 'Order web supplies', titleKo: '웹 원료 주문', desc: 'Aspirin, lacquer thinner. Roof work.', descKo: '아스피린, 라커 신나. 옥상 작업.' },
+      { day: 24, time: '05:00', title: 'Daily Bugle shoot deadline', titleKo: '데일리 뷰글 촬영 마감', desc: 'Midtown fire scene. Two rolls.', descKo: '미드타운 화재 현장. 필름 2롤.' },
+      { day: 25, time: '00:03', title: 'DeWolff radio check-in', titleKo: 'DeWolff 정기 무전', call: 'dewolff-2030', desc: '155.475 MHz. 12th Precinct.', descKo: '155.475 MHz. 12관할.' },
+      { day: 27, time: '—', title: 'Ned’s birthday', titleKo: 'Ned 생일', desc: 'Don’t text him. You can’t.', descKo: '축하 문자는 보내지 않기. 보내면 안 됨.' },
+      { day: 30, time: '21:00', title: 'Lens cleaning', titleKo: '렌즈 클리닝', desc: '35mm. Watch for fungus.', descKo: '35mm. 곰팡이 조심.' },
     ],
     timeslip: null,
   },
@@ -579,37 +602,37 @@ export const SAFARI = {
 /* ---------------------------------------------------------------- PHOTOS */
 export const PHOTOS = {
   '2016': [
-    { id: 'p1', kind: 'mask', title: '첫 슈트', caption: '메이가 잠들고 나서 찍은 셀카. 플래시 끄는 걸 깜빡했다.', date: '2016.09.12' },
-    { id: 'p2', kind: 'city', title: '퀸즈, 6시', caption: '옥상에서. 숙제 안 하고 올라옴.', date: '2016.09.20' },
-    { id: 'p3', kind: 'friends', title: 'Ned & Peter', caption: '레고 데스스타 앞에서. 네드가 눈 감으라고 했는데 안 감았다.', date: '2016.09.24' },
-    { id: 'p4', kind: 'lego', title: '데스스타', caption: '3,000피스. 8개월. 거의 다 됐다.', date: '2016.09.24' },
-    { id: 'p5', kind: 'may', title: 'May', caption: '랍 먹다가 웃는 얼굴. 이건 지우면 안 됨.', date: '2016.09.18' },
-    { id: 'p6', kind: 'sunset', title: '라과디아', caption: '비행기 착륙. 이상하게 마음이 놓였다.', date: '2016.08.28' },
-    { id: 'p7', kind: 'web', title: '실험 #7', caption: '천장에 붙여둔 웹. 3시간 뒤에도 멀쩡했다.', date: '2016.10.03' },
-    { id: 'p8', kind: 'letter', title: '인턴십', caption: '스타크 인더스트리 인턴증. 사진은 왜 이렇게 잘 나왔지.', date: '2016.08.25' },
-    { id: 'p9', kind: 'homecoming', title: '10월 8일', caption: '넥타이. 클립온. 들키면 안 됨.', date: '2016.10.08' },
+    { id: 'p1', kind: 'mask', title: 'First suit', titleKo: '첫 슈트', caption: 'A selfie taken after May fell asleep. Forgot to turn off the flash.', captionKo: '메이가 잠들고 나서 찍은 셀카. 플래시 끄는 걸 깜빡했다.', date: '2016.09.12' },
+    { id: 'p2', kind: 'city', title: 'Queens, 6 PM', titleKo: '퀸즈, 6시', caption: 'From the roof. Didn’t do my homework to be up here.', captionKo: '옥상에서. 숙제 안 하고 올라옴.', date: '2016.09.20' },
+    { id: 'p3', kind: 'friends', title: 'Ned & Peter', titleKo: 'Ned & Peter', caption: 'In front of the LEGO Death Star. Ned said close your eyes. I didn’t.', captionKo: '레고 데스스타 앞에서. 네드가 눈 감으라고 했는데 안 감았다.', date: '2016.09.24' },
+    { id: 'p4', kind: 'lego', title: 'Death Star', titleKo: '데스스타', caption: '3,000 pieces. Eight months. Almost done.', captionKo: '3,000피스. 8개월. 거의 다 됐다.', date: '2016.09.24' },
+    { id: 'p5', kind: 'may', title: 'May', titleKo: 'May', caption: 'Laughing over shawarma. This one doesn’t get deleted.', captionKo: '랍 먹다가 웃는 얼굴. 이건 지우면 안 됨.', date: '2016.09.18' },
+    { id: 'p6', kind: 'sunset', title: 'LaGuardia', titleKo: '라과디아', caption: 'Planes landing. Weirdly calming.', captionKo: '비행기 착륙. 이상하게 마음이 놓였다.', date: '2016.08.28' },
+    { id: 'p7', kind: 'web', title: 'Test #7', titleKo: '실험 #7', caption: 'Web stuck to the ceiling. Still holding three hours later.', captionKo: '천장에 붙여둔 웹. 3시간 뒤에도 멀쩡했다.', date: '2016.10.03' },
+    { id: 'p8', kind: 'letter', title: 'Internship', titleKo: '인턴십', caption: 'Stark Industries intern badge. Why did this photo come out so well.', captionKo: '스타크 인더스트리 인턴증. 사진은 왜 이렇게 잘 나왔지.', date: '2016.08.25' },
+    { id: 'p9', kind: 'homecoming', title: 'October 8', titleKo: '10월 8일', caption: 'The tie. Clip-on. Don’t get caught.', captionKo: '넥타이. 클립온. 들키면 안 됨.', date: '2016.10.08' },
   ],
   '2024': [
-    { id: 'q1', kind: 'friends', title: 'MJ & Ned', caption: '공항 가는 길. 네드가 모자를 세 개 썼다.', date: '2024.06.17' },
-    { id: 'q2', kind: 'letter', title: 'MIT', caption: '봉투를 뜯지 않았다. 아직.', date: '2024.06.21' },
-    { id: 'q3', kind: 'coffee', title: 'Peter Pan', caption: '블랙, 설탕 없음. MJ는 크림 많이.', date: '2024.07.01' },
-    { id: 'q4', kind: 'city', title: 'Midtown', caption: '전광판 앞. 이 사진을 찍은 5분 뒤에 모든 게 바뀌었다.', date: '2024.07.02' },
-    { id: 'q5', kind: 'mask', title: 'MK IV', caption: '수트 체크. 왼쪽 겨드랑이 아직 안 고침.', date: '2024.06.14' },
-    { id: 'q6', kind: 'may', title: 'May', caption: '저녁. Happy가 사진을 찍어줬다. 손이 떨렸나 보다.', date: '2024.06.06' },
-    { id: 'q7', kind: 'europe', title: 'Praha', caption: '유럽. 하늘색이 달랐다.', date: '2024.06.27' },
-    { id: 'q8', kind: 'web', title: 'v4.2', caption: '인장 테스트. 18% 향상. (실패 3번)', date: '2024.06.11' },
-    { id: 'q9', kind: 'sunset', title: 'Queens', caption: '집. 돌아왔을 때의 색.', date: '2024.06.24' },
+    { id: 'q1', kind: 'friends', title: 'MJ & Ned', titleKo: 'MJ & Ned', caption: 'On the way to the airport. Ned wore three hats.', captionKo: '공항 가는 길. 네드가 모자를 세 개 썼다.', date: '2024.06.17' },
+    { id: 'q2', kind: 'letter', title: 'MIT', titleKo: 'MIT', caption: 'Didn’t open the envelope. Not yet.', captionKo: '봉투를 뜯지 않았다. 아직.', date: '2024.06.21' },
+    { id: 'q3', kind: 'coffee', title: 'Peter Pan', titleKo: 'Peter Pan', caption: 'Black, no sugar. MJ gets extra cream.', captionKo: '블랙, 설탕 없음. MJ는 크림 많이.', date: '2024.07.01' },
+    { id: 'q4', kind: 'city', title: 'Midtown', titleKo: 'Midtown', caption: 'In front of the billboard. Everything changed five minutes after this.', captionKo: '전광판 앞. 이 사진을 찍은 5분 뒤에 모든 게 바뀌었다.', date: '2024.07.02' },
+    { id: 'q5', kind: 'mask', title: 'MK IV', titleKo: 'MK IV', caption: 'Suit check. Left armpit still not fixed.', captionKo: '수트 체크. 왼쪽 겨드랑이 아직 안 고침.', date: '2024.06.14' },
+    { id: 'q6', kind: 'may', title: 'May', titleKo: 'May', caption: 'Dinner. Happy took the picture. His hands must have been shaking.', captionKo: '저녁. Happy가 사진을 찍어줬다. 손이 떨렸나 보다.', date: '2024.06.06' },
+    { id: 'q7', kind: 'europe', title: 'Praha', titleKo: 'Praha', caption: 'Europe. The blue was different.', captionKo: '유럽. 하늘색이 달랐다.', date: '2024.06.27' },
+    { id: 'q8', kind: 'web', title: 'v4.2', titleKo: 'v4.2', caption: 'Tensile test. 18% better. (Three failures.)', captionKo: '인장 테스트. 18% 향상. (실패 3번)', date: '2024.06.11' },
+    { id: 'q9', kind: 'sunset', title: 'Queens', titleKo: 'Queens', caption: 'Home. The color it was when I came back.', captionKo: '집. 돌아왔을 때의 색.', date: '2024.06.24' },
   ],
   '2030': [
-    { id: 'r1', kind: 'neon', title: 'Hell’s Kitchen', caption: '새벽 2시. 간판이 다 켜져 있다.', date: '2030.06.23' },
-    { id: 'r2', kind: 'mask', title: 'MK VII', caption: '직접 만들었다. 이제 토니 스타크는 없다.', date: '2030.05.30' },
-    { id: 'r3', kind: 'rooftop', title: '44번가', caption: '불 난 건물. 12명. 카메라는 늦게 도착했다.', date: '2030.06.26' },
-    { id: 'r4', kind: 'coffee', title: '커피', caption: '블랙. 설탕 없음. 누구 생각인지는 안 적는다.', date: '2030.06.10' },
-    { id: 'r5', kind: 'may', title: '사진첩에서', caption: '이 사진만 남았다. 얼굴은 기억나는데 목소리가 가끔 안 난다.', date: '2016.09.18' },
-    { id: 'r6', kind: 'web', title: 'v9', caption: '예산판. 78%. 건물 사이 한 번은 끊어졌다.', date: '2030.06.18' },
-    { id: 'r7', kind: 'sunset', title: '퀸즈', caption: '한 번만 더 가보고 싶다. 문 앞까지만.', date: '2030.06.02' },
-    { id: 'r8', kind: 'lego', title: '지하실', caption: '네드네 집. 창문으로 봤다. 아직 거기 있다.', date: '2030.06.28' },
-    { id: 'r9', kind: 'letter', title: '월세', caption: '현금. 이름 없이. 이게 내 이름이다.', date: '2030.06.20' },
+    { id: 'r1', kind: 'neon', title: 'Hell’s Kitchen', titleKo: 'Hell’s Kitchen', caption: '2 AM. Every sign is on.', captionKo: '새벽 2시. 간판이 다 켜져 있다.', date: '2030.06.23' },
+    { id: 'r2', kind: 'mask', title: 'MK VII', titleKo: 'MK VII', caption: 'Built it myself. There’s no Tony Stark now.', captionKo: '직접 만들었다. 이제 토니 스타크는 없다.', date: '2030.05.30' },
+    { id: 'r3', kind: 'rooftop', title: '44th Street', titleKo: '44번가', caption: 'The building that burned. Twelve people. The cameras were late.', captionKo: '불 난 건물. 12명. 카메라는 늦게 도착했다.', date: '2030.06.26' },
+    { id: 'r4', kind: 'coffee', title: 'Coffee', titleKo: '커피', caption: 'Black. No sugar. Not writing down whose.', captionKo: '블랙. 설탕 없음. 누구 생각인지는 안 적는다.', date: '2030.06.10' },
+    { id: 'r5', kind: 'may', title: 'From the album', titleKo: '사진첩에서', caption: 'This is the only one left. I remember her face. Sometimes the voice won’t come.', captionKo: '이 사진만 남았다. 얼굴은 기억나는데 목소리가 가끔 안 난다.', date: '2016.09.18' },
+    { id: 'r6', kind: 'web', title: 'v9', titleKo: 'v9', caption: 'Budget batch. 78%. Snapped once between buildings.', captionKo: '예산판. 78%. 건물 사이 한 번은 끊어졌다.', date: '2030.06.18' },
+    { id: 'r7', kind: 'sunset', title: 'Queens', titleKo: '퀸즈', caption: 'I’d like to go once more. Just to the front door.', captionKo: '한 번만 더 가보고 싶다. 문 앞까지만.', date: '2030.06.02' },
+    { id: 'r8', kind: 'lego', title: 'Basement', titleKo: '지하실', caption: 'Ned’s place. Saw it through the window. Still there.', captionKo: '네드네 집. 창문으로 봤다. 아직 거기 있다.', date: '2030.06.28' },
+    { id: 'r9', kind: 'letter', title: 'Rent', titleKo: '월세', caption: 'Cash. No name. This is my name.', captionKo: '현금. 이름 없이. 이게 내 이름이다.', date: '2030.06.20' },
   ],
 }
 
@@ -618,31 +641,31 @@ export const MAPS = {
   '2016': {
     style: 'paper',
     pins: [
-      { id: 'home', x: 31, y: 62, label: 'Forest Hills', sub: '아파트', desc: '피터와 May의 집. 창문 밖 옥상으로 바로 나갈 수 있음.' },
-      { id: 'school', x: 52, y: 40, label: 'Midtown School of Science & Technology', sub: '학교', desc: '학력 경시대회 팀. 리즈, MJ, 네드.' },
-      { id: 'delmar', x: 37, y: 55, label: "Delmar's Deli-Grocery", sub: '샌드위치', desc: 'Mr. Delmar가 항상 웃으면서 인사한다. 웹슈터 조심.' },
-      { id: 'tower', x: 62, y: 33, label: 'Stark Tower', sub: '미드타운', desc: '이사 중. Happy가 아주 바쁘다.' },
-      { id: 'library', x: 45, y: 49, label: 'Queens Library', sub: '도서관', desc: '경시대회 연습. MJ가 기다린다.' },
+      { id: 'home', x: 31, y: 62, label: 'Forest Hills', sub: 'Apartment', subKo: '아파트', desc: 'Peter and May’s place. The roof is right outside the window.', descKo: '피터와 May의 집. 창문 밖 옥상으로 바로 나갈 수 있음.' },
+      { id: 'school', x: 52, y: 40, label: 'Midtown School of Science & Technology', sub: 'School', subKo: '학교', desc: 'Academic decathlon team. Liz, MJ, Ned.', descKo: '학력 경시대회 팀. 리즈, MJ, 네드.' },
+      { id: 'delmar', x: 37, y: 55, label: "Delmar's Deli-Grocery", sub: 'Sandwiches', subKo: '샌드위치', desc: 'Mr. Delmar always says hello with a smile. Watch the web-shooters.', descKo: 'Mr. Delmar가 항상 웃으면서 인사한다. 웹슈터 조심.' },
+      { id: 'tower', x: 62, y: 33, label: 'Stark Tower', sub: 'Midtown', subKo: '미드타운', desc: 'Moving in. Happy is very busy.', descKo: '이사 중. Happy가 아주 바쁘다.' },
+      { id: 'library', x: 45, y: 49, label: 'Queens Library', sub: 'Library', subKo: '도서관', desc: 'Decathlon practice. MJ is waiting.', descKo: '경시대회 연습. MJ가 기다린다.' },
     ],
   },
   '2024': {
     style: 'paper',
     pins: [
-      { id: 'home', x: 31, y: 62, label: 'Forest Hills', sub: '아파트', desc: 'May와 피터. Happy가 자주 온다.' },
-      { id: 'school', x: 52, y: 40, label: 'Midtown School of Science & Technology', sub: '학교', desc: '졸업식은 아직 안 했다.' },
-      { id: 'sanctum', x: 41, y: 68, label: 'Sanctum Sanctorum', sub: '177A Bleecker St', desc: '이상한 창문. 닥터 스트레인지.' },
-      { id: 'delmar', x: 37, y: 55, label: "Delmar's", sub: '델리', desc: '샌드위치 #5. 두 번 눌러야 웹슈터가 나온다.' },
-      { id: 'mid', x: 55, y: 34, label: 'Times Square', sub: '전광판', desc: '2024.07.02. 이곳에서 모든 게 끝났다.' },
+      { id: 'home', x: 31, y: 62, label: 'Forest Hills', sub: 'Apartment', subKo: '아파트', desc: 'May and Peter. Happy comes by a lot.', descKo: 'May와 피터. Happy가 자주 온다.' },
+      { id: 'school', x: 52, y: 40, label: 'Midtown School of Science & Technology', sub: 'School', subKo: '학교', desc: 'Graduation hasn’t happened yet.', descKo: '졸업식은 아직 안 했다.' },
+      { id: 'sanctum', x: 41, y: 68, label: 'Sanctum Sanctorum', sub: '177A Bleecker St', subKo: '177A Bleecker St', desc: 'Strange windows. Doctor Strange.', descKo: '이상한 창문. 닥터 스트레인지.' },
+      { id: 'delmar', x: 37, y: 55, label: "Delmar's", sub: 'Deli', subKo: '델리', desc: 'Sandwich #5. Press it twice and the web-shooter comes out.', descKo: '샌드위치 #5. 두 번 눌러야 웹슈터가 나온다.' },
+      { id: 'mid', x: 55, y: 34, label: 'Times Square', sub: 'Billboard', subKo: '전광판', desc: '2024.07.02. This is where it all ended.', descKo: '2024.07.02. 이곳에서 모든 게 끝났다.' },
     ],
   },
   '2030': {
     style: 'night',
     pins: [
-      { id: 'home', x: 48, y: 58, label: 'Hell’s Kitchen', sub: '월세 1,850', desc: '카메라, 니트로, 라면 12봉. 이름 없는 집.' },
-      { id: 'precinct', x: 45, y: 48, label: '12th Precinct', sub: 'DeWolff', desc: '무전 155.475. 커피 블랙, 설탕 두 개.' },
-      { id: 'fire', x: 60, y: 40, label: 'West 44th', sub: '어젯밤 화재', desc: '12명 구조. 카메라는 늦었다.' },
-      { id: 'sanctum', x: 40, y: 66, label: 'Sanctum', sub: '닿지 않는 곳', desc: '문은 열린다. 들어가면 아무도 나를 모른다.' },
-      { id: 'queens', x: 63, y: 72, label: 'Forest Hills', sub: '창밖으로만', desc: '메이 이모의 창문. 불이 꺼져 있다.' },
+      { id: 'home', x: 48, y: 58, label: 'Hell’s Kitchen', sub: 'Rent 1,850', subKo: '월세 1,850', desc: 'Camera, nitro, twelve packs of ramen. A home with no name.', descKo: '카메라, 니트로, 라면 12봉. 이름 없는 집.' },
+      { id: 'precinct', x: 45, y: 48, label: '12th Precinct', sub: 'DeWolff', subKo: 'DeWolff', desc: 'Radio 155.475. Coffee black, two sugars.', descKo: '무전 155.475. 커피 블랙, 설탕 두 개.' },
+      { id: 'fire', x: 60, y: 40, label: 'West 44th', sub: 'Last night’s fire', subKo: '어젯밤 화재', desc: 'Twelve rescued. The cameras were late.', descKo: '12명 구조. 카메라는 늦었다.' },
+      { id: 'sanctum', x: 40, y: 66, label: 'Sanctum', sub: 'Out of reach', subKo: '닿지 않는 곳', desc: 'The door opens. Walk in and no one knows me.', descKo: '문은 열린다. 들어가면 아무도 나를 모른다.' },
+      { id: 'queens', x: 63, y: 72, label: 'Forest Hills', sub: 'Window only', subKo: '창밖으로만', desc: 'Aunt May’s window. The light is off.', descKo: '메이 이모의 창문. 불이 꺼져 있다.' },
     ],
   },
 }
@@ -652,7 +675,7 @@ export const MUSIC = {
   '2016': {
     playlist: 'Peter’s Junk Drawer',
     tracks: [
-      { id: 't1', title: 'Blitzkrieg Bop', artist: 'Ramones', album: 'Ramones', dur: 136, color: '#c8102e', emoji: '⚡', note: '벨소리' },
+      { id: 't1', title: 'Blitzkrieg Bop', artist: 'Ramones', album: 'Ramones', dur: 136, color: '#c8102e', emoji: '⚡', note: 'Ringtone', noteKo: '벨소리' },
       { id: 't2', title: 'A-Punk', artist: 'Vampire Weekend', album: 'Vampire Weekend', dur: 139, color: '#e0a030', emoji: '🎸' },
       { id: 't3', title: 'Space Oddity', artist: 'David Bowie', album: 'Space Oddity', dur: 316, color: '#4a6fa5', emoji: '🚀' },
       { id: 't4', title: 'Back In Black', artist: 'AC/DC', album: 'Back In Black', dur: 255, color: '#222222', emoji: '🕶' },
@@ -660,7 +683,7 @@ export const MUSIC = {
     ],
   },
   '2024': {
-    playlist: 'Peter’s Junk Drawer (복원됨)',
+    playlist: 'Peter’s Junk Drawer (Restored)',
     tracks: [
       { id: 'u1', title: 'I Wanna Be Your Boyfriend', artist: 'Ramones', album: 'Ramones', dur: 142, color: '#c8102e', emoji: '💌' },
       { id: 'u2', title: 'Mr. Blue Sky', artist: 'Electric Light Orchestra', album: 'Out of the Blue', dur: 303, color: '#4a9fd8', emoji: '☀️' },
@@ -675,8 +698,8 @@ export const MUSIC = {
       { id: 'v1', title: 'Sling Shot', artist: 'NIGHTSHIFT', album: 'Borrowed Light', dur: 214, color: '#00b3c8', emoji: '🌐' },
       { id: 'v2', title: 'Five Years', artist: 'DUST & ECHO', album: 'Dust', dur: 268, color: '#7a2f4a', emoji: '🌫' },
       { id: 'v3', title: 'No Signal', artist: 'K.O.', album: 'Static', dur: 198, color: '#2f4a7a', emoji: '📡' },
-      { id: 'v4', title: 'Blitzkrieg Bop', artist: 'Ramones', album: 'Ramones (2016 rip)', dur: 136, color: '#c8102e', emoji: '⚡', note: '다운로드됨 · 2016' },
-      { id: 'v5', title: 'Leave The Light On', artist: 'M. JONES', album: 'unreleased', dur: 231, color: '#8a6a2f', emoji: '💡', note: '출처 불명' },
+      { id: 'v4', title: 'Blitzkrieg Bop', artist: 'Ramones', album: 'Ramones (2016 rip)', dur: 136, color: '#c8102e', emoji: '⚡', note: 'Downloaded · 2016', noteKo: '다운로드됨 · 2016' },
+      { id: 'v5', title: 'Leave The Light On', artist: 'M. JONES', album: 'unreleased', dur: 231, color: '#8a6a2f', emoji: '💡', note: 'Unknown source', noteKo: '출처 불명' },
     ],
   },
 }
@@ -728,31 +751,39 @@ export const DISPATCH = {
   alert: {
     code: 'ALERT',
     title: '10-33 · 44TH ST',
-    lines: ['맨해튼 44번가 — 중화기 소지 차량 추격전', '용의자 4명. 동쪽 부두 방향.', '인근 자경단 개입 요청 (12관할)'],
+    lines: ['Manhattan, 44th St — pursuit of a vehicle carrying heavy weapons', 'Four suspects. Heading east toward the docks.', 'Requesting nearby vigilante assistance (12th Precinct)'],
+    linesKo: ['맨해튼 44번가 — 중화기 소지 차량 추격전', '용의자 4명. 동쪽 부두 방향.', '인근 자경단 개입 요청 (12관할)'],
     time: '00:03:12',
   },
   scanner: [
-    { t: '00:03:12', freq: '155.475', text: '1WPR1 — 44번가에서 10-33. 장갑차 탈취 차량 동쪽 이동 중.' },
-    { t: '00:03:26', freq: '155.475', text: '12관할 — 요청 확인. 자경단 채널 연계.' },
-    { t: '00:03:41', freq: '155.475', text: 'DeWolff: 스파이더, 이 주파수 듣고 있나?' },
-    { t: '00:03:55', freq: '155.475', text: '차량 3대. 부두 진입로 봉쇄 필요.' },
-    { t: '00:04:08', freq: '155.475', text: '경고 — 중화기. 접근 시 주의.' },
+    { t: '00:03:12', freq: '155.475', text: '1WPR1 — 10-33 on 44th. Stolen armored vehicle moving east.', textKo: '1WPR1 — 44번가에서 10-33. 장갑차 탈취 차량 동쪽 이동 중.' },
+    { t: '00:03:26', freq: '155.475', text: '12th Precinct — request acknowledged. Linking vigilante channel.', textKo: '12관할 — 요청 확인. 자경단 채널 연계.' },
+    { t: '00:03:41', freq: '155.475', text: 'DeWolff: Spider, are you on this frequency?', textKo: 'DeWolff: 스파이더, 이 주파수 듣고 있나?' },
+    { t: '00:03:55', freq: '155.475', text: 'Three vehicles. Need the dock approach blocked.', textKo: '차량 3대. 부두 진입로 봉쇄 필요.' },
+    { t: '00:04:08', freq: '155.475', text: 'Warning — heavy weapons. Approach with caution.', textKo: '경고 — 중화기. 접근 시 주의.' },
   ],
 }
 
 /* --------------------------------------------------------------- TRACKER */
 export const TRACKER = {
   targets: [
-    { id: 'tg1', label: '장갑차 · 44th', x: 62, y: 46, type: 'hostile', dist: '0.4 mi' },
-    { id: 'tg2', label: '부두 진입로', x: 74, y: 58, type: 'hostile', dist: '0.9 mi' },
-    { id: 'tg3', label: '12관할', x: 44, y: 40, type: 'friendly', dist: '0.2 mi' },
-    { id: 'tg4', label: '민간인 신호 3', x: 55, y: 66, type: 'civilian', dist: '0.3 mi' },
+    { id: 'tg1', label: 'Armored car · 44th', labelKo: '장갑차 · 44th', x: 62, y: 46, type: 'hostile', dist: '0.4 mi' },
+    { id: 'tg2', label: 'Dock approach', labelKo: '부두 진입로', x: 74, y: 58, type: 'hostile', dist: '0.9 mi' },
+    { id: 'tg3', label: '12th Precinct', labelKo: '12관할', x: 44, y: 40, type: 'friendly', dist: '0.2 mi' },
+    { id: 'tg4', label: 'Civilian signal 3', labelKo: '민간인 신호 3', x: 55, y: 66, type: 'civilian', dist: '0.3 mi' },
   ],
   ticker: [
-    'X에 스파이디 출몰을 공유하세요 — SHARE SPIDEY SIGHTINGS ON X',
+    'SHARE SPIDEY SIGHTINGS ON X',
     'BREAKING — 44TH ST: ARMORED VEHICLE PURSUIT · HEAVY ARTILLERY REPORTED',
     'NYPD 12TH PCT — REQUESTING VIGILANTE ASSISTANCE · CHANNEL 155.475',
     'MIDTOWN: 3 CIVILIANS CLEARED · NO CASUALTIES',
     'KINGPIN NETWORK — MOVEMENT EAST TOWARD THE DOCKS',
+  ],
+  tickerKo: [
+    'X에 스파이디 출몰을 공유하세요 — SHARE SPIDEY SIGHTINGS ON X',
+    '속보 — 44번가: 장갑차 추격 · 중화기 신고',
+    'NYPD 12관할 — 자경단 지원 요청 · 채널 155.475',
+    '미드타운: 민간인 3명 대피 · 사상자 없음',
+    '킹핀 조직 — 동쪽 부두 방향 이동',
   ],
 }

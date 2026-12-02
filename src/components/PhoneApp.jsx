@@ -49,7 +49,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
       const rec = calls.find((c) => c.person === hit.id)
       if (rec) return openCall(rec)
     }
-    setToast('발신 실패 · 통화 기록에 없는 번호입니다')
+    setToast(L('Call failed · number not in the call log', '발신 실패 · 통화 기록에 없는 번호입니다'))
     setTimeout(() => setToast(''), 2200)
   }
 
@@ -101,7 +101,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
             {is16 && <div className="px-1 pb-1 text-[8px] tracking-[0.16em] text-[#8b939d]">ALL CALLS · MASTER ARCHIVE {calls.length}</div>}
             {era === '2024' && (
               <div className="mx-1 mb-2 rounded-md px-2.5 py-2 text-[8.5px] leading-relaxed" style={{ background: '#eef3fa', color: '#4a5f78', border: '0.5px solid #d6e0ec' }}>
-                <b>iCloud 복원 완료</b> · 2016년 기기의 통화 기록 13건을 복원했습니다.
+                <b>{L('iCloud restore complete', 'iCloud 복원 완료')}</b> · {L('13 call records recovered from the 2016 phone.', '2016년 기기의 통화 기록 13건을 복원했습니다.')}
               </div>
             )}
             {filtered.map((c) => {
@@ -122,12 +122,12 @@ export default function PhoneApp({ era, onCall, onBack }) {
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-1.5">
                       <span className="text-[11.5px] font-semibold" style={{ color: missed ? (is30 ? '#ff8aa8' : '#c8102e') : undefined }}>{ct.name}</span>
-                      <span className="text-[8px] opacity-45">{c.kind === 'voicemail' ? '음성사서함' : c.kind === 'radio' ? '무전' : c.kind === 'missed' ? '부재중' : '수신'}</span>
+                      <span className="text-[8px] opacity-45">{c.kind === 'voicemail' ? L('Voicemail', '음성사서함') : c.kind === 'radio' ? L('Radio', '무전') : c.kind === 'missed' ? L('Missed', '부재중') : L('Incoming', '수신')}</span>
                     </span>
-                    <span className="block truncate text-[9px] opacity-60">{c.note}</span>
+                    <span className="block truncate text-[9px] opacity-60">{L(c.noteEn || c.note, c.note)}</span>
                   </span>
                   <span className="shrink-0 text-right text-[8px] opacity-50">
-                    <span className="block">{dateLabel(c.date, false)}</span>
+                    <span className="block">{dateLabel(c.date, false, lang)}</span>
                     <span className="block">{c.time}{c.duration ? ` · ${fmtDuration(c.duration)}` : ''}</span>
                   </span>
                   <ChevronRight size={12} className="shrink-0 opacity-30" />
@@ -137,7 +137,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
             {!filtered.length && <div className="px-4 py-12 text-center text-[10px] opacity-50">{L('No calls.', '통화 기록이 없습니다.')}</div>}
             {is30 && (
               <div className="mx-2 mt-4 rounded-md border px-3 py-2 text-[8.5px] leading-relaxed" style={{ borderColor: 'rgba(0,229,255,0.18)', color: '#6c8ea3', background: 'rgba(0,229,255,0.03)' }}>
-                12관할 연계 채널만 활성화되어 있습니다. 개인 통화 기록은 존재하지 않습니다.
+                {L('Only the 12th Precinct channel is active. There is no personal call history.', '12관할 연계 채널만 활성화되어 있습니다. 개인 통화 기록은 존재하지 않습니다.')}
               </div>
             )}
           </div>
@@ -167,7 +167,7 @@ export default function PhoneApp({ era, onCall, onBack }) {
         {tab === 'keypad' && (
           <div className="flex flex-col items-center px-4 pb-4">
             <div className="mb-2 mt-1 h-8 text-[22px] tracking-wider" style={{ minHeight: 32, color: is30 ? '#d9f6ff' : '#1a1a1a', fontFamily: is30 ? T['2030'].font : undefined }}>
-              {num || <span className="text-[10px] opacity-40">번호 입력</span>}
+              {num || <span className="text-[10px] opacity-40">{L('Enter a number', '번호 입력')}</span>}
             </div>
             <div className="grid w-full max-w-[240px] grid-cols-3 gap-2">
               {['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map((k) => (
@@ -184,10 +184,10 @@ export default function PhoneApp({ era, onCall, onBack }) {
             </div>
             <div className="mt-3 flex w-full max-w-[240px] items-center justify-between">
               <span className="w-12" />
-              <button type="button" onClick={callNumber} className="tap grid h-11 w-11 place-items-center rounded-full" style={{ background: 'linear-gradient(180deg,#5ee27a,#1f9e3a)', color: '#fff', boxShadow: '0 6px 16px rgba(31,158,58,0.3)' }} aria-label="통화">
+              <button type="button" onClick={callNumber} className="tap grid h-11 w-11 place-items-center rounded-full" style={{ background: 'linear-gradient(180deg,#5ee27a,#1f9e3a)', color: '#fff', boxShadow: '0 6px 16px rgba(31,158,58,0.3)' }} aria-label={L('Call', '통화')}>
                 <Phone size={18} />
               </button>
-              <button type="button" onClick={() => dial('del')} className="tap grid h-9 w-9 place-items-center rounded-full opacity-60" aria-label="지우기">
+              <button type="button" onClick={() => dial('del')} className="tap grid h-9 w-9 place-items-center rounded-full opacity-60" aria-label={L('Delete', '지우기')}>
                 <Delete size={16} />
               </button>
             </div>

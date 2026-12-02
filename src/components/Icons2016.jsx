@@ -1,4 +1,5 @@
 import React from 'react'
+import { useLang } from './Lang'
 
 /**
  * Classic iOS 3/4-era skeuomorphic app icons for the 2016 iPhone 3GS.
@@ -144,6 +145,7 @@ function IconNotes() {
 }
 
 function IconCalendar() {
+  const { lang } = useLang()
   return (
     <Frame id="g-cal">
       <defs>
@@ -158,7 +160,7 @@ function IconCalendar() {
       <rect width="100" height="24" fill="url(#redcal)" />
       <rect y="24" width="100" height="1.6" fill="#8d0f09" opacity="0.45" />
       <text x="50" y="17.4" textAnchor="middle" fill="#ffffff" fontSize="11" fontWeight="600" fontFamily="Helvetica, Arial, sans-serif">
-        금요일
+        {lang === 'ko' ? '금요일' : 'Friday'}
       </text>
       <text x="50" y="79" textAnchor="middle" fill="#1b1b1b" fontSize="54" fontWeight="700" fontFamily="Helvetica, Arial, sans-serif" letterSpacing="-2">
         14

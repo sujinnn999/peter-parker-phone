@@ -4,12 +4,14 @@ import { AppHeader, StatusBar } from './Chrome'
 import { PhotoArt, PixelSpider } from './Art'
 import { DISPATCH, REELS, TRACKER } from '../data/world'
 import { T } from './theme'
+import { useLang, L } from './Lang'
 import { CONTACTS } from '../data/master'
 
 /* ---------------------------------------------------------------- TRACKER */
 const TRACKER_URL = 'https://spideytracker.net/intl/kr/'
 
 export function TrackerApp({ onBack, onCall }) {
+  const { lang } = useLang()
   const [mode, setMode] = useState('iframe')
   const [showHint, setShowHint] = useState(true)
   const [blocked, setBlocked] = useState(false)
@@ -45,7 +47,7 @@ export function TrackerApp({ onBack, onCall }) {
       {/* top chrome overlay */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-40 h-24" style={{ background: 'linear-gradient(180deg, rgba(2,6,12,0.85), rgba(2,6,12,0))' }} />
       <div className="absolute inset-x-0 top-0 z-50 flex items-start justify-between px-2" style={{ paddingTop: 38 }}>
-        <button type="button" onClick={onBack} className="tap grid h-8 w-8 place-items-center rounded-full" style={{ background: 'rgba(3,9,16,0.72)', border: '1px solid rgba(0,229,255,0.35)', color: '#7ef0ff', backdropFilter: 'blur(8px)' }} aria-label="홈으로">
+        <button type="button" onClick={onBack} className="tap grid h-8 w-8 place-items-center rounded-full" style={{ background: 'rgba(3,9,16,0.72)', border: '1px solid rgba(0,229,255,0.35)', color: '#7ef0ff', backdropFilter: 'blur(8px)' }} aria-label={L(lang, 'Home', '홈으로')}>
           <ChevronLeft size={17} />
         </button>
         <div className="flex items-center gap-1">
@@ -55,7 +57,7 @@ export function TrackerApp({ onBack, onCall }) {
           <button type="button" onClick={() => setMode('hud')} className="tap rounded-full px-2 py-1 text-[7px] tracking-[0.12em]" style={{ background: 'rgba(3,9,16,0.75)', border: '1px solid rgba(0,229,255,0.4)', color: '#d9f6ff', backdropFilter: 'blur(8px)' }}>
             HUD
           </button>
-          <a href={TRACKER_URL} target="_blank" rel="noreferrer" className="tap grid h-7 w-7 place-items-center rounded-full" style={{ background: 'rgba(3,9,16,0.75)', border: '1px solid rgba(0,229,255,0.4)', color: '#d9f6ff', backdropFilter: 'blur(8px)' }} aria-label="새 창으로 열기">
+          <a href={TRACKER_URL} target="_blank" rel="noreferrer" className="tap grid h-7 w-7 place-items-center rounded-full" style={{ background: 'rgba(3,9,16,0.75)', border: '1px solid rgba(0,229,255,0.4)', color: '#d9f6ff', backdropFilter: 'blur(8px)' }} aria-label={L(lang, 'Open in a new window', '새 창으로 열기')}>
             <ExternalLink size={12} />
           </a>
         </div>
@@ -64,26 +66,26 @@ export function TrackerApp({ onBack, onCall }) {
       {blocked && (
         <div className="absolute inset-0 z-[45] flex flex-col items-center justify-center px-6 text-center" style={{ background: 'radial-gradient(circle at 50% 30%, #0a1c2c 0%, #03070e 55%, #010307 100%)' }}>
           <div className="mb-1 text-[7px] tracking-[0.4em] text-[#ff7aa2]">SIGNAL BLOCKED</div>
-          <div className="text-[15px] tracking-[0.12em] text-[#d9f6ff]">임베드가 차단되었습니다</div>
+          <div className="text-[15px] tracking-[0.12em] text-[#d9f6ff]">{L(lang, 'Embed blocked', '임베드가 차단되었습니다')}</div>
           <div className="mt-2 text-[9px] leading-relaxed text-[#6c8ea3]">
-            spideytracker.net이 <b style={{ color: '#9ad9e8' }}>X-Frame-Options: SAMEORIGIN</b>으로
-            <br />다른 사이트 안에서의 표시를 거부하고 있습니다.
+            spideytracker.net {L(lang, 'refuses to be shown inside another site with', '사이트는 다음 설정으로 다른 사이트 안에서의 표시를 거부하고 있습니다:')} <b style={{ color: '#9ad9e8' }}>X-Frame-Options: SAMEORIGIN</b>
+            <br />{L(lang, 'The iframe is still there — open it in a new window and it works.', 'iframe은 그대로 유지됩니다 — 새 창에서 열면 정상 동작합니다.')}
           </div>
           <div className="mt-3 flex flex-col items-center gap-1 text-[8px] text-[#4b7a8c]">
-            <span>iframe은 그대로 유지됩니다 — 새 창에서 열면 정상 동작합니다.</span>
+            <span>{L(lang, 'This gallery does not own the external site.', '외부 사이트는 이 갤러리 소유가 아닙니다.')}</span>
           </div>
           <div className="mt-5 w-full max-w-[230px] space-y-2">
             <a href={TRACKER_URL} target="_blank" rel="noreferrer" className="tap flex items-center justify-center gap-2 rounded-md py-2.5 text-[10px] font-semibold" style={{ background: '#00e5ff', color: '#00151b' }}>
-              <ExternalLink size={12} /> 새 창으로 열기
+              <ExternalLink size={12} /> {L(lang, 'Open in a new window', '새 창으로 열기')}
             </a>
             <button type="button" onClick={() => setMode('hud')} className="tap flex w-full items-center justify-center gap-2 rounded-md py-2.5 text-[10px]" style={{ border: '1px solid rgba(0,229,255,0.4)', color: '#7ef0ff' }}>
-              <RadarIcon size={12} /> 로컬 HUD로 보기
+              <RadarIcon size={12} /> {L(lang, 'View local HUD', '로컬 HUD로 보기')}
             </button>
             <button type="button" onClick={retryIframe} className="tap w-full text-[8px] text-[#4b7a8c] underline">
-              iframe 다시 시도
+              {L(lang, 'Retry iframe', 'iframe 다시 시도')}
             </button>
             <button type="button" onClick={() => setBlocked(false)} className="tap w-full text-[8px] text-[#2f4a5a] underline">
-              iframe 그대로 보기
+              {L(lang, 'Keep the iframe as is', 'iframe 그대로 보기')}
             </button>
           </div>
           <div className="mt-6 text-[6.5px] tracking-[0.2em] text-[#2f4a5a]">EXTERNAL SITE · NOT OWNED BY THIS GALLERY</div>
@@ -95,7 +97,7 @@ export function TrackerApp({ onBack, onCall }) {
           <div className="flex items-start gap-2">
             <span className="mt-0.5 text-[8px] text-[#ffcf5a]">⚠</span>
             <div className="min-w-0 flex-1 text-[7.5px] leading-relaxed" style={{ color: '#9ad9e8' }}>
-              화면이 비어 있다면 spideytracker.net이 iframe 표시를 차단(X-Frame-Options)한 것입니다. 상단의 <b style={{ color: '#7ef0ff' }}>HUD</b> 또는 <b style={{ color: '#7ef0ff' }}>새 창</b>으로 열어 주세요.
+              {L(lang, 'If the screen is blank, spideytracker.net is blocking display in an iframe (X-Frame-Options). Use the ', '화면이 비어 있다면 spideytracker.net이 iframe 표시를 차단(X-Frame-Options)한 것입니다. 상단의 ')}<b style={{ color: '#7ef0ff' }}>HUD</b> {L(lang, 'or the ', '또는 ')}<b style={{ color: '#7ef0ff' }}>{L(lang, 'new window', '새 창')}</b>{L(lang, ' button above.', ' 버튼으로 열어 주세요.')}
             </div>
             <button type="button" onClick={() => setShowHint(false)} className="tap text-[9px] text-[#6c8ea3]">✕</button>
           </div>
@@ -106,6 +108,7 @@ export function TrackerApp({ onBack, onCall }) {
 }
 
 function TrackerHUD({ onBack, onWeb }) {
+  const { lang } = useLang()
   const [tick, setTick] = useState(0)
   const [scan, setScan] = useState(0)
   useEffect(() => {
@@ -125,7 +128,7 @@ function TrackerHUD({ onBack, onWeb }) {
             <button type="button" onClick={onWeb} className="tap rounded px-1.5 py-1 text-[7px] tracking-[0.1em]" style={{ border: '1px solid rgba(0,229,255,0.35)', color: '#7ef0ff' }}>
               WEB
             </button>
-            <a href={TRACKER_URL} target="_blank" rel="noreferrer" className="tap grid h-6 w-6 place-items-center rounded" style={{ border: '1px solid rgba(0,229,255,0.35)', color: '#7ef0ff' }} aria-label="새 창">
+            <a href={TRACKER_URL} target="_blank" rel="noreferrer" className="tap grid h-6 w-6 place-items-center rounded" style={{ border: '1px solid rgba(0,229,255,0.35)', color: '#7ef0ff' }} aria-label={L(lang, 'New window', '새 창')}>
               <ExternalLink size={10} />
             </a>
           </div>
@@ -169,7 +172,7 @@ function TrackerHUD({ onBack, onWeb }) {
               <div key={t.id} className="absolute" style={{ left: `${t.x}%`, top: `${t.y}%` }}>
                 <div className="relative -translate-x-1/2 -translate-y-1/2">
                   <span className="block h-1.5 w-1.5 rounded-full" style={{ background: t.type === 'hostile' ? '#ff2d78' : t.type === 'friendly' ? '#00e5ff' : '#ffcf5a', boxShadow: `0 0 8px ${t.type === 'hostile' ? '#ff2d78' : '#00e5ff'}` }} />
-                  <span className="absolute left-2 top-[-6px] whitespace-nowrap text-[6.5px]" style={{ color: t.type === 'hostile' ? '#ff8aa8' : '#7ef0ff' }}>{t.label}</span>
+                  <span className="absolute left-2 top-[-6px] whitespace-nowrap text-[6.5px]" style={{ color: t.type === 'hostile' ? '#ff8aa8' : '#7ef0ff' }}>{L(lang, t.label, t.labelKo)}</span>
                 </div>
               </div>
             ))}
@@ -197,8 +200,8 @@ function TrackerHUD({ onBack, onWeb }) {
             <span className="shrink-0 rounded bg-[#ff2d78] px-1 py-0.5 text-[6.5px] font-bold text-black">LIVE</span>
             <div className="relative flex-1 overflow-hidden">
               <div className="anim-marquee flex whitespace-nowrap text-[7px]" style={{ color: '#7ef0ff', width: 'max-content' }}>
-                <span className="pr-6">{TRACKER.ticker.join('   ·   ')}</span>
-                <span className="pr-6">{TRACKER.ticker.join('   ·   ')}</span>
+                <span className="pr-6">{(lang === 'ko' ? TRACKER.tickerKo : TRACKER.ticker).join('   ·   ')}</span>
+                <span className="pr-6">{(lang === 'ko' ? TRACKER.tickerKo : TRACKER.ticker).join('   ·   ')}</span>
               </div>
             </div>
           </div>
@@ -214,6 +217,7 @@ function TrackerHUD({ onBack, onWeb }) {
 
 /* -------------------------------------------------------------- INSTAGRAM */
 export function InstagramApp({ onBack }) {
+  const { lang } = useLang()
   const [idx, setIdx] = useState(0)
   const [likes, setLikes] = useState({})
   const [follow, setFollow] = useState(false)
@@ -253,18 +257,18 @@ export function InstagramApp({ onBack }) {
           ))}
         </div>
         <div className="mt-2 flex items-center gap-2">
-          <button type="button" onClick={onBack} className="tap grid h-7 w-7 place-items-center rounded-full" style={{ background: 'rgba(0,0,0,0.4)' }} aria-label="뒤로">
+          <button type="button" onClick={onBack} className="tap grid h-7 w-7 place-items-center rounded-full" style={{ background: 'rgba(0,0,0,0.4)' }} aria-label={L(lang, 'Back', '뒤로')}>
             <ChevronLeft size={17} />
           </button>
           <div className="flex min-w-0 flex-1 items-center gap-1.5">
             <span className="grid h-7 w-7 place-items-center rounded-full text-[9px] font-bold" style={{ background: 'linear-gradient(135deg,#f9ce34,#d62976,#4f5bd5)' }}>N</span>
             <div className="min-w-0">
               <div className="truncate text-[10px] font-semibold">{reel.user}</div>
-              <div className="text-[7px] opacity-60">원본 오디오 · {reel.name}</div>
+              <div className="text-[7px] opacity-60">{L(lang, 'Original audio', '원본 오디오')} · {reel.name}</div>
             </div>
           </div>
           <button type="button" onClick={() => setFollow((f) => !f)} className="tap rounded-md px-2 py-1 text-[8px] font-semibold" style={{ background: follow ? 'rgba(255,255,255,0.16)' : '#fff', color: follow ? '#fff' : '#000' }}>
-            {follow ? '요청됨' : '팔로우'}
+            {follow ? L(lang, 'Requested', '요청됨') : L(lang, 'Follow', '팔로우')}
           </button>
         </div>
       </div>
@@ -281,7 +285,7 @@ export function InstagramApp({ onBack }) {
             </div>
             <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 28%, transparent 55%, rgba(0,0,0,0.82) 100%)' }} />
             {i === idx && (
-              <button type="button" onClick={(e) => { e.stopPropagation(); setPaused((p) => !p) }} className="tap absolute inset-0 grid place-items-center" aria-label="재생/일시정지">
+              <button type="button" onClick={(e) => { e.stopPropagation(); setPaused((p) => !p) }} className="tap absolute inset-0 grid place-items-center" aria-label={L(lang, 'Play / pause', '재생/일시정지')}>
                 {paused && <span className="grid h-14 w-14 place-items-center rounded-full bg-black/40 text-white"><span style={{ fontSize: 22 }}>▶</span></span>}
               </button>
             )}
@@ -300,11 +304,11 @@ export function InstagramApp({ onBack }) {
               </button>
               <button type="button" className="tap flex flex-col items-center gap-0.5">
                 <Send size={20} />
-                <span>공유</span>
+                <span>{L(lang, 'Share', '공유')}</span>
               </button>
               <button type="button" className="tap flex flex-col items-center gap-0.5">
                 <Bookmark size={19} />
-                <span>저장</span>
+                <span>{L(lang, 'Save', '저장')}</span>
               </button>
               <span className="grid h-8 w-8 place-items-center rounded-full border border-white/40" style={{ background: 'linear-gradient(135deg,#f9ce34,#d62976,#4f5bd5)' }}>
                 <Music2 size={13} />
@@ -338,6 +342,7 @@ export function InstagramApp({ onBack }) {
 
 /* --------------------------------------------------------------- DISPATCH */
 export function DispatchApp({ onBack, onCall }) {
+  const { lang } = useLang()
   const [stage, setStage] = useState('alert')
   const [lines, setLines] = useState(0)
   const [auto, setAuto] = useState(true)
@@ -372,8 +377,8 @@ export function DispatchApp({ onBack, onCall }) {
               <div className="mt-1 text-[10px] tracking-[0.18em] text-[#ffb0c8]">CRIME IN PROGRESS</div>
               <div className="mt-3 text-[12px] font-semibold text-white">{DISPATCH.alert.title}</div>
               <div className="mt-1 space-y-0.5">
-                {DISPATCH.alert.lines.map((l) => (
-                  <div key={l} className="text-[8.5px] leading-snug text-[#e8a8b8]">· {l}</div>
+                {DISPATCH.alert.lines.map((l, i) => (
+                  <div key={l} className="text-[8.5px] leading-snug text-[#e8a8b8]">· {L(lang, l, (DISPATCH.alert.linesKo || [])[i] || l)}</div>
                 ))}
               </div>
               <div className="mt-2 flex justify-between text-[7px] text-[#8a5566]">
@@ -424,7 +429,7 @@ export function DispatchApp({ onBack, onCall }) {
               <Radio size={14} /> SCAN POLICE BAND
             </button>
             <button type="button" onClick={connect} className="tap mt-2 w-full text-center text-[8px] tracking-[0.16em] text-[#8a5566] underline">
-              건너뛰고 DeWolff 연결
+              {L(lang, 'Skip to DeWolff', '건너뛰고 DeWolff 연결')}
             </button>
           </div>
         </div>
@@ -449,17 +454,17 @@ export function DispatchApp({ onBack, onCall }) {
               <div key={s.t} className="anim-fade-up mb-1.5 leading-snug">
                 <span className="mr-1 text-[#8a5566]">{s.t}</span>
                 <span className="mr-1 text-[#ff7aa2]">[{s.freq}]</span>
-                <span className="text-[#e8c8d0]">{s.text}</span>
+                <span className="text-[#e8c8d0]">{L(lang, s.text, s.textKo || s.text)}</span>
               </div>
             ))}
-            {lines < DISPATCH.scanner.length && <div className="text-[#8a5566]">수신 중<span className="anim-blink">…</span></div>}
+            {lines < DISPATCH.scanner.length && <div className="text-[#8a5566]">{L(lang, 'Receiving', '수신 중')}<span className="anim-blink">…</span></div>}
           </div>
 
           <div className="mt-2">
             <button type="button" onClick={connect} className="tap flex w-full items-center justify-center gap-2 rounded-md py-3 text-[11px] font-bold" style={{ background: 'linear-gradient(90deg,#ff2d78,#ff5a3c)', color: '#1a0008', boxShadow: '0 0 20px rgba(255,45,120,0.35)' }}>
-              <Phone size={14} /> DEWOLFF 경위 연결
+              <Phone size={14} /> {L(lang, 'CONNECT TO CAPT. DEWOLFF', 'DEWOLFF 경위 연결')}
             </button>
-            <div className="mt-1 text-center text-[7px] tracking-[0.16em] text-[#8a5566]">자동 연결 대기 · 채널 1WPR1</div>
+            <div className="mt-1 text-center text-[7px] tracking-[0.16em] text-[#8a5566]">{L(lang, 'Waiting to connect · channel 1WPR1', '자동 연결 대기 · 채널 1WPR1')}</div>
           </div>
         </div>
       )}

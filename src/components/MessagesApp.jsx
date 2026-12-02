@@ -3,6 +3,8 @@ import { Search, Mic, Phone, PhoneMissed } from 'lucide-react'
 import { AppHeader, StatusBar } from '../components/Chrome'
 import { Avatar, PhotoArt } from '../components/Art'
 import { CHATS, CONTACTS, chatLastTs, chatPreview, getCall } from '../data/master'
+import { CHAT_EN } from '../data/translations'
+import { L } from './Lang'
 import { T, dateLabel, fmtDuration } from '../components/theme'
 
 function LangToggle({ era, lang, setLang }) {
@@ -35,7 +37,7 @@ function LangToggle({ era, lang, setLang }) {
             borderRadius: is16 ? 4 : 7,
           }}
           aria-pressed={lang === k}
-          title={k === 'en' ? '영어 원문' : '한국어 번역'}
+          title={k === 'en' ? L(lang, 'English original', '영어 원문') : L(lang, 'Korean translation', '한국어 번역')}
         >
           {l}
         </button>
@@ -60,7 +62,7 @@ function UnreadDot({ visible }) {
   )
 }
 
-function VoiceCard({ era, callId, onPlay, missed = false }) {
+function VoiceCard({ era, callId, onPlay, missed = false, lang = 'en' }) {
   const call = getCall(callId)
   if (!call) return null
   const c = CONTACTS[call.person]
@@ -82,10 +84,10 @@ function VoiceCard({ era, callId, onPlay, missed = false }) {
         {missed ? <PhoneMissed size={15} /> : <Mic size={15} />}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[11px] font-semibold">
-          {missed ? '부재중 전화' : '음성사서함'} · {c.name}
+        <span className="block text-[13px] font-semibold">
+          {missed ? L(lang, 'Missed call', '부재중 전화') : L(lang, 'Voicemail', '음성사서함')} · {c.name}
         </span>
-        <span className="block truncate text-[9px] opacity-70">{call.note}</span>
+        <span className="block truncate text-[11.5px] opacity-70">{L(lang, call.noteEn || call.note, call.note)}</span>
       </span>
       {!missed && <span className="shrink-0 text-[9px] tabular-nums opacity-70">{fmtDuration(call.duration)}</span>}
       <span className="ml-1 grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ background: missed ? '#ff3b30' : is30 ? 'rgba(0,229,255,0.15)' : '#0a84ff', color: missed ? '#fff' : '#fff' }}>
@@ -131,8 +133,8 @@ function MessageBubble({ era, msg, lang, hearted, onHeart, onTrigger, keyId }) {
           style={{
             ...bubbleStyle,
             padding: msg.image ? 3 : is16 ? '6px 9px' : '7px 11px',
-            fontSize: is16 ? 12 : is30 ? 11.5 : 12.5,
-            lineHeight: 1.38,
+            fontSize: is16 ? 14.5 : 15.5,
+            lineHeight: 1.45,
             fontWeight: msg.bold ? 800 : 400,
             fontFamily: is30 ? T['2030'].font : undefined,
             textDecoration: msg.callTrigger ? 'underline dotted rgba(255,255,255,0.55)' : 'none',
@@ -149,7 +151,7 @@ function MessageBubble({ era, msg, lang, hearted, onHeart, onTrigger, keyId }) {
           )}
           <span style={{ whiteSpace: 'pre-wrap' }}>{text}</span>
           {lang !== 'ko' && !msg.en && <span className="ml-0.5 align-top text-[8px] opacity-50" title="원문 미수록">*</span>}
-          <span className="ml-1.5 align-bottom text-[7.5px] tabular-nums opacity-55" style={{ whiteSpace: 'nowrap' }}>{msg.t}</span>
+          <span className="ml-1.5 align-bottom text-[10px] tabular-nums opacity-55" style={{ whiteSpace: 'nowrap' }}>{msg.t}</span>
         </button>
         {hearted && (
           <span
@@ -169,7 +171,7 @@ function MessageBubble({ era, msg, lang, hearted, onHeart, onTrigger, keyId }) {
   )
 }
 
-function BlipDivider() {
+function BlipDivider({ lang = 'en' }) {
   return (
     <div className="my-5 px-4">
       <div className="flex items-center gap-2">
@@ -179,8 +181,10 @@ function BlipDivider() {
       </div>
       <div className="mt-2 overflow-hidden rounded-lg px-4 py-3 text-center" style={{ background: 'linear-gradient(180deg,#f3f1ea,#e5e1d6)', border: '1px solid #d3cec0' }}>
         <div className="text-[9px] tracking-[0.2em] text-[#8a7f68]">2018 — 2023</div>
-        <div className="mt-0.5 text-[13px] font-semibold text-[#4a433a]">5년의 공백</div>
-        <div className="mt-1 text-[9.5px] leading-relaxed text-[#7c7466]">타노스의 핑거 스냅. 피터, 네드, MJ, 메이 — 그리고 세상의 절반이 사라졌다.</div>
+        <div className="mt-0.5 text-[14px] font-semibold text-[#4a433a]">{L(lang, 'The Five-Year Gap', '5년의 공백')}</div>
+        <div className="mt-1 text-[11px] leading-relaxed text-[#7c7466]">
+          {L(lang, 'Thanos’s snap. Peter, Ned, MJ, May — and half the world turned to dust.', '타노스의 핑거 스냅. 피터, 네드, MJ, 메이 — 그리고 세상의 절반이 사라졌다.')}
+        </div>
         <div className="mt-2 flex justify-center gap-1">
           {Array.from({ length: 9 }).map((_, i) => (
             <span key={i} className="h-1 w-1 rounded-full" style={{ background: `rgba(120,105,80,${0.2 + (i % 3) * 0.16})` }} />
@@ -191,7 +195,7 @@ function BlipDivider() {
   )
 }
 
-function ChoiceCard({ era, onPick, picked, reset }) {
+function ChoiceCard({ era, onPick, picked, reset, lang = 'en' }) {
   const is16 = era === '2016'
   const options = [
     { text: 'Can’t make decathlon practice… Internship with Mr. Stark', reply: 'I’m sure it’s not normal for interns to be working around the clock' },
@@ -200,9 +204,9 @@ function ChoiceCard({ era, onPick, picked, reset }) {
   ]
   return (
     <div className="mx-3 mb-3 mt-4 rounded-lg p-3" style={{ background: is16 ? 'linear-gradient(180deg,#f7f9fb,#e8edf2)' : '#fff', border: is16 ? '1px solid #b9c3ce' : '0.5px solid #dcdce2' }}>
-      <div className="text-[9px] font-semibold tracking-[0.14em]" style={{ color: '#7c8794' }}>MJ의 질문</div>
-      <div className="mt-1 text-[11.5px] font-semibold" style={{ color: '#2a3440' }}>“You’ve been MIA a lot lately. What’s going on?”</div>
-      <div className="mt-2 text-[9px]" style={{ color: '#8b939d' }}>문서 속 피터의 대사로 답장을 골라보세요.</div>
+      <div className="text-[10px] font-semibold tracking-[0.14em]" style={{ color: '#7c8794' }}>{L(lang, 'MJ’S QUESTION', 'MJ의 질문')}</div>
+      <div className="mt-1 text-[13px] font-semibold" style={{ color: '#2a3440' }}>“You’ve been MIA a lot lately. What’s going on?”</div>
+      <div className="mt-2 text-[10.5px]" style={{ color: '#8b939d' }}>{L(lang, 'Pick one of Peter’s replies from the document.', '문서 속 피터의 대사로 답장을 골라보세요.')}</div>
       <div className="mt-2 space-y-1.5">
         {options.map((o, i) => (
           <button
@@ -218,8 +222,8 @@ function ChoiceCard({ era, onPick, picked, reset }) {
         ))}
       </div>
       {picked && (
-        <button type="button" onClick={reset} className="mt-2 text-[9.5px] underline" style={{ color: '#4a6a8a' }}>
-          다시 선택
+        <button type="button" onClick={reset} className="mt-2 text-[10.5px] underline" style={{ color: '#4a6a8a' }}>
+          {L(lang, 'Choose again', '다시 선택')}
         </button>
       )}
     </div>
@@ -265,7 +269,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
   const theme = T[era]
   const is16 = era === '2016'
   const is30 = era === '2030'
-  const [lang, setLang] = useState('ko')
+  const [lang, setLang] = useState('en')
   const [activeId, setActiveId] = useState(null)
   const [hearts, setHearts] = useState({})
   const [dotVisible, setDotVisible] = useState(false)
@@ -342,15 +346,15 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
               <path d="M9 11h6" opacity="0.4" />
             </svg>
           </div>
-          <div className="text-[13px] tracking-[0.08em]" style={{ color: '#d9f6ff' }}>메시지 없음</div>
-          <div className="mt-2 text-[10px] leading-relaxed" style={{ color: '#6c8ea3' }}>
-            이 번호를 아는 사람이 없습니다.
+          <div className="text-[14px] tracking-[0.08em]" style={{ color: '#d9f6ff' }}>{L(lang, 'No messages', '메시지 없음')}</div>
+          <div className="mt-2 text-[11.5px] leading-relaxed" style={{ color: '#6c8ea3' }}>
+            {L(lang, 'Nobody knows this number.', '이 번호를 아는 사람이 없습니다.')}
             <br />
-            발신자 표시 없는 스팸 1건이 차단되었습니다.
+            {L(lang, '1 unidentified spam message was blocked.', '발신자 표시 없는 스팸 1건이 차단되었습니다.')}
           </div>
           {onJump2024 && (
             <button type="button" onClick={onJump2024} className="tap mt-6 rounded-full px-4 py-2 text-[10px]" style={{ border: '1px solid rgba(0,229,255,0.3)', color: '#7ef0ff' }}>
-              ← 2024년 기기 대화 보기
+              {L(lang, '← View messages on the 2024 phone', '← 2024년 기기 대화 보기')}
             </button>
           )}
           <div className="mt-8 text-[8px] tracking-[0.2em]" style={{ color: '#2f4a5a' }}>ARCHIVE 0 · BLOCKED 1</div>
@@ -368,6 +372,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
         <AppHeader
           era={era}
           title={contact.name}
+          titleSize={17}
           sub={is16 ? 'Messages' : is30 ? 'ENCRYPTED THREAD' : undefined}
           onBack={closeChat}
           right={
@@ -385,34 +390,34 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
           <div className="relative pb-4">
             {sections.map((section, si) => (
               <React.Fragment key={`${section.era}-${si}`}>
-                {era === '2024' && section.era === '2024' && si > 0 && <BlipDivider />}
+                {era === '2024' && section.era === '2024' && si > 0 && <BlipDivider lang={lang} />}
                 {era === '2024' && (
                   <div className="px-4 pt-3 text-center">
-                    <span className="rounded-full px-2 py-0.5 text-[8px] tracking-[0.16em]" style={{ background: is16 ? 'rgba(0,0,0,0.06)' : 'rgba(120,120,128,0.12)', color: is16 ? '#5d6976' : '#777' }}>
-                      {section.label}
+                    <span className="rounded-full px-2.5 py-1 text-[10.5px]" style={{ background: is16 ? 'linear-gradient(180deg,#f7f9fb,#dfe4ea)' : 'rgba(120,120,128,0.10)', color: is16 ? '#4f5b68' : '#777', border: is16 ? '1px solid #b9c3ce' : 'none' }}>
+                      {L(lang, CHAT_EN[section.label] || section.label, section.label)}
                     </span>
                   </div>
                 )}
                 {section.groups.map((g) => (
                   <div key={g.date}>
                     <div className="relative z-10 flex flex-col items-center py-2">
-                      <span className="rounded-full px-2.5 py-1 text-[8.5px]" style={{ background: is16 ? 'linear-gradient(180deg,#f7f9fb,#dfe4ea)' : 'rgba(120,120,128,0.10)', color: is16 ? '#4f5b68' : '#777', border: is16 ? '1px solid #b9c3ce' : 'none' }}>
-                        {dateLabel(g.date)} {g.note ? `· ${g.note}` : ''} {groupTime(g) ? `· ${groupTime(g)}` : ''}
+                      <span className="rounded-full px-2.5 py-1 text-[11.5px]" style={{ background: is16 ? 'linear-gradient(180deg,#f7f9fb,#dfe4ea)' : 'rgba(120,120,128,0.10)', color: is16 ? '#4f5b68' : '#777', border: is16 ? '1px solid #b9c3ce' : 'none' }}>
+                        {dateLabel(g.date, true, lang)} {g.note ? `· ${L(lang, CHAT_EN[g.note] || g.note, g.note)}` : ''} {groupTime(g) ? `· ${groupTime(g)}` : ''}
                       </span>
                     </div>
                     {g.summary && (
-                      <div className="mx-6 mb-2 rounded px-2.5 py-2 text-[9px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.55)' : 'rgba(120,120,128,0.08)', color: is16 ? '#4f5b68' : '#777', border: is16 ? '1px solid rgba(0,0,0,0.08)' : 'none' }}>
-                        <span className="mr-1 font-semibold">요약</span>
+                      <div className="mx-6 mb-2 rounded px-2.5 py-2 text-[11.5px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.55)' : 'rgba(120,120,128,0.08)', color: is16 ? '#4f5b68' : '#777', border: is16 ? '1px solid rgba(0,0,0,0.08)' : 'none' }}>
+                        <span className="mr-1 font-semibold">{L(lang, 'Summary', '요약')}</span>
                         {g.summary.join(' ')}
                       </div>
                     )}
                     {g.items.map((item, ii) => {
                       const key = `${g.date}-${ii}`
-                      if (item.kind === 'vm') return <VoiceCard key={key} era={era} callId={item.call} onPlay={(id) => onCall(id, 'play')} />
-                      if (item.kind === 'missed') return <VoiceCard key={key} era={era} callId={item.call} missed onPlay={(id) => onCall(id, 'missed')} />
+                      if (item.kind === 'vm') return <VoiceCard key={key} era={era} lang={lang} callId={item.call} onPlay={(id) => onCall(id, 'play')} />
+                      if (item.kind === 'missed') return <VoiceCard key={key} era={era} lang={lang} callId={item.call} missed onPlay={(id) => onCall(id, 'missed')} />
                       if (item.kind === 'summary')
                         return (
-                          <div key={key} className="mx-6 my-2 rounded px-2.5 py-2 text-[9px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.55)' : 'rgba(120,120,128,0.08)', color: '#5d6976' }}>
+                          <div key={key} className="mx-6 my-2 rounded px-2.5 py-2 text-[11.5px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.55)' : 'rgba(120,120,128,0.08)', color: '#5d6976' }}>
                             {item.text}
                           </div>
                         )
@@ -430,7 +435,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
                       )
                     })}
                     {g.summaryAfter && (
-                      <div className="mx-6 mt-2 rounded px-2.5 py-2 text-[9px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.55)' : 'rgba(120,120,128,0.08)', color: is16 ? '#4f5b68' : '#777' }}>
+                      <div className="mx-6 mt-2 rounded px-2.5 py-2 text-[11.5px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.55)' : 'rgba(120,120,128,0.08)', color: is16 ? '#4f5b68' : '#777' }}>
                         {g.summaryAfter.join(' ')}
                       </div>
                     )}
@@ -443,6 +448,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
               <>
                 <ChoiceCard
                   era={era}
+                  lang={lang}
                   picked={choice}
                   onPick={(o) => {
                     setChoice(o)
@@ -475,23 +481,23 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
                 {seq >= 1 && (
                   <div className="anim-fade-up mb-2 flex items-center gap-2 rounded-md px-3 py-2" style={{ background: 'rgba(255,59,48,0.10)', border: '1px solid rgba(255,59,48,0.3)', color: '#7a1d18' }}>
                     <PhoneMissed size={14} />
-                    <div className="flex-1 text-[10px]">
-                      <div className="font-semibold">부재중 전화 · Happy Hogan</div>
-                      <div className="opacity-70">오늘 16:32 · 벨 5회</div>
+                    <div className="flex-1 text-[12px]">
+                      <div className="font-semibold">{L(lang, 'Missed call', '부재중 전화')} · Happy Hogan</div>
+                      <div className="opacity-70">{L(lang, 'Today 16:32 · 5 rings', '오늘 16:32 · 벨 5회')}</div>
                     </div>
-                    <button type="button" onClick={() => onCall('happy-noanswer', 'outgoing')} className="tap rounded px-2 py-1 text-[9px] font-semibold text-white" style={{ background: '#ff3b30' }}>
-                      다시 걸기
+                    <button type="button" onClick={() => onCall('happy-noanswer', 'outgoing')} className="tap rounded px-2 py-1 text-[10.5px] font-semibold text-white" style={{ background: '#ff3b30' }}>
+                      {L(lang, 'Call back', '다시 걸기')}
                     </button>
                   </div>
                 )}
                 {seq >= 2 && (
                   <div className="anim-fade-up rounded-md px-3 py-2" style={{ background: 'rgba(255,255,255,0.65)', border: '1px dashed #b0b8c2', color: '#3f4a56' }}>
-                    <div className="text-[8px] tracking-[0.14em] text-[#7c8794]">자동 응답 · 시스템</div>
-                    <div className="mt-1 text-[10px] leading-relaxed">지금은 통화할 수 없습니다. 문자로 연락 주세요.</div>
-                    <div className="mt-1 text-[8px] text-[#9aa3ad]">통신사 자동 응답입니다. (Happy Hogan의 번호)</div>
+                    <div className="text-[10px] tracking-[0.14em] text-[#7c8794]">{L(lang, 'AUTO REPLY · SYSTEM', '자동 응답 · 시스템')}</div>
+                    <div className="mt-1 text-[12px] leading-relaxed">{L(lang, 'Can’t take your call right now. Please text me.', '지금은 통화할 수 없습니다. 문자로 연락 주세요.')}</div>
+                    <div className="mt-1 text-[10px] text-[#9aa3ad]">{L(lang, 'Carrier auto-reply. (Happy Hogan’s number)', '통신사 자동 응답입니다. (Happy Hogan의 번호)')}</div>
                   </div>
                 )}
-                {seq === 0 && <div className="py-2 text-center text-[8.5px] text-[#8b939d]">읽는 중…</div>}
+                {seq === 0 && <div className="py-2 text-center text-[11px] text-[#8b939d]">{L(lang, 'Reading…', '읽는 중…')}</div>}
               </div>
             )}
             <div className="h-4" />
@@ -510,13 +516,13 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
   return (
     <div className="absolute inset-0 flex flex-col" style={{ background: is16 ? '#e9edf1' : theme.bg, color: theme.ink, fontFamily: theme.font }}>
       <StatusBar era={era} />
-      <AppHeader era={era} title="메시지" sub={is16 ? 'Messages' : undefined} onBack={onBack} right={<LangToggle era={era} lang={lang} setLang={setLang} />} />
+      <AppHeader era={era} title={L(lang, 'Messages', '메시지')} sub={is16 ? 'Messages' : undefined} onBack={onBack} right={<LangToggle era={era} lang={lang} setLang={setLang} />} />
 
       <div className="px-3 pb-2 pt-2">
         <div className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5" style={{ background: is16 ? 'linear-gradient(180deg,#fff,#e3e8ee)' : 'rgba(120,120,128,0.12)', border: is16 ? '1px solid #b9c3ce' : 'none', color: is16 ? '#7d8894' : '#8a8a8f' }}>
-          <Search size={12} />
-          <span className="text-[11px]">검색</span>
-          <span className="ml-auto text-[9px] opacity-60">{chatList.length}개 대화</span>
+          <Search size={13} />
+          <span className="text-[13px]">{L(lang, 'Search', '검색')}</span>
+          <span className="ml-auto text-[11px] opacity-60">{L(lang, `${chatList.length} chats`, `${chatList.length}개 대화`)}</span>
         </div>
       </div>
 
@@ -543,18 +549,18 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
                 <Avatar contact={ct} size={38} era={era} />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="truncate text-[12.5px] font-semibold">{ct.name}</span>
-                    <span className="truncate text-[8.5px] opacity-50">{ct.full}</span>
+                    <span className="truncate text-[16.5px] font-semibold">{ct.name}</span>
+                    <span className="truncate text-[11.5px] opacity-50">{ct.full}</span>
                     {isUnread && <span className="ml-auto h-2 w-2 shrink-0 rounded-full" style={{ background: '#2f8cff' }} />}
                   </div>
                   <div className="mt-0.5 flex items-center gap-1">
                     {c.id === 'ned' && <span className="text-[8px]">🕷</span>}
-                    <span className="truncate text-[10px] opacity-65">{preview}</span>
+                    <span className="truncate text-[14.5px] opacity-65">{preview}</span>
                   </div>
                 </div>
                 <div className="shrink-0 text-right">
-                  <div className="text-[8px] opacity-45">{lastTs ? lastTs.slice(5, 10) : ''}</div>
-                  <div className="text-[7.5px] opacity-35">{lastTs ? lastTs.slice(11) : ''}</div>
+                  <div className="text-[12px] opacity-45">{lastTs ? lastTs.slice(5, 10) : ''}</div>
+                  <div className="text-[10.5px] opacity-35">{lastTs ? lastTs.slice(11) : ''}</div>
                 </div>
                 {is16 ? (
                   <span className="ml-0.5 grid h-5 w-4 place-items-center rounded-sm" style={{ background: 'linear-gradient(90deg,#e6ebf0,#b9c3ce)', border: '1px solid #9aa6b3' }}>
@@ -572,7 +578,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
           {is16 && (
             <div className="mx-4 mb-4 rounded-lg p-3 text-[9px] leading-relaxed" style={{ background: 'rgba(255,255,255,0.6)', border: '1px solid #c3ccd6', color: '#5d6976' }}>
               <div className="mb-1 font-semibold">A ⇄ 가</div>
-              상단 토글로 영어 원문과 한국어 번역을 바꿀 수 있어요. 말풍선을 두 번 탭하면 ❤️ 반응이 남습니다.
+              {L(lang, 'Use the toggle above to switch between the English original and the Korean translation. Double-tap a bubble to leave a ❤️.', '상단 토글로 영어 원문과 한국어 번역을 바꿀 수 있어요. 말풍선을 두 번 탭하면 ❤️ 반응이 남습니다.')}
             </div>
           )}
         </div>

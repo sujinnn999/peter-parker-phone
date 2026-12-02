@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { SkipForward } from 'lucide-react'
+import { useLang, L } from './Lang'
 
 /* ------------------------------------------------------------- ash canvas */
 function useAshCanvas(active) {
@@ -59,6 +60,7 @@ function useAshCanvas(active) {
 }
 
 export function AshFX({ onSwitch, onDone }) {
+  const { lang } = useLang()
   const canvasRef = useAshCanvas(true)
   const [step, setStep] = useState(0)
   const [out, setOut] = useState(false)
@@ -124,7 +126,7 @@ export function AshFX({ onSwitch, onDone }) {
       <div className="absolute inset-x-6 top-[30%] z-20 text-center" style={{ opacity: step >= 1 ? 1 : 0, transition: 'opacity 1200ms ease', background: 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.78) 18%, rgba(0,0,0,0.78) 82%, transparent 100%)', padding: '26px 0' }}>
         <div className="text-[8px] tracking-[0.4em] text-white/60">I DON’T FEEL SO GOOD</div>
         <div className="mt-2 text-[18px] font-light leading-relaxed text-white" style={{ textShadow: '0 0 24px rgba(255,255,255,0.25)' }}>“Mr. Stark, I don’t feel so good…”</div>
-        <div className="mt-1 text-[11px] leading-relaxed text-white/80">“스타크 씨, 나 좀 이상해요…”</div>
+        <div className="mt-1 text-[11px] leading-relaxed text-white/80">{L(lang, '“Mr. Stark, I don’t feel so good…”', '“스타크 씨, 나 좀 이상해요…”')}</div>
         <div className="mt-3 text-[10px] italic text-white/45">“I don’t wanna go.”</div>
       </div>
 
@@ -150,7 +152,7 @@ export function AshFX({ onSwitch, onDone }) {
       <div className="absolute inset-x-0 bottom-[22%] z-20 text-center" style={{ opacity: step >= 2 ? 1 : 0, transition: 'opacity 900ms ease' }}>
         <div className="text-[7px] tracking-[0.45em] text-white/35">2018 · 04 · 27</div>
         <div className="mt-2 text-[13px] tracking-[0.32em] text-white/80">5 YEARS LATER</div>
-        <div className="mt-1 text-[8px] tracking-[0.18em] text-white/40">그리고 아무것도 예전 같지 않았다</div>
+        <div className="mt-1 text-[8px] tracking-[0.18em] text-white/40">{L(lang, 'and nothing was ever the same', '그리고 아무것도 예전 같지 않았다')}</div>
       </div>
 
       {/* white flash */}
@@ -172,6 +174,7 @@ export function AshFX({ onSwitch, onDone }) {
 const SPELL_NAMES = ['MAY', 'NED', 'MJ', 'HAPPY', 'TONY', 'BETTY', 'PETER PARKER']
 
 export function SpellFX({ onSwitch, onDone }) {
+  const { lang } = useLang()
   const [step, setStep] = useState(0)
   const [nameIdx, setNameIdx] = useState(0)
   const [out, setOut] = useState(false)
@@ -291,14 +294,14 @@ export function SpellFX({ onSwitch, onDone }) {
         <div key={nameIdx} className="anim-glitch-a mt-3 text-[30px] font-light tracking-[0.2em]" style={{ color: '#ffe0ae', textShadow: '0 0 18px rgba(255,180,90,0.6), 2px 0 rgba(255,45,120,0.5), -2px 0 rgba(0,229,255,0.4)' }}>
           …{SPELL_NAMES[nameIdx]}…
         </div>
-        <div className="mt-2 text-[9px] tracking-[0.14em] text-white/35">기억이 이름부터 지워진다</div>
+        <div className="mt-2 text-[9px] tracking-[0.14em] text-white/35">{L(lang, 'Memory erases the name first', '기억이 이름부터 지워진다')}</div>
       </div>
 
       {/* who is peter parker */}
       <div className="absolute inset-x-0 bottom-[26%] z-20 text-center" style={{ opacity: step >= 3 ? 1 : 0, transition: 'opacity 600ms' }}>
         <div className="anim-flicker text-[14px] tracking-[0.3em] text-white" style={{ textShadow: '0 0 16px rgba(255,255,255,0.4)' }}>WHO IS PETER PARKER?</div>
         <div className="mt-2 text-[8px] tracking-[0.2em] text-[#c48aff]/70">…MJ… …NED… …MAY… …HAPPY…</div>
-        <div className="mt-3 text-[8px] text-white/30">아무도 대답하지 않는다</div>
+        <div className="mt-3 text-[8px] text-white/30">{L(lang, 'No one answers', '아무도 대답하지 않는다')}</div>
       </div>
 
       {/* static / glitch bands */}
@@ -335,6 +338,7 @@ export function SpellFX({ onSwitch, onDone }) {
 
 /* ------------------------------------------------------------ glitch nav */
 export function GlitchFX({ onSwitch, onDone }) {
+  const { lang } = useLang()
   const done = useRef(false)
   useEffect(() => {
     const t1 = setTimeout(() => {

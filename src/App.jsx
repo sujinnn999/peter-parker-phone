@@ -26,6 +26,7 @@ const HAPPY_NO_ANSWER = {
   time: '16:32',
   duration: 0,
   note: '자동 응답으로만 돌아오는 발신 — 수신자 없음',
+  noteEn: 'Outgoing call that only ever reaches an auto-reply — nobody picks up',
   cues: [],
   noAnswer: true,
 }

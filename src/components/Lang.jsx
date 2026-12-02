@@ -6,6 +6,9 @@ export const useLang = () => useContext(LangContext)
 /** pick the Korean text only when the app is in 번역 mode */
 export const tr = (lang, orig, ko) => (lang === 'ko' && ko ? ko : orig)
 
+/** English by default, Korean only in 번역 mode */
+export const L = (lang, en, ko) => (lang === 'ko' ? (ko ?? en) : (en ?? ko))
+
 export function LangToggle({ era = '2016', variant }) {
   const { lang, setLang } = useLang()
   const ko = lang === 'ko'

@@ -1,12 +1,13 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Delete, Lock, Fingerprint, ChevronUp, ChevronRight } from 'lucide-react'
 import { StatusBar } from './Chrome'
 import { SpiderEmblem } from './Art'
 import { T } from './theme'
+import { useLang, L } from './Lang'
 import Wall2016 from './Wall2016'
 
 /** The 2016 3GS shows the film prop's lock screen: 11:42, Friday October 14. */
-const LOCK16 = { clock: '11:42', date: '10월 14일 금요일' }
+const LOCK16 = { clock: '11:42', date: 'Friday, October 14', dateKo: '10월 14일 금요일' }
 
 function Wallpaper({ era }) {
   if (era === '2016') return <Wall2016 />
@@ -48,6 +49,139 @@ function Wallpaper({ era }) {
   )
 }
 
+/* --------------------------------------------------- slide to unlock */
+function SlideToUnlock({ compact = false, label, onUnlock }) {
+  const trackRef = useRef(null)
+  const [drag, setDrag] = useState(0)
+  const [dragging, setDragging] = useState(false)
+  const state = useRef({ startX: 0, base: 0, span: 1, drag: 0 })
+
+  const knob = compact ? 36 : 51
+  const inset = compact ? 4 : 2
+
+  const span = () => {
+    const w = trackRef.current ? trackRef.current.clientWidth : 0
+    return Math.max(1, w - knob - inset * 2)
+  }
+
+  const down = (e) => {
+    e.preventDefault()
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch (err) {
+      /* pointer capture is a nicety, not a requirement */
+    }
+    state.current = { startX: e.clientX, base: state.current.drag, span: span() }
+    setDragging(true)
+  }
+
+  const move = (e) => {
+    if (!dragging) return
+    const { startX, base, span: sp } = state.current
+    const next = Math.min(1, Math.max(0, base + (e.clientX - startX) / sp))
+    state.current.drag = next
+    setDrag(next)
+  }
+
+  const end = () => {
+    if (!dragging) return
+    setDragging(false)
+    if (state.current.drag >= 0.7) {
+      state.current.drag = 1
+      setDrag(1)
+      setTimeout(onUnlock, 200)
+    } else {
+      state.current.drag = 0
+      setDrag(0)
+    }
+  }
+
+  return (
+    <div
+      ref={trackRef}
+      className="relative block w-full select-none overflow-hidden"
+      style={compact ? {
+        height: 44,
+        borderRadius: 999,
+        background: 'linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06))',
+        border: '1px solid rgba(255,255,255,0.3)',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25)',
+        touchAction: 'none',
+      } : {
+        height: 56,
+        borderRadius: 9,
+        background: 'linear-gradient(180deg, rgba(9,14,30,0.78), rgba(2,5,16,0.86))',
+        border: '1px solid rgba(255,255,255,0.18)',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 8px rgba(0,0,0,0.45)',
+        touchAction: 'none',
+      }}
+    >
+      <span
+        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        style={compact ? {
+          fontSize: 12,
+          letterSpacing: '0.06em',
+          color: 'rgba(255,255,255,0.85)',
+          textShadow: '0 1px 2px rgba(0,0,0,0.8)',
+          opacity: Math.max(0, 1 - drag * 1.3),
+        } : {
+          fontSize: 14.5,
+          fontWeight: 500,
+          letterSpacing: '0.01em',
+          color: 'rgba(214,222,236,0.78)',
+          paddingLeft: 34,
+          opacity: Math.max(0, 1 - drag * 1.3),
+        }}
+      >
+        {label}
+      </span>
+      <button
+        type="button"
+        aria-label={label}
+        onPointerDown={down}
+        onPointerMove={move}
+        onPointerUp={end}
+        onPointerCancel={end}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            onUnlock()
+          }
+        }}
+        className="absolute grid place-items-center"
+        style={compact ? {
+          top: 3,
+          left: `calc(${inset}px + ${drag} * (100% - ${knob + inset * 2}px))`,
+          width: knob,
+          height: knob,
+          borderRadius: 999,
+          background: 'linear-gradient(180deg,#fdfdfd,#c9ced4)',
+          boxShadow: '0 2px 4px rgba(0,0,0,0.5)',
+          color: '#3a4a5c',
+          touchAction: 'none',
+          cursor: dragging ? 'grabbing' : 'grab',
+          transition: dragging ? 'none' : 'left 380ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+        } : {
+          top: inset,
+          left: `calc(${inset}px + ${drag} * (100% - ${knob + inset * 2}px))`,
+          width: knob,
+          height: knob,
+          borderRadius: 7,
+          background: 'linear-gradient(180deg, #ffffff 0%, #f2f4f6 46%, #cfd4da 52%, #b8bec6 100%)',
+          border: '1px solid rgba(255,255,255,0.9)',
+          boxShadow: '0 1px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.9)',
+          color: '#59616d',
+          touchAction: 'none',
+          cursor: dragging ? 'grabbing' : 'grab',
+          transition: dragging ? 'none' : 'left 380ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+        }}
+      >
+        <ChevronRight size={compact ? 16 : 30} strokeWidth={2.4} />
+      </button>
+    </div>
+  )
+}
+
 function Dots({ n }) {
   return (
     <div className="flex items-center justify-center gap-3.5">
@@ -72,6 +206,7 @@ function Dots({ n }) {
 
 export default function LockScreen({ era, meta, onUnlock }) {
   const theme = T[era]
+  const { lang } = useLang()
   const [stage, setStage] = useState('cover')
   const [pin, setPin] = useState('')
   const [error, setError] = useState(false)
@@ -131,20 +266,20 @@ export default function LockScreen({ era, meta, onUnlock }) {
         <div className={`relative z-10 flex flex-1 flex-col ${is16 ? 'text-white' : is30 ? 'text-[#d9f6ff]' : 'text-white'}`}>
           <StatusBar era={era} light />
           <div className="mt-4 flex flex-col items-center">
-            <div className="mb-1 text-[10px] tracking-[0.2em] opacity-70">{is16 ? 'ENTER PASSCODE' : is30 ? 'DECRYPT // 4-DIGIT' : '암호 입력'}</div>
+            <div className="mb-1 text-[10px] tracking-[0.2em] opacity-70">{is16 ? 'ENTER PASSCODE' : is30 ? 'DECRYPT // 4-DIGIT' : L(lang, 'ENTER PASSCODE', '암호 입력')}</div>
             <div className={`mb-3 text-[26px] font-light ${is30 ? 'neon-text' : ''}`}>{meta.clock}</div>
             <div style={{ color: error ? '#ff5a6a' : undefined }}>
               <Dots n={pin.length} />
             </div>
             <div className="mt-2 h-4 text-[10px]" style={{ color: error ? '#ff8a95' : 'rgba(255,255,255,0.65)' }}>
-              {error ? '암호가 틀렸습니다' : pin.length === 4 ? '해제 중…' : ''}
+              {error ? L(lang, 'Wrong passcode', '암호가 틀렸습니다') : pin.length === 4 ? L(lang, 'Unlocking…', '해제 중…') : ''}
             </div>
           </div>
 
           <div className="mt-auto px-4 pb-6">
             {showHint && (
               <div className="anim-fade-up mx-auto mb-3 max-w-[260px] rounded-lg px-3 py-2 text-center text-[10.5px]" style={{ background: 'rgba(0,0,0,0.45)', color: '#ffe8a8' }}>
-                힌트 · {meta.hint}
+                {L(lang, `Hint · ${meta.hint}`, `힌트 · ${meta.hintKo || meta.hint}`)}
               </div>
             )}
             <div className="grid grid-cols-3 gap-x-6 gap-y-3">
@@ -152,15 +287,15 @@ export default function LockScreen({ era, meta, onUnlock }) {
                 <KeyBtn key={k} era={era} onClick={() => press(k)}>{k}</KeyBtn>
               ))}
               <button type="button" onClick={() => setShowHint((v) => !v)} className="tap mx-auto text-[11px] opacity-80" style={{ width: 68, height: 56 }}>
-                힌트
+                {L(lang, 'Hint', '힌트')}
               </button>
               <KeyBtn era={era} onClick={() => press('0')}>0</KeyBtn>
-              <button type="button" onClick={() => press('del')} className="tap mx-auto grid place-items-center opacity-90" style={{ width: 68, height: 56 }} aria-label="지우기">
+              <button type="button" onClick={() => press('del')} className="tap mx-auto grid place-items-center opacity-90" style={{ width: 68, height: 56 }} aria-label={L(lang, 'Delete', '지우기')}>
                 <DeleteBar era={era} />
               </button>
             </div>
             <button type="button" onClick={() => { setStage('cover'); setPin('') }} className="tap mx-auto mt-3 block text-[10.5px] opacity-60">
-              취소
+              {L(lang, 'Cancel', '취소')}
             </button>
           </div>
         </div>
@@ -196,52 +331,21 @@ export default function LockScreen({ era, meta, onUnlock }) {
                 {LOCK16.clock}
               </div>
               <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: '0.005em', textShadow: '0 1px 8px rgba(0,0,0,0.6)' }}>
-                {LOCK16.date}
+                {L(lang, LOCK16.date, LOCK16.dateKo)}
               </div>
             </div>
           </div>
 
           <div className="flex-1" />
 
-          {/* slide to unlock */}
+          {/* slide to unlock — drag the knob all the way right */}
           <div className="px-3 pb-5">
-            <button
-              type="button"
-              onClick={unlockCover}
-              className="tap relative block w-full overflow-hidden"
-              style={{
-                height: 56,
-                borderRadius: 9,
-                background: 'linear-gradient(180deg, rgba(9,14,30,0.78), rgba(2,5,16,0.86))',
-                border: '1px solid rgba(255,255,255,0.18)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 8px rgba(0,0,0,0.45)',
-              }}
-            >
-              <span
-                className="absolute inset-0 flex items-center justify-center"
-                style={{ fontSize: 14.5, fontWeight: 500, letterSpacing: '0.01em', color: 'rgba(214,222,236,0.78)', paddingLeft: 34 }}
-              >
-                밀어서 잠금해제
-              </span>
-              <span
-                className="absolute grid place-items-center transition-all duration-300"
-                style={{
-                  top: 2,
-                  left: slid ? 'calc(100% - 56px)' : 2,
-                  width: 51,
-                  height: 51,
-                  borderRadius: 7,
-                  background: 'linear-gradient(180deg, #ffffff 0%, #f2f4f6 46%, #cfd4da 52%, #b8bec6 100%)',
-                  border: '1px solid rgba(255,255,255,0.9)',
-                  boxShadow: '0 1px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.9)',
-                  color: '#59616d',
-                }}
-              >
-                <ChevronRight size={30} strokeWidth={2.4} />
-              </span>
-            </button>
+            <SlideToUnlock
+              onUnlock={unlockCover}
+              label={L(lang, 'Slide to unlock', '밀어서 잠금해제')}
+            />
             <div className="mt-2.5 text-center" style={{ fontSize: 9.5, letterSpacing: '0.02em', color: 'rgba(220,230,245,0.55)' }}>
-              메이 이모의 헌 폰 · 암호는 내 생일
+              {L(lang, 'Aunt May’s old phone · the passcode is my birthday', '메이 이모의 헌 폰 · 암호는 내 생일')}
             </div>
           </div>
         </div>
@@ -270,14 +374,14 @@ export default function LockScreen({ era, meta, onUnlock }) {
           >
             {meta.clock}
           </div>
-          <div className="mt-2 text-[13px] tracking-wide opacity-90">{meta.dateLabel}</div>
+          <div className="mt-2 text-[13px] tracking-wide opacity-90">{L(lang, meta.dateLabel, meta.dateLabelKo)}</div>
           {era === '2030' && (
             <div className="mt-1 text-[9px] tracking-[0.28em] text-[#6c8ea3]">HELL’S KITCHEN · 00:03:12</div>
           )}
           {era === '2024' && (
             <div className="mt-5 flex items-center gap-2 text-[10px] opacity-75">
               <span className="h-px w-8 bg-white/40" />
-              <span>정체 폭로 D+1 · QUEENS</span>
+              <span>{L(lang, 'EXPOSED D+1 · QUEENS', '정체 폭로 D+1 · QUEENS')}</span>
               <span className="h-px w-8 bg-white/40" />
             </div>
           )}
@@ -286,25 +390,7 @@ export default function LockScreen({ era, meta, onUnlock }) {
         {/* slide to unlock */}
         <div className="px-5 pb-5">
           {era === '2016' ? (
-            <button type="button" onClick={unlockCover} className="tap relative block w-full overflow-hidden rounded-full" style={{ height: 44 }}>
-              <div className="absolute inset-0 rounded-full" style={{ background: 'linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06))', border: '1px solid rgba(255,255,255,0.3)', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25)' }} />
-              <span className="absolute inset-0 flex items-center justify-center text-[12px] tracking-[0.06em]" style={{ color: 'rgba(255,255,255,0.85)', textShadow: '0 1px 2px rgba(0,0,0,0.8)' }}>
-                밀어서 잠금 해제
-              </span>
-              <span
-                className="absolute top-1 grid place-items-center rounded-full transition-all duration-300"
-                style={{
-                  left: slid ? 'calc(100% - 40px)' : 4,
-                  width: 36,
-                  height: 36,
-                  background: 'linear-gradient(180deg,#fdfdfd,#c9ced4)',
-                  boxShadow: '0 2px 4px rgba(0,0,0,0.5)',
-                  color: '#3a4a5c',
-                }}
-              >
-                <ChevronUp size={16} style={{ transform: 'rotate(90deg)' }} />
-              </span>
-            </button>
+            <SlideToUnlock compact onUnlock={unlockCover} label={L(lang, 'Slide to unlock', '밀어서 잠금 해제')} />
           ) : era === '2030' ? (
             <button type="button" onClick={unlockCover} className="tap group mx-auto mb-2 flex flex-col items-center gap-2">
               <span className="relative grid h-14 w-14 place-items-center rounded-full" style={{ border: '1px solid rgba(0,229,255,0.35)', background: 'rgba(0,229,255,0.05)', boxShadow: '0 0 24px rgba(0,229,255,0.18)' }}>
@@ -314,22 +400,23 @@ export default function LockScreen({ era, meta, onUnlock }) {
               <span className="text-[9px] tracking-[0.32em] text-[#7ef0ff]">TAP TO DECRYPT</span>
             </button>
           ) : (
-            <button type="button" onClick={unlockCover} className="tap mx-auto mb-1 flex flex-col items-center gap-1.5 opacity-90">
-              <span className="grid h-9 w-9 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.14)', backdropFilter: 'blur(6px)' }}>
-                <ChevronUp size={18} />
-              </span>
-              <span className="text-[10.5px]">위로 밀어서 잠금 해제</span>
-            </button>
+            <div className="mb-1">
+              <SlideToUnlock
+                compact
+                onUnlock={unlockCover}
+                label={L(lang, 'Slide to unlock', '밀어서 잠금 해제')}
+              />
+            </div>
           )}
           <div className="mt-3 text-center text-[9px]" style={{ color: era === '2030' ? 'rgba(126,240,255,0.5)' : 'rgba(255,255,255,0.45)' }}>
-            {era === '2016' ? '메이 이모의 헌 폰 · 암호는 내 생일' : era === '2024' ? '암호는 아직 내 생일' : '잊지 않기 위해 남겨둔 번호'}
+            {era === '2016' ? L(lang, 'Aunt May’s old phone · the passcode is my birthday', '메이 이모의 헌 폰 · 암호는 내 생일') : era === '2024' ? L(lang, 'The passcode is still my birthday', '암호는 아직 내 생일') : L(lang, 'A number kept so I wouldn’t forget', '잊지 않기 위해 남겨둔 번호')}
           </div>
         </div>
       </div>
       {stage === 'cover' && (
         <div className="pointer-events-none absolute bottom-[92px] left-0 right-0 z-10 text-center">
           <span className="rounded-full px-2 py-1 text-[8.5px] tracking-[0.18em]" style={{ background: 'rgba(0,0,0,0.3)', color: 'rgba(255,255,255,0.55)' }}>
-            TAP TO UNLOCK
+            {era === '2030' ? 'TAP TO DECRYPT' : 'DRAG TO UNLOCK'}
           </span>
         </div>
       )}
