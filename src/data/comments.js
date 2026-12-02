@@ -131,6 +131,35 @@ export const VIDEO_COMMENTS = {
 
 /* Safari article comments — same shape as the YouTube threads. */
 export const SAFARI_COMMENTS = {
+  'avengers-split': [
+    {
+      user: '@steve_did_nothing_wrong', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'he saved more than half the planet and now there is a federal warrant with his name on it. #teamcap', ko: '그 사람은 지구 절반 넘게 구했는데 지금은 이름이 적힌 연방 체포영장이 있음. #팀캡', likes: '12K', hue: '#2a4a5a',
+      replies: [
+        { user: '@accords_reader', agoEn: '48 minutes ago', agoKo: '48분 전', en: 'he also broke five people out of an ocean prison. hire a lawyer, not a hashtag', ko: '그 사람은 바다 위 수용소에서 다섯 명도 빼냈음. 해시태그 말고 변호사를 구해줘', likes: '4.1K', hue: '#5a3a6a' },
+        { user: '@steve_did_nothing_wrong', agoEn: '30 minutes ago', agoKo: '30분 전', en: '@accords_reader those five were never charged with anything. that is the whole point', ko: '@accords_reader 그 다섯 명은 기소된 적도 없음. 그게 핵심임', likes: '2.2K', hue: '#2a4a5a' },
+      ],
+    },
+    {
+      user: '@queenswindow', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'so the active roster is Tony Stark, a colonel learning to walk again, and a guy who floats. three people. for an invasion.', ko: '그래서 현역은 토니 스타크, 다시 걷는 연습 중인 대령, 떠다니는 사람. 세 명임. 침공이 온다면.', likes: '8.7K', hue: '#2a5a6a',
+      replies: [
+        { user: '@starkwatchdaily', agoEn: '1 hour ago', agoKo: '1시간 전', en: 'four if you count the kid. oh wait. nobody is counting the kid.', ko: '그 애까지 세면 네 명임. 아, 아무도 그 애는 안 세네.', likes: '3.2K', hue: '#6a4a2a' },
+      ],
+    },
+    {
+      user: '@hague_observer', agoEn: '3 hours ago', agoKo: '3시간 전', en: '117 countries signed a document and it still comes down to whether the strongest man on earth picks up the phone', ko: '117개국이 문서에 사인했는데 결국 지구에서 제일 센 남자가 전화를 받느냐 문제로 남았음', likes: '6.3K', hue: '#3a4a6a',
+      replies: [
+        { user: '@policy_nerd_qc', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'that is every treaty ever written. the phone call was always the point', ko: '모든 조약이 원래 그럼. 전화가 항상 요점이었음', likes: '1.4K', hue: '#4a5a3a' },
+      ],
+    },
+    {
+      user: '@wanda_deserves_a_line', agoEn: '4 hours ago', agoKo: '4시간 전', en: 'everyone is arguing about a shield and a signature. a girl who has been locked up twice does not appear in this article once', ko: '다들 방패랑 사인 얘기만 함. 두 번이나 갇혔던 애는 이 기사에 한 번도 안 나옴', likes: '5.1K', hue: '#6a3a4a',
+      replies: [
+        { user: '@bugle_editor_desk', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'we asked. nobody would confirm where she is being held, or if she is being held', ko: '물어봤습니다. 어디에 구금됐는지, 구금 중인지도 확인해 주지 않았어요', likes: '2.6K', hue: '#6a2a2a' },
+      ],
+    },
+    {
+      user: '@bugle_subscriber', agoEn: '6 hours ago', agoKo: '6시간 전', en: 'a wedding announcement on Saturday and a wanted list running underneath it. nobody is running this town', ko: '토요일엔 결혼 발표, 그 밑에는 수배 명단. 이 도시를 관리하는 사람은 없음', likes: '3.9K', hue: '#7a4a2a' },
+  ],
   'tony-pepper-marriage': [
     {
       user: '@dailybuglefan', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'a MAJOR AVENGERS announcement and it turns out to be a ring?! did somebody drop out of the lineup or what', ko: '중대한 어벤져스 발표라더니 결혼 발표였어?! 누가 빠진 거 아님?', likes: '4.2K', hue: '#6a2a2a',

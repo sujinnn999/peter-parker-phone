@@ -420,6 +420,25 @@ export const SAFARI = {
     history: ['dailybugle.net', 'queenslibrary.org', 'midtownscience.edu'],
     articles: [
       {
+        id: 'avengers-split',
+        source: 'DAILY BUGLE',
+        date: '2016.09.26',
+        headline: 'THREE MONTHS AFTER LEIPZIG: ONE AVENGER HAS A SPOKESMAN, THE OTHER HAS A WARRANT',
+        dek: 'The Sokovia Accords have 117 signatures. Steve Rogers has an arrest warrant. Both sides still call themselves the Avengers.',
+        accent: '#c8102e',
+        body: [
+          'By BETTY BRANT, Staff Reporter',
+          'Three months after the Avengers split, the paperwork has arrived. The Sokovia Accords — the international framework placing every enhanced individual under civilian oversight — have now been ratified by 117 countries. The oversight panel meets for the fourth time next month. It still does not have a chair.',
+          'The public remembers June 30: nine minutes on a tarmac in Leipzig, between the most famous team in the world and itself. No deaths were reported. Two dozen vehicles were destroyed. A terminal was evacuated in the middle of the afternoon, and a man in a red and gold suit was filmed flying into a wall.',
+          'What followed is the part still being written in courtrooms. Steve Rogers, the man the world still calls Captain America, has not been seen since July, when he and four other prisoners escaped a holding facility at sea. There is a federal warrant for his arrest. Interpol has a notice out. No country has offered him amnesty. Two, according to officials who would not be named, have quietly let it be known that they would not arrest him if he landed.',
+          'The other side of the split has a lobby, a legal team and a press officer. Tony Stark operates out of the Avengers Compound with a roster he will not describe. Col. James Rhodes, injured in the Leipzig incident, is walking again and has been cleared for light duty. The Vision has been photographed twice this month, both times hovering over nothing in particular.',
+          'Asked how many Avengers are currently cleared for active duty, a Stark Industries spokesman said, “Enough.”',
+          'Secretary of State Thaddeus Ross, who presented the Accords to the team in June, declined an interview. In testimony before the panel this spring he described the document as “not a punishment. A signature.” Critics of the Accords have a different sentence: they point out that the countries now demanding a signature are the same countries that spent a decade asking the Avengers to arrive faster.',
+          'Mr. Stark’s most public act since Leipzig has not been a rescue. On Saturday he called the press to the compound for a “major Avengers announcement” and announced his engagement to Pepper Potts. Reporters who asked about the status of the team were told there was no announcement to make.',
+          'The panel meets again in November. Until then the Avengers exist on paper, and the paper is very specific about which side of it a person is on. Mr. Rogers has a warrant. Mr. Stark has a spokesman. The rest of us have a phone number that nobody has answered since June.',
+        ],
+      },
+      {
         id: 'tony-pepper-marriage',
         source: 'DAILY BUGLE',
         date: '2016.09.24',
