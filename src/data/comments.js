@@ -532,9 +532,6 @@ export const SAFARI_COMMENTS = {
         { user: 'washed_four_times', agoEn: '3 hours ago', agoKo: '3시간 전', likes: '2.4K', hue: '#2f6a5a', en: 'the city washes it and you rewrite it before the concrete dries. respect', ko: '시가 씻어내고 네가 콘크리트 마르기 전에 다시 쓰는 거. 존경함' },
       ],
     },
-    { user: 'midtown_junior', agoEn: '4 hours ago', agoKo: '4시간 전', likes: '5.1K', hue: '#3a5a7a',
-      en: 'the banner in our gym says NOT YET and nobody explains it and everybody knows exactly what it means',
-      ko: '우리 체육관 현수막에 NOT YET이라고 쓰여 있는데 아무도 설명 안 하고 다들 정확히 무슨 뜻인지 앎' },
     {
       user: 'iron_legacy_nyc', agoEn: '3 hours ago', agoKo: '3시간 전', likes: '9.7K', hue: '#7a4a2a',
       en: 'he carried a nuke into a hole in the sky in 2012. some of us have been saying thank you since then',

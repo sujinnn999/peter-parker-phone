@@ -589,7 +589,6 @@ export const SAFARI = {
           'Eight months after the battle, the corner of 42nd and 8th is still covered in chalk. Somebody writes WE MISS YOU, TONY on the pavement every Sunday. The city has washed the sidewalk four times. It comes back before the concrete is dry.',
           '“He was not from here,” said Rosa Delgado, who runs the bodega on the corner and stopped asking people to move along in December. “But he was from here.”',
           'The flowers are the part that surprises people. They are not expensive. Deli roses, mostly, the kind wrapped in plastic. A stack of thank-you notes sits in a Ziploc bag taped to the wall so the rain will not take them.',
-          'Midtown School of Science & Technology, which lost three students in the Snap and got all three back, hung a banner in the gym in March. One side says THANK YOU. The other says NOT YET. Nobody at the school could explain the second word. Everybody understood it.',
           'The harder question is the one the city asks quietly now: who is next? The Avengers compound is quieter than it used to be. Colonel Rhodes has been photographed at the UN twice this month. Pepper Potts has not spoken publicly since the funeral.',
           'A spokesman for Stark Industries said the company has “no announcement to make about leadership” and asked that the family be allowed to grieve.',
           'On Sunday night someone left a single web-strand hanging from the fire escape above the mural, with one flower taped to it. By morning the strand was gone. The tape was still there.',
