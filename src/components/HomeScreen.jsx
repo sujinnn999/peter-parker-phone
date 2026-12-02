@@ -195,7 +195,7 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
               style={{ background: 'rgba(255,255,255,0.16)', backdropFilter: 'blur(20px)', border: '0.5px solid rgba(255,255,255,0.2)' }}
             >
               {(meta.dock || []).map((id) => (
-                <AppIcon key={id} app={id} era={era} size={50} onClick={() => onOpen(id)} badge={badgeFor?.(id)} />
+                <AppIcon key={id} app={id} era={era} size={50} label={false} onClick={() => onOpen(id)} badge={badgeFor?.(id)} />
               ))}
             </div>
           </div>

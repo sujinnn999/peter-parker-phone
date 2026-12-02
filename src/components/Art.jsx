@@ -237,7 +237,7 @@ export const IOS14_ICONS = {
 /* iOS 14 glyphs, drawn on the 48-unit grid inside the rounded square. */
 function Ios14Glyph({ app, size = 54, lang = 'orig' }) {
   const W = '#ffffff'
-  const wrap = (children, fill = 'transparent') => (
+  const wrap = (children) => (
     <svg
       width={Math.round(size * 0.68)}
       height={Math.round(size * 0.68)}
@@ -245,7 +245,7 @@ function Ios14Glyph({ app, size = 54, lang = 'orig' }) {
       aria-hidden
       style={{ display: 'block', position: 'relative' }}
     >
-      {fill !== 'transparent' && <rect x="0" y="0" width="48" height="48" fill={fill} />}
+      {children}
     </svg>
   )
 

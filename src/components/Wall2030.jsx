@@ -1,15 +1,20 @@
 import React from 'react'
 import { WALL30 } from './theme'
 
-/* Galaxy Z Flip wallpaper — deep black/navy with a quiet blue-violet bloom. */
-const PETAL = 'M0 12 C 34 -16 48 -76 18 -130 C -14 -86 -18 -28 0 12 Z'
-
-const petals = (count, offset = 0, grow = 0) =>
-  Array.from({ length: count }).map((_, i) => {
-    const a = offset + (360 / count) * i
-    const s = 0.84 + ((i * 7) % 5) * 0.05 + grow
-    return <path key={`${offset}-${i}`} d={PETAL} fill="url(#w30-petal)" transform={`rotate(${a}) scale(${s.toFixed(3)})`} />
-  })
+/* Galaxy Z Flip wallpaper — deep black/navy with one quiet blue-violet bloom. */
+const petals = (count, offset, rx, ry, cy) =>
+  Array.from({ length: count }).map((_, i) => (
+    <ellipse
+      key={`${offset}-${i}`}
+      cx="0"
+      cy={cy}
+      rx={rx}
+      ry={ry}
+      fill="url(#w30-petal)"
+      transform={`rotate(${offset + (360 / count) * i})`}
+      opacity={i % 2 ? 0.82 : 1}
+    />
+  ))
 
 export default function Wall2030() {
   return (
@@ -21,38 +26,38 @@ export default function Wall2030() {
         aria-hidden
       >
         <defs>
-          <radialGradient id="w30-petal" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="152">
-            <stop offset="0%" stopColor={WALL30.petalIn} stopOpacity="0.92" />
-            <stop offset="36%" stopColor={WALL30.petalMid} stopOpacity="0.74" />
-            <stop offset="72%" stopColor={WALL30.petalOut} stopOpacity="0.48" />
-            <stop offset="100%" stopColor={WALL30.petalTip} stopOpacity="0.16" />
+          <radialGradient id="w30-petal" gradientUnits="userSpaceOnUse" cx="0" cy="10" r="150">
+            <stop offset="0%" stopColor={WALL30.petalIn} stopOpacity="0.95" />
+            <stop offset="34%" stopColor={WALL30.petalMid} stopOpacity="0.80" />
+            <stop offset="70%" stopColor={WALL30.petalOut} stopOpacity="0.55" />
+            <stop offset="100%" stopColor={WALL30.petalTip} stopOpacity="0.20" />
           </radialGradient>
           <radialGradient id="w30-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={WALL30.glow} stopOpacity="0.40" />
-            <stop offset="55%" stopColor={WALL30.glow} stopOpacity="0.14" />
+            <stop offset="0%" stopColor={WALL30.glow} stopOpacity="0.30" />
+            <stop offset="58%" stopColor={WALL30.glow} stopOpacity="0.10" />
             <stop offset="100%" stopColor={WALL30.glow} stopOpacity="0" />
           </radialGradient>
           <linearGradient id="w30-veil" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#02030a" stopOpacity="0" />
             <stop offset="58%" stopColor="#02030a" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#010207" stopOpacity="0.86" />
+            <stop offset="100%" stopColor="#010207" stopOpacity="0.88" />
           </linearGradient>
         </defs>
 
-        <ellipse cx="198" cy="286" rx="246" ry="272" fill="url(#w30-glow)" />
+        <ellipse cx="192" cy="292" rx="230" ry="250" fill="url(#w30-glow)" />
 
-        <g transform="translate(196 292)" opacity="0.9">
-          <g style={{ filter: 'blur(5px)' }} opacity="0.6">
-            {petals(7, 12, 0.26)}
+        <g transform="translate(192 300)">
+          <g style={{ filter: 'blur(3px)' }} opacity="0.5">
+            {petals(10, 18, 34, 78, -48)}
           </g>
-          <g style={{ filter: 'blur(2.4px)' }}>
-            {petals(9, 0)}
+          <g style={{ filter: 'blur(1.4px)' }} opacity="0.92">
+            {petals(8, 0, 26, 62, -40)}
           </g>
-          <g style={{ filter: 'blur(3.4px)' }} opacity="0.55" transform="rotate(-22) scale(0.62)">
-            {petals(6, 30)}
+          <g style={{ filter: 'blur(2px)' }} opacity="0.5">
+            {petals(6, 30, 17, 44, -28)}
           </g>
-          <circle r="30" fill="#080c22" opacity="0.55" style={{ filter: 'blur(9px)' }} />
-          <circle r="9" fill={WALL30.petalIn} opacity="0.22" style={{ filter: 'blur(6px)' }} />
+          <circle r="34" fill="#080c22" opacity="0.6" style={{ filter: 'blur(10px)' }} />
+          <circle r="10" fill={WALL30.petalIn} opacity="0.28" style={{ filter: 'blur(7px)' }} />
         </g>
 
         <rect width="384" height="824" fill="url(#w30-veil)" />
