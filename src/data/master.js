@@ -463,6 +463,7 @@ export const CHATS = [
               M('them', '16:10', 'but i feel real bad', '근데 기분 진짜 찝찝해'),
               M('them', '16:11', "i'll never do it again", '다신 안 그럴게'),
               VM('ned-antman', '18:20'),
+              VM('ned-suit', '21:10'),
             ],
           },
           {
@@ -730,7 +731,7 @@ export const CALLS = [
     dow: '수',
     time: '16:15',
     duration: 7.82,
-    audio: 'ned-decathlon.m4a',
+    audio: 'ned-decathlon.mp3',
     note: '경시대회 모임 필수라며 복도에서 리즈가 찾고 있다고 재촉',
     cues: [
       { t: 0, s: 'Ned', en: "Pete. I've texted you 3 times!", ko: '피트. 나 너한테 문자 3번이나 보냈어!' },
@@ -747,7 +748,7 @@ export const CALLS = [
     dow: '수',
     time: '16:20',
     duration: 10.02,
-    audio: 'mj-mandatory.m4a',
+    audio: 'mj-mandatory.mp3',
     note: '해링턴 선생님이 모임 필수라고 했다며 서둘러 오라는 미셸',
     cues: [
       { t: 0.96, s: 'MJ', en: "Hey, it's Michelle. Again.", ko: '야, 나 미셸이야. 또 나야.' },
@@ -763,7 +764,7 @@ export const CALLS = [
     dow: '수',
     time: '22:15',
     duration: 13.5,
-    audio: 'ned-spider.m4a',
+    audio: 'ned-spider.mp3',
     note: '정체를 안 직후, 완전한 거미로 변신하는 것 아니냐며 슈퍼 의사에게 가보라는 네드',
     cues: [
       { t: 0, s: 'Ned', en: 'Ok, sorry, last call.', ko: '아 맞다, 미안, 진짜 마지막 통화야.' },
@@ -780,7 +781,7 @@ export const CALLS = [
     dow: '목',
     time: '16:05',
     duration: 9.92,
-    audio: 'mj-harrington.m4a',
+    audio: 'mj-harrington.mp3',
     note: '피터의 열정을 의심하는 해링턴 선생님이 자꾸 들볶는다며 직접 얘기하라는 미셸',
     cues: [
       { t: 0, s: 'MJ', en: 'Hey, Mr. Harrington was asking me if I had seen you today.', ko: '야, 해링턴 선생님이 오늘 너 봤냐고 물어보시더라.' },
@@ -796,7 +797,7 @@ export const CALLS = [
     dow: '목',
     time: '21:00',
     duration: 16.52,
-    audio: 'ned-party.m4a',
+    audio: 'ned-party.mp3',
     note: '토니 스타크 파티에 초대받으면 자기를 동반 1인(Plus 1)으로 데려가 달라는 네드',
     cues: [
       { t: 0, s: 'Ned', en: 'Hey Pete.', ko: '야 피트.' },
@@ -816,7 +817,7 @@ export const CALLS = [
     dow: '금',
     time: '16:45',
     duration: 6.15,
-    audio: 'mj-absence.m4a',
+    audio: 'mj-absence.mp3',
     note: '2주 동안 3번 결석해서 워런 선생님이 네드를 들볶았다는 미셸의 경고',
     cues: [
       { t: 0, s: 'MJ', en: "That's like, what... 3 absences in 2 weeks?", ko: '그러니까 그게... 2주 동안 결석이 3번이던가?' },
@@ -833,7 +834,7 @@ export const CALLS = [
     dow: '금',
     time: '15:50',
     duration: 10.88,
-    audio: 'mj-projects.m4a',
+    audio: 'mj-projects.mp3',
     note: '걸어 다니는 뇌 수준이면 뭐하냐며, 조별 과제 피하지 말고 나오라는 미셸',
     cues: [
       { t: 0, s: 'MJ', en: 'Hey.', ko: '야.' },
@@ -850,7 +851,7 @@ export const CALLS = [
     dow: '금',
     time: '13:40',
     duration: 10.64,
-    audio: 'mj-keys.m4a',
+    audio: 'mj-keys.mp3',
     note: '점심 식탁에 두고 간 열쇠를 챙겨두었다며 다른 행성에 사는 사람 같다는 미셸',
     cues: [
       { t: 0, s: 'MJ', en: 'Hey loser, it’s Michelle.', ko: '안녕 찌질이, 나 미셸.' },
@@ -869,7 +870,7 @@ export const CALLS = [
     dow: '목',
     time: '19:45',
     duration: 14.29,
-    audio: 'ned-voicemail.m4a',
+    audio: 'ned-voicemail.mp3',
     note: '홈커밍 댄스 파티 결전 직전, 연락 두절된 피터를 애타게 찾는 네드의 음성 메시지',
     cues: [
       { t: 0, s: 'Ned', en: "Pete you've been ignoring my texts and direct messages.", ko: '피트, 너 내 문자랑 디엠 계속 씹고 있잖아.' },
@@ -888,7 +889,7 @@ export const CALLS = [
     dow: '수',
     time: '18:20',
     duration: 6.18,
-    audio: 'ned-antman.m4a',
+    audio: 'ned-antman.mp3',
     note: '스파이더맨과 앤트맨 둘 다 곤충이니까 친척이냐고 묻는 네드',
     cues: [
       { t: 0, s: 'Ned', en: 'Hey since you and Ant-Man are both bugs, does that make you relatives?', ko: '야, 너랑 앤트맨 둘 다 벌레(곤충)니까 친척 같은 건가?' },
@@ -903,7 +904,7 @@ export const CALLS = [
     dow: '월',
     time: '17:10',
     duration: 8.62,
-    audio: 'mj-library.m4a',
+    audio: 'mj-library.mp3',
     note: '도서관 밖에서 1시간째 폰 보는 척 기다렸다며 전화하라는 미셸',
     cues: [
       { t: 0, s: 'MJ', en: 'Okay Peter, where are you?', ko: '야 피터, 너 어디야?' },
@@ -919,12 +920,26 @@ export const CALLS = [
     dow: '수',
     time: '15:50',
     duration: 5.6,
-    audio: 'mj-notes.m4a',
     note: '오늘 또 빠졌다며 필기 필요하면 알려달라는 미셸',
     cues: [
       { t: 0, s: 'MJ', en: 'Okay… you missed class again today.', ko: '야… 너 오늘 또 수업 빠졌더라.' },
       { t: 2.2, s: 'MJ', en: 'What’s up with you weirdo?', ko: '너 요즘 왜 그러냐, 이상한 녀석아?' },
       { t: 4.62, s: 'MJ', en: 'Let me know if you want my notes.', ko: '내 필기 필요하면 알려줘.' },
+    ],
+  },
+  {
+    id: 'ned-suit',
+    person: 'ned',
+    kind: 'voicemail',
+    date: '2016-09-09',
+    dow: '금',
+    time: '21:10',
+    duration: 5.6,
+    audio: 'ned-suit.mp3',
+    note: '내일 밤 슈트를 빌려도 되냐고 묻는 네드의 음성사서함',
+    cues: [
+      { t: 0.0, s: 'Ned', en: "Dude, what if it's possible to borrow the suit like, tomorrow night?", ko: '야, 혹시 슈트를 내일 밤에 빌리는 거 가능할까?' },
+      { t: 4.6, s: 'Ned', en: 'Let me know.', ko: '알려줘.' },
     ],
   },
   {

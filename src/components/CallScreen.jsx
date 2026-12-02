@@ -388,9 +388,12 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
             <div className="mt-0.5 text-[27px] font-semibold tracking-[0.04em]" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.65)' }}>{name}</div>
             <div className="mt-1 text-[10px] tabular-nums text-white/55">{isDial ? contact.phone : fmtDuration(elapsed)}</div>
             {isReady && (
-              <button type="button" onClick={playVoicemail} className="tap mt-5 grid h-14 w-14 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.35)', backdropFilter: 'blur(6px)' }} aria-label="음성사서함 재생">
-                <Play size={22} fill="#fff" />
-              </button>
+              <>
+                <button type="button" onClick={playVoicemail} className="tap mt-5 grid h-14 w-14 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.35)', backdropFilter: 'blur(6px)' }} aria-label="음성사서함 재생">
+                  <Play size={22} fill="#fff" />
+                </button>
+                {!audioUrl && <div className="mt-2 text-[9px] tracking-[0.04em] text-white/45">녹음 원본 없음 · 자막만 재생</div>}
+              </>
             )}
           </div>
 
