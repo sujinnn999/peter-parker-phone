@@ -71,7 +71,7 @@ export const T = {
 export const FRAME = {
   '2016': { w: 404, h: 720, top: 72, left: 34, sw: 336, sh: 504 },
   '2024': { w: 432, h: 862, top: 14, left: 14, sw: 404, sh: 824 },
-  '2030': { w: 400, h: 940, top: 8, left: 8, sw: 384, sh: 924 },
+  '2030': { w: 400, h: 840, top: 8, left: 8, sw: 384, sh: 824 },
 }
 
 export const pad2 = (n) => String(n).padStart(2, '0')

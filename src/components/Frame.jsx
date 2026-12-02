@@ -285,17 +285,29 @@ function Frame2030({ children, onHome }) {
           boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
         }}
       />
-      {/* hinge spine on the left edge */}
+      {/* hinge caps on both edges, sitting on the fold line at 50% */}
       <div
         className="absolute"
         style={{
-          left: -1,
-          top: '34%',
-          width: 4,
-          height: '32%',
+          left: -2,
+          top: 'calc(50% - 31px)',
+          width: 5,
+          height: 62,
           borderRadius: 3,
-          background: 'linear-gradient(180deg,#7b838d 0%,#464c54 30%,#2b3036 70%,#6b727c 100%)',
-          boxShadow: '0 0 6px rgba(0,0,0,0.5)',
+          background: 'linear-gradient(180deg,#8b939d 0%,#4a5058 26%,#23282e 50%,#4a5058 74%,#7b838d 100%)',
+          boxShadow: '0 0 7px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22)',
+        }}
+      />
+      <div
+        className="absolute"
+        style={{
+          right: -2,
+          top: 'calc(50% - 31px)',
+          width: 5,
+          height: 62,
+          borderRadius: 3,
+          background: 'linear-gradient(180deg,#8b939d 0%,#4a5058 26%,#23282e 50%,#4a5058 74%,#7b838d 100%)',
+          boxShadow: '0 0 7px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.22)',
         }}
       />
       {/* right side: volume rocker + power/fingerprint key */}
@@ -328,10 +340,26 @@ function Frame2030({ children, onHome }) {
           className="pointer-events-none absolute left-1/2 top-[9px] z-[62] h-[9px] w-[9px] -translate-x-1/2 rounded-full"
           style={{ background: '#020305', boxShadow: '0 0 0 1.5px #05070a, inset 0 0 2px rgba(120,160,255,0.45)' }}
         />
-        {/* fold crease — barely there, like the Flip 6 */}
-        <div className="pointer-events-none absolute left-0 right-0 z-[61]" style={{ top: '49.9%' }}>
-          <div style={{ height: 1, background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.055) 30%, rgba(0,0,0,0.25) 50%, rgba(255,255,255,0.045) 70%, transparent)' }} />
-          <div style={{ height: 7, background: 'linear-gradient(180deg, rgba(0,0,0,0.16), rgba(0,0,0,0) 55%, rgba(0,0,0,0.1))' }} />
+        {/* fold crease — a light catch on the hinge line with a soft shadow above and below */}
+        <div
+          className="pointer-events-none absolute inset-x-0 z-[61]"
+          style={{ top: '50%', transform: 'translateY(-50%)' }}
+        >
+          <div
+            style={{
+              height: 26,
+              background:
+                'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.16) 26%, rgba(0,0,0,0.05) 42%, rgba(255,255,255,0.035) 47%, rgba(255,255,255,0.11) 50%, rgba(0,0,0,0.09) 54%, rgba(0,0,0,0.17) 74%, rgba(0,0,0,0) 100%)',
+            }}
+          />
+          <div
+            style={{
+              height: 1,
+              marginTop: -13.5,
+              background:
+                'linear-gradient(90deg, rgba(255,255,255,0.01) 0%, rgba(255,255,255,0.08) 10%, rgba(255,255,255,0.20) 50%, rgba(255,255,255,0.08) 90%, rgba(255,255,255,0.01) 100%)',
+            }}
+          />
         </div>
         {/* glass reflection */}
         <div className="pointer-events-none absolute inset-0 z-[60]" style={{ background: 'linear-gradient(118deg, rgba(255,255,255,0.055) 0%, rgba(255,255,255,0.015) 20%, transparent 40%)' }} />
