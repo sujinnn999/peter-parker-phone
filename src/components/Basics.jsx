@@ -400,7 +400,7 @@ export function SafariApp({ era, onBack }) {
         <div className="flex-1 overflow-y-auto px-4 py-3 thin-scroll">
           <div className="text-[8px] tracking-[0.18em]" style={{ color: article.accent }}>{article.source} · {article.date}</div>
           <h1 className="mt-1 text-[19px] font-bold leading-tight" style={{ color: is30 ? '#f2f4f8' : '#111' }}>{tr(lang, article.headline, SAFARI_KO[article.id]?.headline)}</h1>
-          <div className="mt-1 text-[10px] leading-relaxed opacity-60">{tr(lang, article.dek, SAFARI_KO[article.id]?.dek)}</div>
+          <div className="mt-1 text-[10.5px] leading-relaxed opacity-60">{tr(lang, article.dek, SAFARI_KO[article.id]?.dek)}</div>
           {article.ao3 && (
             <div
               className="mt-2 rounded-md px-2.5 py-2"
@@ -431,7 +431,7 @@ export function SafariApp({ era, onBack }) {
           )}
           <div className="my-3 h-px" style={{ background: is30 ? 'rgba(90,169,255,0.2)' : '#e6e6ea' }} />
           {(lang === 'ko' && SAFARI_KO[article.id]?.body ? SAFARI_KO[article.id].body : article.body).map((p, i) => (
-            <p key={i} className="mb-3 text-[11px] leading-[1.8]" style={{ color: is30 ? '#bfe8f4' : '#2b2b2b' }}>{p}</p>
+            <p key={i} className="mb-3 text-[12.5px] leading-[1.7]" style={{ color: is30 ? '#bfe8f4' : '#2b2b2b' }}>{p}</p>
           ))}
           <VoteBar a={article} />
           <div className="mb-2 flex items-center justify-between text-[8px] opacity-40">
@@ -558,7 +558,7 @@ export function SafariApp({ era, onBack }) {
                 {a.thumb ? (
                   <img src={`${BASE}${a.thumb}`} alt="" className="h-full w-full object-cover" loading="lazy" />
                 ) : (
-                  <span className="grid h-full w-full place-items-center text-[13px] font-black text-white opacity-80">DB</span>
+                  <span className="grid h-full w-full place-items-center text-[12px] font-black text-white opacity-80">{a.ao3 ? 'AO3' : 'DB'}</span>
                 )}
               </span>
               <span className="min-w-0 flex-1">
