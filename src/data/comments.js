@@ -621,16 +621,16 @@ export const SAFARI_COMMENTS = {
       en: 'my daughter came home and asked if we could go leave a note. we went. there were forty people there at 9 p.m.',
       ko: '딸이 쪽지 남기러 가자고 해서 갔더니 밤 9시에 마흔 명이 있었음' },
     {
-      user: 'avengers_watch_desk', agoEn: '1 hour ago', agoKo: '1시간 전', likes: '4.2K', hue: '#2a4a5a',
-      en: 'Rhodes at the UN twice in one month is not nothing. somebody is holding the door',
-      ko: '한 달에 두 번 UN에 간 로즈가 아무것도 아님? 누군가 문을 붙잡고 있음',
+      user: 'queens_1963', agoEn: '1 hour ago', agoKo: '1시간 전', likes: '4.2K', hue: '#2a4a5a',
+      en: 'my grandfather worked at the old Stark plant in Queens. he said the man was a disaster and also the best thing that ever happened to this borough',
+      ko: '할아버지가 퀸즈의 옛 스타크 공장에서 일했어요. 그 사람은 재앙이면서 동시에 이 동네에 일어난 최고의 일이라고 하셨음',
       replies: [
-        { user: 'policy_nerd_qc', agoEn: '1 hour ago', agoKo: '1시간 전', likes: '2.1K', hue: '#5a3a6a', en: 'holding it open is not the same as walking through it', ko: '문을 열어주는 것과 걸어 들어가는 것은 다름' },
+        { user: 'policy_nerd_qc', agoEn: '1 hour ago', agoKo: '1시간 전', likes: '2.1K', hue: '#5a3a6a', en: 'both of those can be true. I have met my family', ko: '둘 다 맞을 수 있음. 나도 우리 가족을 겪어봤음' },
       ],
     },
     { user: 'wall_washed', agoEn: '1 hour ago', agoKo: '1시간 전', likes: '6.6K', hue: '#2a4a4a',
-      en: 'the strand was gone by morning and the tape was still there. that is the part that got me',
-      ko: '줄은 아침에 사라졌는데 테이프는 남아 있었음. 그게 제일 마음에 남음' },
+      en: 'the notes are in sandwich bags so the rain will not take them. somebody was thinking about tomorrow. that is the part that got me',
+      ko: '쪽지를 비닐봉지에 넣어 붙여놨어요. 내일을 생각한 사람이 있다는 거. 그게 제일 마음에 남음' },
   ],
   fire: [
     {
