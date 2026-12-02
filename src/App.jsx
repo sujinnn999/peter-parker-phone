@@ -581,8 +581,6 @@ export default function App() {
                 background: 'radial-gradient(circle at 50% 32%, rgba(74,74,80,0.96) 0%, rgba(30,30,34,0.94) 58%, rgba(14,14,17,0.92) 100%)',
                 border: '1px solid rgba(255,255,255,0.3)',
                 boxShadow: '0 8px 22px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.26), inset 0 -1px 2px rgba(0,0,0,0.5)',
-                backdropFilter: 'blur(8px)',
-                WebkitBackdropFilter: 'blur(8px)',
               }}
             >
               <span
@@ -612,8 +610,6 @@ export default function App() {
                 background: year === '2030' ? 'rgba(7,17,29,0.76)' : 'rgba(10,13,20,0.66)',
                 border: year === '2030' ? '1px solid rgba(120,190,255,0.45)' : '1px solid rgba(255,255,255,0.24)',
                 boxShadow: year === '2030' ? '0 8px 24px rgba(0,0,0,0.5), 0 0 18px rgba(90,169,255,0.22)' : '0 8px 22px rgba(0,0,0,0.45)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
               }}
             >
               <Home size={14} />
