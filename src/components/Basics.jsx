@@ -326,10 +326,69 @@ export function SafariApp({ era, onBack }) {
   const [article, setArticle] = useState(null)
   const [query, setQuery] = useState(null)
   const [board, setBoard] = useState(false)
+  const [votes, setVotes] = useState({}) // article id -> 'like' | 'dislike'
   const is16 = era === '2016'
   const is30 = era === '2030'
   const list = data.articles
   const trending = TRENDING[era] || []
+
+  /* 피터가 이미 싫어요를 눌러둔 글은 그 상태로 시작하고, 누르면 토글된다 */
+  const voteOf = (a) => (votes[a.id] !== undefined ? votes[a.id] : a.dislikedByPeter ? 'dislike' : null)
+  const castVote = (a, v) => setVotes((m) => ({ ...m, [a.id]: voteOf(a) === v ? null : v }))
+
+  const VoteBar = ({ a }) => {
+    const v = voteOf(a)
+    const liked = v === 'like'
+    const disliked = v === 'dislike'
+    const idle = is30 ? 'rgba(168,200,255,0.6)' : '#7a7a80'
+    return (
+      <div
+        className="my-3 rounded-md px-2.5 py-2"
+        style={{ background: is30 ? 'rgba(90,169,255,0.05)' : '#f7f7f9', border: is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e6e6ea' }}
+      >
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => castVote(a, 'like')}
+            className="tap flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold"
+            style={{
+              background: liked ? '#0a84ff' : 'transparent',
+              color: liked ? '#fff' : idle,
+              border: `1px solid ${liked ? '#0a84ff' : is30 ? 'rgba(255,255,255,0.12)' : '#dcdce2'}`,
+            }}
+            aria-pressed={liked}
+            aria-label={L(lang, 'Like', '좋아요')}
+          >
+            <ThumbsUp size={11} />{L(lang, 'Like', '좋아요')}
+          </button>
+          <button
+            type="button"
+            onClick={() => castVote(a, 'dislike')}
+            className="tap flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-semibold"
+            style={{
+              background: disliked ? '#e0245e' : 'transparent',
+              color: disliked ? '#fff' : idle,
+              border: `1px solid ${disliked ? '#e0245e' : is30 ? 'rgba(255,255,255,0.12)' : '#dcdce2'}`,
+              boxShadow: disliked ? '0 3px 10px rgba(224,36,94,0.35)' : 'none',
+            }}
+            aria-pressed={disliked}
+            aria-label={L(lang, 'Dislike', '싫어요')}
+          >
+            <ThumbsDown size={11} />{L(lang, 'Dislike', '싫어요')}
+          </button>
+          <span className="ml-auto text-[8.5px]" style={{ color: is30 ? 'rgba(168,200,255,0.45)' : '#a8a8ae' }}>
+            {L(lang, 'Peter’s phone', '피터의 폰')}
+          </span>
+        </div>
+        {disliked && (
+          <div className="mt-1.5 flex items-center gap-1 text-[9.5px] font-semibold" style={{ color: '#e0245e' }}>
+            <ThumbsDown size={10} />
+            {L(lang, 'Peter already disliked this', '피터가 이미 싫어요를 눌러두었어요')}
+          </div>
+        )}
+      </div>
+    )
+  }
 
   if (board) {
     return <MidtownBoard era={era} onBack={() => setBoard(false)} />
@@ -342,6 +401,26 @@ export function SafariApp({ era, onBack }) {
           <div className="text-[8px] tracking-[0.18em]" style={{ color: article.accent }}>{article.source} · {article.date}</div>
           <h1 className="mt-1 text-[19px] font-bold leading-tight" style={{ color: is30 ? '#f2f4f8' : '#111' }}>{tr(lang, article.headline, SAFARI_KO[article.id]?.headline)}</h1>
           <div className="mt-1 text-[10px] leading-relaxed opacity-60">{tr(lang, article.dek, SAFARI_KO[article.id]?.dek)}</div>
+          {article.ao3 && (
+            <div
+              className="mt-2 rounded-md px-2.5 py-2"
+              style={{ background: is30 ? 'rgba(138,28,44,0.12)' : '#fff5f6', border: is30 ? '1px solid rgba(224,36,94,0.28)' : '0.5px solid #f0d4da' }}
+            >
+              <div className="text-[8.5px] leading-relaxed" style={{ color: is30 ? 'rgba(255,196,206,0.78)' : '#8a5a63' }}>{article.meta}</div>
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                {(article.tags || []).map((tg) => (
+                  <span
+                    key={tg}
+                    className="rounded-full px-1.5 py-0.5 text-[8.5px] font-medium"
+                    style={{ background: is30 ? 'rgba(90,169,255,0.08)' : '#fff', border: is30 ? '1px solid rgba(90,169,255,0.18)' : '0.5px solid #e8d0d5', color: is30 ? '#a8c8ff' : '#7a4a55' }}
+                  >
+                    {tg}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+          <VoteBar a={article} />
           {article.thumb && (
             <figure className="mt-3 overflow-hidden rounded-md" style={{ border: is30 ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e3e3e8' }}>
               <img src={`${BASE}${article.thumb}`} alt="" className="block w-full" style={{ aspectRatio: '912 / 446', objectFit: 'cover' }} loading="lazy" />
@@ -354,6 +433,7 @@ export function SafariApp({ era, onBack }) {
           {(lang === 'ko' && SAFARI_KO[article.id]?.body ? SAFARI_KO[article.id].body : article.body).map((p, i) => (
             <p key={i} className="mb-3 text-[11px] leading-[1.8]" style={{ color: is30 ? '#bfe8f4' : '#2b2b2b' }}>{p}</p>
           ))}
+          <VoteBar a={article} />
           <div className="mb-2 flex items-center justify-between text-[8px] opacity-40">
             <span>© {article.source} · {era}</span>
             <span>{L(lang, 'Reader comments', '독자 댓글')}</span>

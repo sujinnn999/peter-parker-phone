@@ -310,4 +310,26 @@ export const SAFARI_COMMENTS = {
     },
     { user: 'hellskitchen_watch', agoEn: '2 days ago', agoKo: '2일 전', en: 'we do not endorse vigilantes, but we also do not stop them. funny system', ko: '우리는 자경단을 지지하지 않고, 막지도 않음. 참 웃긴 시스템', likes: 1900, hue: '#6a2a4a' },
   ],
+  'ao3-mysterios': [
+    {
+      user: 'london_bridge_2016', agoEn: '3 hours ago', agoKo: '3시간 전', en: 'bro he was literally 16 when London happened wtf', ko: '아 런던 사건 때 걔 겨우 16살이었는데 이게 뭐임 진짜', likes: '18K', hue: '#2a4a5a',
+      replies: [
+        { user: 'archive_warning_enjoyer', agoEn: '2 hours ago', agoKo: '2시간 전', en: 'the author left a note about it in chapter four. I have never closed a tab faster', ko: '작가가 4장 작가의 말에 그 얘기를 달아놨음. 탭 닫는 속도가 신기록이었음', likes: '6.2K', hue: '#6a2a2a' },
+      ],
+    },
+    { user: 'midtown_alum_09', agoEn: '4 hours ago', agoKo: '4시간 전', en: 'I need bleach for my eyes', ko: '내 눈에 락스 좀 부어야겠음', likes: '12K', hue: '#3a4a6a' },
+    {
+      user: 'bugle_intern', agoEn: '5 hours ago', agoKo: '5시간 전', en: 'imagine Spider-Man actually reading this', ko: '스파이더맨이 이거 진짜 읽는다고 생각해봐', likes: '9.8K', hue: '#6a2a2a',
+      replies: [
+        { user: 'not_spidey_honest', agoEn: '4 hours ago', agoKo: '4시간 전', en: 'he reads everything under his own tag. that is the worst part of this whole website', ko: '자기 태그에 달린 건 다 읽음. 이 사이트에서 제일 무서운 부분임', likes: '4.7K', hue: '#2f5a3a' },
+      ],
+    },
+    { user: 'queens_biochem', agoEn: '6 hours ago', agoKo: '6시간 전', en: 'delete your account immediately', ko: '당장 계정 삭제하세요', likes: '7.4K', hue: '#4b3f7a' },
+    {
+      user: 'prose_enjoyer_77', agoEn: '7 hours ago', agoKo: '7시간 전', en: 'wait why is the prose actually good tho', ko: '잠깐 아니 근데 문장 왜 이렇게 잘 쓴 거임', likes: '5.1K', hue: '#7a5a2a',
+      replies: [
+        { user: 'kudos_button_masher', agoEn: '6 hours ago', agoKo: '6시간 전', en: 'kudos + bookmarked don’t judge me ㅋㅋ', ko: '쿠도스 누르고 북마크까지 했음 판단하지 마 ㅋㅋ', likes: '3.3K', hue: '#5a3a6a' },
+      ],
+    },
+  ],
 }
