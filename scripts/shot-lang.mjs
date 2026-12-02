@@ -1,0 +1,25 @@
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { chromium } from 'playwright'
+const root=path.resolve('dist'); const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.mp3':'audio/mpeg','.mp4':'video/mp4'}
+const server=http.createServer((req,res)=>{let p=decodeURIComponent(req.url.split('?')[0]); if(p==='/')p='/index.html'; const f=path.join(root,p); if(!f.startsWith(root)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);res.end();return} res.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream'}); fs.createReadStream(f).pipe(res)})
+await new Promise(r=>server.listen(4182,'127.0.0.1',r))
+const b=await chromium.launch({args:['--no-sandbox','--disable-dev-shm-usage']}); const page=await b.newPage({viewport:{width:1280,height:1200}})
+const errs=[]; page.on('pageerror',e=>errs.push(e.message)); page.on('console',m=>{if(m.type()==='error')errs.push(m.text())})
+await page.goto('http://127.0.0.1:4182/',{waitUntil:'networkidle'}); await page.waitForTimeout(400)
+await page.getByText('밀어서 잠금 해제').click(); for(const d of ['0','8','1','0']) await page.getByRole('button',{name:d,exact:true}).click(); await page.waitForTimeout(700)
+// notes
+await page.getByRole('button',{name:'메모',exact:true}).click(); await page.waitForTimeout(400)
+await page.getByRole('button',{name:/A ⇄ 가/}).click(); await page.waitForTimeout(400)
+await page.screenshot({path:'verify-new/lang-notes.png'}); console.log('notes ko')
+await page.getByRole('button',{name:'홈 버튼'}).first().click(); await page.waitForTimeout(500)
+// safari
+await page.getByRole('button',{name:'Safari',exact:true}).click(); await page.waitForTimeout(400)
+await page.getByText('SPIDER-MAN: THREAT OR MENACE?',{exact:false}).first().click(); await page.waitForTimeout(500)
+await page.screenshot({path:'verify-new/lang-safari-en.png'})
+await page.getByRole('button',{name:/A ⇄ 가/}).click(); await page.waitForTimeout(500)
+await page.screenshot({path:'verify-new/lang-safari-ko.png'}); console.log('safari ko')
+await page.getByRole('button',{name:'홈 버튼'}).first().click(); await page.waitForTimeout(500)
+// youtube list ko (state persists)
+await page.getByRole('button',{name:'YouTube',exact:true}).click(); await page.waitForTimeout(600)
+await page.screenshot({path:'verify-new/lang-youtube-ko.png'}); console.log('youtube ko')
+console.log('errors',errs)
+await b.close(); server.close()

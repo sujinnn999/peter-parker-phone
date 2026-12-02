@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { ChevronDown, HelpCircle, Pause, X } from 'lucide-react'
+import { LangContext } from './components/Lang'
 import DeviceFrame from './components/Frame'
 import LockScreen from './components/LockScreen'
 import HomeScreen from './components/HomeScreen'
@@ -49,6 +50,7 @@ export default function App() {
   const [vp, setVp] = useState({ w: typeof window !== 'undefined' ? window.innerWidth : 1280, h: typeof window !== 'undefined' ? window.innerHeight : 900 })
   const [player, setPlayer] = useState({ id: null, playing: false, t: 0 })
   const [yearMenu, setYearMenu] = useState(false)
+  const [lang, setLang] = useState('orig')
 
   const meta = ERAS[year]
   const theme = T[year]
@@ -63,7 +65,7 @@ export default function App() {
   const mobile = vp.w < 640
   const wfit = (vp.w - (mobile ? 20 : 40)) / f.w
   const hfit = (vp.h - (mobile ? 132 : 154)) / f.h
-  const scale = zoom ? Math.min(1, wfit) : Math.min(1, wfit, Math.max(0.72, hfit))
+  const scale = zoom ? Math.min(1.3, wfit) : Math.min(1.3, wfit, Math.max(0.72, hfit))
 
   const unread = useMemo(() => {
     const out = {}
@@ -160,6 +162,7 @@ export default function App() {
   const currentTrack = player.id ? tracks.find((t) => t.id === player.id) : null
 
   return (
+    <LangContext.Provider value={{ lang, setLang }}>
     <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden">
       {/* deep navy ambience — one quiet room, one phone */}
       <div
@@ -310,5 +313,6 @@ export default function App() {
         </div>
       )}
     </div>
+    </LangContext.Provider>
   )
 }

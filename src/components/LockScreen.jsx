@@ -7,13 +7,11 @@ import { T } from './theme'
 function Wallpaper({ era }) {
   if (era === '2016') {
     return (
-      <div className="absolute inset-0 overflow-hidden" style={{ background: 'radial-gradient(120% 90% at 50% 0%, #2a3f5e 0%, #101a2b 45%, #05070b 100%)' }}>
-        <div className="absolute inset-0 opacity-[0.16]" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.6) 0.6px, transparent 0.6px)', backgroundSize: '4px 4px' }} />
-        <div className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2">
-          <SpiderEmblem size={220} color="rgba(255,255,255,0.14)" />
+      <div className="absolute inset-0 overflow-hidden" style={{ background: 'radial-gradient(120% 90% at 50% 0%, #16212f 0%, #0b121b 48%, #05080d 100%)' }}>
+        <div className="absolute left-1/2 top-[36%] -translate-x-1/2 -translate-y-1/2 opacity-[0.06]">
+          <SpiderEmblem size={210} color="#ffffff" />
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-[45%]" style={{ background: 'linear-gradient(180deg, transparent, rgba(10,14,22,0.85))' }} />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(120deg, rgba(255,255,255,0.10) 0%, transparent 38%)' }} />
+        <div className="absolute inset-x-0 bottom-0 h-[38%]" style={{ background: 'linear-gradient(180deg, transparent, rgba(4,7,12,0.7))' }} />
       </div>
     )
   }

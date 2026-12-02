@@ -20,11 +20,11 @@ function CrackOverlay() {
   return (
     <svg
       className="pointer-events-none absolute inset-0 z-[55] h-full w-full"
-      viewBox="0 0 404 824"
+      viewBox="0 0 336 504"
       preserveAspectRatio="none"
       aria-hidden
     >
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round" transform="scale(0.832 0.612)">
         {/* soft shadow line under each crack */}
         <g stroke="rgba(0,0,0,0.16)" strokeWidth="1.5" transform="translate(0.7 0.9)">
           {lines.map((d, i) => (
@@ -44,11 +44,11 @@ function CrackOverlay() {
         </g>
       </g>
       {/* impact star at the lower right */}
-      <g stroke="rgba(255,255,255,0.55)" strokeWidth="0.7" fill="none">
+      <g stroke="rgba(255,255,255,0.55)" strokeWidth="0.7" fill="none" transform="scale(0.832 0.612)">
         <path d="M368 706 l10 -14 M368 706 l16 4 M368 706 l-6 16 M368 706 l-14 -2" />
       </g>
-      <circle cx="368" cy="706" r="3.2" fill="#fff" opacity="0.30" />
-      <circle cx="368" cy="706" r="10" fill="url(#crackStar)" opacity="0.5" />
+      <circle cx="306" cy="356" r="3" fill="#fff" opacity="0.30" />
+      <circle cx="306" cy="356" r="9" fill="url(#crackStar)" opacity="0.5" />
       <defs>
         <radialGradient id="crackStar" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0%" stopColor="#ffffff" stopOpacity="0.35" />
@@ -102,10 +102,10 @@ function Frame2016({ children, onHome }) {
         className="absolute"
         style={{
           left: 0,
-          top: 18,
+          top: 16,
           width: f.w,
-          height: f.h - 24,
-          borderRadius: 66,
+          height: f.h - 22,
+          borderRadius: 58,
           background:
             'linear-gradient(158deg,#33373d 0%,#191c20 22%,#0b0d10 55%,#07080a 74%,#1d2126 100%)',
           boxShadow:
@@ -117,25 +117,25 @@ function Frame2016({ children, onHome }) {
         className="absolute"
         style={{
           left: 3,
-          top: 21,
+          top: 19,
           width: f.w - 6,
-          height: f.h - 30,
-          borderRadius: 63,
+          height: f.h - 27,
+          borderRadius: 55,
           border: '1px solid rgba(255,255,255,0.10)',
           boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.9), inset 0 0 26px rgba(0,0,0,0.8)',
         }}
       />
       {/* side buttons */}
-      <div className="absolute" style={{ left: -2, top: 206, width: 4, height: 34, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
-      <div className="absolute" style={{ left: -2, top: 264, width: 4, height: 52, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
-      <div className="absolute" style={{ left: -2, top: 330, width: 4, height: 52, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
+      <div className="absolute" style={{ left: -2, top: 168, width: 4, height: 30, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
+      <div className="absolute" style={{ left: -2, top: 216, width: 4, height: 44, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
+      <div className="absolute" style={{ left: -2, top: 272, width: 4, height: 44, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
 
       {/* earpiece slot */}
       <div
         className="absolute left-1/2 -translate-x-1/2"
         style={{
-          top: 31,
-          width: 68,
+          top: 28,
+          width: 54,
           height: 9,
           borderRadius: 99,
           background: 'linear-gradient(180deg,#050608,#111418)',
@@ -144,7 +144,7 @@ function Frame2016({ children, onHome }) {
       />
       <div
         className="absolute"
-        style={{ left: 148, top: 36, width: 4, height: 4, borderRadius: 99, background: '#0a0c0f', boxShadow: 'inset 0 0 1px rgba(255,255,255,0.2)' }}
+        style={{ left: 126, top: 33, width: 4, height: 4, borderRadius: 99, background: '#0a0c0f', boxShadow: 'inset 0 0 1px rgba(255,255,255,0.2)' }}
       />
 
       {/* screen */}
@@ -152,7 +152,7 @@ function Frame2016({ children, onHome }) {
         className="absolute overflow-hidden"
         style={{
           left: 32,
-          top: 60,
+          top: f.top,
           width: f.sw,
           height: f.sh,
           borderRadius: 3,
@@ -176,9 +176,9 @@ function Frame2016({ children, onHome }) {
         aria-label="홈 버튼"
         className="absolute left-1/2 -translate-x-1/2 rounded-full"
         style={{
-          top: 910,
-          width: 58,
-          height: 58,
+          top: f.h - 76,
+          width: 50,
+          height: 50,
           background: 'radial-gradient(circle at 40% 32%, #2c3035 0%, #14171a 48%, #050607 100%)',
           border: '1.5px solid #3a4046',
           boxShadow: 'inset 0 2px 5px rgba(255,255,255,0.14), inset 0 -3px 6px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.8)',
@@ -186,7 +186,7 @@ function Frame2016({ children, onHome }) {
       >
         <span
           className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-          style={{ width: 17, height: 17, border: '1.5px solid rgba(255,255,255,0.38)', borderRadius: 4 }}
+          style={{ width: 15, height: 15, border: '1.5px solid rgba(255,255,255,0.38)', borderRadius: 4 }}
         />
       </button>
     </div>

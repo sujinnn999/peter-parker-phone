@@ -6,13 +6,28 @@ import { CALENDARS, MAPS, MUSIC, NOTES, PHOTOS, SAFARI, VIDEOS } from '../data/w
 import { CONTACTS, getCall } from '../data/master'
 import { T, dateLabel, fmtDuration } from '../components/theme'
 
+const BASE = import.meta.env.BASE_URL || './'
+import { LangToggle, useLang, tr } from './Lang'
+import { VIDEOS_KO, SAFARI_KO, NOTES_KO, CAL_KO } from '../data/translations'
+
 /* --------------------------------------------------------------- helpers */
-function Screen({ era, title, sub, onBack, children, bg, right }) {
+function Screen({ era, title, sub, onBack, children, bg, right, showLang }) {
   const theme = T[era]
   return (
     <div className="absolute inset-0 flex flex-col" style={{ background: bg || theme.bg, color: theme.ink, fontFamily: theme.font }}>
       <StatusBar era={era} />
-      <AppHeader era={era} title={title} sub={sub} onBack={onBack} right={right} />
+      <AppHeader
+        era={era}
+        title={title}
+        sub={sub}
+        onBack={onBack}
+        right={
+          <div className="flex items-center gap-1.5">
+            {right}
+            {showLang && <LangToggle era={era} />}
+          </div>
+        }
+      />
       {children}
     </div>
   )
@@ -78,6 +93,7 @@ export function PhotosApp({ era, onBack }) {
 /* ----------------------------------------------------------------- NOTES */
 export function NotesApp({ era, onBack }) {
   const theme = T[era]
+  const { lang } = useLang()
   const notes = NOTES[era]
   const [sel, setSel] = useState(null)
   const is16 = era === '2016'
@@ -86,10 +102,10 @@ export function NotesApp({ era, onBack }) {
 
   if (note) {
     return (
-      <Screen era={era} title="메모" sub={is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={() => setSel(null)} bg={is16 ? '#fbf7e4' : is30 ? theme.bg : '#fff'}>
+      <Screen era={era} showLang title="메모" sub={is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={() => setSel(null)} bg={is16 ? '#fbf7e4' : is30 ? theme.bg : '#fff'}>
         <div className="flex-1 overflow-y-auto px-4 py-3 thin-scroll">
           <div className="text-[8.5px] opacity-50">{note.date}</div>
-          <div className="mt-1 text-[17px] font-semibold leading-tight">{note.title}</div>
+          <div className="mt-1 text-[17px] font-semibold leading-tight">{tr(lang, note.title, NOTES_KO[note.id]?.title)}</div>
           <div className="my-3 h-px" style={{ background: is16 ? '#e3d9b5' : is30 ? 'rgba(0,229,255,0.2)' : '#ececf0' }} />
           <pre className="whitespace-pre-wrap text-[11.5px] leading-[1.75]" style={{ fontFamily: is16 ? '"Marker Felt","Apple SD Gothic Neo",cursive' : is30 ? T['2030'].font : undefined, color: is30 ? '#bfe8f4' : '#2a2a2a' }}>{note.body}</pre>
           {is30 && <div className="mt-6 text-[8px] tracking-[0.16em]" style={{ color: '#3f6b7c' }}>NO SYNC · NO CONTACTS · LOCAL ENCRYPTION</div>}
@@ -99,7 +115,7 @@ export function NotesApp({ era, onBack }) {
   }
 
   return (
-    <Screen era={era} title="메모" sub={is16 ? 'Notes' : is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={onBack} bg={is16 ? '#f8f4e2' : is30 ? theme.bg : '#fff'}>
+    <Screen era={era} showLang title="메모" sub={is16 ? 'Notes' : is30 ? 'MEMO // LOCAL ONLY' : undefined} onBack={onBack} bg={is16 ? '#f8f4e2' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center justify-between px-3 pb-2 pt-1">
         <div className="text-[8.5px] opacity-50">{notes.length}개의 메모</div>
         <div className="text-[8px] opacity-50">{is30 ? '동기화 없음' : '전체'}</div>
@@ -119,7 +135,7 @@ export function NotesApp({ era, onBack }) {
           >
             <div className="flex items-baseline gap-1.5">
               {n.pinned && <span className="text-[8px]" style={{ color: is30 ? '#ffcf5a' : '#c8a02a' }}>●</span>}
-              <span className="truncate text-[11.5px] font-semibold">{n.title}</span>
+              <span className="truncate text-[11.5px] font-semibold">{tr(lang, n.title, NOTES_KO[n.id]?.title)}</span>
               <span className="ml-auto shrink-0 text-[7.5px] opacity-45">{n.date}</span>
             </div>
             <div className="mt-1 line-clamp-2 text-[9px] leading-relaxed opacity-60" style={{ whiteSpace: 'pre-line' }}>{n.body.split('\n').filter(Boolean)[0]}</div>
@@ -138,6 +154,7 @@ export function NotesApp({ era, onBack }) {
 /* -------------------------------------------------------------- CALENDAR */
 export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
   const theme = T[era]
+  const { lang } = useLang()
   const cal = CALENDARS[era]
   const is16 = era === '2016'
   const is30 = era === '2030'
@@ -151,7 +168,7 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
   const dayEvents = cal.events.filter((e) => e.day === selDay)
 
   return (
-    <Screen era={era} title="캘린더" sub={is16 ? 'Calendar' : is30 ? 'SCHEDULE // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#eef1f5' : is30 ? theme.bg : '#fff'}>
+    <Screen era={era} showLang title="캘린더" sub={is16 ? 'Calendar' : is30 ? 'SCHEDULE // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#eef1f5' : is30 ? theme.bg : '#fff'}>
       <div className="flex-1 overflow-y-auto px-2 pb-3 thin-scroll">
         <div className="flex items-center justify-between px-2 py-1">
           <div className="text-[14px] font-semibold">{cal.monthLabel}</div>
@@ -173,8 +190,8 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
               <span>◈ TIMESLIP · TIMELINE EVENT</span>
               <span style={{ color: '#ffb0c8' }}>TAP TO JUMP →</span>
             </div>
-            <div className="mt-1 text-[15px] font-semibold text-white">{cal.timeslip.title}</div>
-            <div className="text-[9px] text-white/65">{cal.timeslip.dateLabel} · {cal.timeslip.sub}</div>
+            <div className="mt-1 text-[15px] font-semibold text-white">{tr(lang, cal.timeslip.title, CAL_KO[era]?.timeslipTitle)}</div>
+            <div className="text-[9px] text-white/65">{cal.timeslip.dateLabel} · {tr(lang, cal.timeslip.sub, CAL_KO[era]?.timeslipSub)}</div>
             <div className="mt-1 text-[8px] leading-relaxed text-white/50">{cal.timeslip.detail}</div>
             <div className="pointer-events-none absolute -right-6 -top-6 h-20 w-20 rounded-full" style={{ background: 'radial-gradient(circle,rgba(255,207,122,0.35),transparent 70%)' }} />
           </button>
@@ -259,6 +276,7 @@ export function CalendarApp({ era, onBack, onTimeslip, onCall }) {
 /* ---------------------------------------------------------------- SAFARI */
 export function SafariApp({ era, onBack }) {
   const theme = T[era]
+  const { lang } = useLang()
   const data = SAFARI[era]
   const [article, setArticle] = useState(null)
   const is16 = era === '2016'
@@ -267,13 +285,13 @@ export function SafariApp({ era, onBack }) {
 
   if (article) {
     return (
-      <Screen era={era} title={is30 ? 'READER' : is16 ? 'Safari' : 'Safari'} sub={article.source} onBack={() => setArticle(null)} bg={is16 ? '#fff' : is30 ? '#050a12' : '#fff'}>
+      <Screen era={era} showLang title={is30 ? 'READER' : is16 ? 'Safari' : 'Safari'} sub={article.source} onBack={() => setArticle(null)} bg={is16 ? '#fff' : is30 ? '#050a12' : '#fff'}>
         <div className="flex-1 overflow-y-auto px-4 py-3 thin-scroll">
           <div className="text-[8px] tracking-[0.18em]" style={{ color: article.accent }}>{article.source} · {article.date}</div>
-          <h1 className="mt-1 text-[19px] font-bold leading-tight" style={{ color: is30 ? '#d9f6ff' : '#111' }}>{article.headline}</h1>
-          <div className="mt-1 text-[10px] leading-relaxed opacity-60">{article.dek}</div>
+          <h1 className="mt-1 text-[19px] font-bold leading-tight" style={{ color: is30 ? '#d9f6ff' : '#111' }}>{tr(lang, article.headline, SAFARI_KO[article.id]?.headline)}</h1>
+          <div className="mt-1 text-[10px] leading-relaxed opacity-60">{tr(lang, article.dek, SAFARI_KO[article.id]?.dek)}</div>
           <div className="my-3 h-px" style={{ background: is30 ? 'rgba(0,229,255,0.2)' : '#e6e6ea' }} />
-          {article.body.map((p, i) => (
+          {(lang === 'ko' && SAFARI_KO[article.id]?.body ? SAFARI_KO[article.id].body : article.body).map((p, i) => (
             <p key={i} className="mb-3 text-[11px] leading-[1.8]" style={{ color: is30 ? '#bfe8f4' : '#2b2b2b' }}>{p}</p>
           ))}
           <div className="pb-6 text-[8px] opacity-40">© {article.source} · {era}</div>
@@ -283,7 +301,7 @@ export function SafariApp({ era, onBack }) {
   }
 
   return (
-    <Screen era={era} title="Safari" sub={is30 ? 'BROWSER // TOR' : undefined} onBack={onBack} bg={is16 ? '#dfe4ea' : is30 ? theme.bg : '#f2f2f7'}>
+    <Screen era={era} showLang title="Safari" sub={is30 ? 'BROWSER // TOR' : undefined} onBack={onBack} bg={is16 ? '#dfe4ea' : is30 ? theme.bg : '#f2f2f7'}>
       <div className="px-2 pb-2">
         <div className="flex items-center gap-2 rounded-md px-2 py-1.5" style={{ background: is16 ? 'linear-gradient(180deg,#fff,#dfe5ec)' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #aab5c1' : is30 ? '1px solid rgba(0,229,255,0.2)' : '0.5px solid #dcdce2' }}>
           <span className="text-[8px] opacity-40">🔒</span>
@@ -315,7 +333,7 @@ export function SafariApp({ era, onBack }) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[7px] tracking-wide" style={{ color: a.accent }}>{a.source}</span>
-                <span className="mt-0.5 block line-clamp-2 text-[10px] font-semibold leading-tight">{a.headline}</span>
+                <span className="mt-0.5 block line-clamp-2 text-[10px] font-semibold leading-tight">{tr(lang, a.headline, SAFARI_KO[a.id]?.headline)}</span>
                 <span className="mt-0.5 block text-[7.5px] opacity-45">{a.date}</span>
               </span>
             </button>
@@ -331,6 +349,7 @@ const ART_FIX = { physics: 'web', starwars: 'city', mit: 'letter', ned: 'friends
 
 export function YouTubeApp({ era, onBack }) {
   const theme = T[era]
+  const { lang } = useLang()
   const videos = VIDEOS[era]
   const [sel, setSel] = useState(null)
   const [playing, setPlaying] = useState(true)
@@ -347,28 +366,43 @@ export function YouTubeApp({ era, onBack }) {
 
   if (video) {
     return (
-      <Screen era={era} title="YouTube" sub={is30 ? 'STREAM // LOW DATA' : undefined} onBack={() => { setSel(null); setProg(0); setPlaying(true) }} bg={is16 ? '#f4f4f4' : is30 ? theme.bg : '#fff'}>
+      <Screen era={era} showLang title="YouTube" sub={is30 ? 'STREAM // LOW DATA' : undefined} onBack={() => { setSel(null); setProg(0); setPlaying(true) }} bg={is16 ? '#f4f4f4' : is30 ? theme.bg : '#fff'}>
         <div className="flex-1 overflow-y-auto thin-scroll">
-          <div className="relative aspect-video w-full overflow-hidden bg-black">
-            <PhotoArt kind={ART_FIX[video.art] || video.art} id={video.id} />
-            <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.25)' }} />
-            <button type="button" onClick={() => setPlaying((p) => !p)} className="tap absolute inset-0 grid place-items-center" aria-label="재생">
-              <span className="grid h-14 w-14 place-items-center rounded-full" style={{ background: 'rgba(0,0,0,0.55)', color: '#fff' }}>
-                {playing ? <Pause size={22} /> : <Play size={24} style={{ marginLeft: 3 }} />}
-              </span>
-            </button>
-            <div className="absolute inset-x-0 bottom-2 px-2">
-              <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/25">
-                <div style={{ width: `${prog}%`, height: '100%', background: '#ff0033' }} />
-              </div>
-              <div className="mt-1 flex justify-between text-[7px] text-white/80">
-                <span>{playing ? '재생 중' : '일시정지'} · {video.dur}</span>
-                <span>{Math.round((prog / 100) * 8)}:12</span>
+          {video.video ? (
+            <div className="relative w-full overflow-hidden bg-black" style={{ aspectRatio: '446 / 636' }}>
+              <video
+                src={`${BASE}${video.video}`}
+                poster={video.poster ? `${BASE}${video.poster}` : undefined}
+                controls
+                playsInline
+                autoPlay
+                muted
+                loop
+                className="h-full w-full object-contain"
+              />
+            </div>
+          ) : (
+            <div className="relative aspect-video w-full overflow-hidden bg-black">
+              <PhotoArt kind={ART_FIX[video.art] || video.art} id={video.id} />
+              <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.25)' }} />
+              <button type="button" onClick={() => setPlaying((p) => !p)} className="tap absolute inset-0 grid place-items-center" aria-label="재생">
+                <span className="grid h-14 w-14 place-items-center rounded-full" style={{ background: 'rgba(0,0,0,0.55)', color: '#fff' }}>
+                  {playing ? <Pause size={22} /> : <Play size={24} style={{ marginLeft: 3 }} />}
+                </span>
+              </button>
+              <div className="absolute inset-x-0 bottom-2 px-2">
+                <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/25">
+                  <div style={{ width: `${prog}%`, height: '100%', background: '#ff0033' }} />
+                </div>
+                <div className="mt-1 flex justify-between text-[7px] text-white/80">
+                  <span>{playing ? '재생 중' : '일시정지'} · {video.dur}</span>
+                  <span>{Math.round((prog / 100) * 8)}:12</span>
+                </div>
               </div>
             </div>
-          </div>
+          )}
           <div className="px-3 py-2">
-            <div className="text-[12px] font-semibold leading-snug">{video.title}</div>
+            <div className="text-[12px] font-semibold leading-snug">{tr(lang, video.title, VIDEOS_KO[video.id]?.title)}</div>
             <div className="mt-1 text-[8.5px] opacity-55">{video.channel} · 조회수 {video.views}</div>
             <div className="mt-2 flex gap-1.5">
               <span className="rounded-full px-2 py-1 text-[8px]" style={{ background: is30 ? 'rgba(0,229,255,0.08)' : '#f0f0f2' }}>👍 좋아요</span>
@@ -377,7 +411,7 @@ export function YouTubeApp({ era, onBack }) {
             </div>
             <div className="mt-3 rounded-md p-2 text-[9px] leading-relaxed" style={{ background: is30 ? '#0a1422' : '#f5f5f7' }}>
               <div className="mb-1 text-[8px] font-semibold opacity-60">설명</div>
-              {video.desc}
+              {tr(lang, video.desc, VIDEOS_KO[video.id]?.desc)}
             </div>
           </div>
           <div className="px-3 pb-4">
@@ -385,10 +419,10 @@ export function YouTubeApp({ era, onBack }) {
             {videos.filter((v) => v.id !== video.id).map((v) => (
               <button key={v.id} type="button" onClick={() => { setSel(v.id); setProg(0); setPlaying(true) }} className="tap mb-1.5 flex w-full gap-2 text-left">
                 <span className="h-11 w-20 shrink-0 overflow-hidden rounded" style={{ background: '#111' }}>
-                  <PhotoArt kind={ART_FIX[v.art] || v.art} id={v.id} />
+                  {v.poster ? <img src={`${BASE}${v.poster}`} alt="" className="h-full w-full object-cover" /> : <PhotoArt kind={ART_FIX[v.art] || v.art} id={v.id} />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block line-clamp-2 text-[9.5px] font-medium leading-tight">{v.title}</span>
+                  <span className="block line-clamp-2 text-[9.5px] font-medium leading-tight">{tr(lang, v.title, VIDEOS_KO[v.id]?.title)}</span>
                   <span className="block text-[7.5px] opacity-45">{v.channel} · {v.views}</span>
                 </span>
               </button>
@@ -400,7 +434,7 @@ export function YouTubeApp({ era, onBack }) {
   }
 
   return (
-    <Screen era={era} title="YouTube" sub={is30 ? 'STREAM // LOW DATA' : undefined} onBack={onBack} bg={is16 ? '#f4f4f4' : is30 ? theme.bg : '#fff'}>
+    <Screen era={era} showLang title="YouTube" sub={is30 ? 'STREAM // LOW DATA' : undefined} onBack={onBack} bg={is16 ? '#f4f4f4' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center gap-2 px-3 pb-2">
         <div className="flex flex-1 items-center gap-1.5 rounded-full px-2 py-1" style={{ background: is30 ? '#0a1422' : '#f0f0f2', border: is30 ? '1px solid rgba(0,229,255,0.16)' : 'none' }}>
           <Search size={11} className="opacity-45" />
@@ -412,13 +446,17 @@ export function YouTubeApp({ era, onBack }) {
         {videos.map((v) => (
           <button key={v.id} type="button" onClick={() => setSel(v.id)} className="tap mb-3 block w-full text-left">
             <div className="relative aspect-video w-full overflow-hidden" style={{ borderRadius: is16 ? 0 : 8 }}>
-              <PhotoArt kind={ART_FIX[v.art] || v.art} id={v.id} />
+              {v.poster ? (
+                <img src={`${BASE}${v.poster}`} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <PhotoArt kind={ART_FIX[v.art] || v.art} id={v.id} />
+              )}
               <span className="absolute bottom-1 right-1 rounded bg-black/75 px-1 py-0.5 text-[7px] text-white">{v.dur}</span>
             </div>
             <div className="flex gap-2 px-2 pt-1.5">
               <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: '#ff0033', color: '#fff', fontSize: 10, fontWeight: 700 }}>{v.channel[0]}</div>
               <div className="min-w-0">
-                <div className="line-clamp-2 text-[10.5px] font-semibold leading-tight">{v.title}</div>
+                <div className="line-clamp-2 text-[10.5px] font-semibold leading-tight">{tr(lang, v.title, VIDEOS_KO[v.id]?.title)}</div>
                 <div className="mt-0.5 text-[8px] opacity-45">{v.channel} · 조회수 {v.views}</div>
               </div>
             </div>

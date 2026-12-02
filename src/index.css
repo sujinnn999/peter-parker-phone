@@ -227,7 +227,7 @@ button:focus-visible,
 }
 
 .msg16-bubble-out {
-  background: #006d67;
+  background: #1a4e6c;
   border-radius: 2px;
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
   position: relative;
@@ -258,8 +258,8 @@ button:focus-visible,
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
 }
 .m16-teal-btn {
-  background: linear-gradient(180deg, #12958c 0%, #006d67 100%);
-  border: 1px solid #005852;
+  background: linear-gradient(180deg, #2a6a8c 0%, #194d6b 100%);
+  border: 1px solid #123d54;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color: #fff;
 }

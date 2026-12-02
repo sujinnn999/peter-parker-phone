@@ -8,12 +8,11 @@ import { APP_META } from './Art'
 function HomeWallpaper({ era }) {
   if (era === '2016') {
     return (
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,#243a58 0%,#101a2a 55%,#06080d 100%)' }}>
-        <div className="absolute left-1/2 top-[20%] -translate-x-1/2 opacity-[0.09]">
-          <SpiderEmblem size={230} color="#fff" />
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,#111c2a 0%,#0a111b 58%,#060a10 100%)' }}>
+        <div className="absolute left-1/2 top-[18%] -translate-x-1/2 opacity-[0.05]">
+          <SpiderEmblem size={230} color="#ffffff" />
         </div>
-        <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.35) 0.5px, transparent 0.5px)', backgroundSize: '5px 5px', opacity: 0.16 }} />
-        <div className="absolute inset-0" style={{ background: 'linear-gradient(120deg, rgba(255,255,255,0.08) 0%, transparent 35%)' }} />
+        <div className="absolute inset-0" style={{ background: 'radial-gradient(120% 70% at 50% 0%, rgba(120,160,210,0.10), transparent 55%)' }} />
       </div>
     )
   }
@@ -94,24 +93,6 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
               <AppIcon key={id} app={id} era={era} size={iconSize} onClick={() => onOpen(id)} badge={badgeFor?.(id)} />
             ))}
           </div>
-          {is16 && (
-            <div className="mt-4 px-2">
-              <div className="mb-1 flex items-center justify-between text-[8px] text-white/50">
-                <span>최근 사진</span>
-                <button type="button" onClick={() => onOpen('photos')} className="underline decoration-white/30">모두 보기</button>
-              </div>
-              <button type="button" onClick={() => onOpen('photos')} className="tap relative block h-[92px] w-full overflow-hidden rounded-[2px] border border-white/25">
-                <PhotoArt kind="city" id="h16-city" />
-                <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.65))' }} />
-                <span className="absolute inset-x-2 bottom-1 text-left text-[8px] text-white/85">퀸즈 · 10월 8일 · 해질녘</span>
-              </button>
-              <button type="button" onClick={() => onOpen('messages')} className="tap mt-2 flex w-full items-center gap-2 rounded-[2px] border border-white/20 px-2 py-1.5 text-left" style={{ background: 'rgba(0,0,0,0.25)' }}>
-                <span className="text-[11px]">🎙</span>
-                <span className="flex-1 text-[8.5px] text-white/75">미확인 음성사서함 3건 · 네드 2, 미셸 1</span>
-                <span className="text-[8px] text-white/45">›</span>
-              </button>
-            </div>
-          )}
           {!is16 && !is30 && (
             <button type="button" onClick={() => onOpen('photos')} className="tap relative mt-5 block w-full overflow-hidden rounded-2xl text-left" style={{ height: 178 }}>
               <PhotoArt kind="sunset" id="home24" />

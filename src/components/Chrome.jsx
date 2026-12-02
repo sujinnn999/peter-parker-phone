@@ -89,11 +89,11 @@ export function AppHeader({ era, title, onBack, right, sub, variant, avatar, lef
     if (variant === 'list') {
       return (
         <div className="m16-nav relative z-30 flex shrink-0 items-center px-2.5" style={{ height: 42 }}>
-          <button type="button" onClick={left?.onClick} className="tap relative z-10 text-[13px] font-semibold" style={{ color: '#0a7f76' }}>
+          <button type="button" onClick={left?.onClick} className="tap relative z-10 text-[13px] font-semibold" style={{ color: '#1a4e6c' }}>
             {left?.label || 'Edit'}
           </button>
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            <span style={{ fontSize: 17, fontWeight: 700, color: '#111', letterSpacing: '-0.01em' }}>{title}</span>
+            <span style={{ fontSize: 18, fontWeight: 700, color: '#111', letterSpacing: '-0.01em' }}>{title}</span>
           </div>
           <div className="relative z-10 ml-auto flex items-center gap-1">{right}</div>
         </div>
@@ -103,7 +103,7 @@ export function AppHeader({ era, title, onBack, right, sub, variant, avatar, lef
     if (variant === 'thread') {
       return (
         <div className="m16-nav relative z-30 flex shrink-0 items-center px-2" style={{ height: 56 }}>
-          <button type="button" onClick={onBack} aria-label="뒤로" className="tap relative z-10 flex items-center gap-0.5 text-[13px] font-semibold" style={{ color: '#0a7f76' }}>
+          <button type="button" onClick={onBack} aria-label="뒤로" className="tap relative z-10 flex items-center gap-0.5 text-[13px] font-semibold" style={{ color: '#1a4e6c' }}>
             <ChevronLeft size={17} strokeWidth={3.2} />
             <span style={{ marginLeft: -2 }}>Messages</span>
           </button>
@@ -120,7 +120,7 @@ export function AppHeader({ era, title, onBack, right, sub, variant, avatar, lef
     /* generic app bar, still iOS6 light */
     return (
       <div className="m16-nav relative z-30 flex shrink-0 items-center px-2" style={{ height: 42 }}>
-        <button type="button" onClick={onBack} className="tap flex items-center gap-0.5 text-[13px] font-semibold" style={{ color: '#0a7f76' }}>
+        <button type="button" onClick={onBack} className="tap flex items-center gap-0.5 text-[13px] font-semibold" style={{ color: '#1a4e6c' }}>
           <ChevronLeft size={17} strokeWidth={3} />
           <span style={{ marginLeft: -2 }}>{title}</span>
         </button>

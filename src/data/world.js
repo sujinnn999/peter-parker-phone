@@ -684,6 +684,17 @@ export const MUSIC = {
 /* --------------------------------------------------------------- YOUTUBE */
 export const VIDEOS = {
   '2016': [
+    {
+      id: 'y0',
+      title: '스파이디 목격담~ 🕷️ 퀸즈에서 방금 찍힘',
+      channel: '퀸즈 시민 제보',
+      views: '12K',
+      dur: '00:05',
+      art: 'spidey',
+      video: 'video/spidey-sighting.mp4',
+      poster: 'assets/video/spidey-poster.jpg',
+      desc: '퀸즈 골목에서 방금 찍힌 영상. 저게 사람인지 거미인지 모르겠다. 4초짜리 제보.',
+    },
     { id: 'y1', title: 'How to Make a Web-Shooter (REAL)', channel: 'MakerGuy', views: '2.1M', dur: '12:04', art: 'web', desc: 'Do NOT try this at home. Seriously. I got stuck to my ceiling for six hours.' },
     { id: 'y2', title: 'LEGO Death Star: 3,000 Piece Time-Lapse', channel: 'Ned Builds', views: '48K', dur: '18:22', art: 'lego', desc: '8 months. One broken piece. One broken friendship (just kidding).' },
     { id: 'y3', title: 'Physics of a Falling Elevator', channel: 'MIT OpenCourseWare', views: '812K', dur: '47:11', art: 'physics', desc: 'Lecture 12. Watch at 1.5x. Or don’t.' },

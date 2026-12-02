@@ -274,7 +274,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
 
   /* -------------------------------------------------------- 2016 screens */
   if (is16) {
-    const showPhoto = <Backdrop contact={contact} era={era} dim={phase === 'incoming' ? 0.3 : 0.38} />
+    const showPhoto = <Backdrop contact={contact} era={era} dim={phase === 'incoming' ? 0.24 : 0.3} />
     const name = contact.name.toUpperCase()
 
     if (phase === 'missed') {
@@ -311,13 +311,13 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
               <div className="mt-1.5 text-[26px] font-semibold tracking-[0.05em]" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.55)' }}>{name}</div>
               <div className="mt-1 text-[9px] tracking-[0.08em] text-white/45">{contact.phone}</div>
             </div>
-            <div className="flex w-full items-center justify-center gap-2">
-              <button type="button" onClick={answer} className="tap flex h-[34px] items-center gap-1.5 rounded-[4px] px-4" style={{ background: 'linear-gradient(180deg,#8fe06a,#4aa62c)', border: '1px solid #2f7a1c', boxShadow: '0 3px 8px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.45)' }}>
-                <Phone size={14} />
-                <span className="text-[12px] font-semibold">Accept</span>
+            <div className="flex w-full items-center justify-center gap-3">
+              <button type="button" onClick={answer} className="tap flex h-[40px] items-center gap-2 rounded-[4px] px-5" style={{ background: 'linear-gradient(180deg,#8fe06a,#4aa62c)', border: '1px solid #2f7a1c', boxShadow: '0 4px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.45)' }}>
+                <Phone size={15} />
+                <span className="text-[13px] font-semibold">Accept</span>
               </button>
-              <button type="button" onClick={hangup} className="tap grid h-[34px] w-[42px] place-items-center rounded-[4px]" style={{ background: 'linear-gradient(180deg,#e25048,#b3221b)', border: '1px solid #7c130e', boxShadow: '0 3px 8px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.3)' }} aria-label="거절">
-                <PhoneOff size={15} />
+              <button type="button" onClick={hangup} className="tap grid h-[40px] w-[54px] place-items-center rounded-[4px]" style={{ background: 'linear-gradient(180deg,#e25048,#b3221b)', border: '1px solid #7c130e', boxShadow: '0 4px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.3)' }} aria-label="거절">
+                <PhoneOff size={17} />
               </button>
             </div>
           </div>
@@ -398,11 +398,11 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
           </div>
 
           {/* captions */}
-          <div className="mask-fade mt-auto flex max-h-[44%] flex-col justify-end overflow-y-auto no-scrollbar px-4 pb-2">
+          <div className="mask-fade mt-auto flex max-h-[30%] flex-col justify-end overflow-y-auto no-scrollbar px-4 pb-1" style={{ background: 'linear-gradient(180deg, transparent, rgba(0,0,0,0.55) 55%)' }}>
             {cues.length > 0 && (
-              <div className="space-y-1.5">
-                {cues.slice(Math.max(0, activeCue - 1), activeCue + 3).map((c, i) => {
-                  const idx = Math.max(0, activeCue - 1) + i
+              <div className="space-y-1">
+                {cues.slice(Math.max(0, activeCue), activeCue + 1).map((c, i) => {
+                  const idx = Math.max(0, activeCue) + i
                   const on = idx === activeCue
                   return (
                     <div
@@ -413,18 +413,17 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
                         opacity: on ? 1 : 0.4,
                         background: on ? 'rgba(0,0,0,0.55)' : 'transparent',
                         borderRadius: 4,
-                        padding: on ? '6px 8px' : '4px 8px',
+                        padding: on ? '5px 8px' : '3px 8px',
                         textShadow: '0 1px 4px rgba(0,0,0,0.9)',
                       }}
                     >
-                      <div className="text-[12.5px] font-medium leading-snug">{c.en}</div>
-                      <div className="mt-0.5 text-[10.5px] leading-snug text-white/70">{c.ko}</div>
+                      <div className="text-[12px] font-medium leading-snug">{c.en}</div>
+                      <div className="mt-0.5 text-[10px] leading-snug text-white/70">{c.ko}</div>
                     </div>
                   )
                 })}
               </div>
             )}
-            {isDial && !cues.length && <div className="pb-2 text-center text-[10px] text-white/50">{call.note}</div>}
           </div>
 
           {isVM && (

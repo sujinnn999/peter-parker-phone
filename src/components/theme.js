@@ -8,11 +8,11 @@ export const T = {
     sub: '#8a8a8f',
     nav: 'linear-gradient(180deg,#f9f9f9 0%,#e6e6e6 49%,#d8d8d8 51%,#efefef 100%)',
     navText: '#111111',
-    accent: '#006d67',
-    accent2: '#0f8f86',
+    accent: '#1a4e6c',
+    accent2: '#2a6a8c',
     accentInk: '#ffffff',
     bubbleIn: '#ebebeb',
-    bubbleOut: '#006d67',
+    bubbleOut: '#1a4e6c',
     bubbleTextIn: '#1a1a1a',
     bubbleTextOut: '#ffffff',
     border: '#c9c9c9',
@@ -68,7 +68,7 @@ export const T = {
 }
 
 export const FRAME = {
-  '2016': { w: 468, h: 1010, top: 60, left: 32, sw: 404, sh: 824 },
+  '2016': { w: 404, h: 720, top: 72, left: 34, sw: 336, sh: 504 },
   '2024': { w: 432, h: 862, top: 14, left: 14, sw: 404, sh: 824 },
   '2030': { w: 424, h: 930, top: 12, left: 10, sw: 404, sh: 900 },
 }

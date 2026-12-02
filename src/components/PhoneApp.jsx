@@ -87,6 +87,12 @@ export default function PhoneApp({ era, onCall, onBack }) {
       )}
 
       <div className="relative flex-1 overflow-y-auto thin-scroll">
+        {tab === 'recent' && !calls.length && (
+          <div className="flex flex-col items-center justify-center px-8 py-16 text-center">
+            <div className="text-[11px] opacity-55">통화 기록이 없습니다</div>
+            <div className="mt-1 text-[9px] leading-relaxed opacity-35">2016년 기기의 아카이브에만 남아 있어요.</div>
+          </div>
+        )}
         {tab === 'recent' && (
           <div className="px-2 pb-4">
             {is16 && <div className="px-1 pb-1 text-[8px] tracking-[0.16em] text-[#8b939d]">ALL CALLS · MASTER ARCHIVE {calls.length}</div>}

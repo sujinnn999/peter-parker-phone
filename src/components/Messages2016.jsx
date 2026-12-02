@@ -30,9 +30,9 @@ function LangToggle({ lang, setLang }) {
         minWidth: 58,
         padding: '0 7px',
         borderRadius: 5,
-        border: '1px solid #0a7f76',
+        border: '1px solid #1a4e6c',
         background: 'linear-gradient(180deg,#ffffff,#eef4f3)',
-        color: '#0a7f76',
+        color: '#1a4e6c',
         fontSize: lang === 'both' ? 12 : 10,
         letterSpacing: '0.02em',
         boxShadow: 'inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.12)',
@@ -46,7 +46,7 @@ function LangToggle({ lang, setLang }) {
 
 function ComposeIcon() {
   return (
-    <svg width="21" height="19" viewBox="0 0 24 22" fill="none" stroke="#0a7f76" strokeWidth="1.7" aria-hidden>
+    <svg width="21" height="19" viewBox="0 0 24 22" fill="none" stroke="#1a4e6c" strokeWidth="1.7" aria-hidden>
       <rect x="1.5" y="3.5" width="18" height="16" rx="2.5" />
       <path d="M13.5 7.6l3.2 3.2M9.2 15.6l1.6-.3 6.4-6.4-1.3-1.3-6.4 6.4-.3 1.6Z" strokeLinejoin="round" />
     </svg>
@@ -83,7 +83,7 @@ function VoiceRow({ callId, missed, onPlay }) {
         <span className="block truncate text-[9px]" style={{ color: missed ? '#a4635e' : '#7c7c7c' }}>{call.note}</span>
       </span>
       {!missed && <span className="shrink-0 text-[9px] tabular-nums text-black/40">{fmtDuration(call.duration)}</span>}
-      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ background: missed ? '#c8413a' : '#0a7f76', color: '#fff' }}>
+      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full" style={{ background: missed ? '#c8413a' : '#1a4e6c', color: '#fff' }}>
         {missed ? <Phone size={10} /> : <Play size={10} fill="#fff" />}
       </span>
     </button>
@@ -111,12 +111,12 @@ function Bubble({ msg, lang, hearted, onHeart, onTrigger }) {
         className="tap block text-left"
         style={{
           maxWidth: '78%',
-          background: mine ? '#006d67' : '#ebebeb',
+          background: mine ? '#1a4e6c' : '#ebebeb',
           color: mine ? '#ffffff' : '#1a1a1a',
           borderRadius: 2,
           padding: '7px 10px',
-          fontSize: 14,
-          lineHeight: 1.34,
+          fontSize: 15,
+          lineHeight: 1.35,
           fontWeight: msg.bold ? 800 : 400,
           letterSpacing: '-0.005em',
           boxShadow: msg.bold ? '0 0 0 1.5px rgba(255,190,60,0.85)' : '0 1px 0 rgba(0,0,0,0.07)',
@@ -366,7 +366,7 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
               onFocus={() => setKbd(true)}
               onKeyDown={(e) => { if (e.key === 'Enter') send() }}
               placeholder="Text Message"
-              className="h-full w-full bg-transparent px-2 text-[12px] text-black placeholder:text-[#a8a8a8] focus:outline-none"
+              className="h-full w-full bg-transparent px-2 text-[13px] text-black placeholder:text-[#a8a8a8] focus:outline-none"
             />
           </div>
           <button type="button" onClick={send} className="m16-teal-btn grid place-items-center" style={{ width: 40, height: 30, borderRadius: 3 }} aria-label="전송">
@@ -414,18 +414,18 @@ export default function Messages2016({ unread = {}, onRead, onCall, onBack, onJu
               type="button"
               onClick={() => openChat(c.id)}
               className="tap relative flex w-full items-center gap-2 px-2 py-2 text-left"
-              style={{ borderBottom: '1px solid #cfcfcf', background: '#fff', minHeight: 62 }}
+              style={{ borderBottom: '1px solid #cfcfcf', background: '#fff', minHeight: 72 }}
             >
-              <Avatar contact={ct} size={44} era="2016" square />
+              <Avatar contact={ct} size={48} era="2016" square />
               <div className="min-w-0 flex-1">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="truncate" style={{ fontSize: 15.5, fontWeight: 700, letterSpacing: '-0.01em', color: '#111' }}>{ct.name}</span>
+                  <span className="truncate" style={{ fontSize: 16.5, fontWeight: 700, letterSpacing: '-0.01em', color: '#111' }}>{ct.name}</span>
                   {c.id === 'ned' && <span style={{ fontSize: 9 }}>🕷</span>}
                 </div>
-                <div className="truncate" style={{ fontSize: 12.5, color: '#8a8a8e', lineHeight: '16px' }}>{preview}</div>
+                <div className="truncate" style={{ fontSize: 13.5, color: '#8a8a8e', lineHeight: '18px' }}>{preview}</div>
               </div>
               <div className="flex shrink-0 flex-col items-end justify-center gap-1" style={{ minWidth: 64 }}>
-                <span style={{ fontSize: 11, color: '#8a8a8e' }}>{lastTs ? enDate(lastTs.slice(0, 10)) : ''}</span>
+                <span style={{ fontSize: 11.5, color: '#8a8a8e' }}>{lastTs ? enDate(lastTs.slice(0, 10)) : ''}</span>
                 {isUnread ? (
                   <span className="grid place-items-center rounded-full font-bold text-white" style={{ minWidth: 21, height: 21, background: '#ff9500', fontSize: 11, boxShadow: '0 1px 1px rgba(0,0,0,0.15)' }}>
                     1

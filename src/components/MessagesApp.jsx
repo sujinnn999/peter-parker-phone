@@ -567,7 +567,7 @@ export default function MessagesApp({ era, onCall, onBack, onRead, unread = {}, 
             )
           })}
           <div className="px-4 py-4 text-center text-[8px] tracking-[0.12em]" style={{ color: is16 ? '#9aa3ad' : '#a0a0a6' }}>
-            {is16 ? 'MAY’S OLD PHONE · ARCHIVE 2016' : 'MASTER ARCHIVE · 5 CHATS · 293 MESSAGES'}
+            {is16 ? 'MAY’S OLD PHONE · ARCHIVE 2016' : 'MASTER ARCHIVE · 5 CHATS · 283 MESSAGES'}
           </div>
           {is16 && (
             <div className="mx-4 mb-4 rounded-lg p-3 text-[9px] leading-relaxed" style={{ background: 'rgba(255,255,255,0.6)', border: '1px solid #c3ccd6', color: '#5d6976' }}>
