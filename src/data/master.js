@@ -986,9 +986,9 @@ export const chatPreview = (chat, era, lang) => {
   if (!g) return ''
   const last = g.items[g.items.length - 1]
   if (!last) return ''
-  if (last.kind === 'vm') return '🎙 음성사서함'
-  if (last.kind === 'missed') return '📞 부재중 전화'
+  if (last.kind === 'vm') return lang === 'ko' ? '🎙 음성사서함' : '🎙 Voicemail'
+  if (last.kind === 'missed') return lang === 'ko' ? '📞 부재중 전화' : '📞 Missed call'
   if (last.kind === 'summary') return last.text
-  if (lang === 'en' && last.en) return last.en
+  if (lang !== 'ko' && last.en) return last.en
   return last.ko
 }

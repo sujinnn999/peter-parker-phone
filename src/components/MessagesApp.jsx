@@ -99,7 +99,7 @@ function MessageBubble({ era, msg, lang, hearted, onHeart, onTrigger, keyId }) {
   const is16 = era === '2016'
   const is30 = era === '2030'
   const mine = msg.from === 'me'
-  const text = lang === 'en' && msg.en ? msg.en : msg.ko
+  const text = lang !== 'ko' && msg.en ? msg.en : msg.ko
   const lastTap = useRef(0)
 
   const handleTap = () => {
@@ -148,7 +148,7 @@ function MessageBubble({ era, msg, lang, hearted, onHeart, onTrigger, keyId }) {
             </span>
           )}
           <span style={{ whiteSpace: 'pre-wrap' }}>{text}</span>
-          {lang === 'en' && !msg.en && <span className="ml-0.5 align-top text-[8px] opacity-50" title="원문 미수록">*</span>}
+          {lang !== 'ko' && !msg.en && <span className="ml-0.5 align-top text-[8px] opacity-50" title="원문 미수록">*</span>}
           <span className="ml-1.5 align-bottom text-[7.5px] tabular-nums opacity-55" style={{ whiteSpace: 'nowrap' }}>{msg.t}</span>
         </button>
         {hearted && (
