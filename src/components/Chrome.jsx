@@ -35,9 +35,28 @@ function SignalBars({ n = 3, color = '#111' }) {
 }
 
 export function StatusBar({ era, light = false, tone }) {
+  if (era === '2016') {
+    return (
+      <div
+        className="m16-status relative z-40 flex shrink-0 items-center justify-between px-2"
+        style={{ height: 22, fontSize: 10.5, fontWeight: 700, letterSpacing: '0.01em' }}
+      >
+        <div className="flex items-center gap-1.5">
+          <SignalBars n={4} color="#ffffff" />
+          <span style={{ opacity: 0.95 }}>SKT</span>
+          <span style={{ opacity: 0.8 }}>3G</span>
+        </div>
+        <div className="absolute left-1/2 -translate-x-1/2" style={{ opacity: 0.95 }}>오전 11:42</div>
+        <div className="flex items-center gap-1">
+          <span style={{ opacity: 0.9, fontSize: 10 }}>62%</span>
+          <Battery pct={62} color="#ffffff" w={20} h={9} />
+        </div>
+      </div>
+    )
+  }
   if (era === '2030') {
     return (
-      <div className="relative z-40 flex items-center justify-between px-4" style={{ height: 30, color: tone || '#7ef0ff', fontFamily: T['2030'].font, fontSize: 9.5, letterSpacing: '0.08em' }}>
+      <div className="relative z-40 flex shrink-0 items-center justify-between px-4" style={{ height: 30, color: tone || '#7ef0ff', fontFamily: T['2030'].font, fontSize: 9.5, letterSpacing: '0.08em' }}>
         <div className="flex items-center gap-1.5">
           <span className="anim-blink" style={{ width: 5, height: 5, borderRadius: 99, background: '#ff2d78', boxShadow: '0 0 6px #ff2d78' }} />
           <span style={{ color: '#ff7aa2' }}>NO SERVICE</span>
@@ -49,24 +68,9 @@ export function StatusBar({ era, light = false, tone }) {
       </div>
     )
   }
-  const c = light ? '#ffffff' : era === '2016' ? '#111' : '#0b0b0d'
-  if (era === '2016') {
-    return (
-      <div className="relative z-40 flex items-center justify-between px-2" style={{ height: 20, color: c, fontSize: 10, fontWeight: 700, textShadow: light ? '0 1px 2px rgba(0,0,0,0.6)' : 'none' }}>
-        <div className="flex items-center gap-1">
-          <SignalBars n={3} color={c} />
-          <span style={{ opacity: 0.95 }}>AT&T</span>
-          <span style={{ opacity: 0.75 }}>3G</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <span style={{ opacity: 0.9 }}>62%</span>
-          <Battery pct={62} color={c} w={18} h={8} />
-        </div>
-      </div>
-    )
-  }
+  const c = light ? '#ffffff' : '#0b0b0d'
   return (
-    <div className="relative z-40 flex items-center justify-between px-6" style={{ height: 44, color: c, fontSize: 12.5, fontWeight: 600 }}>
+    <div className="relative z-40 flex shrink-0 items-center justify-between px-6" style={{ height: 44, color: c, fontSize: 12.5, fontWeight: 600 }}>
       <span style={{ letterSpacing: 0.2 }}>23:41</span>
       <div className="flex items-center gap-1.5">
         <SignalBars n={4} color={c} />
@@ -79,45 +83,71 @@ export function StatusBar({ era, light = false, tone }) {
   )
 }
 
-export function AppHeader({ era, title, onBack, right, sub }) {
+export function AppHeader({ era, title, onBack, right, sub, variant, avatar, left }) {
   if (era === '2016') {
-    return (
-      <div className="relative z-30 flex shrink-0 items-center px-2" style={{ height: 42 }}>
-        <div className="skeuo-bar absolute inset-0" />
-        <button
-          type="button"
-          onClick={onBack}
-          className="skeuo-btn relative z-10 grid place-items-center rounded-[5px]"
-          style={{ width: 34, height: 24 }}
-          aria-label="뒤로"
-        >
-          <ChevronLeft size={14} color="#243447" strokeWidth={3} />
-        </button>
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span style={{ color: '#fff', fontSize: 14, fontWeight: 700, textShadow: '0 -1px 1px rgba(0,0,0,0.8)' }}>{title}</span>
-          {sub && <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: 8 }}>{sub}</span>}
+    /* messages list: Edit / Messages / compose */
+    if (variant === 'list') {
+      return (
+        <div className="m16-nav relative z-30 flex shrink-0 items-center px-2.5" style={{ height: 42 }}>
+          <button type="button" onClick={left?.onClick} className="tap relative z-10 text-[13px] font-semibold" style={{ color: '#0a7f76' }}>
+            {left?.label || 'Edit'}
+          </button>
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span style={{ fontSize: 17, fontWeight: 700, color: '#111', letterSpacing: '-0.01em' }}>{title}</span>
+          </div>
+          <div className="relative z-10 ml-auto flex items-center gap-1">{right}</div>
         </div>
-        <div className="relative z-10 ml-auto flex items-center gap-1">{right}</div>
+      )
+    }
+    /* messages thread: < Messages / square avatar + name / A⇄가 */
+    if (variant === 'thread') {
+      return (
+        <div className="m16-nav relative z-30 flex shrink-0 items-center px-2" style={{ height: 56 }}>
+          <button type="button" onClick={onBack} aria-label="뒤로" className="tap relative z-10 flex items-center gap-0.5 text-[13px] font-semibold" style={{ color: '#0a7f76' }}>
+            <ChevronLeft size={17} strokeWidth={3.2} />
+            <span style={{ marginLeft: -2 }}>Messages</span>
+          </button>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pt-1">
+            <span className="overflow-hidden" style={{ width: 30, height: 30, border: '1px solid #9b9b9b', borderRadius: 2, boxShadow: '0 1px 1px rgba(0,0,0,0.15)' }}>
+              {avatar}
+            </span>
+            <span className="max-w-[150px] truncate" style={{ fontSize: 12, fontWeight: 700, color: '#111', lineHeight: '15px' }}>{title}</span>
+          </div>
+          <div className="relative z-10 ml-auto flex items-center gap-1.5">{right}</div>
+        </div>
+      )
+    }
+    /* generic app bar, still iOS6 light */
+    return (
+      <div className="m16-nav relative z-30 flex shrink-0 items-center px-2" style={{ height: 42 }}>
+        <button type="button" onClick={onBack} className="tap flex items-center gap-0.5 text-[13px] font-semibold" style={{ color: '#0a7f76' }}>
+          <ChevronLeft size={17} strokeWidth={3} />
+          <span style={{ marginLeft: -2 }}>{title}</span>
+        </button>
+        {sub && <span className="ml-2 text-[9px] text-black/35">{sub}</span>}
+        <div className="ml-auto flex items-center gap-1">{right}</div>
       </div>
     )
   }
+
   if (era === '2030') {
     return (
-      <div className="relative z-30 flex shrink-0 items-center gap-2 px-3" style={{ height: 46, borderBottom: '1px solid rgba(0,229,255,0.18)', background: 'rgba(4,7,13,0.9)' }}>
+      <div className="relative z-30 flex shrink-0 items-center gap-2 px-3" style={{ height: 46, borderBottom: '1px solid rgba(0,229,255,0.14)', background: 'rgba(4,7,13,0.9)' }}>
         <button type="button" onClick={onBack} className="tap grid place-items-center" style={{ width: 28, height: 28, color: '#7ef0ff' }} aria-label="뒤로">
           <ChevronLeft size={18} />
         </button>
         <div className="min-w-0 flex-1">
           <div style={{ fontSize: 8, letterSpacing: '0.24em', color: '#4b7a8c' }}>{sub || 'PETER OS // APP'}</div>
-          <div className="truncate" style={{ fontSize: 12.5, letterSpacing: '0.08em', color: '#d9f6ff', textShadow: '0 0 8px rgba(0,229,255,0.4)' }}>{title}</div>
+          <div className="truncate" style={{ fontSize: 12.5, letterSpacing: '0.08em', color: '#d9f6ff' }}>{title}</div>
         </div>
         <div className="flex items-center gap-2">{right}</div>
-        <div className="absolute bottom-0 left-0 h-px w-full" style={{ background: 'linear-gradient(90deg,#00e5ff,transparent 70%)' }} />
+        <div className="absolute bottom-0 left-0 h-px w-full" style={{ background: 'linear-gradient(90deg,rgba(0,229,255,0.65),transparent 70%)' }} />
       </div>
     )
   }
+
   return (
-    <div className="relative z-30 flex shrink-0 items-center px-2" style={{ height: 50, background: 'rgba(250,250,252,0.9)', backdropFilter: 'blur(18px)', borderBottom: '0.5px solid #dcdce1' }}>
+    <div className="relative z-30 flex shrink-0 items-center px-2" style={{ height: 50, background: 'rgba(250,250,252,0.92)', backdropFilter: 'blur(18px)', borderBottom: '0.5px solid #dcdce1' }}>
       <button type="button" onClick={onBack} className="tap flex items-center gap-0.5" style={{ color: '#0a84ff', fontSize: 15 }} aria-label="뒤로">
         <ChevronLeft size={22} strokeWidth={2.4} />
         <span style={{ marginLeft: -4 }}>{title}</span>

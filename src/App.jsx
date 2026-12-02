@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, HelpCircle, Music2, Pause, Play, X, Volume2 } from 'lucide-react'
+import { ChevronDown, HelpCircle, Pause, X } from 'lucide-react'
 import DeviceFrame from './components/Frame'
 import LockScreen from './components/LockScreen'
 import HomeScreen from './components/HomeScreen'
 import MessagesApp from './components/MessagesApp'
+import Messages2016 from './components/Messages2016'
 import PhoneApp from './components/PhoneApp'
 import CallScreen from './components/CallScreen'
 import { PhotosApp, NotesApp, CalendarApp, SafariApp, YouTubeApp, CalculatorApp, MapsApp, MusicApp } from './components/Basics'
@@ -28,7 +29,13 @@ const HAPPY_NO_ANSWER = {
   noAnswer: true,
 }
 
-const ACCENT = { '2016': '#f0b45a', '2024': '#7db4ff', '2030': '#00e5ff' }
+const ACCENT = { '2016': '#7fb8ad', '2024': '#7db4ff', '2030': '#00e5ff' }
+const SEASON = { '2016': '가을', '2024': '여름', '2030': '여름' }
+const HINT = {
+  '2016': '캘린더 어딘가에 문이 있다',
+  '2024': '빛이 새는 자리에 문이 있다',
+  '2030': '지워진 기억에도 문은 남는다',
+}
 
 export default function App() {
   const [year, setYear] = useState('2016')
@@ -41,6 +48,7 @@ export default function App() {
   const [zoom, setZoom] = useState(false)
   const [vp, setVp] = useState({ w: typeof window !== 'undefined' ? window.innerWidth : 1280, h: typeof window !== 'undefined' ? window.innerHeight : 900 })
   const [player, setPlayer] = useState({ id: null, playing: false, t: 0 })
+  const [yearMenu, setYearMenu] = useState(false)
 
   const meta = ERAS[year]
   const theme = T[year]
@@ -54,7 +62,7 @@ export default function App() {
 
   const mobile = vp.w < 640
   const wfit = (vp.w - (mobile ? 20 : 40)) / f.w
-  const hfit = (vp.h - (mobile ? 268 : 214)) / f.h
+  const hfit = (vp.h - (mobile ? 132 : 154)) / f.h
   const scale = zoom ? Math.min(1, wfit) : Math.min(1, wfit, Math.max(0.72, hfit))
 
   const unread = useMemo(() => {
@@ -66,6 +74,7 @@ export default function App() {
   }, [meta, read, year])
 
   const applyYear = (to) => {
+    setYearMenu(false)
     setYear(to)
     setUnlocked(false)
     setApp(null)
@@ -127,8 +136,11 @@ export default function App() {
 
   const renderApp = () => {
     if (!app) return <HomeScreen era={year} meta={meta} onOpen={setApp} badgeFor={badgeFor} />
-    if (app === 'messages')
+    if (app === 'messages') {
+      if (year === '2016')
+        return <Messages2016 unread={unread} onRead={markRead} onCall={openCall} onBack={goHome} />
       return <MessagesApp era={year} unread={unread} onRead={markRead} onCall={openCall} onBack={goHome} onJump2024={() => goYear('2024', 'glitch')} />
+    }
     if (app === 'phone') return <PhoneApp era={year} onCall={openCall} onBack={goHome} />
     if (app === 'photos') return <PhotosApp era={year} onBack={goHome} />
     if (app === 'notes') return <NotesApp era={year} onBack={goHome} />
@@ -148,96 +160,63 @@ export default function App() {
   const currentTrack = player.id ? tracks.find((t) => t.id === player.id) : null
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden">
-      {/* ambient background art */}
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <svg className="absolute -left-24 top-10 h-[420px] w-[420px] opacity-[0.07]" viewBox="0 0 200 200" aria-hidden>
-          <g stroke="#fff" strokeWidth="0.6" fill="none">
-            {Array.from({ length: 16 }).map((_, i) => (
-              <path key={i} d={`M100 100 L${100 + 90 * Math.cos((i / 16) * Math.PI * 2)} ${100 + 90 * Math.sin((i / 16) * Math.PI * 2)}`} />
-            ))}
-            {[18, 34, 50, 66, 82].map((r) => (
-              <circle key={r} cx="100" cy="100" r={r} />
-            ))}
-          </g>
-        </svg>
-        <div className="absolute right-[-10%] top-[30%] h-72 w-72 rounded-full" style={{ background: 'radial-gradient(circle,rgba(200,16,46,0.18),transparent 65%)' }} />
-      </div>
+    <div className="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+      {/* deep navy ambience — one quiet room, one phone */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            'radial-gradient(1100px 760px at 50% -12%, #182333 0%, #101926 34%, #0b111b 62%, #070b12 100%)',
+        }}
+      />
+      <div
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{ background: 'radial-gradient(65% 55% at 50% 46%, transparent 44%, rgba(4,7,12,0.62) 100%)' }}
+      />
 
-      <header className="relative z-10 mx-auto max-w-5xl px-4 pb-2 pt-5 sm:pt-7">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-[8.5px] tracking-[0.34em] text-white/40">
-              <span className="h-px w-6 bg-white/25" />
-              PEEKABLE PHONE GALLERY
-            </div>
-            <h1 className="mt-1.5 text-[26px] font-semibold leading-none tracking-tight text-white sm:text-[34px]">
-              PETER PARKER
-              <span className="ml-2 align-middle text-[11px] font-normal tracking-[0.22em] text-[#e0384a] sm:text-[13px]">3 TIMELINES</span>
-            </h1>
-            <p className="mt-2 max-w-lg text-[10.5px] leading-relaxed text-white/50 sm:text-[11.5px]">
-              세 대의 폰, 세 개의 시간. 잠금을 풀고, 메시지를 읽고, 타임슬립으로 2016 → 2024 → 2030을 건너가세요.
-            </p>
-          </div>
-          <div className="flex flex-col items-end gap-1.5">
-            <div className="flex gap-1.5">
-              <button
-                type="button"
-                onClick={() => prev && goYear(prev, 'glitch')}
-                disabled={!prev}
-                className="tap rounded-full px-2.5 py-1.5 text-[9px] transition-colors disabled:opacity-30"
-                style={{ border: `1px solid ${ACCENT[year]}55`, color: ACCENT[year], background: `${ACCENT[year]}0d` }}
-              >
-                ← 이전 년도로 돌아가기
-              </button>
-              <button
-                type="button"
-                onClick={() => next && goYear(next, 'glitch')}
-                disabled={!next}
-                className="tap hidden rounded-full px-2.5 py-1.5 text-[9px] transition-colors disabled:opacity-30 sm:block"
-                style={{ border: '1px solid rgba(255,255,255,0.18)', color: 'rgba(255,255,255,0.72)' }}
-              >
-                다음 시대로 이동 →
-              </button>
-            </div>
-            <button type="button" onClick={() => setHelp(true)} className="tap flex items-center gap-1 text-[8.5px] text-white/35 hover:text-white/70">
-              <HelpCircle size={10} /> 조작 가이드
-            </button>
-          </div>
+      <header className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-6 sm:px-9 sm:pt-7">
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => setYearMenu((v) => !v)}
+            className="tap group flex items-baseline gap-1.5 text-white/40 transition-colors hover:text-white/80"
+            aria-haspopup="listbox"
+            aria-expanded={yearMenu}
+          >
+            <span className="text-[13px] tabular-nums tracking-[0.3em]">{year}</span>
+            <span className="text-[10px] opacity-35">·</span>
+            <span className="text-[12px] tracking-[0.12em]">{SEASON[year]}</span>
+            <ChevronDown size={11} className="ml-0.5 opacity-35 transition-opacity group-hover:opacity-80" />
+          </button>
+
+          {yearMenu && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={() => setYearMenu(false)} aria-hidden />
+              <div className="absolute left-0 top-full z-50 mt-3 w-[228px] overflow-hidden rounded-lg border border-white/10 bg-[#0b121c]/95 p-1 shadow-[0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-md">
+                {ORDER.map((y) => (
+                  <button
+                    key={y}
+                    type="button"
+                    onClick={() => goYear(y, 'glitch')}
+                    className="tap flex w-full items-center justify-between rounded px-3 py-2.5 text-left transition-colors hover:bg-white/[0.06]"
+                  >
+                    <span className="flex items-baseline gap-2">
+                      <span className="text-[13px] tabular-nums tracking-[0.16em]" style={{ color: y === year ? '#e9eef5' : 'rgba(255,255,255,0.55)' }}>{y}</span>
+                      <span className="text-[9px] tracking-[0.04em] text-white/25">{SEASON[y]} · {ERAS[y].device}</span>
+                    </span>
+                    {y === year && <span className="h-1 w-1 rounded-full bg-white/60" />}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
-        {/* era chips */}
-        <div className="no-scrollbar mt-3 flex gap-1.5 overflow-x-auto pb-1">
-          {ORDER.map((y) => {
-            const m = ERAS[y]
-            const active = y === year
-            return (
-              <button
-                key={y}
-                type="button"
-                onClick={() => goYear(y, 'glitch')}
-                className="tap flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-left transition-all"
-                style={{
-                  border: active ? `1px solid ${ACCENT[y]}99` : '1px solid rgba(255,255,255,0.08)',
-                  background: active ? `linear-gradient(180deg, ${ACCENT[y]}1f, ${ACCENT[y]}08)` : 'rgba(255,255,255,0.02)',
-                  boxShadow: active ? `0 0 18px ${ACCENT[y]}22` : 'none',
-                  opacity: active ? 1 : 0.62,
-                }}
-              >
-                <span className="text-[12px] font-semibold" style={{ color: active ? ACCENT[y] : '#fff' }}>{m.year}</span>
-                <span className="text-[8px] leading-tight text-white/45">{m.device}</span>
-                <span className="ml-1 h-1.5 w-1.5 rounded-full" style={{ background: active ? ACCENT[y] : 'rgba(255,255,255,0.2)', boxShadow: active ? `0 0 6px ${ACCENT[y]}` : 'none' }} />
-              </button>
-            )
-          })}
-          <div className="ml-auto hidden shrink-0 items-center gap-2 pl-2 md:flex">
-            <span className="text-[7.5px] tracking-[0.18em] text-white/25">STATIC SPA · NO ADMIN · NO SERVER</span>
-          </div>
-        </div>
+        <div className="hidden text-[11px] tracking-[0.05em] text-white/22 sm:block">{HINT[year]}</div>
       </header>
 
       {/* device */}
-      <main className="relative z-10 flex flex-col items-center px-2 pb-4">
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-2 pb-1 pt-2">
         <div style={{ width: f.w * scale, height: f.h * scale }} className="phone-shadow relative shrink-0">
           <div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: f.w, height: f.h }}>
             <DeviceFrame era={year} onHome={() => { setCall(null); setApp(null) }}>
@@ -259,7 +238,7 @@ export default function App() {
                         onClick={() => setApp('music')}
                         className="tap absolute inset-x-2 z-40 flex items-center gap-2 rounded-lg px-2 py-1.5 text-left"
                         style={{
-                          bottom: year === '2016' ? 6 : 16,
+                          bottom: year === '2016' ? 52 : 16,
                           background: year === '2030' ? 'rgba(4,12,20,0.86)' : 'rgba(28,28,32,0.82)',
                           backdropFilter: 'blur(12px)',
                           border: year === '2030' ? '1px solid rgba(0,229,255,0.28)' : '1px solid rgba(255,255,255,0.14)',
@@ -294,29 +273,16 @@ export default function App() {
             </DeviceFrame>
           </div>
         </div>
-
-        {/* under-device caption */}
-        <div className="mt-4 w-full max-w-[520px] px-2 text-center">
-          <div className="flex items-center justify-center gap-2 text-[9px] text-white/45">
-            <span className="rounded-full px-2 py-0.5" style={{ border: `1px solid ${ACCENT[year]}44`, color: ACCENT[year] }}>{meta.badge}</span>
-            <span className="truncate">{meta.subtitle}</span>
-          </div>
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[8px] text-white/28">
-            <span>잠금 힌트 · {meta.hint}</span>
-            <span className="text-white/15">|</span>
-            <span>타임슬립 · 캘린더의 TIMESLIP 카드</span>
-            <span className="text-white/15">|</span>
-            <button type="button" onClick={() => setZoom((z) => !z)} className="underline decoration-white/20 underline-offset-2 hover:text-white/60">
-              {zoom ? '화면에 맞추기' : '기기 크게 보기'}
-            </button>
-          </div>
-        </div>
       </main>
 
-      <footer className="relative z-10 mx-auto max-w-5xl px-4 pb-8 pt-2 text-center text-[7.5px] leading-relaxed text-white/20">
-        A fan-made fictional phone gallery · MCU Peter Parker · 2016 / 2024 / 2030
-        <br />
-        문자 293건 · 통화 13건 + 2030년 무전 1건 · 모든 대사는 제공된 마스터 문서 기준
+      <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 pb-4 pt-1 text-[7.5px] tracking-[0.14em] text-white/18 sm:px-9">
+        <span>PETER PARKER · 3 TIMELINES</span>
+        <span className="flex items-center gap-3">
+          <button type="button" onClick={() => setZoom((z) => !z)} className="tap hover:text-white/45">
+            {zoom ? '화면에 맞추기' : '기기 크게 보기'}
+          </button>
+          <button type="button" onClick={() => setHelp(true)} className="tap hover:text-white/45">조작 가이드</button>
+        </span>
       </footer>
 
       {help && (

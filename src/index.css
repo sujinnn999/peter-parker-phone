@@ -15,10 +15,8 @@ body,
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 700px at 50% -10%, rgba(90, 30, 60, 0.35), transparent 60%),
-    radial-gradient(900px 600px at 10% 20%, rgba(20, 60, 120, 0.25), transparent 60%),
-    radial-gradient(800px 600px at 90% 80%, rgba(120, 20, 40, 0.18), transparent 60%),
-    #06060b;
+    radial-gradient(1100px 760px at 50% -12%, #182333 0%, #101926 34%, #0b111b 62%, #070b12 100%);
+  background-attachment: fixed;
   color: #e9e9f2;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -229,18 +227,49 @@ button:focus-visible,
 }
 
 .msg16-bubble-out {
-  background: linear-gradient(180deg, #1fb7a6 0%, #128d80 100%);
-  border: 1px solid #0b6f66;
-  border-radius: 3px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  background: #006d67;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
   position: relative;
 }
 .msg16-bubble-in {
-  background: linear-gradient(180deg, #4b5158 0%, #3a3f45 100%);
-  border: 1px solid #26292d;
-  border-radius: 3px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: #ebebeb;
+  border-radius: 2px;
   position: relative;
+}
+
+/* iOS 6 chrome */
+.m16-nav {
+  background: linear-gradient(180deg, #fafafa 0%, #e9e9e9 49%, #d7d7d7 51%, #efefef 100%);
+  border-bottom: 1px solid #a8a8a8;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+.m16-status {
+  background: linear-gradient(180deg, #5b5b5b 0%, #3a3a3a 48%, #2a2a2a 52%, #1e1e1e 100%);
+  color: #fff;
+}
+.m16-inputbar {
+  background: linear-gradient(180deg, #f2f2f2 0%, #dedede 100%);
+  border-top: 1px solid #9a9a9a;
+}
+.m16-field {
+  background: #fff;
+  border: 1px solid #b3b3b3;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.m16-teal-btn {
+  background: linear-gradient(180deg, #12958c 0%, #006d67 100%);
+  border: 1px solid #005852;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+.m16-key {
+  background: linear-gradient(180deg, #6c7178 0%, #3c4046 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 0 #0a0b0d;
+  color: #fff;
+}
+.m16-sep {
+  border-bottom: 1px solid #cfcfcf;
 }
 
 .mask-fade {

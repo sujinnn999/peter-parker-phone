@@ -3,58 +3,91 @@ import { FRAME } from './theme'
 
 /* ------------------------------------------------------------ 2016 3GS */
 function CrackOverlay() {
+  const lines = [
+    'M368 706 L308 636 L262 590 L214 522 L168 470 L120 432',
+    'M368 706 L344 616 L356 536 L332 466 L344 404 L318 356',
+    'M368 706 L398 654 L362 596 L386 540',
+    'M368 706 L318 694 L258 684 L198 696 L150 682',
+    'M368 706 L356 786 L332 818',
+    'M368 706 L300 756 L252 736 L212 766',
+    'M262 590 L250 528 L268 470',
+    'M214 522 L176 512 L140 526',
+    'M356 536 L392 512 L404 520',
+    'M332 466 L296 440 L284 402',
+    'M258 684 L268 742 L246 790',
+    'M318 694 L322 744',
+  ]
   return (
     <svg
       className="pointer-events-none absolute inset-0 z-[55] h-full w-full"
       viewBox="0 0 404 824"
+      preserveAspectRatio="none"
       aria-hidden
-      style={{ mixBlendMode: 'screen' }}
     >
+      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+        {/* soft shadow line under each crack */}
+        <g stroke="rgba(0,0,0,0.16)" strokeWidth="1.5" transform="translate(0.7 0.9)">
+          {lines.map((d, i) => (
+            <path key={`s${i}`} d={d} />
+          ))}
+        </g>
+        {/* glass fracture */}
+        <g stroke="rgba(255,255,255,0.62)" strokeWidth="0.75">
+          {lines.map((d, i) => (
+            <path key={`l${i}`} d={d} />
+          ))}
+        </g>
+        <g stroke="rgba(120,140,160,0.30)" strokeWidth="0.5" transform="translate(-0.5 -0.4)">
+          {lines.map((d, i) => (
+            <path key={`g${i}`} d={d} />
+          ))}
+        </g>
+      </g>
+      {/* impact star at the lower right */}
+      <g stroke="rgba(255,255,255,0.55)" strokeWidth="0.7" fill="none">
+        <path d="M368 706 l10 -14 M368 706 l16 4 M368 706 l-6 16 M368 706 l-14 -2" />
+      </g>
+      <circle cx="368" cy="706" r="3.2" fill="#fff" opacity="0.30" />
+      <circle cx="368" cy="706" r="10" fill="url(#crackStar)" opacity="0.5" />
       <defs>
-        <radialGradient id="crackGlow" cx="0.78" cy="0.16" r="0.5">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.5" />
+        <radialGradient id="crackStar" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.35" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <g stroke="rgba(255,255,255,0.34)" strokeWidth="1" fill="none">
-        <path d="M318 128 L262 176 L228 158 L186 206 L150 196 L96 246" />
-        <path d="M318 128 L296 78 L300 40" />
-        <path d="M318 128 L352 96 L392 108" />
-        <path d="M318 128 L356 176 L340 236 L368 286" />
-        <path d="M318 128 L272 116 L240 70" />
-        <path d="M318 128 L330 196 L314 260" />
-        <path d="M262 176 L270 232 L242 288" />
-        <path d="M228 158 L214 118" />
-        <path d="M356 176 L392 200" />
-      </g>
-      <g stroke="rgba(255,255,255,0.12)" strokeWidth="0.7" fill="none">
-        <path d="M318 128 L300 160 L316 190" />
-        <path d="M318 128 L284 142 L262 120" />
-        <path d="M186 206 L176 246" />
-        <path d="M252 214 L286 250" />
-        <path d="M334 244 L300 292" />
-      </g>
-      <circle cx="318" cy="128" r="4.5" fill="#fff" opacity="0.22" />
-      <circle cx="318" cy="128" r="14" fill="url(#crackGlow)" opacity="0.6" />
-      <path d="M318 128 L336 120 L346 138 L330 148 Z" fill="#fff" opacity="0.10" />
     </svg>
   )
 }
 
 function EarphoneCable() {
   return (
-    <svg className="pointer-events-none absolute left-0 bottom-0 z-10" width="468" height="78" viewBox="0 0 468 78" aria-hidden>
-      <path d="M148 34 C150 54 168 64 190 66 C222 70 236 62 246 48" stroke="#f4f4f2" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-      <path d="M148 34 C150 54 168 64 190 66" stroke="rgba(0,0,0,0.25)" strokeWidth="4" fill="none" strokeLinecap="round" opacity="0.35" />
-      <g transform="translate(240 40) rotate(18)">
-        <rect x="0" y="0" width="16" height="22" rx="7" fill="#f8f8f6" stroke="#cfcfca" strokeWidth="1" />
-        <circle cx="8" cy="8" r="3.2" fill="#d8d8d3" />
-        <rect x="6.5" y="20" width="3" height="10" fill="#ececea" />
+    <svg
+      className="pointer-events-none absolute z-30 hidden sm:block"
+      style={{ left: -26, top: -72, width: 220, height: 200 }}
+      viewBox="0 0 220 200"
+      aria-hidden
+    >
+      <g fill="none" strokeLinecap="round">
+        <path
+          d="M117 84 C117 60 98 52 76 44 C46 34 26 16 22 -2 C18 -18 8 -28 -6 -34"
+          stroke="rgba(0,0,0,0.5)"
+          strokeWidth="6.5"
+          opacity="0.5"
+        />
+        <path
+          d="M117 84 C117 60 98 52 76 44 C46 34 26 16 22 -2 C18 -18 8 -28 -6 -34"
+          stroke="#f4f4f1"
+          strokeWidth="3.2"
+        />
+        <path d="M117 84 C117 68 108 60 96 56" stroke="#cfcfc9" strokeWidth="0.9" opacity="0.6" />
       </g>
-      <g transform="translate(92 44) rotate(-14)">
-        <rect x="0" y="0" width="9" height="16" rx="4" fill="#f8f8f6" stroke="#cfcfca" strokeWidth="1" />
+      {/* 3.5mm plug in the top-left jack */}
+      <g>
+        <rect x="107" y="80" width="20" height="38" rx="6" fill="#ecece7" stroke="#b9b9b2" strokeWidth="1" />
+        <rect x="110" y="74" width="14" height="10" rx="3" fill="#c9c9c2" stroke="#a8a8a1" strokeWidth="0.8" />
+        <rect x="112" y="90" width="10" height="2" rx="1" fill="#bdbdb6" />
+        <rect x="112" y="106" width="10" height="3" rx="1.5" fill="#c7c7c0" />
       </g>
-      <path d="M96 34 C120 48 136 40 148 34" stroke="#f4f4f2" strokeWidth="2.2" fill="none" strokeLinecap="round" />
     </svg>
   )
 }
@@ -63,108 +96,99 @@ function Frame2016({ children, onHome }) {
   const f = FRAME['2016']
   return (
     <div className="relative select-none" style={{ width: f.w, height: f.h }}>
-      {/* rubber bumper */}
+      <EarphoneCable />
+      {/* rubberised body */}
       <div
         className="absolute"
         style={{
-          left: 4,
-          top: 24,
-          width: f.w - 8,
-          height: f.h - 56,
-          borderRadius: 78,
-          background: 'linear-gradient(150deg,#33383f 0%,#171a1f 38%,#0d0f13 70%,#22262c 100%)',
-          boxShadow: '0 26px 60px rgba(0,0,0,0.75), inset 0 2px 2px rgba(255,255,255,0.12), inset 0 -3px 6px rgba(0,0,0,0.7)',
+          left: 0,
+          top: 18,
+          width: f.w,
+          height: f.h - 24,
+          borderRadius: 66,
+          background:
+            'linear-gradient(158deg,#33373d 0%,#191c20 22%,#0b0d10 55%,#07080a 74%,#1d2126 100%)',
+          boxShadow:
+            '0 44px 90px rgba(0,0,0,0.85), 0 6px 18px rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.20), inset 0 -6px 14px rgba(0,0,0,0.85)',
+        }}
+      />
+      {/* outer chrome lip */}
+      <div
+        className="absolute"
+        style={{
+          left: 3,
+          top: 21,
+          width: f.w - 6,
+          height: f.h - 30,
+          borderRadius: 63,
+          border: '1px solid rgba(255,255,255,0.10)',
+          boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.9), inset 0 0 26px rgba(0,0,0,0.8)',
+        }}
+      />
+      {/* side buttons */}
+      <div className="absolute" style={{ left: -2, top: 206, width: 4, height: 34, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
+      <div className="absolute" style={{ left: -2, top: 264, width: 4, height: 52, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
+      <div className="absolute" style={{ left: -2, top: 330, width: 4, height: 52, borderRadius: 2, background: 'linear-gradient(180deg,#3a3f45,#101216)' }} />
+
+      {/* earpiece slot */}
+      <div
+        className="absolute left-1/2 -translate-x-1/2"
+        style={{
+          top: 31,
+          width: 68,
+          height: 9,
+          borderRadius: 99,
+          background: 'linear-gradient(180deg,#050608,#111418)',
+          boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.10)',
         }}
       />
       <div
         className="absolute"
-        style={{
-          left: 8,
-          top: 28,
-          width: f.w - 16,
-          height: f.h - 64,
-          borderRadius: 74,
-          border: '2px solid rgba(255,255,255,0.06)',
-          boxShadow: 'inset 0 0 22px rgba(0,0,0,0.8)',
-        }}
+        style={{ left: 148, top: 36, width: 4, height: 4, borderRadius: 99, background: '#0a0c0f', boxShadow: 'inset 0 0 1px rgba(255,255,255,0.2)' }}
       />
-      {/* phone body / chrome bezel */}
+
+      {/* screen */}
       <div
-        className="absolute"
+        className="absolute overflow-hidden"
         style={{
-          left: 20,
-          top: 42,
-          width: 428,
-          height: 936,
-          borderRadius: 60,
-          background: 'linear-gradient(145deg,#d9dde2 0%,#8e959e 18%,#3a4048 42%,#1b1f24 70%,#6a727c 100%)',
-          boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.5), inset 0 -4px 8px rgba(0,0,0,0.65)',
+          left: 32,
+          top: 60,
+          width: f.sw,
+          height: f.sh,
+          borderRadius: 3,
+          background: '#000',
+          boxShadow: '0 0 0 1px #000, 0 0 0 2px rgba(255,255,255,0.045), inset 0 0 12px rgba(0,0,0,0.8)',
         }}
       >
+        {children}
+        <CrackOverlay />
+        {/* glass glare */}
         <div
-          className="absolute"
-          style={{
-            left: 10,
-            top: 14,
-            width: 408,
-            height: 850,
-            borderRadius: 46,
-            background: '#07080a',
-            boxShadow: 'inset 0 0 0 2px #0a0b0d, inset 0 0 18px rgba(0,0,0,0.9)',
-          }}
+          className="pointer-events-none absolute inset-0 z-[54]"
+          style={{ background: 'linear-gradient(118deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.025) 22%, transparent 42%)' }}
         />
-        {/* earpiece */}
-        <div
-          className="absolute left-1/2 top-[26px] -translate-x-1/2 rounded-full"
-          style={{ width: 62, height: 9, background: '#0b0d10', boxShadow: 'inset 0 1px 2px rgba(255,255,255,0.18)' }}
-        />
-        {/* screen */}
-        <div
-          className="absolute"
-          style={{
-            left: f.left - 20,
-            top: f.top - 42,
-            width: f.sw,
-            height: f.sh,
-            borderRadius: 6,
-            overflow: 'hidden',
-            background: '#000',
-            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)',
-          }}
-        >
-          {children}
-          <CrackOverlay />
-          {/* glass glare */}
-          <div
-            className="pointer-events-none absolute inset-0 z-[54]"
-            style={{ background: 'linear-gradient(115deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 26%, transparent 46%)' }}
-          />
-        </div>
-        {/* home button */}
-        <button
-          type="button"
-          onClick={onHome}
-          aria-label="홈 버튼"
-          className="absolute left-1/2 -translate-x-1/2 rounded-full"
-          style={{
-            top: 884,
-            width: 52,
-            height: 52,
-            background: 'radial-gradient(circle at 38% 30%, #4a5058 0%, #20242a 55%, #0c0e11 100%)',
-            border: '2px solid #6d747d',
-            boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.25), 0 1px 2px rgba(0,0,0,0.8)',
-          }}
-        >
-          <span
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[3px]"
-            style={{ width: 15, height: 15, border: '1.5px solid rgba(255,255,255,0.4)' }}
-          />
-        </button>
       </div>
-      <EarphoneCable />
-      {/* case scuffs */}
-      <div className="pointer-events-none absolute" style={{ left: 16, top: 250, width: 6, height: 46, borderRadius: 4, background: 'rgba(255,255,255,0.05)' }} />
-      <div className="pointer-events-none absolute" style={{ left: 12, top: 640, width: 8, height: 26, borderRadius: 4, background: 'rgba(0,0,0,0.45)' }} />
+
+      {/* home button */}
+      <button
+        type="button"
+        onClick={onHome}
+        aria-label="홈 버튼"
+        className="absolute left-1/2 -translate-x-1/2 rounded-full"
+        style={{
+          top: 910,
+          width: 58,
+          height: 58,
+          background: 'radial-gradient(circle at 40% 32%, #2c3035 0%, #14171a 48%, #050607 100%)',
+          border: '1.5px solid #3a4046',
+          boxShadow: 'inset 0 2px 5px rgba(255,255,255,0.14), inset 0 -3px 6px rgba(0,0,0,0.9), 0 1px 3px rgba(0,0,0,0.8)',
+        }}
+      >
+        <span
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+          style={{ width: 17, height: 17, border: '1.5px solid rgba(255,255,255,0.38)', borderRadius: 4 }}
+        />
+      </button>
     </div>
   )
 }
@@ -178,8 +202,8 @@ function Frame2024({ children }) {
         className="absolute inset-0"
         style={{
           borderRadius: 58,
-          background: 'linear-gradient(145deg,#c7c9cd 0%,#6f7278 14%,#2a2c30 40%,#1b1d21 70%,#8d9096 100%)',
-          boxShadow: '0 30px 70px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.55)',
+          background: 'linear-gradient(145deg,#6a6e75 0%,#33363b 16%,#191b1f 46%,#101215 72%,#3e4248 100%)',
+          boxShadow: '0 32px 74px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.28)',
         }}
       />
       <div
@@ -243,7 +267,7 @@ function Frame2030({ children }) {
         style={{
           borderRadius: 38,
           background: 'linear-gradient(145deg,#2a3542 0%,#0b121a 35%,#05090e 65%,#22303c 100%)',
-          boxShadow: '0 0 40px rgba(0,229,255,0.18), 0 30px 80px rgba(0,0,0,0.85), inset 0 1px 0 rgba(120,240,255,0.25)',
+          boxShadow: '0 0 26px rgba(0,229,255,0.10), 0 30px 80px rgba(0,0,0,0.85), inset 0 1px 0 rgba(120,240,255,0.18)',
         }}
       />
       <div

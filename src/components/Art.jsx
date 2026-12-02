@@ -17,6 +17,11 @@ import {
   Siren,
 } from 'lucide-react'
 
+const BASE = import.meta.env.BASE_URL || './'
+export const PERSON_PHOTO = { ned: 'ned.jpg', may: 'may.jpg', happy: 'happy.jpg', mj: 'mj.jpg' }
+const PHOTO_POS = { happy: '50% 30%', ned: '50% 32%', mj: '52% 30%', may: '50% 26%' }
+export const photoSrc = (id) => (id && PERSON_PHOTO[id] ? `${BASE}assets/people/${PERSON_PHOTO[id]}` : null)
+
 export const APP_META = {
   messages: { icon: MessageSquare, label: '메시지', g1: '#5fd36a', g2: '#1f9e3a', fg: '#fff' },
   phone: { icon: Phone, label: '전화', g1: '#6ee27a', g2: '#1f9e3a', fg: '#fff' },
@@ -164,7 +169,8 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
 
 /* --------------------------------------------------------------- avatar */
 export function Avatar({ contact, size = 40, era = '2024', square = false, ring = false }) {
-  const r = square ? Math.round(size * 0.28) : 99
+  const r = square ? (era === '2016' ? 2 : Math.round(size * 0.28)) : 99
+  const src = era !== '2030' ? photoSrc(contact.id) : null
   return (
     <span
       className="relative grid shrink-0 place-items-center overflow-hidden"
@@ -177,19 +183,37 @@ export function Avatar({ contact, size = 40, era = '2024', square = false, ring 
         fontWeight: 700,
         fontSize: size * 0.34,
         letterSpacing: '-0.02em',
-        border: ring ? '2px solid rgba(255,255,255,0.65)' : era === '2030' ? '1px solid rgba(0,229,255,0.3)' : 'none',
+        border: ring
+          ? '2px solid rgba(255,255,255,0.65)'
+          : era === '2016'
+            ? '1px solid #8f8f8f'
+            : era === '2030'
+              ? '1px solid rgba(0,229,255,0.3)'
+              : 'none',
         boxShadow: era === '2030' ? '0 0 12px rgba(0,229,255,0.18)' : 'inset 0 1px 0 rgba(255,255,255,0.3)',
       }}
     >
-      <span
-        aria-hidden
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(circle at 30% 22%, rgba(255,255,255,0.45), transparent 55%)',
-        }}
-      />
-      <span className="relative">{contact.initial}</span>
+      {src ? (
+        <img
+          src={src}
+          alt=""
+          draggable={false}
+          className="absolute inset-0 h-full w-full object-cover"
+          style={{ objectPosition: PHOTO_POS[contact.id] || '50% 30%' }}
+        />
+      ) : (
+        <>
+          <span
+            aria-hidden
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'radial-gradient(circle at 30% 22%, rgba(255,255,255,0.45), transparent 55%)',
+            }}
+          />
+          <span className="relative">{contact.initial}</span>
+        </>
+      )}
     </span>
   )
 }
