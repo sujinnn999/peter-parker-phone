@@ -224,7 +224,7 @@ export default function App() {
           <div style={{ transform: `scale(${scale})`, transformOrigin: 'top left', width: f.w, height: f.h }}>
             <DeviceFrame era={year} onHome={() => { setCall(null); setApp(null) }}>
               <div
-                className="absolute inset-0 overflow-hidden bg-black"
+                className={`era-${year} absolute inset-0 overflow-hidden bg-black`}
                 style={{
                   filter: fx?.kind === 'ash' ? 'grayscale(1) contrast(1.12) brightness(0.72)' : 'none',
                   transition: 'filter 1200ms ease',

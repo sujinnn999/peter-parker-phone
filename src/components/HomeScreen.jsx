@@ -3,19 +3,12 @@ import { AppIcon, SpiderEmblem, PhotoArt, PixelSpider } from './Art'
 import { StatusBar } from './Chrome'
 import { HomeIndicator } from './Chrome'
 import { T } from './theme'
+import { LangToggle } from './Lang'
 import { APP_META } from './Art'
+import Wall2016 from './Wall2016'
 
 function HomeWallpaper({ era }) {
-  if (era === '2016') {
-    return (
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg,#111c2a 0%,#0a111b 58%,#060a10 100%)' }}>
-        <div className="absolute left-1/2 top-[18%] -translate-x-1/2 opacity-[0.05]">
-          <SpiderEmblem size={230} color="#ffffff" />
-        </div>
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(120% 70% at 50% 0%, rgba(120,160,210,0.10), transparent 55%)' }} />
-      </div>
-    )
-  }
+  if (era === '2016') return <Wall2016 />
   if (era === '2030') {
     return (
       <div className="absolute inset-0" style={{ background: 'radial-gradient(90% 60% at 50% 0%, #102033 0%, #050a12 55%, #02040a 100%)' }}>
@@ -168,26 +161,44 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
           )}
         </div>
 
-        {/* page dots */}
-        <div className="flex justify-center gap-1.5 pb-2 pt-1">
+        {/* page dots + language */}
+        <div className="relative flex justify-center gap-1.5 pb-2 pt-1">
           <span className="h-1.5 w-1.5 rounded-full bg-white" />
           <span className="h-1.5 w-1.5 rounded-full bg-white/35" />
+          <div className="absolute right-2 -top-[7px]">
+            <LangToggle era={era} variant="wall" />
+          </div>
         </div>
 
-        {/* dock */}
+        {/* dock — iOS 6 trapezoid metallic shelf */}
         {is16 && (
-          <div className="px-3 pb-3">
-            <div
-              className="relative flex items-start justify-around rounded-xl px-2 pt-3 pb-2"
-              style={{
-                background: 'linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.06))',
-                border: '1px solid rgba(255,255,255,0.3)',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4), 0 2px 8px rgba(0,0,0,0.4)',
-              }}
-            >
-              {(meta.dock || []).map((id) => (
-                <AppIcon key={id} app={id} era={era} size={48} onClick={() => onOpen(id)} badge={badgeFor?.(id)} />
-              ))}
+          <div className="px-3 pb-2">
+            <div className="relative" style={{ height: 94 }}>
+              <div
+                className="absolute inset-x-0 bottom-0"
+                style={{
+                  height: 80,
+                  clipPath: 'polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%)',
+                  background:
+                    'linear-gradient(180deg, rgba(214,232,255,0.62) 0%, rgba(150,178,226,0.50) 12%, rgba(74,104,166,0.58) 48%, rgba(24,42,84,0.78) 100%)',
+                  borderTop: '1px solid rgba(226,240,255,0.85)',
+                  boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -10px 18px rgba(4,10,28,0.42), 0 -2px 10px rgba(0,0,0,0.30)',
+                }}
+              />
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0"
+                style={{
+                  height: 80,
+                  clipPath: 'polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%)',
+                  background:
+                    'linear-gradient(101deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.05) 22%, rgba(255,255,255,0) 44%, rgba(255,255,255,0.12) 62%, rgba(255,255,255,0) 78%)',
+                }}
+              />
+              <div className="relative flex items-end justify-around px-2.5 pb-1.5" style={{ paddingTop: 6 }}>
+                {(meta.dock || []).map((id) => (
+                  <AppIcon key={id} app={id} era={era} size={48} onClick={() => onOpen(id)} badge={badgeFor?.(id)} />
+                ))}
+              </div>
             </div>
           </div>
         )}

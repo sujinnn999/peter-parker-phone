@@ -287,3 +287,28 @@ button:focus-visible,
 ::selection {
   background: rgba(0, 229, 255, 0.3);
 }
+
+/* ---------------------------------------------------------------------------
+   2024 / 2030 readability pass — lift the tiny utility sizes to a legible floor
+   without touching the 2016 panel (which has its own hand-tuned scale).
+   --------------------------------------------------------------------------- */
+.era-2024 .text-\[6px\], .era-2030 .text-\[6px\] { font-size: 10.5px; line-height: 1.5; }
+.era-2024 .text-\[6\.5px\], .era-2030 .text-\[6\.5px\] { font-size: 11px; line-height: 1.5; }
+.era-2024 .text-\[7px\], .era-2030 .text-\[7px\] { font-size: 11px; line-height: 1.5; }
+.era-2024 .text-\[7\.5px\], .era-2030 .text-\[7\.5px\] { font-size: 11.5px; line-height: 1.5; }
+.era-2024 .text-\[8px\], .era-2030 .text-\[8px\] { font-size: 12px; line-height: 1.45; }
+.era-2024 .text-\[8\.5px\], .era-2030 .text-\[8\.5px\] { font-size: 12px; line-height: 1.45; }
+.era-2024 .text-\[9px\], .era-2030 .text-\[9px\] { font-size: 12.5px; line-height: 1.45; }
+.era-2024 .text-\[9\.5px\], .era-2030 .text-\[9\.5px\] { font-size: 12.5px; line-height: 1.45; }
+.era-2024 .text-\[10px\], .era-2030 .text-\[10px\] { font-size: 13px; line-height: 1.45; }
+.era-2024 .text-\[10\.5px\], .era-2030 .text-\[10\.5px\] { font-size: 13.5px; line-height: 1.45; }
+.era-2024 .text-\[11px\], .era-2030 .text-\[11px\] { font-size: 13.5px; line-height: 1.45; }
+.era-2024 .text-\[11\.5px\], .era-2030 .text-\[11\.5px\] { font-size: 14px; line-height: 1.45; }
+.era-2024 .text-\[12px\], .era-2030 .text-\[12px\] { font-size: 14.5px; line-height: 1.45; }
+.era-2024 .text-\[12\.5px\], .era-2030 .text-\[12\.5px\] { font-size: 15px; line-height: 1.45; }
+.era-2024 .text-\[13px\], .era-2030 .text-\[13px\] { font-size: 15.5px; line-height: 1.45; }
+.era-2024 .text-\[14px\], .era-2030 .text-\[14px\] { font-size: 16px; line-height: 1.4; }
+.era-2024 .text-\[15px\], .era-2030 .text-\[15px\] { font-size: 17px; line-height: 1.35; }
+.era-2024 .text-\[16px\], .era-2030 .text-\[16px\] { font-size: 18px; line-height: 1.3; }
+.era-2024 .text-\[17px\], .era-2030 .text-\[17px\] { font-size: 19px; line-height: 1.3; }
+.era-2024 .text-\[19px\], .era-2030 .text-\[19px\] { font-size: 21px; line-height: 1.25; }

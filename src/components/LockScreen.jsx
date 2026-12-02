@@ -1,20 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Delete, Lock, Fingerprint, ChevronUp } from 'lucide-react'
+import { Delete, Lock, Fingerprint, ChevronUp, ChevronRight } from 'lucide-react'
 import { StatusBar } from './Chrome'
 import { SpiderEmblem } from './Art'
 import { T } from './theme'
+import Wall2016 from './Wall2016'
+
+/** The 2016 3GS shows the film prop's lock screen: 11:42, Friday October 14. */
+const LOCK16 = { clock: '11:42', date: '10월 14일 금요일' }
 
 function Wallpaper({ era }) {
-  if (era === '2016') {
-    return (
-      <div className="absolute inset-0 overflow-hidden" style={{ background: 'radial-gradient(120% 90% at 50% 0%, #16212f 0%, #0b121b 48%, #05080d 100%)' }}>
-        <div className="absolute left-1/2 top-[36%] -translate-x-1/2 -translate-y-1/2 opacity-[0.06]">
-          <SpiderEmblem size={210} color="#ffffff" />
-        </div>
-        <div className="absolute inset-x-0 bottom-0 h-[38%]" style={{ background: 'linear-gradient(180deg, transparent, rgba(4,7,12,0.7))' }} />
-      </div>
-    )
-  }
+  if (era === '2016') return <Wall2016 />
   if (era === '2030') {
     return (
       <div className="absolute inset-0 overflow-hidden" style={{ background: 'radial-gradient(100% 70% at 50% 12%, #12243a 0%, #060a12 50%, #02040a 100%)' }}>
@@ -130,6 +125,9 @@ export default function LockScreen({ era, meta, onUnlock }) {
     return (
       <div className={`absolute inset-0 z-20 flex flex-col ${error ? 'anim-shake' : ''}`}>
         <Wallpaper era={era} />
+        {is16 && (
+          <div className="absolute inset-0 z-[1]" style={{ background: 'linear-gradient(180deg, rgba(2,8,26,0.55) 0%, rgba(2,8,26,0.72) 45%, rgba(1,4,14,0.82) 100%)' }} />
+        )}
         <div className={`relative z-10 flex flex-1 flex-col ${is16 ? 'text-white' : is30 ? 'text-[#d9f6ff]' : 'text-white'}`}>
           <StatusBar era={era} light />
           <div className="mt-4 flex flex-col items-center">
@@ -171,6 +169,86 @@ export default function LockScreen({ era, meta, onUnlock }) {
   }
 
   /* -------------------------------------------------------------- cover */
+  if (era === '2016') {
+    return (
+      <div className="absolute inset-0 z-20 overflow-hidden">
+        <Wall2016 />
+        <div className="relative z-10 flex h-full flex-col text-white">
+          {/* top band — status bar, big clock, date */}
+          <div
+            className="relative shrink-0"
+            style={{
+              paddingBottom: 16,
+              background: 'linear-gradient(180deg, rgba(2,8,30,0.82) 0%, rgba(2,10,40,0.62) 42%, rgba(3,12,46,0.24) 82%, rgba(3,12,46,0) 100%)',
+            }}
+          >
+            <StatusBar era={era} light />
+            <div className="mt-1 text-center">
+              <div
+                style={{
+                  fontSize: 58,
+                  lineHeight: '64px',
+                  fontWeight: 200,
+                  letterSpacing: '-0.015em',
+                  textShadow: '0 2px 14px rgba(0,0,0,0.55), 0 0 1px rgba(0,0,0,0.6)',
+                }}
+              >
+                {LOCK16.clock}
+              </div>
+              <div style={{ fontSize: 15, fontWeight: 600, letterSpacing: '0.005em', textShadow: '0 1px 8px rgba(0,0,0,0.6)' }}>
+                {LOCK16.date}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex-1" />
+
+          {/* slide to unlock */}
+          <div className="px-3 pb-5">
+            <button
+              type="button"
+              onClick={unlockCover}
+              className="tap relative block w-full overflow-hidden"
+              style={{
+                height: 56,
+                borderRadius: 9,
+                background: 'linear-gradient(180deg, rgba(9,14,30,0.78), rgba(2,5,16,0.86))',
+                border: '1px solid rgba(255,255,255,0.18)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 8px rgba(0,0,0,0.45)',
+              }}
+            >
+              <span
+                className="absolute inset-0 flex items-center justify-center"
+                style={{ fontSize: 14.5, fontWeight: 500, letterSpacing: '0.01em', color: 'rgba(214,222,236,0.78)', paddingLeft: 34 }}
+              >
+                밀어서 잠금해제
+              </span>
+              <span
+                className="absolute grid place-items-center transition-all duration-300"
+                style={{
+                  top: 2,
+                  left: slid ? 'calc(100% - 56px)' : 2,
+                  width: 51,
+                  height: 51,
+                  borderRadius: 7,
+                  background: 'linear-gradient(180deg, #ffffff 0%, #f2f4f6 46%, #cfd4da 52%, #b8bec6 100%)',
+                  border: '1px solid rgba(255,255,255,0.9)',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.9)',
+                  color: '#59616d',
+                }}
+              >
+                <ChevronRight size={30} strokeWidth={2.4} />
+              </span>
+            </button>
+            <div className="mt-2.5 text-center" style={{ fontSize: 9.5, letterSpacing: '0.02em', color: 'rgba(220,230,245,0.55)' }}>
+              메이 이모의 헌 폰 · 암호는 내 생일
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="absolute inset-0 z-20 overflow-hidden">
       <Wallpaper era={era} />

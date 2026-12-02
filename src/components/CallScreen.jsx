@@ -84,8 +84,13 @@ function useCallAudio(muted) {
 }
 
 /* ---------------------------------------------------------- shared photo */
-function Backdrop({ contact, era, dim = 0.55 }) {
+function Backdrop({ contact, era, dim = 0.55, bright = false }) {
   const src = era !== '2030' ? photoSrc(contact.id) : null
+  const pos = bright ? (contact.id === 'happy' ? '52% 22%' : contact.id === 'ned' ? '50% 26%' : '50% 26%') : contact.id === 'happy' ? '52% 26%' : '50% 30%'
+  const zoom = bright ? (contact.id === 'happy' ? 1.16 : 1.06) : 1.02
+  const overlay = bright
+    ? 'linear-gradient(180deg, rgba(0,0,0,0.46) 0%, rgba(0,0,0,0.05) 15%, rgba(0,0,0,0) 44%, rgba(0,0,0,0.04) 64%, rgba(0,0,0,0.44) 100%)'
+    : `linear-gradient(180deg, rgba(0,0,0,${dim + 0.22}) 0%, rgba(0,0,0,0.10) 26%, rgba(0,0,0,0.12) 58%, rgba(0,0,0,${dim + 0.35}) 100%)`
   return (
     <div className="absolute inset-0 overflow-hidden" style={{ background: '#05060a' }}>
       {src ? (
@@ -94,17 +99,12 @@ function Backdrop({ contact, era, dim = 0.55 }) {
           alt=""
           draggable={false}
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: contact.id === 'happy' ? '52% 26%' : '50% 30%', transform: 'scale(1.02)' }}
+          style={{ objectPosition: pos, transform: `scale(${zoom})` }}
         />
       ) : (
         <Silhouette contact={contact} />
       )}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: `linear-gradient(180deg, rgba(0,0,0,${dim + 0.22}) 0%, rgba(0,0,0,0.10) 26%, rgba(0,0,0,0.12) 58%, rgba(0,0,0,${dim + 0.35}) 100%)`,
-        }}
-      />
+      <div className="absolute inset-0" style={{ background: overlay }} />
       {era === '2030' && <div className="hud-grid absolute inset-0 opacity-30" />}
     </div>
   )
@@ -274,7 +274,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
 
   /* -------------------------------------------------------- 2016 screens */
   if (is16) {
-    const showPhoto = <Backdrop contact={contact} era={era} dim={phase === 'incoming' ? 0.24 : 0.3} />
+    const showPhoto = <Backdrop contact={contact} era={era} bright />
     const name = contact.name.toUpperCase()
 
     if (phase === 'missed') {
@@ -305,19 +305,47 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
         <div className="absolute inset-0 z-[80] overflow-hidden" style={{ fontFamily: theme.font, background: '#000' }}>
           {mediaEl}
           {showPhoto}
-          <div className="relative flex h-full flex-col items-center justify-between px-6 pb-9 pt-12 text-white">
-            <div className="flex flex-col items-center">
-              <div className="text-[10px] tracking-[0.18em] text-white/70">Incoming Call</div>
-              <div className="mt-1.5 text-[26px] font-semibold tracking-[0.05em]" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.55)' }}>{name}</div>
-              <div className="mt-1 text-[9px] tracking-[0.08em] text-white/45">{contact.phone}</div>
+          <div className="relative flex h-full flex-col items-center justify-between px-5 pb-8 pt-9 text-white">
+            <div className="flex flex-1 flex-col items-center justify-center pb-4">
+              <div className="text-[12px] tracking-[0.05em] text-white/85" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.85)' }}>
+                Incoming Call
+              </div>
+              <div
+                className="mt-1 text-[42px] font-bold leading-none tracking-[0.01em]"
+                style={{ textShadow: '0 2px 16px rgba(0,0,0,0.8), 0 0 2px rgba(0,0,0,0.55)' }}
+              >
+                {name}
+              </div>
+              <div className="mt-2 text-[11px] tracking-[0.05em] text-white/60" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}>
+                {contact.phone}
+              </div>
             </div>
-            <div className="flex w-full items-center justify-center gap-3">
-              <button type="button" onClick={answer} className="tap flex h-[40px] items-center gap-2 rounded-[4px] px-5" style={{ background: 'linear-gradient(180deg,#8fe06a,#4aa62c)', border: '1px solid #2f7a1c', boxShadow: '0 4px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.45)' }}>
-                <Phone size={15} />
-                <span className="text-[13px] font-semibold">Accept</span>
+            <div className="flex w-full items-stretch justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={answer}
+                className="tap flex h-[58px] flex-1 items-center justify-center gap-2 rounded-[6px]"
+                style={{
+                  background: 'linear-gradient(180deg,#8fe06a 0%,#5fbe3a 50%,#3f9a22 100%)',
+                  border: '1px solid #2c7318',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.55)',
+                }}
+              >
+                <Phone size={20} />
+                <span className="text-[16px] font-semibold tracking-[0.01em]">Accept</span>
               </button>
-              <button type="button" onClick={hangup} className="tap grid h-[40px] w-[54px] place-items-center rounded-[4px]" style={{ background: 'linear-gradient(180deg,#e25048,#b3221b)', border: '1px solid #7c130e', boxShadow: '0 4px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.3)' }} aria-label="거절">
-                <PhoneOff size={17} />
+              <button
+                type="button"
+                onClick={hangup}
+                className="tap grid h-[58px] w-[86px] place-items-center rounded-[6px]"
+                style={{
+                  background: 'linear-gradient(180deg,#e6544b 0%,#cc2b22 50%,#a51c15 100%)',
+                  border: '1px solid #7a110c',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.4)',
+                }}
+                aria-label="거절"
+              >
+                <PhoneOff size={24} />
               </button>
             </div>
           </div>
@@ -370,80 +398,88 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
     const isVM = phase === 'voicemail'
     const isDial = phase === 'dialing'
     const cue = activeCue >= 0 ? cues[activeCue] : null
+    const statusLabel = isDial ? 'Calling' : isReady ? 'Voicemail' : fmtDuration(elapsed)
 
     return (
       <div className="absolute inset-0 z-[80] overflow-hidden" style={{ fontFamily: theme.font, background: '#000' }}>
         {mediaEl}
         {showPhoto}
         <div className="relative flex h-full flex-col text-white">
-          {/* status strip */}
-          <div className="flex h-[26px] shrink-0 items-center justify-center" style={{ background: 'rgba(0,0,0,0.72)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-            <span className="text-[9px] tracking-[0.14em] text-white/70">NO SERVICE</span>
+          {/* status strip · NO SERVICE + small signal/battery */}
+          <div className="flex h-[26px] shrink-0 items-center justify-between px-2.5" style={{ background: 'rgba(0,0,0,0.62)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+            <span className="inline-flex items-end gap-[2px]">
+              {[4, 6, 8, 10].map((h, i) => (
+                <span key={h} style={{ width: 2.5, height: h, borderRadius: 1, background: '#fff', opacity: i < 1 ? 0.9 : 0.28 }} />
+              ))}
+            </span>
+            <span className="text-[10px] tracking-[0.16em] text-white/85">NO SERVICE</span>
+            <span className="inline-flex items-center gap-1">
+              <span style={{ width: 20, height: 10, border: '1px solid rgba(255,255,255,0.85)', borderRadius: 2, padding: 1, display: 'inline-block' }}>
+                <span style={{ display: 'block', width: '38%', height: '100%', background: '#fff', borderRadius: 1 }} />
+              </span>
+              <span style={{ width: 2, height: 4, background: 'rgba(255,255,255,0.85)', borderRadius: 1 }} />
+            </span>
           </div>
 
-          <div className="flex flex-col items-center px-6 pt-9 text-center">
-            <div className="text-[12px] tracking-[0.1em] text-white/80" style={{ textShadow: '0 1px 6px rgba(0,0,0,0.7)' }}>
-              {isDial ? 'Calling' : isReady ? 'Voicemail' : isVM ? 'Voicemail' : 'Connected'}
+          {/* face centre · calling / name */}
+          <div className="flex flex-1 flex-col items-center justify-center px-6 pb-1 text-center">
+            <div className="text-[13px] tracking-[0.06em] text-white/90" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.9)' }}>
+              {statusLabel}
             </div>
-            <div className="mt-0.5 text-[27px] font-semibold tracking-[0.04em]" style={{ textShadow: '0 2px 10px rgba(0,0,0,0.65)' }}>{name}</div>
-            <div className="mt-1 text-[10px] tabular-nums text-white/55">{isDial ? contact.phone : fmtDuration(elapsed)}</div>
+            <div
+              className="mt-1 text-[42px] font-bold leading-none tracking-[0.01em]"
+              style={{ textShadow: '0 2px 16px rgba(0,0,0,0.82), 0 0 2px rgba(0,0,0,0.6)' }}
+            >
+              {name}
+            </div>
             {isReady && (
               <>
-                <button type="button" onClick={playVoicemail} className="tap mt-5 grid h-14 w-14 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.18)', border: '1px solid rgba(255,255,255,0.35)', backdropFilter: 'blur(6px)' }} aria-label="음성사서함 재생">
+                <button
+                  type="button"
+                  onClick={playVoicemail}
+                  className="tap mt-5 grid h-14 w-14 place-items-center rounded-full"
+                  style={{ background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(255,255,255,0.5)', backdropFilter: 'blur(6px)' }}
+                  aria-label="음성사서함 재생"
+                >
                   <Play size={22} fill="#fff" />
                 </button>
-                {!audioUrl && <div className="mt-2 text-[9px] tracking-[0.04em] text-white/45">녹음 원본 없음 · 자막만 재생</div>}
+                {!audioUrl && <div className="mt-2 text-[10px] text-white/70" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.9)' }}>녹음 원본 없음 · 자막만 재생</div>}
               </>
             )}
           </div>
 
-          {/* captions */}
-          <div className="mask-fade mt-auto flex max-h-[30%] flex-col justify-end overflow-y-auto no-scrollbar px-4 pb-1" style={{ background: 'linear-gradient(180deg, transparent, rgba(0,0,0,0.55) 55%)' }}>
-            {cues.length > 0 && (
-              <div className="space-y-1">
-                {cues.slice(Math.max(0, activeCue), activeCue + 1).map((c, i) => {
-                  const idx = Math.max(0, activeCue) + i
-                  const on = idx === activeCue
-                  return (
-                    <div
-                      key={`${c.t}-${idx}`}
-                      ref={(n) => { cueRefs.current[idx] = n }}
-                      className="transition-all duration-300"
-                      style={{
-                        opacity: on ? 1 : 0.4,
-                        background: on ? 'rgba(0,0,0,0.55)' : 'transparent',
-                        borderRadius: 4,
-                        padding: on ? '5px 8px' : '3px 8px',
-                        textShadow: '0 1px 4px rgba(0,0,0,0.9)',
-                      }}
-                    >
-                      <div className="text-[12px] font-medium leading-snug">{c.en}</div>
-                      <div className="mt-0.5 text-[10px] leading-snug text-white/70">{c.ko}</div>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-          </div>
+          {/* captions — kept for the transcript/voicemail playback */}
+          {cue && (
+            <div className="mx-3 mb-1 max-h-[74px] overflow-hidden rounded-[5px] px-3 py-1.5 text-center" style={{ background: 'rgba(0,0,0,0.42)' }}>
+              <div className="text-[12.5px] font-medium leading-snug">{cue.en}</div>
+              <div className="mt-0.5 text-[11px] leading-snug text-white/75">{cue.ko}</div>
+            </div>
+          )}
 
           {isVM && (
-            <div className="px-5 pb-1">
+            <div className="px-4 pb-1.5">
               <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/25">
                 <div style={{ width: `${Math.min(100, (elapsed / Math.max(1, barTotal)) * 100)}%`, height: '100%', background: '#fff' }} />
               </div>
             </div>
           )}
 
-          {/* bottom bar */}
-          <div className="mt-2 flex h-[52px] shrink-0 items-center gap-3 pl-4 pr-3" style={{ background: 'rgba(0,0,0,0.78)', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            <button type="button" onClick={hangup} className="tap flex items-center gap-2 py-2">
-              <span className="grid h-6 w-6 place-items-center rounded-full" style={{ background: '#c0392b' }}>
-                <PhoneOff size={13} />
+          {/* bottom bar · red handset + End call */}
+          <div className="flex h-[54px] shrink-0 items-center justify-between px-4" style={{ background: 'rgba(0,0,0,0.8)', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+            <button type="button" onClick={hangup} className="tap flex items-center gap-2.5 py-2 pr-2">
+              <span className="grid h-7 w-7 place-items-center rounded-full" style={{ background: '#c8382c' }}>
+                <PhoneOff size={15} />
               </span>
-              <span className="text-[13px] text-white/90">End call</span>
+              <span className="text-[14px] font-medium text-white/90">End call</span>
             </button>
-            <button type="button" onClick={() => setMuted((m) => !m)} className="tap ml-auto grid h-7 w-7 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }} aria-label="음소거">
-              {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+            <button
+              type="button"
+              onClick={() => setMuted((m) => !m)}
+              className="tap grid h-8 w-8 place-items-center rounded-full"
+              style={{ background: 'rgba(255,255,255,0.12)' }}
+              aria-label="음소거"
+            >
+              {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
             </button>
           </div>
         </div>

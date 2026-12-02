@@ -16,6 +16,8 @@ import {
   Instagram,
   Siren,
 } from 'lucide-react'
+import Icon2016, { HAS_ICON2016 } from './Icons2016'
+import { useLang } from './Lang'
 
 const BASE = import.meta.env.BASE_URL || './'
 export const PERSON_PHOTO = { ned: 'ned.jpg', may: 'may.jpg', happy: 'happy.jpg', mj: 'mj.jpg' }
@@ -23,19 +25,19 @@ const PHOTO_POS = { happy: '50% 30%', ned: '50% 32%', mj: '52% 30%', may: '50% 2
 export const photoSrc = (id) => (id && PERSON_PHOTO[id] ? `${BASE}assets/people/${PERSON_PHOTO[id]}` : null)
 
 export const APP_META = {
-  messages: { icon: MessageSquare, label: '메시지', g1: '#5fd36a', g2: '#1f9e3a', fg: '#fff' },
-  phone: { icon: Phone, label: '전화', g1: '#6ee27a', g2: '#1f9e3a', fg: '#fff' },
-  photos: { icon: ImageIcon, label: '사진', g1: '#ffd34d', g2: '#ff8a00', fg: '#fff', multi: true },
-  notes: { icon: StickyNote, label: '메모', g1: '#ffe27a', g2: '#e8b100', fg: '#7a5a00' },
-  calendar: { icon: Calendar, label: '캘린더', g1: '#ffffff', g2: '#ececf0', fg: '#ff3b30' },
-  safari: { icon: Compass, label: 'Safari', g1: '#5ac8fa', g2: '#0a84ff', fg: '#fff' },
-  youtube: { icon: Youtube, label: 'YouTube', g1: '#ff5a5a', g2: '#c8102e', fg: '#fff' },
-  calculator: { icon: Calculator, label: '계산기', g1: '#5a5f68', g2: '#1c1f24', fg: '#fff' },
-  maps: { icon: MapIcon, label: '지도', g1: '#9fe6a0', g2: '#2e9e5b', fg: '#fff' },
-  music: { icon: Music, label: '음악', g1: '#ff5f8f', g2: '#c2185b', fg: '#fff' },
-  tracker: { icon: Radar, label: '트래커', g1: '#ff3b4e', g2: '#5a0010', fg: '#fff' },
-  instagram: { icon: Instagram, label: 'Instagram', g1: '#f9ce34', g2: '#6228d7', fg: '#fff', multi: true },
-  dispatch: { icon: Siren, label: '범죄 알림', g1: '#ff2d78', g2: '#4a0016', fg: '#fff' },
+  messages: { icon: MessageSquare, label: '메시지', labelEn: 'Messages', g1: '#5fd36a', g2: '#1f9e3a', fg: '#fff' },
+  phone: { icon: Phone, label: '전화', labelEn: 'Phone', g1: '#6ee27a', g2: '#1f9e3a', fg: '#fff' },
+  photos: { icon: ImageIcon, label: '사진', labelEn: 'Photos', g1: '#ffd34d', g2: '#ff8a00', fg: '#fff', multi: true },
+  notes: { icon: StickyNote, label: '메모', labelEn: 'Notes', g1: '#ffe27a', g2: '#e8b100', fg: '#7a5a00' },
+  calendar: { icon: Calendar, label: '캘린더', labelEn: 'Calendar', g1: '#ffffff', g2: '#ececf0', fg: '#ff3b30' },
+  safari: { icon: Compass, label: 'Safari', labelEn: 'Safari', g1: '#5ac8fa', g2: '#0a84ff', fg: '#fff' },
+  youtube: { icon: Youtube, label: 'YouTube', labelEn: 'YouTube', g1: '#ff5a5a', g2: '#c8102e', fg: '#fff' },
+  calculator: { icon: Calculator, label: '계산기', labelEn: 'Calculator', g1: '#5a5f68', g2: '#1c1f24', fg: '#fff' },
+  maps: { icon: MapIcon, label: '지도', labelEn: 'Maps', g1: '#9fe6a0', g2: '#2e9e5b', fg: '#fff' },
+  music: { icon: Music, label: '음악', labelEn: 'Music', g1: '#ff5f8f', g2: '#c2185b', fg: '#fff' },
+  tracker: { icon: Radar, label: '트래커', labelEn: 'Tracker', g1: '#ff3b4e', g2: '#5a0010', fg: '#fff' },
+  instagram: { icon: Instagram, label: 'Instagram', labelEn: 'Instagram', g1: '#f9ce34', g2: '#6228d7', fg: '#fff', multi: true },
+  dispatch: { icon: Siren, label: '범죄 알림', labelEn: 'Dispatch', g1: '#ff2d78', g2: '#4a0016', fg: '#fff' },
 }
 
 export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
@@ -44,6 +46,9 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
   const Icon = meta.icon
   const is16 = era === '2016'
   const is30 = era === '2030'
+  const skeuo = is16 && !!HAS_ICON2016[app]
+  const { lang } = useLang()
+  const labelText = lang === 'ko' ? meta.label : app === 'music' && is16 ? 'iPod' : meta.labelEn || meta.label
   const r = is16 ? Math.round(size * 0.2) : is30 ? Math.round(size * 0.24) : Math.round(size * 0.26)
   const bg = is30
     ? 'linear-gradient(160deg, rgba(16,34,50,0.96) 0%, rgba(5,11,19,0.99) 100%)'
@@ -59,7 +64,7 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
       onClick={onClick}
       className="tap group flex flex-col items-center gap-1 focus:outline-none"
       style={{ width: size + 8 }}
-      aria-label={meta.label}
+      aria-label={labelText}
     >
       <span
         className="relative grid place-items-center transition-transform duration-150 group-active:scale-90"
@@ -67,17 +72,20 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
           width: size,
           height: size,
           borderRadius: r,
-          background: bg,
-          border: is16 ? '1px solid rgba(0,0,0,0.45)' : is30 ? '1px solid rgba(0,229,255,0.25)' : '1px solid rgba(0,0,0,0.06)',
-          boxShadow: is16
-            ? 'inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 4px rgba(0,0,0,0.25), 0 2px 4px rgba(0,0,0,0.35)'
-            : is30
-              ? '0 0 12px rgba(0,229,255,0.12), inset 0 0 14px rgba(0,229,255,0.08)'
-              : '0 6px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35)',
+          background: skeuo ? 'transparent' : bg,
+          border: skeuo ? 'none' : is16 ? '1px solid rgba(0,0,0,0.45)' : is30 ? '1px solid rgba(0,229,255,0.25)' : '1px solid rgba(0,0,0,0.06)',
+          boxShadow: skeuo
+            ? '0 2px 4px rgba(0,0,0,0.42), 0 1px 1px rgba(0,0,0,0.3)'
+            : is16
+              ? 'inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 4px rgba(0,0,0,0.25), 0 2px 4px rgba(0,0,0,0.35)'
+              : is30
+                ? '0 0 12px rgba(0,229,255,0.12), inset 0 0 14px rgba(0,229,255,0.08)'
+                : '0 6px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35)',
           overflow: 'hidden',
         }}
       >
-        {is16 && (
+        {skeuo && <Icon2016 app={app} />}
+        {is16 && !skeuo && (
           <span
             aria-hidden
             style={{
@@ -117,12 +125,14 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
             />
           </>
         )}
-        <Icon
-          size={Math.round(size * 0.52)}
-          strokeWidth={is30 ? 1.6 : 2}
-          color={is30 ? (app === 'calculator' ? '#7ef0ff' : app === 'calendar' ? '#ff6b7a' : meta.g1) : meta.fg}
-          style={is30 ? { filter: 'drop-shadow(0 0 5px rgba(0,229,255,0.7))' } : undefined}
-        />
+        {!skeuo && (
+          <Icon
+            size={Math.round(size * 0.52)}
+            strokeWidth={is30 ? 1.6 : 2}
+            color={is30 ? (app === 'calculator' ? '#7ef0ff' : app === 'calendar' ? '#ff6b7a' : meta.g1) : meta.fg}
+            style={is30 ? { filter: 'drop-shadow(0 0 5px rgba(0,229,255,0.7))' } : undefined}
+          />
+        )}
         {badge ? (
           <span
             style={{
@@ -160,7 +170,7 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
             textOverflow: 'ellipsis',
           }}
         >
-          {meta.label}
+          {labelText}
         </span>
       )}
     </button>

@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react'
-import { ChevronLeft, ChevronRight, Play, Pause, SkipForward, SkipBack, Search, Plus, Minus, MapPin, X, Heart, Music2, ListMusic, Volume2 } from 'lucide-react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, Play, Pause, SkipForward, SkipBack, Search, Plus, Minus, MapPin, X, Heart, Music2, ListMusic, Volume2, ThumbsUp, ThumbsDown, MessageSquare } from 'lucide-react'
 import { AppHeader, StatusBar } from '../components/Chrome'
 import { Avatar, PhotoArt } from '../components/Art'
 import { CALENDARS, MAPS, MUSIC, NOTES, PHOTOS, SAFARI, VIDEOS } from '../data/world'
@@ -9,6 +9,7 @@ import { T, dateLabel, fmtDuration } from '../components/theme'
 const BASE = import.meta.env.BASE_URL || './'
 import { LangToggle, useLang, tr } from './Lang'
 import { VIDEOS_KO, SAFARI_KO, NOTES_KO, CAL_KO } from '../data/translations'
+import { VIDEO_COMMENTS } from '../data/comments'
 
 /* --------------------------------------------------------------- helpers */
 function Screen({ era, title, sub, onBack, children, bg, right, showLang }) {
@@ -354,6 +355,18 @@ export function YouTubeApp({ era, onBack }) {
   const [sel, setSel] = useState(null)
   const [playing, setPlaying] = useState(true)
   const [prog, setProg] = useState(0)
+  const [shown, setShown] = useState({})
+  const [needTap, setNeedTap] = useState(false)
+  const videoRef = useRef(null)
+  const L = (en, ko) => (lang === 'ko' ? ko : en)
+
+  useEffect(() => {
+    const el = videoRef.current
+    if (!el) return
+    el.volume = 0.85
+    const p = el.play()
+    if (p && p.catch) p.catch(() => { el.muted = true; el.play().catch(() => {}); setNeedTap(true) })
+  }, [sel, era])
   const is16 = era === '2016'
   const is30 = era === '2030'
   const video = sel ? videos.find((v) => v.id === sel) : null
@@ -365,27 +378,40 @@ export function YouTubeApp({ era, onBack }) {
   }, [playing, video])
 
   if (video) {
+    const comments = VIDEO_COMMENTS[video.id] || []
+    const isKo = (i) => (shown[i] === undefined ? lang === 'ko' : shown[i] === 'ko')
+    const cs = is16 ? { body: 11, meta: 9.5, btn: 10, act: 9.5 } : is30 ? { body: 13, meta: 11, btn: 11.5, act: 11 } : { body: 13, meta: 11.5, btn: 12, act: 11 }
     return (
       <Screen era={era} showLang title="YouTube" sub={is30 ? 'STREAM // LOW DATA' : undefined} onBack={() => { setSel(null); setProg(0); setPlaying(true) }} bg={is16 ? '#f4f4f4' : is30 ? theme.bg : '#fff'}>
         <div className="flex-1 overflow-y-auto thin-scroll">
           {video.video ? (
             <div className="relative w-full overflow-hidden bg-black" style={{ aspectRatio: '446 / 636' }}>
               <video
+                ref={videoRef}
                 src={`${BASE}${video.video}`}
                 poster={video.poster ? `${BASE}${video.poster}` : undefined}
                 controls
                 playsInline
                 autoPlay
-                muted
                 loop
                 className="h-full w-full object-contain"
               />
+              {needTap && (
+                <button
+                  type="button"
+                  onClick={() => { const el = videoRef.current; if (el) { el.muted = false; el.play().catch(() => {}); } setNeedTap(false) }}
+                  className="tap absolute bottom-2 left-2 rounded-full px-3 py-1.5 text-[10px] font-semibold"
+                  style={{ background: 'rgba(0,0,0,0.7)', color: '#fff', border: '1px solid rgba(255,255,255,0.35)' }}
+                >
+                  {L('Tap for sound', '소리 켜기')} 🔊
+                </button>
+              )}
             </div>
           ) : (
             <div className="relative aspect-video w-full overflow-hidden bg-black">
               <PhotoArt kind={ART_FIX[video.art] || video.art} id={video.id} />
               <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.25)' }} />
-              <button type="button" onClick={() => setPlaying((p) => !p)} className="tap absolute inset-0 grid place-items-center" aria-label="재생">
+              <button type="button" onClick={() => setPlaying((p) => !p)} className="tap absolute inset-0 grid place-items-center" aria-label="play">
                 <span className="grid h-14 w-14 place-items-center rounded-full" style={{ background: 'rgba(0,0,0,0.55)', color: '#fff' }}>
                   {playing ? <Pause size={22} /> : <Play size={24} style={{ marginLeft: 3 }} />}
                 </span>
@@ -394,36 +420,86 @@ export function YouTubeApp({ era, onBack }) {
                 <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/25">
                   <div style={{ width: `${prog}%`, height: '100%', background: '#ff0033' }} />
                 </div>
-                <div className="mt-1 flex justify-between text-[7px] text-white/80">
-                  <span>{playing ? '재생 중' : '일시정지'} · {video.dur}</span>
+                <div className="mt-1 flex justify-between text-[9px] text-white/80">
+                  <span>{playing ? L('Playing', '재생 중') : L('Paused', '일시정지')} · {video.dur}</span>
                   <span>{Math.round((prog / 100) * 8)}:12</span>
                 </div>
               </div>
             </div>
           )}
           <div className="px-3 py-2">
-            <div className="text-[12px] font-semibold leading-snug">{tr(lang, video.title, VIDEOS_KO[video.id]?.title)}</div>
-            <div className="mt-1 text-[8.5px] opacity-55">{video.channel} · 조회수 {video.views}</div>
-            <div className="mt-2 flex gap-1.5">
-              <span className="rounded-full px-2 py-1 text-[8px]" style={{ background: is30 ? 'rgba(0,229,255,0.08)' : '#f0f0f2' }}>👍 좋아요</span>
-              <span className="rounded-full px-2 py-1 text-[8px]" style={{ background: is30 ? 'rgba(0,229,255,0.08)' : '#f0f0f2' }}>공유</span>
-              <span className="rounded-full px-2 py-1 text-[8px]" style={{ background: is30 ? 'rgba(0,229,255,0.08)' : '#f0f0f2' }}>저장</span>
+            <div className="text-[13px] font-semibold leading-snug">{tr(lang, video.title, VIDEOS_KO[video.id]?.title)}</div>
+            <div className="mt-1.5 text-[10.5px] opacity-55">
+              {L(video.channelEn || video.channel, video.channelKo || video.channel)} · {L('Views', '조회수')} {video.views}
             </div>
-            <div className="mt-3 rounded-md p-2 text-[9px] leading-relaxed" style={{ background: is30 ? '#0a1422' : '#f5f5f7' }}>
-              <div className="mb-1 text-[8px] font-semibold opacity-60">설명</div>
+            <div className="mt-2.5 flex gap-1.5">
+              {[L('Like', '좋아요'), L('Share', '공유'), L('Save', '저장')].map((label) => (
+                <span key={label} className="rounded-full px-2.5 py-1 text-[10px]" style={{ background: is30 ? 'rgba(0,229,255,0.08)' : '#f0f0f2' }}>{label}</span>
+              ))}
+            </div>
+            <div className="mt-3 rounded-md p-2.5 text-[11px] leading-relaxed" style={{ background: is30 ? '#0a1422' : '#f5f5f7' }}>
+              <div className="mb-1 text-[10px] font-semibold opacity-60">{L('Description', '설명')}</div>
               {tr(lang, video.desc, VIDEOS_KO[video.id]?.desc)}
             </div>
           </div>
-          <div className="px-3 pb-4">
-            <div className="mb-1 text-[9px] font-semibold opacity-60">다음 영상</div>
+
+          {comments.length > 0 && (
+            <div className="mt-1 px-3 pb-2">
+              <div className="flex items-center justify-between border-t pt-2.5" style={{ borderColor: is30 ? 'rgba(0,229,255,0.14)' : 'rgba(0,0,0,0.08)' }}>
+                <div className="text-[12.5px] font-semibold">
+                  {L('Comments', '댓글')} <span className="ml-0.5 font-normal opacity-45">{comments.length}</span>
+                </div>
+                <div className="flex items-center gap-2.5 opacity-45">
+                  <span className="text-[13px] leading-none">≡</span>
+                  <span className="text-[12px] leading-none">✕</span>
+                </div>
+              </div>
+              {comments.map((c, i) => {
+                const ko = isKo(i)
+                return (
+                  <div key={`${c.user}-${i}`} className="mt-3 flex gap-2">
+                    <span
+                      className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[9px] font-bold text-white"
+                      style={{ background: c.hue }}
+                    >
+                      {c.user.replace('@', '').slice(0, 1).toUpperCase()}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="truncate text-[10.5px] font-medium opacity-70">{c.user}</span>
+                        <span className="shrink-0 text-[9.5px] opacity-45">· {lang === 'ko' ? c.agoKo : c.agoEn}</span>
+                      </div>
+                      <div className="mt-1 text-[11px] leading-relaxed" style={{ wordBreak: 'break-word' }}>{ko ? c.ko : c.en}</div>
+                      <button
+                        type="button"
+                        onClick={() => setShown((m) => ({ ...m, [i]: ko ? 'en' : 'ko' }))}
+                        className="tap mt-1 block text-[10px] font-medium"
+                        style={{ color: is30 ? 'rgba(126,240,255,0.6)' : is16 ? 'rgba(0,0,0,0.45)' : 'rgba(60,60,67,0.6)' }}
+                      >
+                        {ko ? L('Translate to English', '영어로 번역') : L('한국어로 번역', '한국어로 번역')}
+                      </button>
+                      <div className="mt-1.5 flex items-center gap-3.5 text-[9.5px] opacity-55">
+                        <span className="flex items-center gap-1"><ThumbsUp size={11} />{c.likes}</span>
+                        <ThumbsDown size={11} />
+                        <MessageSquare size={11} />
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
+          <div className="px-3 pb-4 pt-2">
+            <div className="mb-1.5 text-[11px] font-semibold opacity-60">{L('Up next', '다음 영상')}</div>
             {videos.filter((v) => v.id !== video.id).map((v) => (
-              <button key={v.id} type="button" onClick={() => { setSel(v.id); setProg(0); setPlaying(true) }} className="tap mb-1.5 flex w-full gap-2 text-left">
-                <span className="h-11 w-20 shrink-0 overflow-hidden rounded" style={{ background: '#111' }}>
+              <button key={v.id} type="button" onClick={() => { setSel(v.id); setProg(0); setPlaying(true) }} className="tap mb-2 flex w-full gap-2 text-left">
+                <span className="h-12 w-20 shrink-0 overflow-hidden rounded" style={{ background: '#111' }}>
                   {v.poster ? <img src={`${BASE}${v.poster}`} alt="" className="h-full w-full object-cover" /> : <PhotoArt kind={ART_FIX[v.art] || v.art} id={v.id} />}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block line-clamp-2 text-[9.5px] font-medium leading-tight">{tr(lang, v.title, VIDEOS_KO[v.id]?.title)}</span>
-                  <span className="block text-[7.5px] opacity-45">{v.channel} · {v.views}</span>
+                  <span className="line-clamp-2 block text-[11.5px] font-medium leading-snug">{tr(lang, v.title, VIDEOS_KO[v.id]?.title)}</span>
+                  <span className="block text-[10px] opacity-45">{v.channel} · {v.views}</span>
                 </span>
               </button>
             ))}
@@ -438,7 +514,7 @@ export function YouTubeApp({ era, onBack }) {
       <div className="flex items-center gap-2 px-3 pb-2">
         <div className="flex flex-1 items-center gap-1.5 rounded-full px-2 py-1" style={{ background: is30 ? '#0a1422' : '#f0f0f2', border: is30 ? '1px solid rgba(0,229,255,0.16)' : 'none' }}>
           <Search size={11} className="opacity-45" />
-          <span className="text-[9px] opacity-45">검색</span>
+          <span className="text-[9px] opacity-45">{lang === 'ko' ? '검색' : 'Search'}</span>
         </div>
         <span className="text-[15px] text-[#ff0033]">▶</span>
       </div>
@@ -457,7 +533,7 @@ export function YouTubeApp({ era, onBack }) {
               <div className="grid h-7 w-7 shrink-0 place-items-center rounded-full" style={{ background: '#ff0033', color: '#fff', fontSize: 10, fontWeight: 700 }}>{v.channel[0]}</div>
               <div className="min-w-0">
                 <div className="line-clamp-2 text-[10.5px] font-semibold leading-tight">{tr(lang, v.title, VIDEOS_KO[v.id]?.title)}</div>
-                <div className="mt-0.5 text-[8px] opacity-45">{v.channel} · 조회수 {v.views}</div>
+                <div className="mt-0.5 text-[8px] opacity-45">{lang === 'ko' ? v.channelKo || v.channel : v.channel} · {lang === 'ko' ? '조회수' : 'views'} {v.views}</div>
               </div>
             </div>
           </button>
