@@ -398,7 +398,7 @@ export default function CommentThread({ era, comments = [], heading, source = 'Y
                   style={{ fontSize: size.btn, color: c.btn, opacity: 0.9 }}
                 >
                   <span style={{ display: 'inline-block', transform: open ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>▸</span>
-                  {open ? L(lang, 'Hide replies', '답글 숨기기') : L(lang, `View ${replies.length + extra.length + crowdFor} replies`, `답글 ${replies.length + extra.length + crowdFor}개 보기`)}
+                  {open ? L(lang, 'Hide replies', '답글 숨기기') : L(lang, `View ${replies.length + extra.length + crowdFor} ${replies.length + extra.length + crowdFor === 1 ? 'reply' : 'replies'}`, `답글 ${replies.length + extra.length + crowdFor}개 보기`)}
                 </button>
               )}
               {open && (

@@ -582,7 +582,7 @@ function MidtownBoard({ era, onBack }) {
     >
       <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
         <div className="mb-2 rounded-md px-2.5 py-2.5 text-white" style={{ background: `linear-gradient(135deg, ${school} 0%, #4a0d18 100%)`, boxShadow: '0 6px 16px rgba(74,13,24,0.22)' }}>
-          <div className="text-[9px] tracking-[0.22em] opacity-70">MIDTOWN SCHOOL OF SCIENCE &amp; TECHNOLOGY</div>
+          <div className="text-[9px] tracking-[0.12em] opacity-70">MIDTOWN SCHOOL OF SCIENCE &amp; TECHNOLOGY</div>
           <div className="mt-0.5 text-[16px] font-bold leading-tight">🏫 {L(lang, 'Midtown Community', '미드타운 커뮤니티')}</div>
           <div className="mt-1 text-[11px] leading-[1.5] opacity-80">
             {L(lang, 'Anonymous student board · 2,148 members · the faculty does not know this exists', '익명 학생 게시판 · 2,148명 · 선생님들은 이거 있는지 모름')}
