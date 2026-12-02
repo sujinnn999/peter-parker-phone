@@ -13,7 +13,7 @@ const DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 import { LangToggle, useLang, tr, L } from './Lang'
 import { VIDEOS_KO, SAFARI_KO, NOTES_KO } from '../data/translations'
 import { VIDEO_COMMENTS, SAFARI_COMMENTS } from '../data/comments'
-import { MIDTOWN_POSTS } from '../data/community'
+import { midtownPosts } from '../data/community'
 import CommentThread from './Comments'
 
 /* --------------------------------------------------------------- helpers */
@@ -515,7 +515,7 @@ export function SafariApp({ era, onBack }) {
               <span className="block truncate text-[13px] font-semibold">{L(lang, 'Midtown High Community', '미드타운 고교 커뮤니티')}</span>
               <span className="block truncate text-[10.5px] opacity-75">{L(lang, 'Anonymous board · new posts every period', '익명 게시판 · 매 교시 새 글')}</span>
             </span>
-            <span className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold" style={{ background: 'rgba(255,255,255,0.18)' }}>6</span>
+            <span className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold" style={{ background: 'rgba(255,255,255,0.18)' }}>{midtownPosts(era).length}</span>
             <ChevronRight size={13} className="shrink-0 opacity-75" />
           </button>
         )}
@@ -589,6 +589,9 @@ function MidtownBoard({ era, onBack }) {
   const sub = is30 ? 'rgba(168,200,255,0.62)' : 'rgba(60,60,67,0.55)'
   const para = is30 ? '#bfe8f4' : '#333'
   const bg = is16 ? '#e9edf1' : is30 ? theme.bg : '#f2f2f7'
+  /* the board reads differently on the other side of the Blip */
+  const posts = midtownPosts(era)
+  const blipped = era === '2024'
 
   const Mark = ({ post, size = 22 }) => (
     <span
@@ -599,7 +602,7 @@ function MidtownBoard({ era, onBack }) {
     </span>
   )
 
-  const post = openId ? MIDTOWN_POSTS.find((p) => p.id === openId) : null
+  const post = openId ? posts.find((p) => p.id === openId) : null
 
   if (post) {
     return (
@@ -665,16 +668,18 @@ function MidtownBoard({ era, onBack }) {
           <div className="text-[9px] tracking-[0.12em] opacity-70">MIDTOWN SCHOOL OF SCIENCE &amp; TECHNOLOGY</div>
           <div className="mt-0.5 text-[16px] font-bold leading-tight">🏫 {L(lang, 'Midtown Community', '미드타운 커뮤니티')}</div>
           <div className="mt-1 text-[11px] leading-[1.5] opacity-80">
-            {L(lang, 'Anonymous student board · 2,148 members · the faculty does not know this exists', '익명 학생 게시판 · 2,148명 · 선생님들은 이거 있는지 모름')}
+            {blipped
+              ? L(lang, 'Anonymous student board · 2,148 members · everyone who came back in October is on here', '익명 학생 게시판 · 2,148명 · 10월에 돌아온 사람은 다 여기 있음')
+              : L(lang, 'Anonymous student board · 2,148 members · the faculty does not know this exists', '익명 학생 게시판 · 2,148명 · 선생님들은 이거 있는지 모름')}
           </div>
         </div>
 
         <div className="mb-1 flex items-center justify-between px-0.5">
           <span className="text-[10.5px] tracking-[0.14em]" style={{ color: sub }}>{L(lang, 'TODAY ON THE BOARD', '오늘의 게시판')}</span>
-          <span className="text-[10.5px]" style={{ color: sub }}>HOT · {MIDTOWN_POSTS.length}</span>
+          <span className="text-[10.5px]" style={{ color: sub }}>HOT · {posts.length}</span>
         </div>
 
-        {MIDTOWN_POSTS.map((p) => (
+        {posts.map((p) => (
           <button
             key={p.id}
             type="button"

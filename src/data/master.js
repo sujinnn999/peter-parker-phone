@@ -12,11 +12,13 @@ export const CONTACTS = {
   happy: { id: 'happy', name: 'Happy', full: 'Happy Hogan', initial: 'H', phone: '+1 (917) 555-0141', role: 'Stark Industries', hue: '#5878a8', hue2: '#1b2c46' },
   betty: { id: 'betty', name: 'Betty', full: 'Betty Brant', initial: 'B', phone: '+1 (718) 555-0192', role: 'Midtown TV', hue: '#2fb28a', hue2: '#0b4335' },
   dewolff: { id: 'dewolff', name: 'DeWolff', full: 'Captain DeWolff', initial: 'DW', phone: '155.475 MHz', role: '12th Precinct', hue: '#ff6b81', hue2: '#4a0b24' },
+  frank: { id: 'frank', name: 'Frank', full: 'Frank Castle', initial: 'F', phone: '+1 (917) 555-0179', role: 'Hell’s Kitchen', hue: '#8a2c2c', hue2: '#210607' },
 }
 
-/* DeWolff exists only on the 2030 device. 2016/2024 phones never see that contact. */
+/* DeWolff and Frank exist only on the 2030 device. 2016/2024 phones never see them. */
+const LATE_ONLY = new Set(['dewolff', 'frank'])
 export const contactsFor = (era) =>
-  Object.values(CONTACTS).filter((c) => (era === '2030' ? c.id === 'dewolff' : c.id !== 'dewolff'))
+  Object.values(CONTACTS).filter((c) => (era === '2030' ? LATE_ONLY.has(c.id) : !LATE_ONLY.has(c.id)))
 
 const M = (from, t, en, ko, extra = {}) => ({ kind: 'msg', from, t, en, ko, ...extra })
 const VM = (call, t) => ({ kind: 'vm', call, t })

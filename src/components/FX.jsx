@@ -1,171 +1,253 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { SkipForward } from 'lucide-react'
+import React, { useEffect, useRef, useState } from 'react'
+import { ChevronRight, Volume2 } from 'lucide-react'
 import { useLang, L } from './Lang'
 
-/* ------------------------------------------------------------- ash canvas */
-function useAshCanvas(active) {
-  const ref = useRef(null)
-  useEffect(() => {
-    if (!active) return undefined
-    const canvas = ref.current
-    if (!canvas) return undefined
-    const ctx = canvas.getContext('2d')
-    const W = (canvas.width = 404)
-    const H = (canvas.height = 824)
-    let raf = 0
-    let stopped = false
-    const parts = Array.from({ length: 240 }).map(() => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: 0.5 + Math.random() * 2.4,
-      vy: 0.25 + Math.random() * 0.85,
-      vx: -0.35 + Math.random() * 0.7,
-      a: 0.15 + Math.random() * 0.6,
-      w: Math.random() * Math.PI * 2,
-    }))
-    const draw = () => {
-      if (stopped) return
-      ctx.clearRect(0, 0, W, H)
+const BASE = import.meta.env.BASE_URL || './'
+/* the Blip, in Peter's own footage — see public/video/blip-dust.mp4 (27.2s) */
+const BLIP_VIDEO = `${BASE}video/blip-dust.mp4`
+const BLIP_POSTER = `${BASE}video/blip-dust.jpg`
+const BLIP_DUR = 27.2
 
-      parts.forEach((p) => {
-        p.w += 0.02
-        p.x += p.vx + Math.sin(p.w) * 0.55
-        p.y -= p.vy
-        p.a *= 0.998
-        if (p.y < -10 || p.x < -10 || p.x > W + 10) {
-          p.y = H + Math.random() * 40
-          p.x = Math.random() * W
-          p.a = 0.15 + Math.random() * 0.55
-        }
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(${170 + Math.random() * 50 | 0},${165 + Math.random() * 45 | 0},${160 + Math.random() * 40 | 0},${p.a * 0.65})`
-        ctx.fill()
-      })
-
-      // film noise
-      for (let i = 0; i < 90; i += 1) {
-        ctx.fillStyle = `rgba(255,255,255,${Math.random() * 0.05})`
-        ctx.fillRect(Math.random() * W, Math.random() * H, 1.4, 1.4)
-      }
-      raf = requestAnimationFrame(draw)
-    }
-    draw()
-    return () => {
-      stopped = true
-      cancelAnimationFrame(raf)
-    }
-  }, [active])
-  return ref
+/* --------------------------------------------------------- shared skip chip
+   Every transition overlay carries the same chip in the same corner, so the
+   hand already knows where it is: stop the scene, land in the new era. */
+export function SkipButton({ onSkip, tone = 'light' }) {
+  const { lang } = useLang()
+  const label = L(lang, 'Skip', '건너뛰기')
+  return (
+    <button
+      type="button"
+      onClick={onSkip}
+      className="tap absolute z-[60] flex items-center gap-1 rounded-full"
+      style={{
+        bottom: 22,
+        right: 11,
+        height: 36,
+        paddingLeft: 15,
+        paddingRight: 11,
+        background: tone === 'gold' ? 'rgba(24,14,4,0.52)' : 'rgba(8,10,14,0.5)',
+        border: tone === 'gold' ? '1px solid rgba(255,207,122,0.45)' : '1px solid rgba(255,255,255,0.34)',
+        color: '#fff',
+        fontSize: 11.5,
+        fontWeight: 600,
+        letterSpacing: '0.05em',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
+        boxShadow: '0 8px 22px rgba(0,0,0,0.45)',
+      }}
+      aria-label={L(lang, 'Skip the transition', '전환 건너뛰기')}
+    >
+      <span>{label}</span>
+      <ChevronRight size={12} strokeWidth={2.6} style={{ marginLeft: 1, opacity: 0.85 }} />
+      <ChevronRight size={12} strokeWidth={2.6} style={{ marginLeft: -8, opacity: 0.85 }} />
+    </button>
+  )
 }
 
+/* ------------------------------------------------------------- blip overlay
+   The ash scene plays under the “Mr. Stark, I don't feel so good” title: the
+   footage is ultra-wide (2.2:1), so it sits as a cinema band over a blurred
+   copy of itself instead of being cropped to a sliver on a 404-wide screen. */
 export function AshFX({ onSwitch, onDone }) {
   const { lang } = useLang()
-  const canvasRef = useAshCanvas(true)
   const [step, setStep] = useState(0)
   const [out, setOut] = useState(false)
+  const [shown, setShown] = useState(false)
+  const [needSound, setNeedSound] = useState(false)
   const done = useRef(false)
+  const mainRef = useRef(null)
+  const ambRef = useRef(null)
 
-  const finish = (early) => {
+  const stopAll = () => {
+    ;[mainRef.current, ambRef.current].forEach((v) => {
+      if (!v) return
+      try {
+        v.pause()
+        v.muted = true
+      } catch {
+        /* already gone */
+      }
+    })
+  }
+
+  /* the skip chip: cut the scene where it stands and open the new era */
+  const finish = () => {
     if (done.current) return
     done.current = true
-    if (early) {
-      onSwitch()
-      onDone()
-      return
-    }
+    stopAll()
+    setOut(true)
+    onSwitch()
+    onDone()
   }
 
   useEffect(() => {
-    const t1 = setTimeout(() => setStep(1), 900)
-    const t2 = setTimeout(() => setStep(2), 2600)
-    const t3 = setTimeout(() => setStep(3), 3900)
-    const t4 = setTimeout(() => {
-      if (!done.current) {
+    const raf = requestAnimationFrame(() => setShown(true))
+    const beats = [
+      setTimeout(() => setStep(1), 700), // “I don't feel so good”
+      setTimeout(() => setStep(2), 8800), // “I don't wanna go.”
+      setTimeout(() => setStep(3), 22400), // 5 YEARS LATER
+      setTimeout(() => setStep(4), 26300), // white cut
+      setTimeout(() => {
+        if (done.current) return
         done.current = true
+        stopAll()
         onSwitch()
-      }
-      setOut(true)
-    }, 4100)
-    const t5 = setTimeout(() => onDone(), 4900)
-    return () => [t1, t2, t3, t4, t5].forEach(clearTimeout)
+        onDone()
+      }, 26600),
+    ]
+    /* if the file never plays (blocked, offline) the beats still run, so the
+       transition cannot leave the phone stuck on a black screen */
+    const net = setTimeout(() => {
+      if (done.current) return
+      done.current = true
+      stopAll()
+      onSwitch()
+      onDone()
+    }, BLIP_DUR * 1000 + 1500)
+    return () => {
+      cancelAnimationFrame(raf)
+      beats.forEach(clearTimeout)
+      clearTimeout(net)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
+  /* the tap that started the transition is the best chance at sound: try
+     unmuted first, and fall back to a muted loop with a “sound on” chip */
+  useEffect(() => {
+    const v = mainRef.current
+    const a = ambRef.current
+    if (a) {
+      a.muted = true
+      a.play().catch(() => {})
+    }
+    if (!v) return undefined
+    v.volume = 1
+    v.muted = false
+    const fallback = () => {
+      v.muted = true
+      setNeedSound(true)
+      v.play().catch(() => {})
+    }
+    const p = v.play()
+    if (p && p.catch) p.catch(fallback)
+    const t = setTimeout(() => {
+      if (done.current) return
+      if (v.paused) fallback()
+    }, 700)
+    return () => clearTimeout(t)
+  }, [])
+
+  const turnSoundOn = () => {
+    const v = mainRef.current
+    if (!v) return
+    v.muted = false
+    v.volume = 1
+    setNeedSound(false)
+    v.play().catch(() => setNeedSound(true))
+  }
+
   return (
     <div
-      className="absolute inset-0 z-[95] overflow-hidden"
-      style={{ opacity: out ? 0 : 1, transition: 'opacity 700ms ease' }}
+      className="absolute inset-0 z-[95] overflow-hidden bg-black"
+      style={{ opacity: shown && !out ? 1 : 0, transition: 'opacity 620ms ease' }}
     >
-      <div className="absolute inset-0">
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" style={{ width: '100%', height: '100%' }} />
-      </div>
-      <div className="absolute inset-0 bg-black" style={{ opacity: step >= 2 ? 0.94 : step >= 1 ? 0.74 : 0.18, transition: 'opacity 1400ms ease' }} />
-      {/* vignette */}
-      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(75% 60% at 50% 45%, transparent 0%, rgba(0,0,0,0.55) 75%, rgba(0,0,0,0.92) 100%)' }} />
+      {/* the same footage, blown up and blurred, so the band is not a hole in the screen */}
+      <video
+        ref={ambRef}
+        src={BLIP_VIDEO}
+        poster={BLIP_POSTER}
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden
+        tabIndex={-1}
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        style={{ transform: 'scale(1.32)', filter: 'blur(24px) brightness(0.4) saturate(1.08)' }}
+      />
 
-      {/* cracking glass */}
-      <svg viewBox="0 0 404 824" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden style={{ opacity: step >= 1 ? 0.85 : 0, transition: 'opacity 700ms' }}>
-        <g stroke="rgba(255,255,255,0.65)" strokeWidth="0.9" fill="none" style={{ strokeDasharray: 600, strokeDashoffset: step >= 1 ? 0 : 600, transition: 'stroke-dashoffset 1.6s ease' }}>
-          <path d="M70 90 L150 210 L120 300 L210 420 L180 560 L260 700" />
-          <path d="M150 210 L60 250 L30 380" />
-          <path d="M210 420 L330 380 L390 460" />
-          <path d="M180 560 L90 640 L60 760" />
-          <path d="M260 700 L350 760 L360 824" />
-          <path d="M120 300 L230 280 L300 180" />
-          <path d="M300 180 L390 120" />
-        </g>
-        <g stroke="rgba(255,255,255,0.22)" strokeWidth="0.6" fill="none">
-          <path d="M150 210 L180 260 L150 300" />
-          <path d="M210 420 L260 380 L300 400" />
-          <path d="M180 560 L220 520 L260 540" />
-        </g>
-      </svg>
+      {/* the frame itself */}
+      <div
+        className="pointer-events-none absolute inset-x-0 overflow-hidden"
+        style={{ top: 92, height: 226, background: '#000' }}
+      >
+        <video
+          ref={mainRef}
+          src={BLIP_VIDEO}
+          poster={BLIP_POSTER}
+          playsInline
+          preload="auto"
+          className="h-full w-full object-cover"
+          style={{ objectPosition: '50% 45%' }}
+        />
+      </div>
+
+      {/* dark top and bottom, so titles sit on black like a print */}
+      <div className="pointer-events-none absolute inset-x-0 top-0" style={{ height: 130, background: 'linear-gradient(180deg, #000 0%, rgba(0,0,0,0.86) 45%, transparent 100%)' }} />
+      <div className="pointer-events-none absolute inset-x-0" style={{ top: 300, height: 200, background: 'linear-gradient(180deg, rgba(0,0,0,0.7) 0%, #000 42%, #000 100%)' }} />
+      {/* vignette */}
+      <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(78% 62% at 50% 38%, transparent 0%, rgba(0,0,0,0.5) 72%, rgba(0,0,0,0.88) 100%)' }} />
 
       {/* quote */}
-      <div className="absolute inset-x-6 top-[30%] z-20 text-center" style={{ opacity: step >= 1 ? 1 : 0, transition: 'opacity 1200ms ease', background: 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.78) 18%, rgba(0,0,0,0.78) 82%, transparent 100%)', padding: '26px 0' }}>
-        <div className="text-[8px] tracking-[0.4em] text-white/60">I DON’T FEEL SO GOOD</div>
-        <div className="mt-2 text-[18px] font-light leading-relaxed text-white" style={{ textShadow: '0 0 24px rgba(255,255,255,0.25)' }}>“Mr. Stark, I don’t feel so good…”</div>
+      <div
+        className="absolute inset-x-5 z-20 text-center"
+        style={{ top: 322, opacity: step >= 1 && step < 3 ? 1 : 0, transition: 'opacity 1100ms ease' }}
+      >
+        <div className="text-[8px] tracking-[0.4em] text-white/55">I DON’T FEEL SO GOOD</div>
+        <div className="mt-2 text-[17px] font-light leading-relaxed text-white" style={{ textShadow: '0 0 24px rgba(255,255,255,0.25)' }}>
+          “Mr. Stark, I don’t feel so good…”
+        </div>
         <div className="mt-1 text-[11px] leading-relaxed text-white/80">{L(lang, '“Mr. Stark, I don’t feel so good…”', '“스타크 씨, 나 좀 이상해요…”')}</div>
-        <div className="mt-3 text-[10px] italic text-white/45">“I don’t wanna go.”</div>
-      </div>
-
-      {/* ash drifting overlay */}
-      <div className="pointer-events-none absolute inset-0 z-10">
-        {Array.from({ length: 46 }).map((_, i) => (
-          <span
-            key={i}
-            className="absolute block rounded-full"
-            style={{
-              left: `${(i * 37) % 100}%`,
-              bottom: `${-10 + (i * 13) % 40}%`,
-              width: 1 + (i % 4),
-              height: 1 + (i % 4),
-              background: `rgba(${190 + (i % 40)},${185 + (i % 30)},${180 + (i % 20)},${0.25 + (i % 5) * 0.1})`,
-              animation: `pp-rise ${5 + (i % 6)}s linear ${(i % 9) * 0.25}s infinite`,
-            }}
-          />
-        ))}
+        <div className="mt-3 text-[10px] italic text-white/50" style={{ opacity: step >= 2 ? 1 : 0, transition: 'opacity 900ms ease' }}>“I don’t wanna go.”</div>
+        <div className="mt-1 text-[9.5px] italic text-white/40" style={{ opacity: step >= 2 ? 1 : 0, transition: 'opacity 900ms ease' }}>
+          {L(lang, 'I don’t wanna go.', '가기 싫어요.')}
+        </div>
       </div>
 
       {/* 5 years later */}
-      <div className="absolute inset-x-0 bottom-[22%] z-20 text-center" style={{ opacity: step >= 2 ? 1 : 0, transition: 'opacity 900ms ease' }}>
+      <div className="absolute inset-x-0 z-20 text-center" style={{ top: 470, opacity: step >= 3 ? 1 : 0, transition: 'opacity 900ms ease' }}>
         <div className="text-[7px] tracking-[0.45em] text-white/35">2018 · 04 · 27</div>
-        <div className="mt-2 text-[13px] tracking-[0.32em] text-white/80">5 YEARS LATER</div>
-        <div className="mt-1 text-[8px] tracking-[0.18em] text-white/40">{L(lang, 'and nothing was ever the same', '그리고 아무것도 예전 같지 않았다')}</div>
+        <div className="mt-2 text-[14px] tracking-[0.32em] text-white/85">5 YEARS LATER</div>
+        <div className="mt-2 text-[9px] tracking-[0.16em] text-white/45">{L(lang, 'and nothing was ever the same', '그리고 아무것도 예전 같지 않았다')}</div>
       </div>
 
-      {/* white flash */}
-      <div className="pointer-events-none absolute inset-0 z-30 bg-white" style={{ opacity: step >= 3 ? 1 : 0, transition: 'opacity 500ms ease' }} />
+      {/* the date we land on */}
+      <div className="absolute inset-x-0 z-20 text-center" style={{ top: 596, opacity: step >= 3 ? 1 : 0, transition: 'opacity 1400ms ease 400ms' }}>
+        <div className="text-[9px] tracking-[0.34em] text-white/30">{L(lang, 'JULY 2024 · QUEENS', '2024년 7월 · 퀸즈')}</div>
+      </div>
 
-      <button
-        type="button"
-        onClick={() => finish(true)}
-        className="tap absolute bottom-4 right-3 z-40 flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[8px] text-white/60"
-        style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)' }}
-      >
-        SKIP <SkipForward size={9} />
-      </button>
+      {/* white cut */}
+      <div className="pointer-events-none absolute inset-0 z-40 bg-white" style={{ opacity: step >= 4 ? 1 : 0, transition: 'opacity 420ms ease' }} />
+
+      {needSound && (
+        <button
+          type="button"
+          onClick={turnSoundOn}
+          className="tap absolute z-[61] flex items-center gap-1.5 rounded-full"
+          style={{
+            bottom: 66,
+            right: 11,
+            height: 34,
+            paddingInline: 13,
+            background: 'rgba(8,10,14,0.62)',
+            border: '1px solid rgba(255,255,255,0.32)',
+            color: '#fff',
+            fontSize: 11,
+            fontWeight: 600,
+            backdropFilter: 'blur(12px)',
+            WebkitBackdropFilter: 'blur(12px)',
+            boxShadow: '0 8px 22px rgba(0,0,0,0.45)',
+            animation: 'pp-pulse-soft 2.4s ease-in-out infinite',
+          }}
+          aria-label={L(lang, 'Play the scene with sound', '소리를 켜고 장면 재생')}
+        >
+          <Volume2 size={13} />
+          <span>{L(lang, 'Sound on', '소리 켜기')}</span>
+        </button>
+      )}
+
+      <SkipButton onSkip={finish} />
     </div>
   )
 }
@@ -324,21 +406,13 @@ export function SpellFX({ onSwitch, onDone }) {
       {/* white wipe */}
       <div className="pointer-events-none absolute inset-0 z-30 bg-white" style={{ opacity: step >= 4 ? 1 : 0, transition: 'opacity 450ms ease' }} />
 
-      <button
-        type="button"
-        onClick={finish}
-        className="tap absolute bottom-4 right-3 z-40 flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[8px] text-white/60"
-        style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.16)' }}
-      >
-        SKIP <SkipForward size={9} />
-      </button>
+      <SkipButton onSkip={finish} tone="gold" />
     </div>
   )
 }
 
 /* ------------------------------------------------------------ glitch nav */
 export function GlitchFX({ onSwitch, onDone }) {
-  const { lang } = useLang()
   const done = useRef(false)
   useEffect(() => {
     const t1 = setTimeout(() => {

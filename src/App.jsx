@@ -175,11 +175,18 @@ export default function App() {
     setPlayer({ id: null, playing: false, t: 0 })
   }
 
+  /* a transition overlay is the one place that wants sound, so the click that
+     opens it also unlocks media playback for iOS */
   const goYear = (to, kind) => {
     if (to === year) return
-    if (kind) setFx({ kind, to })
-    else applyYear(to)
+    if (kind) {
+      unlockAudio()
+      setFx({ kind, to })
+    } else applyYear(to)
   }
+
+  /* every road into 2024 runs through the Blip scene */
+  const goTo = (to) => goYear(to, to === '2024' ? 'ash' : 'glitch')
 
   const prev = ORDER[ORDER.indexOf(year) - 1]
   const next = ORDER[ORDER.indexOf(year) + 1]
@@ -267,7 +274,7 @@ export default function App() {
     if (app === 'messages') {
       if (year === '2016')
         return <Messages2016 unread={unread} onRead={markRead} onCall={openCall} onBack={goHome} />
-      return <MessagesApp era={year} unread={unread} onRead={markRead} onCall={openCall} onBack={goHome} onJump2024={() => goYear('2024', 'glitch')} />
+      return <MessagesApp era={year} unread={unread} onRead={markRead} onCall={openCall} onBack={goHome} onJump2024={() => goTo('2024')} />
     }
     if (app === 'phone') return <PhoneApp era={year} onCall={openCall} onBack={goHome} />
     if (app === 'photos') return <PhotosApp era={year} onBack={goHome} />
@@ -356,7 +363,7 @@ export default function App() {
                   <button
                     key={y}
                     type="button"
-                    onClick={() => goYear(y, 'glitch')}
+                    onClick={() => goTo(y)}
                     className="tap flex w-full items-center justify-between rounded px-3 py-2.5 text-left transition-colors hover:bg-white/[0.06]"
                   >
                     <span className="flex items-baseline gap-2">
@@ -402,13 +409,7 @@ export default function App() {
             }
           >
             <DeviceFrame era={year} onHome={() => { setCall(null); setApp(null) }}>
-              <div
-                className={`era-${year} absolute inset-0 overflow-hidden bg-black`}
-                style={{
-                  filter: fx?.kind === 'ash' ? 'grayscale(1) contrast(1.12) brightness(0.72)' : 'none',
-                  transition: 'filter 1200ms ease',
-                }}
-              >
+              <div className={`era-${year} absolute inset-0 overflow-hidden bg-black`}>
                 {!unlocked ? (
                   <LockScreen era={year} meta={meta} onUnlock={() => setUnlocked(true)} />
                 ) : (
@@ -522,7 +523,7 @@ export default function App() {
                     )}
                   </>
                 )}
-                {fx?.kind === 'ash' && <AshFX onSwitch={() => applyYear(fx.to)} onDone={() => setFx(null)} />}
+                {fx?.kind === 'ash' && <AshFX key={`ash-${fx.to}`} onSwitch={() => applyYear(fx.to)} onDone={() => setFx(null)} />}
                 {fx?.kind === 'spell' && <SpellFX onSwitch={() => applyYear(fx.to)} onDone={() => setFx(null)} />}
                 {fx?.kind === 'glitch' && <GlitchFX onSwitch={() => applyYear(fx.to)} onDone={() => setFx(null)} />}
                 {call && <CallScreen era={year} call={call.call} mode={call.mode} onClose={() => setCall(null)} onSms={showSms} />}
@@ -576,7 +577,7 @@ export default function App() {
               <button
                 key={y}
                 type="button"
-                onClick={() => goYear(y, 'glitch')}
+                onClick={() => goTo(y)}
                 className="tap rounded-full px-2 py-1 text-[10px] tabular-nums tracking-wide"
                 style={{
                   background: y === year ? 'rgba(255,255,255,0.92)' : 'transparent',
