@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Phone, PhoneOff, Mic, Volume2, VolumeX, Pause, Play, Radio } from 'lucide-react'
 import { Silhouette, photoSrc } from './Art'
 import { CONTACTS } from '../data/master'
-import { useLang, L } from './Lang'
+import { useLang, L, LangToggle } from './Lang'
 import { T, fmtDuration } from './theme'
 
 const BASE = import.meta.env.BASE_URL || './'
@@ -138,6 +138,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
   const rafRef = useRef(0)
   const mediaRef = useRef(null)
   const callRef = useRef(null)
+  const langBtn = <LangToggle era={era} />
 
   const cues = call.cues || []
   const total = cues.length ? cues[cues.length - 1].t + 4 : 0
@@ -294,9 +295,12 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
               <div className="text-[13px] opacity-85">{L(lang, 'Missed call', '부재중 전화')}</div>
               <div className="mt-1 text-[11px] opacity-55">{call.date} {call.time} · {L(lang, 'no audio', '음성 없음')}</div>
             </div>
-            <button type="button" onClick={onClose} className="tap rounded-full px-7 py-2.5 text-[12px]" style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
-              {L(lang, 'Close', '닫기')}
-            </button>
+            <div className="flex items-center gap-2">
+              {langBtn}
+              <button type="button" onClick={onClose} className="tap rounded-full px-7 py-2.5 text-[12px]" style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
+                {L(lang, 'Close', '닫기')}
+              </button>
+            </div>
           </div>
         </div>
       )
@@ -308,9 +312,10 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
           {mediaEl}
           {showPhoto}
           <div className="relative flex h-full flex-col items-center justify-between px-5 pb-8 pt-9 text-white">
+            <div className="absolute right-3 top-3 z-10">{langBtn}</div>
             <div className="flex flex-1 flex-col items-center justify-center pb-4">
               <div className="text-[12px] tracking-[0.05em] text-white/85" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.85)' }}>
-                Incoming Call
+                {L(lang, 'Incoming Call', '수신 전화')}
               </div>
               <div
                 className="mt-1 text-[42px] font-bold leading-none tracking-[0.01em]"
@@ -334,7 +339,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
                 }}
               >
                 <Phone size={20} />
-                <span className="text-[16px] font-semibold tracking-[0.01em]">Accept</span>
+                <span className="text-[16px] font-semibold tracking-[0.01em]">{L(lang, 'Accept', '받기')}</span>
               </button>
               <button
                 type="button"
@@ -365,9 +370,12 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
             <div className="text-[21px] font-semibold tracking-[0.05em]">{name}</div>
             <div className="mt-1 font-mono text-[24px] tabular-nums opacity-90">{fmtDuration(elapsed)}</div>
             <div className="mt-1 max-w-[270px] text-[10px] leading-relaxed opacity-55">{L(lang, call.noteEn || call.note, call.note)}</div>
-            <button type="button" onClick={onClose} className="tap mt-7 rounded-full px-8 py-2.5 text-[12px]" style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
-              {L(lang, 'Close', '닫기')}
-            </button>
+            <div className="mt-7 flex items-center gap-2">
+              {langBtn}
+              <button type="button" onClick={onClose} className="tap rounded-full px-8 py-2.5 text-[12px]" style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
+                {L(lang, 'Close', '닫기')}
+              </button>
+            </div>
           </div>
         </div>
       )
@@ -387,8 +395,9 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
               <div className="text-[13px] opacity-85">{L(lang, 'No answer', '응답 없음')}</div>
               <div className="mt-1 text-[10px] opacity-55">{L(lang, '5 rings · auto reply', '벨 5회 · 자동 응답')}</div>
             </div>
-            <div className="flex w-full gap-2">
+            <div className="flex w-full items-center gap-2">
               <button type="button" onClick={() => { setPhase('dialing'); setElapsed(0) }} className="tap flex-1 rounded-full py-3 text-[11px]" style={{ background: 'rgba(52,199,89,0.9)' }}>{L(lang, 'Call back', '다시 걸기')}</button>
+              {langBtn}
               <button type="button" onClick={onClose} className="tap flex-1 rounded-full py-3 text-[11px]" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>{L(lang, 'Close', '닫기')}</button>
             </div>
           </div>
@@ -400,7 +409,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
     const isVM = phase === 'voicemail'
     const isDial = phase === 'dialing'
     const cue = activeCue >= 0 ? cues[activeCue] : null
-    const statusLabel = isDial ? 'Calling' : isReady ? 'Voicemail' : fmtDuration(elapsed)
+    const statusLabel = isDial ? L(lang, 'Calling', '연결 중') : isReady ? L(lang, 'Voicemail', '음성사서함') : fmtDuration(elapsed)
 
     return (
       <div className="absolute inset-0 z-[80] overflow-hidden" style={{ fontFamily: theme.font, background: '#000' }}>
@@ -453,8 +462,8 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
           {/* captions — kept for the transcript/voicemail playback */}
           {cue && (
             <div className="mx-3 mb-1 max-h-[74px] overflow-hidden rounded-[5px] px-3 py-1.5 text-center" style={{ background: 'rgba(0,0,0,0.42)' }}>
-              <div className="text-[12.5px] font-medium leading-snug">{cue.en}</div>
-              <div className="mt-0.5 text-[11px] leading-snug text-white/75">{cue.ko}</div>
+              <div className="text-[12.5px] font-medium leading-snug">{lang === 'ko' ? cue.ko : cue.en}</div>
+              <div className="mt-0.5 text-[11px] leading-snug text-white/75">{lang === 'ko' ? cue.en : cue.ko}</div>
             </div>
           )}
 
@@ -472,17 +481,20 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
               <span className="grid h-7 w-7 place-items-center rounded-full" style={{ background: '#c8382c' }}>
                 <PhoneOff size={15} />
               </span>
-              <span className="text-[14px] font-medium text-white/90">End call</span>
+              <span className="text-[14px] font-medium text-white/90">{L(lang, 'End call', '통화 종료')}</span>
             </button>
-            <button
-              type="button"
-              onClick={() => setMuted((m) => !m)}
-              className="tap grid h-8 w-8 place-items-center rounded-full"
-              style={{ background: 'rgba(255,255,255,0.12)' }}
-              aria-label={L(lang, 'Mute', '음소거')}
-            >
-              {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-            </button>
+            <div className="flex items-center gap-2">
+              {langBtn}
+              <button
+                type="button"
+                onClick={() => setMuted((m) => !m)}
+                className="tap grid h-8 w-8 place-items-center rounded-full"
+                style={{ background: 'rgba(255,255,255,0.12)' }}
+                aria-label={L(lang, 'Mute', '음소거')}
+              >
+                {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -508,9 +520,12 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
               {L(lang, call.noteEn || call.note, call.note)}
             </div>
           </div>
-          <button type="button" onClick={onClose} className="tap rounded-full px-6 py-3 text-[12px]" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
-            {L(lang, 'Close', '닫기')}
-          </button>
+          <div className="flex items-center gap-2">
+            {langBtn}
+            <button type="button" onClick={onClose} className="tap rounded-full px-6 py-3 text-[12px]" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>
+              {L(lang, 'Close', '닫기')}
+            </button>
+          </div>
         </div>
       </div>
     )
@@ -530,8 +545,9 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
             <div className="text-[13px] opacity-85">{L(lang, 'No answer', '응답 없음')}</div>
             <div className="mt-1 text-[10px] opacity-55">{L(lang, '5 rings · auto reply', '벨 5회 · 자동 응답')}</div>
           </div>
-          <div className="flex w-full gap-2">
+          <div className="flex w-full items-center gap-2">
             <button type="button" onClick={() => { setPhase('dialing'); setElapsed(0) }} className="tap flex-1 rounded-full py-3 text-[11px]" style={{ background: 'rgba(52,199,89,0.9)' }}>{L(lang, 'Call back', '다시 걸기')}</button>
+            {langBtn}
             <button type="button" onClick={onClose} className="tap flex-1 rounded-full py-3 text-[11px]" style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.25)' }}>{L(lang, 'Close', '닫기')}</button>
           </div>
         </div>
@@ -549,9 +565,12 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
           <div className="text-[20px] font-semibold">{contact.name.toUpperCase()}</div>
           <div className="font-mono text-[26px] font-light tabular-nums">{fmtDuration(elapsed)}</div>
           <div className="mt-1 text-[10px] opacity-60">{L(lang, call.noteEn || call.note, call.note)}</div>
-          <button type="button" onClick={onClose} className="tap mt-6 rounded-full px-8 py-3 text-[12px]" style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
-            {L(lang, 'Close', '닫기')}
-          </button>
+          <div className="mt-6 flex items-center gap-2">
+            {langBtn}
+            <button type="button" onClick={onClose} className="tap rounded-full px-8 py-3 text-[12px]" style={{ background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)' }}>
+              {L(lang, 'Close', '닫기')}
+            </button>
+          </div>
         </div>
       </div>
     )
@@ -563,10 +582,11 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
         {mediaEl}
         <Backdrop contact={contact} era={era} />
         <div className="relative flex h-full flex-col items-center justify-between px-6 py-8 text-white">
+          <div className="absolute right-3 top-3 z-10">{langBtn}</div>
           <div className="flex flex-col items-center">
             <div className="flex items-center gap-1.5 text-[9px] tracking-[0.26em] opacity-80">
               <span className="anim-blink h-1.5 w-1.5 rounded-full bg-green-400" />
-              INCOMING CALL
+              {L(lang, 'INCOMING CALL', '수신 전화')}
             </div>
             <div className="mt-2 text-[26px] font-semibold tracking-[0.06em]">{contact.name.toUpperCase()}</div>
             <div className="mt-1 text-[10px] opacity-65">{contact.phone} · {call.kind === 'radio' ? 'POLICE BAND' : 'mobile'}</div>
@@ -647,8 +667,8 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
                       <span>·</span>
                       <span>{c.s}</span>
                     </div>
-                    <div className="mt-0.5 text-[11.5px] font-medium leading-snug" style={{ fontFamily: is30 ? T['2030'].font : undefined }}>{c.en}</div>
-                    <div className="mt-0.5 text-[10px] leading-snug" style={{ color: on ? (is30 ? '#8fd3e8' : 'rgba(255,255,255,0.7)') : 'rgba(255,255,255,0.45)' }}>{c.ko}</div>
+                    <div className="mt-0.5 text-[11.5px] font-medium leading-snug" style={{ fontFamily: lang === 'ko' || is30 ? T['2030'].font : undefined }}>{lang === 'ko' ? c.ko : c.en}</div>
+                    <div className="mt-0.5 text-[10px] leading-snug" style={{ color: on ? (is30 ? '#8fd3e8' : 'rgba(255,255,255,0.7)') : 'rgba(255,255,255,0.45)' }}>{lang === 'ko' ? c.en : c.ko}</div>
                   </div>
                 </div>
               )
@@ -658,7 +678,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
         </div>
 
         <div className="px-6 pb-5">
-          <div className="mb-3 flex items-center justify-center gap-6 text-[9px] opacity-70">
+          <div className="mb-3 flex items-center justify-center gap-4 text-[9px] opacity-70">
             <button type="button" onClick={() => setMuted((m) => !m)} className="tap grid h-10 w-10 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }} aria-label={L(lang, 'Mute', '음소거')}>
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
             </button>
@@ -671,7 +691,8 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose }) {
                 {paused ? <Play size={16} /> : <Pause size={16} />}
               </button>
             )}
-            <div className="text-[9px]">{muted ? 'MUTED' : 'SYNCED CAPTIONS'}</div>
+            <div className="text-[9px]">{muted ? L(lang, 'MUTED', '음소거됨') : L(lang, 'SYNCED CAPTIONS', '자막 동기화')}</div>
+            {langBtn}
           </div>
           <button type="button" onClick={hangup} className="tap mx-auto flex flex-col items-center gap-1.5">
             <span className="grid h-14 w-14 place-items-center rounded-full" style={{ background: 'linear-gradient(180deg,#ff6b6b,#c8102e)', boxShadow: '0 10px 24px rgba(200,16,46,0.45)' }}>

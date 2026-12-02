@@ -4,7 +4,7 @@ import { AppHeader, StatusBar } from './Chrome'
 import { Avatar } from './Art'
 import { CALLS, CONTACTS, callsFor } from '../data/master'
 import { T, dateLabel, fmtDuration } from './theme'
-import { useLang } from './Lang'
+import { useLang, LangToggle } from './Lang'
 
 const KIND_ICON = {
   missed: PhoneMissed,
@@ -60,9 +60,9 @@ export default function PhoneApp({ era, onCall, onBack }) {
     <div className="absolute inset-0 flex flex-col" style={{ background: is16 ? '#dfe4ea' : is30 ? theme.bg : '#f7f7fa', color: theme.ink, fontFamily: theme.font }}>
       <StatusBar era={era} />
       {selContact ? (
-        <AppHeader era={era} title={selContact.name} sub={selContact.phone} onBack={() => setSelected(null)} />
+        <AppHeader era={era} title={selContact.name} sub={selContact.phone} onBack={() => setSelected(null)} right={<LangToggle era={era} />} />
       ) : (
-        <AppHeader era={era} title={L('Phone', '전화')} sub={is16 ? 'Phone' : is30 ? 'PETER OS // COMMS' : undefined} onBack={onBack} />
+        <AppHeader era={era} title={L('Phone', '전화')} sub={is16 ? 'Phone' : is30 ? 'PETER OS // COMMS' : undefined} onBack={onBack} right={<LangToggle era={era} />} />
       )}
 
       {!selContact && (

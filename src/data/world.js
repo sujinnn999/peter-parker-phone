@@ -435,19 +435,6 @@ export const SAFARI = {
         ],
       },
       {
-        id: 'sciencefair',
-        source: 'QUEENS WEEKLY',
-        date: '2016.09.30',
-        headline: 'QUEENS TEEN WINS SCIENCE FAIR — “It’s just web fluid,” he says',
-        dek: 'Midtown School of Science & Technology student takes first prize for a “tensile adhesive polymer.”',
-        accent: '#1f7a5a',
-        body: [
-          'A sophomore at Midtown School of Science & Technology took home first prize at the borough science fair this week with a demonstration of a synthetic polymer that, according to the judges, “should not exist.”',
-          'The student, who asked not to be named, told the Bugle that the material was “just web fluid,” and that he had been working on it “in the kitchen, mostly.”',
-          'His aunt, who attended the fair, said she was “very proud” and also “very confused about the ceiling.”',
-        ],
-      },
-      {
         id: 'internship',
         source: 'STARK INDUSTRIES',
         date: '2016.08.20',
@@ -719,7 +706,6 @@ export const VIDEOS = {
       poster: 'assets/video/spidey-poster.jpg',
       desc: 'Shot in an alley off 71st in Queens about ten minutes ago. I honestly cannot tell if that is a person or a very large spider. Four seconds of footage, no edits.',
     },
-    { id: 'y1', title: 'How to Make Fake Spider Webs (REAL)', channel: 'MakerGuy', views: '2.1M', dur: '12:04', art: 'web', desc: 'Halloween prop webs that actually hold. Do NOT try this at home. Seriously. I got stuck to my ceiling for six hours.' },
     { id: 'y2', title: 'LEGO Death Star: 3,000 Piece Time-Lapse', channel: 'Ned Builds', views: '48K', dur: '18:22', art: 'lego', desc: '8 months. One broken piece. One broken friendship (just kidding).' },
     { id: 'y3', title: 'Physics of a Falling Elevator', channel: 'MIT OpenCourseWare', views: '812K', dur: '47:11', art: 'physics', desc: 'Lecture 12. Watch at 1.5x. Or don’t.' },
     { id: 'y4', title: 'Star Wars: Every Lightsaber Duel Ranked', channel: 'ScreenRank', views: '5.7M', dur: '22:38', art: 'starwars', desc: 'Number one will surprise you (it’s the one you’re thinking of).' },
@@ -785,5 +771,122 @@ export const TRACKER = {
     'NYPD 12관할 — 자경단 지원 요청 · 채널 155.475',
     '미드타운: 민간인 3명 대피 · 사상자 없음',
     '킹핀 조직 — 동쪽 부두 방향 이동',
+  ],
+}
+
+/* ------------------------------------------------------- TRENDING SEARCHES */
+/* Safari home "실시간 검색어" — 1..5 per era. Clicking one opens its results.
+   `article` links a result row to a local Daily Bugle article id. */
+export const TRENDING = {
+  '2016': [
+    {
+      rank: 1, en: 'Spider-Boy Queens', ko: '스파이더보이 퀸즈', change: 'up',
+      results: [
+        { src: 'dailybugle.net', article: 'menace', title: 'SPIDER-MAN: THREAT OR MENACE?', titleKo: '스파이더맨: 위협인가, 골칫거리인가?', snippet: '“He wears a mask. What is he hiding?” — J. Jonah Jameson takes on the wall-crawler again.', snippetKo: '“그는 마스크를 쓴다. 무엇을 숨기고 있는 거지?” — J. 조나 제임슨이 다시 벽 타는 영웅을 겨눈다.' },
+        { src: 'queenscitizenreport.tumblr.com', title: 'filmed in Queens ten minutes ago (4 seconds)', titleKo: '퀸즈에서 10분 전에 찍힘 (4초)', snippet: 'No edits, no zoom. It is either a person or a very large spider.', snippetKo: '편집도 확대도 없음. 사람이거나 아주 큰 거미다.' },
+      ],
+    },
+    {
+      rank: 2, en: 'Stark Internship', ko: '스타크 인턴십', change: 'up',
+      results: [
+        { src: 'dailybugle.net', article: 'internship', title: 'STARK INDUSTRIES INTERNSHIP APPLICATIONS OPEN', titleKo: '스타크 인더스트리 인턴십 지원 접수 시작', snippet: '“We’re looking for people who look at a problem and see a door.”', snippetKo: '“우리는 문제를 보면 문이 보이는 사람을 찾습니다.”' },
+        { src: 'careers.stark.com', title: 'Fall 2016 — Engineering & Applied Figuring-Out', titleKo: '2016 가을 — 공학 및 대충-풀어내기', snippet: 'Applications close in 11 days. Do not call the main office.', snippetKo: '지원 마감까지 11일. 본사로 전화하지 마세요.' },
+      ],
+    },
+    {
+      rank: 3, en: 'Midtown Decathlon', ko: '미드타운 십종경기', change: 'same',
+      results: [
+        { src: 'midtownscience.edu', title: 'Decathlon team places 2nd at nationals', titleKo: '십종경기팀, 전국대회 2위', snippet: 'The team’s captain missed the final round. Nobody will say why.', snippetKo: '주장이 결승 라운드에 불참했다. 아무도 이유를 말하지 않는다.' },
+        { src: 'queensweekly.com', title: 'MJ: “We would have won if he showed up”', titleKo: 'MJ: “그 애가 왔으면 우리가 이겼을 것”', snippet: 'The decathlon captain was absent for the third time this month.', snippetKo: '십종경기 주장이 이번 달 세 번째로 불참했다.' },
+      ],
+    },
+    {
+      rank: 4, en: 'Homecoming Dance', ko: '홈커밍 댄스', change: 'down',
+      results: [
+        { src: 'midtownscience.edu', title: 'Homecoming: gym, 8 p.m., yes there is a DJ', titleKo: '홈커밍: 체육관, 오후 8시, DJ 있음', snippet: 'Tickets $12 at the door. Shoes required. No webs.', snippetKo: '현장 판매 12달러. 신발 필수. 거미줄 금지.' },
+        { src: 'queensweekly.com', title: '“Everyone is going with someone. I am going with Ned.”', titleKo: '“다들 누구랑 가는데, 나는 네드랑 간다”', snippet: 'A sophomore on why the dance is complicated this year.', snippetKo: '올해 댄스가 왜 복잡한지에 대한 2학년생의 설명.' },
+      ],
+    },
+    {
+      rank: 5, en: 'Best Pizza Queens', ko: '퀸즈 최고 피자', change: 'up',
+      results: [
+        { src: 'queensweekly.com', title: 'The 10 best slices in Queens (yes, #5 is on the list)', titleKo: '퀸즈 최고 피자 10곳 (5번은 당연히 포함)', snippet: 'Mr. Delmar says the secret is the oven and “not talking to reporters.”', snippetKo: '델마르 사장은 비결이 화덕과 “기자와 말 안 섞기”라고 한다.' },
+        { src: 'dailybugle.net', title: 'Sandwich shop owner: “the ceiling thing is not my problem”', titleKo: '샌드위치집 사장: “천장 얘기는 내 알 바 아님”', snippet: 'Delmar’s Deli-Grocery has had three unusual incidents this month.', snippetKo: '델마르 델리-그로서리는 이번 달 세 번의 이상한 사건을 겪었다.' },
+      ],
+    },
+  ],
+  '2024': [
+    {
+      rank: 1, en: 'Mysterio', ko: '미스테리오', change: 'up',
+      results: [
+        { src: 'dailybugle.net', article: 'mysterio', title: 'SPIDER-MAN: MURDERER?', titleKo: '스파이더맨: 살인자인가?', snippet: 'Mysterio’s final message names the wall-crawler: “Peter Parker.”', snippetKo: '미스테리오의 마지막 메시지가 벽 타는 영웅의 이름을 밝힌다: “피터 파커.”' },
+        { src: 'thetorch.nyc', title: 'Frame by frame: what the London footage actually shows', titleKo: '런던 영상을 한 프레임씩: 실제로 보이는 것', snippet: 'Two drones appear in the frame 0.4 seconds before the strike.', snippetKo: '타격 0.4초 전, 프레임에 드론 두 대가 나타난다.' },
+      ],
+    },
+    {
+      rank: 2, en: 'Peter Parker', ko: '피터 파커', change: 'new',
+      results: [
+        { src: 'dailybugle.net', title: 'WHO IS PETER PARKER? Everything we know', titleKo: '피터 파커는 누구인가? 우리가 아는 전부', snippet: 'A Queens teenager, a Midtown student, and now a name in a dead man’s video.', snippetKo: '퀸즈의 십 대, 미드타운 학생, 그리고 이제는 죽은 사람의 영상 속 이름.' },
+        { src: 'midtownscience.edu', title: 'Statement from Midtown School of Science & Technology', titleKo: '미드타운 과학기술고 성명', snippet: '“We do not comment on individual students. We ask for privacy for all of them.”', snippetKo: '“개별 학생에 대해 언급하지 않습니다. 모든 학생의 사생활을 존중해 주세요.”' },
+      ],
+    },
+    {
+      rank: 3, en: 'MIT Early Action', ko: 'MIT 얼리 액션', change: 'same',
+      results: [
+        { src: 'news.mit.edu', article: 'mit', title: 'EARLY ACTION ADMITS 1,200 STUDENTS', titleKo: '얼리 액션 1200명 합격', snippet: '“The Class of 2029 is our most curious yet.”', snippetKo: '“2029년 졸업반은 우리가 본 가장 호기심 많은 학생들입니다.”' },
+        { src: 'collegeconfidential.com', title: 'Class of 2029 EA results thread', titleKo: '2029년 졸업반 얼리 액션 결과 스레드', snippet: '4,112 replies. 90% of them are people asking about the same kid from Queens.', snippetKo: '4,112개 답글. 90%는 퀸즈에서 온 그 학생에 대해 묻는다.' },
+      ],
+    },
+    {
+      rank: 4, en: 'Night Monkey', ko: '나이트 몽키', change: 'up',
+      results: [
+        { src: 'thetorch.nyc', article: 'nightmonkey', title: 'NIGHT MONKEY: HERO OR HOAX?', titleKo: '나이트 몽키: 영웅인가 사기인가?', snippet: 'A masked figure with a magic ring is fighting crime in Hell’s Kitchen. Or is he?', snippetKo: '마법 반지를 낀 가면 쓴 인물이 헬스키친에서 범죄와 싸운다. 정말인가?' },
+        { src: 'dailybugle.net', title: 'Bugle fact-check: no, he does not have a cape', titleKo: '뷰글 팩트체크: 아니요, 망토는 없습니다', snippet: 'Three witnesses describe a red suit. Zero describe a cape.', snippetKo: '목격자 셋은 빨간 옷을 말한다. 망토를 말한 사람은 없다.' },
+      ],
+    },
+    {
+      rank: 5, en: 'The Blip', ko: '더 블립', change: 'down',
+      results: [
+        { src: 'theatlantic.com', article: 'blip', title: 'THE BLIP, FIVE YEARS LATER: A CITY THAT CAME BACK', titleKo: '블립 5년 후: 돌아온 도시', snippet: 'What does it mean to return to a world that kept living without you?', snippetKo: '당신 없이 살아간 세계로 돌아온다는 것은 무슨 뜻인가?' },
+        { src: 'nyc.gov', title: 'Returned residents: housing assistance still open', titleKo: '돌아온 주민: 주거 지원 접수 중', snippet: 'Applications for the Blip Housing Program close in June.', snippetKo: '블립 주거 지원 프로그램 신청이 6월에 마감된다.' },
+      ],
+    },
+  ],
+  '2030': [
+    {
+      rank: 1, en: '44th Street Fire', ko: '44번가 화재', change: 'up',
+      results: [
+        { src: 'dailybugle.net', article: 'fire', title: 'SPIDER-MAN PULLS 12 FROM MIDTOWN FIRE', titleKo: '스파이더맨, 미드타운 화재에서 12명 구조', snippet: '“He was gone before we could thank him.”', snippetKo: '“감사 인사를 하기 전에 사라졌다.”' },
+        { src: 'nycnow.com', title: 'Six minutes, twelve doors: the fire, mapped', titleKo: '6분, 열두 개의 문: 화재 지도', snippet: 'Firefighter Angela Ruiz walks through the hallway count.', snippetKo: '안젤라 루이스 소방관이 복도 계산을 설명한다.' },
+      ],
+    },
+    {
+      rank: 2, en: 'Kingpin Docks', ko: '킹핀 부두', change: 'up',
+      results: [
+        { src: 'dailybugle.net', article: 'fisk', title: 'KINGPIN’S SHADOW: HELL’S KITCHEN ARMS DEALING SURGES', titleKo: '킹핀의 그림자: 헬스키친 무기 거래 급증', snippet: '“They’re not stealing money. They’re stealing what moves the money.”', snippetKo: '“돈을 훔치는 게 아니다. 돈을 움직이는 것을 훔친다.”' },
+        { src: 'broadcastify.com', title: '12th Precinct — live scanner archive', titleKo: '12관할 — 실시간 스캐너 아카이브', snippet: 'Channel 155.475 MHz. Armed robbery, tenant disputes, one “mask situation.”', snippetKo: '155.475 MHz. 무장 강도, 세입자 분쟁, 그리고 “가면 상황” 하나.' },
+      ],
+    },
+    {
+      rank: 3, en: 'The Man No One Remembers', ko: '아무도 기억 못하는 남자', change: 'same',
+      results: [
+        { src: 'newyorker.com', article: 'nobody', title: 'THE MAN NO ONE REMEMBERS', titleKo: '아무도 기억하지 못하는 남자', snippet: 'A story with no sources, no photographs, and no one who will confirm it.', snippetKo: '출처도, 사진도, 확인해 줄 사람도 없는 이야기.' },
+        { src: 'reddit.com/r/queens', title: 'does anyone else remember the porch light kid', titleKo: '현관등 켜둔 애 기억하는 사람 있음?', snippet: '1.2k comments. Every one of them deletes itself after a day.', snippetKo: '댓글 1.2천 개. 전부 하루 뒤에 스스로 삭제된다.' },
+      ],
+    },
+    {
+      rank: 4, en: 'Grateful Ned Ep. 42', ko: '그레이트풀 네드 42화', change: 'up',
+      results: [
+        { src: 'thegratefulned42.com', article: 'grateful', title: '“The Guy Who Saved Me” — with Betty Brant', titleKo: '“나를 구해준 남자” — 베티 브랜트와 함께', snippet: '“I remember the feeling. I remember he had this stupid backpack.”', snippetKo: '“느낌은 기억해. 그 바보 같은 가방도 기억해.”' },
+        { src: 'podcasts.apple.com', title: 'The Grateful Ned — 42 episodes, half a million listens', titleKo: '그레이트풀 네드 — 42화, 50만 청취', snippet: 'A podcast about a best friend whose name the host cannot say.', snippetKo: '진행자가 이름을 말할 수 없는 가장 친한 친구에 관한 팟캐스트.' },
+      ],
+    },
+    {
+      rank: 5, en: '155.475 MHz', ko: '155.475 MHz', change: 'new',
+      results: [
+        { src: 'broadcastify.com', title: 'NYPD 12th Precinct — online scanner', titleKo: 'NYPD 12관할 — 온라인 스캐너', snippet: 'Live. Delays of up to 30 seconds. Do not rely on this feed for emergencies.', snippetKo: '실시간. 최대 30초 지연. 긴급 상황에 의존하지 마세요.' },
+        { src: 'dailybugle.net', title: '“We do not endorse vigilantes” — and other things the NYPD says', titleKo: '“우리는 자경단을 지지하지 않습니다” — 경찰이 하는 다른 말들', snippet: 'The department has declined to comment eleven times this month.', snippetKo: '경찰은 이번 달에만 열한 번 언급을 거부했다.' },
+      ],
+    },
   ],
 }

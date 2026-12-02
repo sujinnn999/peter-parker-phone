@@ -4,7 +4,7 @@ import { AppHeader, StatusBar } from './Chrome'
 import { PhotoArt, PixelSpider } from './Art'
 import { DISPATCH, REELS, TRACKER } from '../data/world'
 import { T } from './theme'
-import { useLang, L } from './Lang'
+import { useLang, L, LangToggle } from './Lang'
 import { CONTACTS } from '../data/master'
 
 /* ---------------------------------------------------------------- TRACKER */
@@ -51,6 +51,7 @@ export function TrackerApp({ onBack, onCall }) {
           <ChevronLeft size={17} />
         </button>
         <div className="flex items-center gap-1">
+          <LangToggle era="2030" />
           <span className="rounded-full px-2 py-1 text-[7px] tracking-[0.16em]" style={{ background: 'rgba(3,9,16,0.72)', border: '1px solid rgba(0,229,255,0.25)', color: '#7ef0ff', backdropFilter: 'blur(8px)' }}>
             SPIDEY TRACKER · LIVE
           </span>
@@ -125,6 +126,7 @@ function TrackerHUD({ onBack, onWeb }) {
         onBack={onBack}
         right={
           <div className="flex items-center gap-1">
+            <LangToggle era="2030" />
             <button type="button" onClick={onWeb} className="tap rounded px-1.5 py-1 text-[7px] tracking-[0.1em]" style={{ border: '1px solid rgba(0,229,255,0.35)', color: '#7ef0ff' }}>
               WEB
             </button>
@@ -363,7 +365,7 @@ export function DispatchApp({ onBack, onCall }) {
   return (
     <div className="absolute inset-0 flex flex-col overflow-hidden" style={{ background: '#060207', color: '#ffd9e2', fontFamily: T['2030'].font }}>
       <StatusBar era="2030" />
-      <AppHeader era="2030" title={stage === 'alert' ? 'DISPATCH' : 'POLICE SCANNER'} sub="NYPD // 12TH PCT" onBack={onBack} right={<Siren size={13} color="#ff2d78" />} />
+      <AppHeader era="2030" title={stage === 'alert' ? 'DISPATCH' : 'POLICE SCANNER'} sub="NYPD // 12TH PCT" onBack={onBack} right={<div className="flex items-center gap-1.5"><LangToggle era="2030" /><Siren size={13} color="#ff2d78" /></div>} />
 
       {stage === 'alert' && (
         <div className="relative flex flex-1 flex-col items-center justify-between px-5 py-5">

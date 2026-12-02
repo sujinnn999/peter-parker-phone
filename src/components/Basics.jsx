@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Play, Pause, SkipForward, SkipBack, Search, Plus, Minus, MapPin, X, Heart, Music2, ListMusic, Volume2, ThumbsUp, ThumbsDown, MessageSquare } from 'lucide-react'
 import { AppHeader, StatusBar } from '../components/Chrome'
 import { Avatar, PhotoArt } from '../components/Art'
-import { CALENDARS, MAPS, MUSIC, NOTES, PHOTOS, SAFARI, VIDEOS } from '../data/world'
+import { CALENDARS, MAPS, MUSIC, NOTES, PHOTOS, SAFARI, VIDEOS, TRENDING } from '../data/world'
 import { CONTACTS, getCall } from '../data/master'
 import { T, dateLabel, fmtDuration } from '../components/theme'
 
@@ -12,7 +12,8 @@ const DOW_KO = ['일', '월', '화', '수', '목', '금', '토']
 const DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 import { LangToggle, useLang, tr, L } from './Lang'
 import { VIDEOS_KO, SAFARI_KO, NOTES_KO } from '../data/translations'
-import { VIDEO_COMMENTS } from '../data/comments'
+import { VIDEO_COMMENTS, SAFARI_COMMENTS } from '../data/comments'
+import CommentThread from './Comments'
 
 /* --------------------------------------------------------------- helpers */
 function Screen({ era, title, sub, onBack, children, bg, right, showLang }) {
@@ -46,7 +47,7 @@ export function PhotosApp({ era, onBack }) {
   const is16 = era === '2016'
   const is30 = era === '2030'
   return (
-    <Screen era={era} title={lang === 'ko' ? '사진' : 'Photos'} sub={is16 ? 'Photos' : is30 ? 'GALLERY // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#e6eaee' : is30 ? theme.bg : '#fff'}>
+    <Screen era={era} showLang title={lang === 'ko' ? '사진' : 'Photos'} sub={is16 ? 'Photos' : is30 ? 'GALLERY // LOCAL' : undefined} onBack={onBack} bg={is16 ? '#e6eaee' : is30 ? theme.bg : '#fff'}>
       <div className="flex items-center justify-between px-3 pb-2 pt-1">
         <div>
           <div className="text-[13px] font-semibold">{L(lang, 'Recents', '최근 항목')}</div>
@@ -73,7 +74,7 @@ export function PhotosApp({ era, onBack }) {
               <X size={16} />
             </button>
             <div className="text-[10px] opacity-70">{idx + 1} / {photos.length}</div>
-            <span className="w-8" />
+            <LangToggle era={era} />
           </div>
           <div className="relative flex-1">
             <PhotoArt kind={photos[idx].kind} id={photos[idx].id} />
@@ -284,9 +285,11 @@ export function SafariApp({ era, onBack }) {
   const { lang } = useLang()
   const data = SAFARI[era]
   const [article, setArticle] = useState(null)
+  const [query, setQuery] = useState(null)
   const is16 = era === '2016'
   const is30 = era === '2030'
   const list = data.articles
+  const trending = TRENDING[era] || []
 
   if (article) {
     return (
@@ -299,7 +302,54 @@ export function SafariApp({ era, onBack }) {
           {(lang === 'ko' && SAFARI_KO[article.id]?.body ? SAFARI_KO[article.id].body : article.body).map((p, i) => (
             <p key={i} className="mb-3 text-[11px] leading-[1.8]" style={{ color: is30 ? '#bfe8f4' : '#2b2b2b' }}>{p}</p>
           ))}
-          <div className="pb-6 text-[8px] opacity-40">© {article.source} · {era}</div>
+          <div className="mb-2 flex items-center justify-between text-[8px] opacity-40">
+            <span>© {article.source} · {era}</span>
+            <span>{L(lang, 'Reader comments', '독자 댓글')}</span>
+          </div>
+          <CommentThread era={era} comments={SAFARI_COMMENTS[article.id] || []} heading={L(lang, 'Reader comments', '독자 댓글')} />
+        </div>
+      </Screen>
+    )
+  }
+
+  if (query) {
+    return (
+      <Screen era={era} showLang title="Safari" sub={is30 ? 'BROWSER // TOR' : undefined} onBack={() => setQuery(null)} bg={is16 ? '#dfe4ea' : is30 ? theme.bg : '#f2f2f7'}>
+        <div className="px-2 pb-2">
+          <div className="flex items-center gap-2 rounded-md px-2 py-1.5" style={{ background: is16 ? 'linear-gradient(180deg,#fff,#dfe5ec)' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #aab5c1' : is30 ? '1px solid rgba(0,229,255,0.2)' : '0.5px solid #dcdce2' }}>
+            <span className="text-[8px] opacity-40">🔍</span>
+            <span className="flex-1 truncate text-[9.5px]" style={{ color: is30 ? '#7ef0ff' : '#333' }}>{L(lang, query.en, query.ko)}</span>
+            <button type="button" onClick={() => setQuery(null)} className="tap text-[8px] opacity-45" aria-label={L(lang, 'Clear', '지우기')}>✕</button>
+          </div>
+        </div>
+        <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
+          <div className="flex items-center gap-1.5 pb-1.5 pt-0.5">
+            <span className="rounded px-1.5 py-0.5 text-[7px] font-bold tracking-[0.1em]" style={{ background: is30 ? 'rgba(255,45,120,0.15)' : '#ffe8ec', color: is30 ? '#ff7aa2' : '#c8102e' }}>#{query.rank}</span>
+            <span className="text-[7.5px] opacity-45">{L(lang, 'Trending search', '실시간 검색어')} · {era}</span>
+          </div>
+          <div className="pb-2 text-[7.5px] opacity-40">
+            {L(lang, 'About 4,120,000 results (0.42 seconds)', '검색 결과 약 4,120,000건 (0.42초)')}
+          </div>
+          {query.results.map((r, i) => {
+            const linked = r.article ? list.find((a) => a.id === r.article) : null
+            return (
+              <button
+                key={`${r.src}-${i}`}
+                type="button"
+                onClick={() => { if (linked) setArticle(linked) }}
+                className="tap mb-1.5 block w-full rounded-md p-2 text-left"
+                style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea', cursor: linked ? 'pointer' : 'default' }}
+              >
+                <span className="block truncate text-[7px] tracking-[0.08em]" style={{ color: is30 ? '#4b7a8c' : '#8a8a8e' }}>{r.src}</span>
+                <span className="mt-0.5 block text-[10.5px] font-semibold leading-tight" style={{ color: is30 ? '#d9f6ff' : '#1558b0' }}>{L(lang, r.title, r.titleKo)}</span>
+                <span className="mt-0.5 block text-[9px] leading-relaxed opacity-60" style={{ whiteSpace: 'normal' }}>{L(lang, r.snippet, r.snippetKo)}</span>
+                {linked && <span className="mt-1 block text-[7.5px]" style={{ color: is30 ? '#7ef0ff' : '#0a84ff' }}>{L(lang, 'Open in Daily Bugle reader →', '데일리 뷰글 리더로 열기 →')}</span>}
+              </button>
+            )
+          })}
+          <div className="mt-2 rounded px-2 py-1.5 text-[7.5px] leading-relaxed" style={{ background: is16 ? 'rgba(255,255,255,0.6)' : is30 ? 'rgba(0,229,255,0.03)' : '#fff', color: is30 ? '#4b7a8c' : '#8a8a8e' }}>
+            {L(lang, 'Results are a snapshot of the web archive for this era.', '이 시대의 웹 아카이브 스냅샷입니다.')}
+          </div>
         </div>
       </Screen>
     )
@@ -315,6 +365,23 @@ export function SafariApp({ era, onBack }) {
         </div>
       </div>
       <div className="flex-1 overflow-y-auto px-3 pb-4 thin-scroll">
+        <div className="mb-2 rounded-md p-2" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(0,229,255,0.14)' : '0.5px solid #e5e5ea' }}>
+          <div className="mb-1 flex items-center justify-between">
+            <span className="text-[8px] tracking-[0.14em] opacity-45">{L(lang, 'TRENDING NOW', '실시간 검색어')}</span>
+            <span className="text-[7px] opacity-35">{is30 ? 'QUERY LOG' : '12:00'}</span>
+          </div>
+          {trending.map((t) => (
+            <button key={t.rank} type="button" onClick={() => setQuery(t)} className="tap flex w-full items-center gap-1.5 py-[3px] text-left">
+              <span className="w-3 shrink-0 text-[9px] font-bold tabular-nums" style={{ color: t.rank <= 2 ? (is30 ? '#ff7aa2' : '#c8102e') : is30 ? '#4b7a8c' : '#9aa3ad' }}>{t.rank}</span>
+              <span className="min-w-0 flex-1 truncate text-[9.5px]" style={{ color: is30 ? '#d9f6ff' : '#1a1a1a' }}>{L(lang, t.en, t.ko)}</span>
+              {t.change === 'new' ? (
+                <span className="shrink-0 rounded px-1 text-[6px] font-bold" style={{ background: is30 ? 'rgba(255,45,120,0.18)' : '#ffe8ec', color: is30 ? '#ff7aa2' : '#c8102e' }}>NEW</span>
+              ) : (
+                <span className="shrink-0 text-[7px]" style={{ color: t.change === 'up' ? (is30 ? '#7ef0ff' : '#1f9e3a') : t.change === 'down' ? '#b0b6bd' : 'transparent' }}>{t.change === 'up' ? '▲' : t.change === 'down' ? '▼' : '·'}</span>
+              )}
+            </button>
+          ))}
+        </div>
         <div className="mb-2">
           <div className="mb-1 text-[8px] tracking-[0.14em] opacity-45">{L(lang, 'BOOKMARKS', '즐겨찾기')}</div>
           <div className="grid grid-cols-2 gap-1.5">
@@ -359,7 +426,6 @@ export function YouTubeApp({ era, onBack }) {
   const [sel, setSel] = useState(null)
   const [playing, setPlaying] = useState(true)
   const [prog, setProg] = useState(0)
-  const [shown, setShown] = useState({})
   const [needTap, setNeedTap] = useState(false)
   const videoRef = useRef(null)
   const L = (en, ko) => (lang === 'ko' ? ko : en)
@@ -383,8 +449,6 @@ export function YouTubeApp({ era, onBack }) {
 
   if (video) {
     const comments = VIDEO_COMMENTS[video.id] || []
-    const isKo = (i) => (shown[i] === undefined ? lang === 'ko' : shown[i] === 'ko')
-    const cs = is16 ? { body: 11, meta: 9.5, btn: 10, act: 9.5 } : is30 ? { body: 13, meta: 11, btn: 11.5, act: 11 } : { body: 13, meta: 11.5, btn: 12, act: 11 }
     return (
       <Screen era={era} showLang title="YouTube" sub={is30 ? 'STREAM // LOW DATA' : undefined} onBack={() => { setSel(null); setProg(0); setPlaying(true) }} bg={is16 ? '#f4f4f4' : is30 ? theme.bg : '#fff'}>
         <div className="flex-1 overflow-y-auto thin-scroll">
@@ -447,52 +511,9 @@ export function YouTubeApp({ era, onBack }) {
             </div>
           </div>
 
-          {comments.length > 0 && (
-            <div className="mt-0.5 px-3 pb-2">
-              <div className="flex items-center justify-between border-t pt-2" style={{ borderColor: is30 ? 'rgba(0,229,255,0.14)' : 'rgba(0,0,0,0.08)' }}>
-                <div className="text-[12.5px] font-semibold">
-                  {L('Comments', '댓글')} <span className="ml-0.5 font-normal opacity-45">{comments.length}</span>
-                </div>
-                <div className="flex items-center gap-2.5 opacity-45">
-                  <span className="text-[13px] leading-none">≡</span>
-                  <span className="text-[12px] leading-none">✕</span>
-                </div>
-              </div>
-              {comments.map((c, i) => {
-                const ko = isKo(i)
-                return (
-                  <div key={`${c.user}-${i}`} className="mt-2.5 flex gap-2">
-                    <span
-                      className="grid h-6 w-6 shrink-0 place-items-center rounded-full text-[9px] font-bold text-white"
-                      style={{ background: c.hue }}
-                    >
-                      {c.user.replace('@', '').slice(0, 1).toUpperCase()}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-baseline gap-1.5">
-                        <span className="truncate text-[10.5px] font-medium opacity-70">{c.user}</span>
-                        <span className="shrink-0 text-[9.5px] opacity-45">· {lang === 'ko' ? c.agoKo : c.agoEn}</span>
-                      </div>
-                      <div className="mt-1 text-[11px] leading-relaxed" style={{ wordBreak: 'break-word' }}>{ko ? c.ko : c.en}</div>
-                      <button
-                        type="button"
-                        onClick={() => setShown((m) => ({ ...m, [i]: ko ? 'en' : 'ko' }))}
-                        className="tap mt-1 block text-[10px] font-medium"
-                        style={{ color: is30 ? 'rgba(126,240,255,0.6)' : is16 ? 'rgba(0,0,0,0.45)' : 'rgba(60,60,67,0.6)' }}
-                      >
-                        {ko ? L('Translate to English', '영어로 번역') : L('한국어로 번역', '한국어로 번역')}
-                      </button>
-                      <div className="mt-1.5 flex items-center gap-3.5 text-[9.5px] opacity-55">
-                        <span className="flex items-center gap-1"><ThumbsUp size={11} />{c.likes}</span>
-                        <ThumbsDown size={11} />
-                        <MessageSquare size={11} />
-                      </div>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          )}
+          <div className="mt-0.5">
+            <CommentThread era={era} comments={comments} />
+          </div>
 
           <div className="px-3 pb-4 pt-2">
             <div className="mb-1.5 text-[11px] font-semibold opacity-60">{L('Up next', '다음 영상')}</div>
@@ -697,7 +718,7 @@ export function MapsApp({ era, onBack }) {
   const is30 = era === '2030'
   const pin = sel ? data.pins.find((p) => p.id === sel) : null
   return (
-    <Screen era={era} title={lang === 'ko' ? '지도' : 'Maps'} sub={is16 ? 'Maps' : is30 ? 'TACTICAL MAP // OFFLINE' : undefined} onBack={onBack} bg={is30 ? '#040a12' : '#e9e4d6'}>
+    <Screen era={era} showLang title={lang === 'ko' ? '지도' : 'Maps'} sub={is16 ? 'Maps' : is30 ? 'TACTICAL MAP // OFFLINE' : undefined} onBack={onBack} bg={is30 ? '#040a12' : '#e9e4d6'}>
       <div className="relative flex-1 overflow-hidden">
         <MapCanvas era={era} />
         {is30 && <div className="scanlines pointer-events-none absolute inset-0 opacity-40" />}
@@ -768,7 +789,7 @@ export function MusicApp({ era, onBack, player, setPlayer }) {
   }
 
   return (
-    <Screen era={era} title={lang === 'ko' ? '음악' : 'Music'} sub={is30 ? 'AUDIO // LOCAL' : undefined} onBack={onBack} bg={is30 ? '#04070d' : '#f7f7fa'}>
+    <Screen era={era} showLang title={lang === 'ko' ? '음악' : 'Music'} sub={is30 ? 'AUDIO // LOCAL' : undefined} onBack={onBack} bg={is30 ? '#04070d' : '#f7f7fa'}>
       <div className="flex-1 overflow-y-auto px-3 pb-3 thin-scroll">
         <div className="mb-3 rounded-xl p-3" style={{ background: is30 ? 'linear-gradient(160deg,#0a1c28,#0b1422)' : 'linear-gradient(160deg,#fdf1f6,#eef1fb)', border: is30 ? '1px solid rgba(0,229,255,0.18)' : '0.5px solid #e6e6ee' }}>
           <div className="flex items-center gap-2.5">
