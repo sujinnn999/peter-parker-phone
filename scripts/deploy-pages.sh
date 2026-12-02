@@ -7,6 +7,8 @@ REPO="${1:-som9270/peter-parker-phone}"
 export PATH=/workspace/.local/node/bin:$PATH
 cd "$(dirname "$0")/.."
 
+REPO_NAME="${REPO#*/}"
+export VITE_BASE="/${REPO_NAME}/"
 npm run build
 cp dist/index.html dist/404.html
 : > dist/.nojekyll
