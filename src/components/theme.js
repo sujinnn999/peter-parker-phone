@@ -68,6 +68,31 @@ export const T = {
   },
 }
 
+export const WALL30 = {
+  /* Galaxy Z Flip: near-black navy, one soft blue-violet floral silhouette */
+  base: 'radial-gradient(118% 78% at 50% 14%, #121a33 0%, #0a0f1e 42%, #04060d 100%)',
+  glow: '#5d6bff',
+  petalIn: '#cbc4ff',
+  petalMid: '#7b84ff',
+  petalOut: '#3f4cd6',
+  petalTip: '#161c74',
+}
+
+export const WALL24 = {
+  /* iPhone 12 Pro default wallpaper (iOS 14) */
+  base: '#e8601f',
+  sky1: '#f0a13a',
+  sky2: '#ef7620',
+  sky3: '#e94b26',
+  sky4: '#cf322e',
+  ribbon1: '#efe7f4',
+  ribbon2: '#d9d1ef',
+  blue1: '#204ec0',
+  blue2: '#2f6bdc',
+  violet1: '#7b32b6',
+  violet2: '#b845a0',
+}
+
 export const FRAME = {
   '2016': { w: 404, h: 720, top: 72, left: 34, sw: 336, sh: 504 },
   '2024': { w: 432, h: 862, top: 14, left: 14, sw: 404, sh: 824 },

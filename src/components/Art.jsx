@@ -24,21 +24,366 @@ export const PERSON_PHOTO = { ned: 'ned.jpg', may: 'may.jpg', happy: 'happy.jpg'
 const PHOTO_POS = { happy: '50% 30%', ned: '50% 32%', mj: '52% 30%', may: '50% 26%' }
 export const photoSrc = (id) => (id && PERSON_PHOTO[id] ? `${BASE}assets/people/${PERSON_PHOTO[id]}` : null)
 
-/* One UI (Galaxy) icon palette: squircle, rich gradient, white glyph. */
+/* One UI (Samsung) 2030 — flat, solid squircle, one plain white glyph.
+   No gloss, no gradients, no glow: the look of the real Galaxy Z Flip home screen. */
 export const ONEUI_ICONS = {
-  phone: { g1: '#3ecf6b', g2: '#0a8f3c', fg: '#ffffff' },
-  messages: { g1: '#5aa9ff', g2: '#1e63d6', fg: '#ffffff' },
-  photos: { g1: '#ffb36b', g2: '#e5484d', fg: '#ffffff' },
-  notes: { g1: '#ffd15c', g2: '#e8a200', fg: '#ffffff' },
-  calendar: { g1: '#ffffff', g2: '#eceff4', fg: '#e5484d' },
-  safari: { g1: '#5fb8ff', g2: '#1f6fd0', fg: '#ffffff' },
-  youtube: { g1: '#ff6a6a', g2: '#d0232b', fg: '#ffffff' },
-  calculator: { g1: '#7b8595', g2: '#2b3038', fg: '#ffffff' },
-  maps: { g1: '#7ed7a5', g2: '#1f9e5b', fg: '#ffffff' },
-  music: { g1: '#c07bff', g2: '#6a35d6', fg: '#ffffff' },
-  tracker: { g1: '#ff7b8f', g2: '#c02648', fg: '#ffffff' },
-  instagram: { g1: '#feda75', g2: '#962fbf', fg: '#ffffff' },
-  dispatch: { g1: '#ff8fa6', g2: '#d13757', fg: '#ffffff' },
+  phone: { c: '#10b942' },
+  messages: { c: '#1a73e8' },
+  photos: { c: '#e03e52' },
+  notes: { c: '#d94b38' },
+  calendar: { c: '#eef1f7', ink: '#e5342b' },
+  safari: { c: '#5e4ae3' },
+  youtube: { c: '#e8352e' },
+  calculator: { c: '#5b6472' },
+  maps: { c: '#0f9d8a' },
+  music: { c: '#b23bd6' },
+  tracker: { c: '#14508f' },
+  instagram: { c: '#c13584', grad: true },
+  dispatch: { c: '#d81f2f' },
+}
+
+/* Solid white glyphs drawn on the 48-unit grid, the way One UI stacks them. */
+function OneUIGlyph({ app, bg, size = 50 }) {
+  const W = '#ffffff'
+  const cut = bg
+  const svg = (children, bgOverride) => (
+    <svg
+      width={Math.round(size * 0.6)}
+      height={Math.round(size * 0.6)}
+      viewBox="0 0 48 48"
+      aria-hidden
+      style={{ display: 'block', position: 'relative' }}
+    >
+      {children}
+    </svg>
+  )
+
+  switch (app) {
+    case 'phone':
+      return svg(
+        <path
+          fill={W}
+          d="M17.2 8.4h4.6c1 0 1.9.7 2.1 1.7l1.2 4.6c.2.8-.1 1.7-.8 2.2l-2.5 1.8c-.5.4-.7 1-.5 1.6 1.7 4.4 4.7 7.5 9.1 9.2.6.2 1.3 0 1.7-.5l1.8-2.5c.5-.7 1.4-1 2.2-.8l4.6 1.2c1 .2 1.7 1.1 1.7 2.1v4.6c0 2-1.6 3.6-3.6 3.6C26.2 38.8 9.2 21.8 9.2 12c0-2 1.6-3.6 3.6-3.6h4.4z"
+        />,
+      )
+    case 'messages':
+      return svg(
+        <>
+          <path
+            fill={W}
+            d="M24 10.2c8 0 14.5 5.4 14.5 12.1S32 34.4 24 34.4c-1.5 0-3-.2-4.4-.6l-6.2 3.2c-.9.4-1.8-.4-1.6-1.3l.8-3.9c-2.1-2.2-3.4-5.2-3.4-8.5 0-6.7 6.5-12.1 14.8-12.1z"
+          />
+          <g fill={cut}>
+            <circle cx="17.6" cy="22.4" r="1.9" />
+            <circle cx="24" cy="22.4" r="1.9" />
+            <circle cx="30.4" cy="22.4" r="1.9" />
+          </g>
+        </>
+      )
+    case 'safari':
+      return svg(
+        <>
+          <ellipse
+            cx="24"
+            cy="24"
+            rx="17"
+            ry="6.6"
+            fill="none"
+            stroke={W}
+            strokeWidth="2.8"
+            transform="rotate(-24 24 24)"
+          />
+          <circle cx="24" cy="24" r="9.6" fill={W} />
+          <circle cx="24" cy="24" r="9.6" fill="none" stroke={cut} strokeWidth="3" />
+        </>
+      )
+    case 'photos':
+      return svg(
+        <>
+          <g fill={W} transform="translate(24 24)">
+            {[0, 60, 120, 180, 240, 300].map((a) => (
+              <ellipse key={a} cx="0" cy="-9.4" rx="5.2" ry="9.4" transform={`rotate(${a})`} />
+            ))}
+          </g>
+          <circle cx="24" cy="24" r="3" fill={cut} opacity="0.9" />
+        </>
+      )
+    case 'notes':
+      return svg(
+        <>
+          <rect x="10.5" y="8.5" width="21.5" height="29" rx="3.4" fill={W} />
+          <g stroke={cut} strokeWidth="2" strokeLinecap="round" opacity="0.85">
+            <path d="M15.5 17h11.5" />
+            <path d="M15.5 22.5h11.5" />
+            <path d="M15.5 28h7" />
+          </g>
+          <g transform="rotate(45 33 30)">
+            <rect x="30.6" y="16" width="5" height="17" rx="1.4" fill={W} stroke={cut} strokeWidth="2.6" />
+            <path d="M30.6 33h5l-2.5 4.4z" fill={W} stroke={cut} strokeWidth="2.2" strokeLinejoin="round" />
+          </g>
+        </>
+      )
+    case 'calendar':
+      return svg(
+        <>
+          <g fill="#aeb6c6">
+            <rect x="17.2" y="8.4" width="3" height="7" rx="1.5" />
+            <rect x="27.8" y="8.4" width="3" height="7" rx="1.5" />
+          </g>
+          <rect x="12" y="11.6" width="24" height="25.4" rx="4.4" fill="#e5342b" />
+          <text
+            x="24"
+            y="30.6"
+            textAnchor="middle"
+            fill="#ffffff"
+            fontSize="15"
+            fontWeight="600"
+            fontFamily="SamsungOne, system-ui, sans-serif"
+            letterSpacing="-0.4"
+          >
+            25
+          </text>
+        </>
+      )
+    case 'youtube':
+      return svg(
+        <>
+          <rect x="8.5" y="14.5" width="31" height="19" rx="6" fill={W} />
+          <path d="M20.8 19.2 29.2 24l-8.4 4.8z" fill={cut} />
+        </>
+      )
+    case 'calculator':
+      return svg(
+        <>
+          <rect x="12" y="8.5" width="24" height="31" rx="4.4" fill={W} />
+          <rect x="16" y="12.6" width="16" height="6.4" rx="1.8" fill={cut} opacity="0.9" />
+          <g fill={cut} opacity="0.9">
+            <rect x="16.4" y="22.8" width="4.6" height="4.6" rx="1.2" />
+            <rect x="23" y="22.8" width="4.6" height="4.6" rx="1.2" />
+            <rect x="16.4" y="30" width="4.6" height="4.6" rx="1.2" />
+            <rect x="23" y="30" width="4.6" height="4.6" rx="1.2" />
+            <rect x="29.4" y="22.8" width="2.2" height="11.8" rx="1.1" />
+          </g>
+        </>
+      )
+    case 'maps':
+      return svg(
+        <path
+          fill={W}
+          d="M24 7.5c-6.5 0-11.6 5-11.6 11.2 0 7.8 10 19 10.8 19.9.4.5 1.2.5 1.6 0 .8-.9 10.8-12.1 10.8-19.9C35.6 12.5 30.5 7.5 24 7.5zm0 15.2a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2z"
+        />,
+      )
+    case 'music':
+      return svg(
+        <>
+          <g fill={W}>
+            <rect x="18.2" y="10" width="3.4" height="19" rx="1.7" />
+            <rect x="28.4" y="7.8" width="3.4" height="19" rx="1.7" />
+            <path d="M18.2 10h13.6v4.2H18.2z" />
+            <ellipse cx="16.1" cy="29.8" rx="4.6" ry="4" />
+            <ellipse cx="26.3" cy="27.4" rx="4.6" ry="4" />
+          </g>
+        </>
+      )
+    case 'tracker':
+      return svg(
+        <>
+          <circle cx="24" cy="24" r="15" fill="none" stroke={W} strokeWidth="1.9" opacity="0.5" />
+          <circle cx="24" cy="24" r="9.4" fill="none" stroke={W} strokeWidth="1.9" opacity="0.8" />
+          <path d="M24 24 V10 A14 14 0 0 1 36.1 17.3 Z" fill={W} opacity="0.9" />
+          <circle cx="24" cy="24" r="2.2" fill={W} />
+        </>
+      )
+    case 'dispatch':
+      return svg(
+        <>
+          <path
+            fill={W}
+            d="M24 8.6c-1.1 0-2 .9-2 2v1.2c-4.7 1-8.2 5.1-8.2 10v5.3l-2.3 3.3c-.6.9.1 2.1 1.1 2.1h22.8c1 0 1.7-1.2 1.1-2.1l-2.3-3.3v-5.3c0-4.9-3.5-9-8.2-10V10.6c0-1.1-.9-2-2-2z"
+          />
+          <path fill={W} d="M19.6 34.8a4.4 4.4 0 0 0 8.8 0z" />
+        </>
+      )
+    case 'instagram':
+      return svg(
+        <>
+          <rect x="11.6" y="11.6" width="24.8" height="24.8" rx="7.4" fill="none" stroke={W} strokeWidth="2.6" />
+          <circle cx="24" cy="24" r="6.1" fill="none" stroke={W} strokeWidth="2.6" />
+          <circle cx="31.4" cy="16.6" r="1.8" fill={W} />
+        </>
+      )
+    default:
+      return svg(<circle cx="24" cy="24" r="11" fill={W} />)
+  }
+}
+
+/* iOS 14 (iPhone 12 Pro) icon set — rounded square, mostly white glyphs. */
+export const IOS14_ICONS = {
+  phone: { c: '#34c759' },
+  messages: { c: '#34c759' },
+  photos: { c: '#ffffff' },
+  notes: { c: '#ffffff' },
+  calendar: { c: '#ffffff' },
+  safari: { c: '#ffffff' },
+  youtube: { c: '#ffffff' },
+  calculator: { c: '#1c1c1e' },
+  maps: { c: '#e9e4d6' },
+  music: { c: '#fa2d48' },
+  tracker: { c: '#17171c' },
+  instagram: { c: '#c13584' },
+  dispatch: { c: '#ff453a' },
+}
+
+/* iOS 14 glyphs, drawn on the 48-unit grid inside the rounded square. */
+function Ios14Glyph({ app, size = 54, lang = 'orig' }) {
+  const W = '#ffffff'
+  const wrap = (children, fill = 'transparent') => (
+    <svg
+      width={Math.round(size * 0.68)}
+      height={Math.round(size * 0.68)}
+      viewBox="0 0 48 48"
+      aria-hidden
+      style={{ display: 'block', position: 'relative' }}
+    >
+      {fill !== 'transparent' && <rect x="0" y="0" width="48" height="48" fill={fill} />}
+    </svg>
+  )
+
+  switch (app) {
+    case 'phone':
+      return wrap(
+        <path
+          fill={W}
+          d="M17.2 8.4h4.6c1 0 1.9.7 2.1 1.7l1.2 4.6c.2.8-.1 1.7-.8 2.2l-2.5 1.8c-.5.4-.7 1-.5 1.6 1.7 4.4 4.7 7.5 9.1 9.2.6.2 1.3 0 1.7-.5l1.8-2.5c.5-.7 1.4-1 2.2-.8l4.6 1.2c1 .2 1.7 1.1 1.7 2.1v4.6c0 2-1.6 3.6-3.6 3.6C26.2 38.8 9.2 21.8 9.2 12c0-2 1.6-3.6 3.6-3.6h4.4z"
+        />,
+      )
+    case 'messages':
+      return wrap(
+        <path
+          fill={W}
+          d="M24 8.6c9 0 16 5.9 16 13.4S33 35.4 24 35.4c-1.8 0-3.6-.3-5.2-.8l-5.6 2.8c-.9.4-1.8-.4-1.6-1.3l.8-3.6c-3-2.4-4.4-5.6-4.4-9.5 0-7.5 7-13.4 16-13.4z"
+        />,
+      )
+    case 'safari':
+      return wrap(
+        <>
+          <circle cx="24" cy="24" r="16" fill="#1b8cf2" />
+          <circle cx="24" cy="24" r="16" fill="none" stroke="#a9d6fb" strokeWidth="1.6" opacity="0.75" />
+          <g transform="rotate(-45 24 24)">
+            <path d="M24 12.4 27.6 24 24 24Z" fill="#ff3b30" />
+            <path d="M24 35.6 20.4 24 24 24Z" fill="#ffffff" />
+          </g>
+          <circle cx="24" cy="24" r="1.4" fill="#ffffff" opacity="0.9" />
+        </>
+      )
+    case 'photos':
+      return wrap(
+        <g transform="translate(24 24)">
+          {['#ffcc00', '#ff9500', '#ff3b30', '#ff2d55', '#af52de', '#007aff', '#32ade6', '#34c759'].map((c, i) => (
+            <ellipse key={c} cx="0" cy="-8.7" rx="5.5" ry="8.7" fill={c} transform={`rotate(${i * 45})`} />
+          ))}
+        </g>,
+      )
+    case 'notes':
+      return wrap(
+        <>
+          <rect x="5" y="8" width="38" height="9.5" rx="1.6" fill="#ffd60a" />
+          <g stroke="#c8c8cc" strokeWidth="1.7" strokeLinecap="round">
+            <path d="M11 24h26" />
+            <path d="M11 29.5h26" />
+            <path d="M11 35h18" />
+          </g>
+        </>
+      )
+    case 'calendar':
+      return wrap(
+        <>
+          <text x="24" y="16.6" textAnchor="middle" fill="#ff3b30" fontSize="7.4" fontWeight="600" letterSpacing="0.4" fontFamily="Helvetica, Arial, sans-serif">
+            {lang === 'ko' ? '수' : 'WED'}
+          </text>
+          <text x="24" y="38.4" textAnchor="middle" fill="#1c1c1e" fontSize="19" fontWeight="300" letterSpacing="-0.6" fontFamily="Helvetica, Arial, sans-serif">
+            3
+          </text>
+        </>
+      )
+    case 'maps':
+      return wrap(
+        <>
+          <path d="M0 31h48v17H0z" fill="#cfe4cb" />
+          <path d="M0 0h48v18L0 31z" fill="#f2eee2" opacity="0.9" />
+          <g stroke="#ffffff" strokeWidth="4" strokeLinecap="round">
+            <path d="M-4 37 18 20 34 26 52 13" />
+          </g>
+          <g stroke="#f7d34c" strokeWidth="2.4" strokeLinecap="round">
+            <path d="M9 -2 21 50" />
+          </g>
+          <path d="M28.5 22.5 37 41a1.6 1.6 0 0 1-2.7 1.3l-6.8-6.1-6.2 1.6a1.6 1.6 0 0 1-1.6-2.5z" fill="#1b8cf2" stroke="#ffffff" strokeWidth="1.6" strokeLinejoin="round" />
+          <path d="M28.5 22.5 31 31l-9.1-3.9z" fill="#ffffff" opacity="0.55" />
+        </>
+      )
+    case 'youtube':
+      return wrap(
+        <>
+          <rect x="6" y="14.5" width="36" height="19" rx="5.2" fill="#ff0000" />
+          <path d="M20.6 19.4 29.4 24l-8.8 4.6z" fill="#ffffff" />
+        </>
+      )
+    case 'music':
+      return wrap(
+        <g fill={W}>
+          <rect x="18.2" y="9.6" width="3.6" height="19.6" rx="1.8" />
+          <rect x="28.6" y="7.4" width="3.6" height="19.6" rx="1.8" />
+          <path d="M18.2 9.6h14v4.4h-14z" />
+          <ellipse cx="16" cy="30.4" rx="4.8" ry="4.1" />
+          <ellipse cx="26.4" cy="27.8" rx="4.8" ry="4.1" />
+        </g>,
+      )
+    case 'calculator':
+      return wrap(
+        <>
+          <rect x="9" y="8" width="30" height="7.4" rx="1.8" fill="#5a5a5e" />
+          <g fill="#a5a5a5">
+            <rect x="9" y="19" width="8" height="7.4" rx="1.8" />
+            <rect x="20" y="19" width="8" height="7.4" rx="1.8" />
+            <rect x="9" y="29.6" width="8" height="7.4" rx="1.8" />
+            <rect x="20" y="29.6" width="8" height="7.4" rx="1.8" />
+          </g>
+          <g fill="#ff9f0a">
+            <rect x="31" y="19" width="8" height="7.4" rx="1.8" />
+            <rect x="31" y="29.6" width="8" height="7.4" rx="1.8" />
+          </g>
+        </>
+      )
+    case 'tracker':
+      return wrap(
+        <>
+          <circle cx="24" cy="24" r="14" fill="none" stroke="#ff453a" strokeWidth="1.6" opacity="0.45" />
+          <circle cx="24" cy="24" r="8.6" fill="none" stroke="#ff453a" strokeWidth="1.6" opacity="0.75" />
+          <path d="M24 24 V10 A14 14 0 0 1 36.1 17.3 Z" fill="#ff453a" opacity="0.85" />
+          <circle cx="24" cy="24" r="2.1" fill="#ffffff" />
+        </>
+      )
+    case 'dispatch':
+      return wrap(
+        <>
+          <path
+            fill={W}
+            d="M24 8.6c-1.1 0-2 .9-2 2v1.2c-4.7 1-8.2 5.1-8.2 10v5.3l-2.3 3.3c-.6.9.1 2.1 1.1 2.1h22.8c1 0 1.7-1.2 1.1-2.1l-2.3-3.3v-5.3c0-4.9-3.5-9-8.2-10V10.6c0-1.1-.9-2-2-2z"
+          />
+          <path fill={W} d="M19.6 34.8a4.4 4.4 0 0 0 8.8 0z" />
+        </>
+      )
+    case 'instagram':
+      return wrap(
+        <>
+          <rect x="11.6" y="11.6" width="24.8" height="24.8" rx="7.4" fill="none" stroke={W} strokeWidth="2.6" />
+          <circle cx="24" cy="24" r="6.1" fill="none" stroke={W} strokeWidth="2.6" />
+          <circle cx="31.4" cy="16.6" r="1.8" fill={W} />
+        </>
+      )
+    default:
+      return wrap(<circle cx="24" cy="24" r="10" fill={W} />)
+  }
 }
 
 export const APP_META = {
@@ -63,20 +408,36 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
   const Icon = meta.icon
   const is16 = era === '2016'
   const is30 = era === '2030'
+  const is24 = era === '2024'
   const skeuo = is16 && !!HAS_ICON2016[app]
   const { lang } = useLang()
   const labelText = lang === 'ko' ? meta.label : app === 'music' && is16 ? 'iPod' : meta.labelEn || meta.label
-  const r = is16 ? Math.round(size * 0.2) : is30 ? Math.round(size * 0.33) : Math.round(size * 0.26)
+  const r = is16
+    ? Math.round(size * 0.2)
+    : is30
+      ? Math.round(size * 0.335)
+      : is24
+        ? Math.round(size * 0.2237)
+        : Math.round(size * 0.26)
   const one = ONEUI_ICONS[app]
+  const ios = IOS14_ICONS[app]
   const bg = is30
     ? app === 'instagram'
-      ? 'linear-gradient(140deg,#ffd76e 0%,#ff7a59 28%,#e1457f 56%,#9a3bbd 78%,#4f5bd5 100%)'
-      : `linear-gradient(155deg, ${one ? one.g1 : '#5d6470'} 0%, ${one ? one.g2 : '#22262e'} 100%)`
-    : meta.multi
+      ? 'linear-gradient(150deg,#f9ce34 0%,#ee2a7b 46%,#6228d7 100%)'
+      : one
+        ? one.c
+        : '#3a4250'
+    : is24
       ? app === 'instagram'
-        ? 'linear-gradient(135deg,#feda75 0%,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5 100%)'
-        : 'linear-gradient(135deg,#ffd34d 0%,#ff8a00 30%,#ff3b30 65%,#a259ff 100%)'
-      : `linear-gradient(160deg, ${meta.g1} 0%, ${meta.g2} 100%)`
+        ? 'linear-gradient(135deg,#feda75 0%,#fa7e62 30%,#d62976 58%,#962fbf 80%,#4f5bd5 100%)'
+        : ios
+          ? ios.c
+          : '#ffffff'
+      : meta.multi
+        ? app === 'instagram'
+          ? 'linear-gradient(135deg,#feda75 0%,#fa7e1e 25%,#d62976 55%,#962fbf 78%,#4f5bd5 100%)'
+          : 'linear-gradient(135deg,#ffd34d 0%,#ff8a00 30%,#ff3b30 65%,#a259ff 100%)'
+        : `linear-gradient(160deg, ${meta.g1} 0%, ${meta.g2} 100%)`
 
   return (
     <button
@@ -93,14 +454,16 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
           height: size,
           borderRadius: r,
           background: skeuo ? 'transparent' : bg,
-          border: skeuo ? 'none' : is16 ? '1px solid rgba(0,0,0,0.45)' : is30 ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(0,0,0,0.06)',
+          border: skeuo || is30 ? 'none' : is24 ? '1px solid rgba(0,0,0,0.05)' : is16 ? '1px solid rgba(0,0,0,0.45)' : '1px solid rgba(0,0,0,0.06)',
           boxShadow: skeuo
             ? '0 2px 4px rgba(0,0,0,0.42), 0 1px 1px rgba(0,0,0,0.3)'
             : is16
               ? 'inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -2px 4px rgba(0,0,0,0.25), 0 2px 4px rgba(0,0,0,0.35)'
               : is30
-                ? '0 6px 14px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.28)'
-                : '0 6px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35)',
+                ? '0 3px 8px rgba(0,0,0,0.24)'
+                : is24
+                  ? '0 1px 4px rgba(0,0,0,0.26)'
+                  : '0 6px 14px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.35)',
           overflow: 'hidden',
         }}
       >
@@ -118,24 +481,11 @@ export function AppIcon({ app, era, size = 54, label = true, onClick, badge }) {
           />
         )}
         {is30 && (
-          <span
-            aria-hidden
-            style={{
-              position: 'absolute',
-              inset: '1px 1px 52% 1px',
-              borderRadius: `${r - 1}px ${r - 1}px 42% 42%`,
-              background: 'linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0.02))',
-              pointerEvents: 'none',
-            }}
-          />
+          <OneUIGlyph app={app} bg={one ? one.c : '#3a4250'} size={size} />
         )}
-        {!skeuo && (
-          <Icon
-            size={Math.round(size * (is30 ? 0.48 : 0.52))}
-            strokeWidth={is30 ? 1.9 : 2}
-            color={is30 ? (one ? one.fg : '#ffffff') : meta.fg}
-            style={is30 ? { filter: 'drop-shadow(0 1px 2px rgba(0,0,0,0.25))' } : undefined}
-          />
+        {is24 && <Ios14Glyph app={app} size={size} lang={lang} />}
+        {!skeuo && !is30 && !is24 && (
+          <Icon size={Math.round(size * 0.52)} strokeWidth={2} color={meta.fg} />
         )}
         {badge ? (
           <span

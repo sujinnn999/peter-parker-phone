@@ -2,44 +2,21 @@ import React from 'react'
 import { AppIcon, SpiderEmblem, PhotoArt, PixelSpider } from './Art'
 import { Radar } from 'lucide-react'
 import { StatusBar } from './Chrome'
-import { HomeIndicator } from './Chrome'
+import { HomeIndicator, SamsungNavBar } from './Chrome'
 import { T } from './theme'
 import { LangToggle } from './Lang'
 import { useLang, L } from './Lang'
 import { APP_META } from './Art'
 import Wall2016 from './Wall2016'
+import Wall2030 from './Wall2030'
+import Wall2024 from './Wall2024'
 
 function HomeWallpaper({ era }) {
   if (era === '2016') return <Wall2016 />
-  if (era === '2030') {
-    return (
-      <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(170deg,#1d2637 0%,#121a29 36%,#0b101a 66%,#070a10 100%)' }}>
-        <div
-          className="absolute"
-          style={{
-            left: '-34%',
-            top: '-10%',
-            width: '150%',
-            height: '66%',
-            background:
-              'conic-gradient(from 200deg at 52% 44%, rgba(150,184,255,0.28) 0deg, rgba(226,235,255,0.10) 62deg, rgba(66,92,140,0.24) 132deg, rgba(9,13,22,0) 214deg)',
-            filter: 'blur(34px)',
-            transform: 'rotate(-6deg)',
-          }}
-        />
-        <div className="absolute rounded-full" style={{ right: '-30%', top: '42%', width: '110%', height: '46%', background: 'radial-gradient(closest-side, rgba(160,182,216,0.16), rgba(20,28,44,0) 72%)', filter: 'blur(24px)' }} />
-        <div className="absolute inset-x-0 bottom-0" style={{ height: '38%', background: 'linear-gradient(180deg, rgba(6,8,12,0) 0%, rgba(6,8,12,0.42) 60%, rgba(4,6,10,0.72) 100%)' }} />
-      </div>
-    )
-  }
-  return (
-    <div className="absolute inset-0" style={{ background: 'linear-gradient(170deg,#2b3352 0%,#4a3757 40%,#2a2f45 70%,#151821 100%)' }}>
-      <div className="absolute left-[-10%] top-[5%] h-52 w-52 rounded-full" style={{ background: 'radial-gradient(circle,#ff9d6e55,transparent 65%)' }} />
-      <div className="absolute right-[-10%] top-[24%] h-56 w-56 rounded-full" style={{ background: 'radial-gradient(circle,#6a8cff55,transparent 65%)' }} />
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.35))' }} />
-    </div>
-  )
+  if (era === '2030') return <Wall2030 />
+  return <Wall2024 dim />
 }
+
 
 export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
   const theme = T[era]
@@ -225,7 +202,7 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
         )}
         {/* One UI dock */}
         {is30 && (
-          <div className="px-3 pb-2">
+          <div className="px-3 pb-0.5">
             <div
               className="flex items-center justify-around rounded-[30px] px-2 py-2.5"
               style={{ background: 'rgba(255,255,255,0.10)', backdropFilter: 'blur(24px)', border: '1px solid rgba(255,255,255,0.10)' }}
@@ -236,7 +213,7 @@ export default function HomeScreen({ era, meta, onOpen, badgeFor }) {
             </div>
           </div>
         )}
-        <HomeIndicator era={era} />
+        {is30 ? <SamsungNavBar /> : <HomeIndicator era={era} />}
       </div>
     </div>
   )

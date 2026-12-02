@@ -1,72 +1,19 @@
 import React, { useRef, useState } from 'react'
-import { ChevronRight, ChevronUp, Lock, MapPin, CloudSun, Siren, Bell } from 'lucide-react'
+import { ChevronRight, ChevronUp, Lock, MapPin, CloudSun, Siren, Bell, Flashlight, Camera } from 'lucide-react'
 import { StatusBar } from './Chrome'
 import { T } from './theme'
 import { useLang, L } from './Lang'
 import Wall2016 from './Wall2016'
+import Wall2030 from './Wall2030'
+import Wall2024 from './Wall2024'
 
 /** The 2016 3GS shows the film prop's lock screen: 11:42, Friday October 14. */
 const LOCK16 = { clock: '11:42', date: 'Friday, October 14', dateKo: '10월 14일 금요일' }
 
 function Wallpaper({ era }) {
   if (era === '2016') return <Wall2016 />
-  if (era === '2030') {
-    /* One UI-style "fluid metal" wallpaper: midnight blue, silver light, no grid. */
-    return (
-      <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(168deg,#1c2536 0%,#101726 38%,#090d16 68%,#05070c 100%)' }}>
-        <div
-          className="absolute"
-          style={{
-            left: '-40%',
-            top: '-18%',
-            width: '150%',
-            height: '72%',
-            background:
-              'conic-gradient(from 205deg at 52% 46%, rgba(146,180,255,0.30) 0deg, rgba(214,228,255,0.10) 58deg, rgba(60,86,140,0.26) 128deg, rgba(8,12,22,0) 210deg)',
-            filter: 'blur(38px)',
-            transform: 'rotate(-8deg)',
-          }}
-        />
-        <div
-          className="absolute rounded-full"
-          style={{
-            right: '-34%',
-            top: '34%',
-            width: '120%',
-            height: '54%',
-            background: 'radial-gradient(closest-side, rgba(150,175,215,0.20), rgba(20,28,44,0) 72%)',
-            filter: 'blur(26px)',
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0"
-          style={{ height: '46%', background: 'linear-gradient(180deg, rgba(4,6,11,0) 0%, rgba(4,6,11,0.55) 68%, rgba(3,4,8,0.86) 100%)' }}
-        />
-      </div>
-    )
-  }
-  return (
-    <div className="absolute inset-0 overflow-hidden" style={{ background: 'linear-gradient(160deg, #1b2440 0%, #3b2c55 38%, #6b3f52 68%, #161a26 100%)' }}>
-      <div className="absolute left-[-20%] top-[8%] h-56 w-56 rounded-full opacity-50" style={{ background: 'radial-gradient(circle,#ff9d6e,transparent 65%)' }} />
-      <div className="absolute right-[-15%] top-[30%] h-64 w-64 rounded-full opacity-40" style={{ background: 'radial-gradient(circle,#6a8cff,transparent 65%)' }} />
-      <div className="absolute inset-x-0 bottom-0 h-[52%] opacity-80">
-        <svg viewBox="0 0 404 420" className="h-full w-full" preserveAspectRatio="none" aria-hidden>
-          <g fill="#0d1018" opacity="0.85">
-            <rect x="0" y="170" width="46" height="250" /><rect x="50" y="130" width="34" height="290" />
-            <rect x="90" y="200" width="54" height="220" /><rect x="150" y="150" width="40" height="270" />
-            <rect x="196" y="190" width="52" height="230" /><rect x="254" y="120" width="36" height="300" />
-            <rect x="296" y="180" width="48" height="240" /><rect x="350" y="210" width="54" height="210" />
-          </g>
-          <g fill="#ffcf7a" opacity="0.35">
-            {Array.from({ length: 34 }).map((_, i) => (
-              <rect key={i} x={8 + ((i * 43) % 390)} y={160 + ((i * 31) % 210)} width="3" height="4" />
-            ))}
-          </g>
-        </svg>
-      </div>
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(0,0,0,0.15), transparent 40%, rgba(0,0,0,0.55))' }} />
-    </div>
-  )
+  if (era === '2030') return <Wall2030 />
+  return <Wall2024 />
 }
 
 /* --------------------------------------------------- slide to unlock */
@@ -390,43 +337,64 @@ export default function LockScreen({ era, meta, onUnlock }) {
 
   return (
     <div className="absolute inset-0 z-20 overflow-hidden">
-      <Wallpaper era={era} />
-      <div className="relative z-10 flex h-full flex-col text-white">
+      <Wall2024 />
+      <button
+        type="button"
+        onClick={unlock}
+        className="tap absolute inset-0 z-10 flex flex-col text-white"
+        aria-label={L(lang, 'Tap to unlock', '탭해서 잠금 해제')}
+      >
         <StatusBar era={era} light />
-        <div className="flex flex-1 flex-col items-center justify-center px-6 pb-10">
-          <Lock size={15} className="mb-2 opacity-70" />
+
+        {/* thin clock + date, high on the wallpaper */}
+        <div className="flex flex-col items-center pt-6">
+          <Lock size={12} className="mb-3 opacity-55" />
           <div
             style={{
-              fontSize: 74,
-              lineHeight: 1,
+              fontSize: 62,
+              lineHeight: '66px',
               fontWeight: 200,
-              letterSpacing: '-0.03em',
-              textShadow: '0 2px 18px rgba(0,0,0,0.45)',
+              letterSpacing: '-0.005em',
+              textShadow: '0 2px 16px rgba(0,0,0,0.26)',
             }}
           >
             {meta.clock}
           </div>
-          <div className="mt-2 text-[13px] tracking-wide opacity-90">{L(lang, meta.dateLabel, meta.dateLabelKo)}</div>
-          <div className="mt-5 flex items-center gap-2 text-[10px] opacity-75">
-            <span className="h-px w-8 bg-white/40" />
-            <span>{L(lang, 'EXPOSED D+1 · QUEENS', '정체 폭로 D+1 · QUEENS')}</span>
-            <span className="h-px w-8 bg-white/40" />
+          <div className="mt-1 text-[13.5px]" style={{ textShadow: '0 1px 8px rgba(0,0,0,0.32)' }}>
+            {L(lang, meta.dateLabel, meta.dateLabelKo)}
           </div>
         </div>
 
-        <div className="px-5 pb-5">
-          <div className="mb-1">
-            <SlideToUnlock
-              compact
-              onUnlock={unlock}
-              label={L(lang, 'Slide to unlock', '밀어서 잠금 해제')}
-            />
-          </div>
-          <div className="mt-3 text-center text-[9px]" style={{ color: 'rgba(255,255,255,0.45)' }}>
-            {L(lang, 'Queens, New York', '뉴욕 퀸즈')}
-          </div>
+        <div className="flex-1" />
+
+        <div className="mb-4 flex items-center justify-center gap-2 text-[9.5px]" style={{ color: 'rgba(255,255,255,0.72)' }}>
+          <span className="h-px w-7 bg-white/40" />
+          <span>{L(lang, 'EXPOSED D+1 · QUEENS', '정체 폭로 D+1 · QUEENS')}</span>
+          <span className="h-px w-7 bg-white/40" />
         </div>
-      </div>
+
+        {/* flashlight · camera */}
+        <div className="flex items-center justify-between px-8 pb-4">
+          <span
+            className="grid h-11 w-11 place-items-center rounded-full"
+            style={{ background: 'rgba(20,16,26,0.28)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.14)' }}
+            aria-hidden
+          >
+            <Flashlight size={17} color="#ffffff" />
+          </span>
+          <span
+            className="grid h-11 w-11 place-items-center rounded-full"
+            style={{ background: 'rgba(20,16,26,0.28)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.14)' }}
+            aria-hidden
+          >
+            <Camera size={18} color="#ffffff" />
+          </span>
+        </div>
+
+        <div className="flex justify-center pb-2">
+          <span style={{ width: 132, height: 5, borderRadius: 99, background: 'rgba(255,255,255,0.9)' }} />
+        </div>
+      </button>
     </div>
   )
 }

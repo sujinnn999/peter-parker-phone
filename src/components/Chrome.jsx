@@ -177,6 +177,23 @@ export function HomeIndicator({ era }) {
   )
 }
 
+/* One UI 6 three-button navigation — recents | home | back */
+export function SamsungNavBar({ tone = 'rgba(255,255,255,0.72)' }) {
+  return (
+    <div className="relative z-30 flex shrink-0 items-center justify-around px-10" style={{ height: 26, color: tone }} aria-hidden>
+      <span className="flex items-end gap-[3px]">
+        <span style={{ width: 1.7, height: 9, borderRadius: 1, background: 'currentColor' }} />
+        <span style={{ width: 1.7, height: 11.5, borderRadius: 1, background: 'currentColor' }} />
+        <span style={{ width: 1.7, height: 9, borderRadius: 1, background: 'currentColor' }} />
+      </span>
+      <span style={{ width: 11.5, height: 11.5, borderRadius: 99, border: '1.6px solid currentColor' }} />
+      <svg width="8.5" height="13" viewBox="0 0 9 13">
+        <path d="M7 1.2 2.2 6.5 7 11.8" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
+  )
+}
+
 export function Toast({ text }) {
   if (!text) return null
   return (
