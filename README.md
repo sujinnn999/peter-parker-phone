@@ -63,6 +63,7 @@ node scripts/verify.mjs   # 빌드 결과를 로컬에서 띄워 주요 화면 �
 node scripts/check-visitor-counter.mjs   # 카운터 동작(로컬, abacus 요청은 모킹)
 node scripts/live-check-visitor-counter.mjs  # 배포본 확인 — 실제 카운터가 1씩 올라갑니다
 node scripts/check-guestbook-community.mjs   # 방명록·커뮤니티 UI (Supabase·번역은 모킹, DB에 아무것도 쓰지 않음)
+node scripts/live-check-guestbook-community.mjs  # 배포본에서 읽기만 확인 (스크린샷 verify14/)
 ```
 
 > 스파이디 트래커 화면은 외부 사이트(spideytracker.net)를 iframe으로 띄웁니다.

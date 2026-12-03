@@ -22,6 +22,8 @@ const types = {
 }
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0])
+  /* the deploy build is made with VITE_BASE=/peter-parker-phone/ */
+  if (p.startsWith('/peter-parker-phone/')) p = p.slice('/peter-parker-phone'.length)
   if (p === '/') p = '/index.html'
   const file = path.join(root, p)
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
@@ -67,6 +69,7 @@ const COMMENTS = [
 ]
 
 let nextId = 900
+const sent = []
 const json = (route, body, status = 200) =>
   route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
 
@@ -77,6 +80,7 @@ const mockSupabase = async (page) => {
     const table = url.pathname.split('/').pop()
     if (req.method() === 'POST') {
       const body = JSON.parse(req.postData() || '{}')
+      sent.push({ table, body })
       nextId += 1
       if (table === 'guestbook') {
         return json(route, [{ id: nextId, ...body, created_at: new Date().toISOString() }], 201)
@@ -196,6 +200,12 @@ ok('submitted note shows thanks', await page.getByText('남겨 주셔서 고마�
 ok('submitted note lands at the top', await page.getByText('웹헤드').first().isVisible())
 const firstEntryText = await page.locator('[role="dialog"] ul > li').first().innerText()
 ok('new note rendered above the older ones', /웹헤드/.test(firstEntryText))
+const gbSent = sent.find((x) => x.table === 'guestbook')
+ok(
+  'guestbook POST carries the right columns',
+  !!(gbSent && gbSent.body.author === '웹헤드' && gbSent.body.message && gbSent.body.era === '2024'),
+  JSON.stringify(gbSent && gbSent.body),
+)
 
 /* translate: Korean → English, google forced down → MyMemory */
 await page.locator('[role="dialog"] ul > li').first().getByRole('button', { name: '영어로 번역' }).click()
@@ -268,6 +278,12 @@ await page.waitForTimeout(700)
 const listText = await page.locator('.phone-shadow').innerText()
 ok('composed post appears in the list', listText.includes('스타크 인턴십 면접 후기 남겨요'))
 ok('post success note is shown', listText.includes('글이 올라갔어요'))
+const pSent = sent.find((x) => x.table === 'community_posts')
+ok(
+  'post POST carries the right columns',
+  !!(pSent && pSent.body.author === '피터팬' && pSent.body.title && pSent.body.body && pSent.body.era === '2030'),
+  JSON.stringify(pSent && pSent.body),
+)
 await deviceShot('community-after-post')
 
 /* open + comment */
@@ -281,6 +297,12 @@ await page.waitForTimeout(600)
 const postText = await page.locator('.phone-shadow').innerText()
 ok('comment is added to the post', postText.includes('나도 면접 봤는데 완전 어려웠음'))
 ok('comment success note is shown', postText.includes('댓글이 올라갔어요.'))
+const cSent = sent.find((x) => x.table === 'community_comments')
+ok(
+  'comment POST carries the right columns',
+  !!(cSent && cSent.body.author === '네드' && cSent.body.body && typeof cSent.body.post_id === 'number'),
+  JSON.stringify(cSent && cSent.body),
+)
 await deviceShot('community-post')
 
 /* translation on the post title (google mock) */
