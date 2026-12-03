@@ -458,6 +458,7 @@ export default function CommunityBoard({ era, onBack }) {
             </div>
 
             <Translatable
+              key={`${post.id}-title`}
               text={post.title}
               dark={is30}
               tint={accent}
@@ -467,6 +468,7 @@ export default function CommunityBoard({ era, onBack }) {
               )}
             />
             <Translatable
+              key={`${post.id}-body`}
               text={post.body}
               dark={is30}
               tint={accent}

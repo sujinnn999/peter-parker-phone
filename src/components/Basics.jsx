@@ -407,7 +407,15 @@ export function SafariApp({ era, onBack }) {
   }
 
   if (community) {
-    return <CommunityBoard era={era} onBack={() => { setCommunity(false); setBoardCount(null) }} />
+    return (
+      <CommunityBoard
+        era={era}
+        onBack={() => {
+          setCommunity(false)
+          countCommunityPosts(true).then((n) => setBoardCount(n))
+        }}
+      />
+    )
   }
 
   if (board) {

@@ -78,7 +78,7 @@ export default function Translatable({
       ) : (
         <span style={{ whiteSpace: 'pre-wrap' }}>{shown}</span>
       )}
-      <div className={`mt-1 flex flex-wrap items-center gap-1.5 ${compact ? '' : ''}`}>
+      <div className={`mt-1 flex flex-wrap items-center gap-1.5 ${compact ? 'gap-1' : ''}`}>
         <button
           type="button"
           onClick={t.toggle}

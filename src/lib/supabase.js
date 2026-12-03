@@ -181,8 +181,8 @@ export async function addComment({ postId, author, body }) {
 
 /* a light post count for the Safari home card — cached for a minute */
 let countCache = { at: 0, n: null }
-export async function countCommunityPosts() {
-  if (countCache.n !== null && Date.now() - countCache.at < 60000) return countCache.n
+export async function countCommunityPosts(force = false) {
+  if (!force && countCache.n !== null && Date.now() - countCache.at < 60000) return countCache.n
   try {
     const res = await fetch(`${BASE}/rest/v1/community_posts?select=id&limit=1`, {
       headers: headersFor('count=exact'),
