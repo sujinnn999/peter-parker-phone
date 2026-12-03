@@ -19,10 +19,21 @@ npm run build     # → dist/
 `dist/`를 그대로 정적 호스팅에 올리면 됩니다. GitHub Pages는 `gh-pages` 브랜치 루트를 사용합니다
 (`scripts/deploy-pages.sh`). 빌드 기본 경로(base)가 `./`라서 하위 경로 호스팅에서도 동작합니다.
 
+## 방문자 카운터
+
+별도 가입 없이 Abacus(https://abacus.jasoncameron.dev)로 조용히 집계합니다. 화면에는 아무것도 표시되지 않습니다.
+
+- 총 방문: 탭 세션당 1회 (`sessionStorage: pp_counted_visit`)
+- 고유 방문 추정: 브라우저당 1회 (`localStorage: pp_counted_unique`)
+- 수치 보기: <https://sujinnn999.github.io/peter-parker-phone/?stats=1> (작은 오버레이) 또는
+  `https://abacus.jasoncameron.dev/get/sujinnn999-peter-parker-phone/visits` · `/unique`
+
 ## 검증
 
 ```bash
 node scripts/verify.mjs   # 빌드 결과를 로컬에서 띄워 주요 화면 스크린샷을 verify/에 저장
+node scripts/check-visitor-counter.mjs   # 카운터 동작(로컬, abacus 요청은 모킹)
+node scripts/live-check-visitor-counter.mjs  # 배포본 확인 — 실제 카운터가 1씩 올라갑니다
 ```
 
 > 스파이디 트래커 화면은 외부 사이트(spideytracker.net)를 iframe으로 띄웁니다.
