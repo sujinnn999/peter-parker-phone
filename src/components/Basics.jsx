@@ -15,6 +15,8 @@ import { VIDEOS_KO, SAFARI_KO, NOTES_KO } from '../data/translations'
 import { VIDEO_COMMENTS, SAFARI_COMMENTS } from '../data/comments'
 import { midtownPosts } from '../data/community'
 import CommentThread from './Comments'
+import CommunityBoard from './Community'
+import { countCommunityPosts } from '../lib/supabase'
 
 /* --------------------------------------------------------------- helpers */
 function Screen({ era, title, sub, onBack, children, bg, right, showLang }) {
@@ -325,11 +327,24 @@ export function SafariApp({ era, onBack }) {
   const [article, setArticle] = useState(null)
   const [query, setQuery] = useState(null)
   const [board, setBoard] = useState(false)
+  const [community, setCommunity] = useState(false)
+  const [boardCount, setBoardCount] = useState(null)
   const [votes, setVotes] = useState({}) // article id -> 'like' | 'dislike'
   const is16 = era === '2016'
   const is30 = era === '2030'
   const list = data.articles
   const trending = TRENDING[era] || []
+
+  /* how many visitor posts the community holds — silent when the DB is away */
+  useEffect(() => {
+    let alive = true
+    countCommunityPosts().then((n) => {
+      if (alive && n !== null) setBoardCount(n)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
 
   /* 피터가 이미 싫어요를 눌러둔 글은 그 상태로 시작하고, 누르면 토글된다 */
   const voteOf = (a) => (votes[a.id] !== undefined ? votes[a.id] : a.dislikedByPeter ? 'dislike' : null)
@@ -389,6 +404,10 @@ export function SafariApp({ era, onBack }) {
         )}
       </div>
     )
+  }
+
+  if (community) {
+    return <CommunityBoard era={era} onBack={() => { setCommunity(false); setBoardCount(null) }} />
   }
 
   if (board) {
@@ -520,6 +539,34 @@ export function SafariApp({ era, onBack }) {
             <ChevronRight size={13} className="shrink-0 opacity-75" />
           </button>
         )}
+        {/* 바로 아래, 방문자가 직접 쓰는 게시판 */}
+        <button
+          type="button"
+          onClick={() => setCommunity(true)}
+          className="tap mb-2 flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-white"
+          style={{
+            background: is30
+              ? 'linear-gradient(120deg,#173a63 0%,#0d2038 100%)'
+              : 'linear-gradient(120deg,#4b3fb5 0%,#2a2070 100%)',
+            border: is30 ? '1px solid rgba(90,169,255,0.34)' : is16 ? '1px solid #3a3090' : '0.5px solid #3a3090',
+            boxShadow: is30
+              ? '0 4px 14px rgba(10,30,60,0.4), 0 0 16px rgba(90,169,255,0.12)'
+              : '0 4px 12px rgba(36,28,110,0.28)',
+          }}
+        >
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[15px]" style={{ background: 'rgba(255,255,255,0.16)' }}>🌐</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[9px] tracking-[0.2em] opacity-70">YOUR COMMUNITY</span>
+            <span className="block truncate text-[13px] font-semibold">{L(lang, 'Your Community', '여러분의 커뮤니티')}</span>
+            <span className="block truncate text-[10.5px] opacity-75">
+              {L(lang, 'Write from inside Peter’s world · replies pile up', '세계관 속에서 직접 쓰는 글 · 댓글까지 쌓임')}
+            </span>
+          </span>
+          {boardCount !== null && boardCount > 0 && (
+            <span className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold" style={{ background: 'rgba(255,255,255,0.18)' }}>{boardCount}</span>
+          )}
+          <ChevronRight size={13} className="shrink-0 opacity-75" />
+        </button>
         <div className="mb-2 rounded-md p-2" style={{ background: is16 ? '#fff' : is30 ? '#0a1422' : '#fff', border: is16 ? '1px solid #d5dde5' : is30 ? '1px solid rgba(90,169,255,0.14)' : '0.5px solid #e5e5ea' }}>
           <div className="mb-1 flex items-center justify-between">
             <span className="text-[8px] tracking-[0.14em] opacity-45">{L(lang, 'TRENDING NOW', '실시간 검색어')}</span>

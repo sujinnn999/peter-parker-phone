@@ -19,6 +19,34 @@ npm run build     # → dist/
 `dist/`를 그대로 정적 호스팅에 올리면 됩니다. GitHub Pages는 `gh-pages` 브랜치 루트를 사용합니다
 (`scripts/deploy-pages.sh`). 빌드 기본 경로(base)가 `./`라서 하위 경로 호스팅에서도 동작합니다.
 
+## 방명록 · 여러분의 커뮤니티
+
+방문자가 직접 남기는 글은 Supabase(Postgres + REST)에 쌓입니다. 로그인은 없고, anon 역할에는 **select + insert**만 열려 있습니다(수정·삭제 불가).
+
+- `guestbook` — 헤더의 **📝 방명록** 드로어. 닉네임·한마디·시대 태그(선택).
+- `community_posts` / `community_comments` — Safari의 학교 커뮤니티 바로 아래 **🌐 여러분의 커뮤니티**. 세계관 안내 + 예시, 글쓰기, 글별 댓글.
+- 모든 글·댓글·방명록에는 **번역 토글**이 붙습니다. 한글이 있으면 영어로, 없으면 한국어로 (Google gtx → MyMemory 폴백, 결과는 localStorage에 캐시).
+- 읽기는 실패해도 마지막으로 받은 목록을 localStorage에서 복원해 보여 줍니다.
+
+Project URL과 publishable key는 `src/lib/supabase.js`에 기본값으로 들어 있고, `VITE_SUPABASE_URL` / `VITE_SUPABASE_KEY` 환경변수로 덮어쓸 수 있습니다. Secret 키는 절대 넣지 마세요.
+
+권한이 잠겨 있으면(401) 화면에는 "게시판 서버가 잠시 응답하지 않아요" 안내만 나옵니다. Supabase SQL Editor에서:
+
+```sql
+grant usage on schema public to anon;
+grant select, insert on public.guestbook, public.community_posts, public.community_comments to anon;
+grant usage, select on all sequences in schema public to anon;
+alter table guestbook enable row level security;
+alter table community_posts enable row level security;
+alter table community_comments enable row level security;
+create policy "pub_read_gb" on guestbook for select to anon using (true);
+create policy "pub_write_gb" on guestbook for insert to anon with check (true);
+create policy "pub_read_posts" on community_posts for select to anon using (true);
+create policy "pub_write_posts" on community_posts for insert to anon with check (true);
+create policy "pub_read_comments" on community_comments for select to anon using (true);
+create policy "pub_write_comments" on community_comments for insert to anon with check (true);
+```
+
 ## 방문자 카운터
 
 별도 가입 없이 Abacus(https://abacus.jasoncameron.dev)로 조용히 집계합니다. 화면에는 아무것도 표시되지 않습니다.
@@ -34,6 +62,7 @@ npm run build     # → dist/
 node scripts/verify.mjs   # 빌드 결과를 로컬에서 띄워 주요 화면 스크린샷을 verify/에 저장
 node scripts/check-visitor-counter.mjs   # 카운터 동작(로컬, abacus 요청은 모킹)
 node scripts/live-check-visitor-counter.mjs  # 배포본 확인 — 실제 카운터가 1씩 올라갑니다
+node scripts/check-guestbook-community.mjs   # 방명록·커뮤니티 UI (Supabase·번역은 모킹, DB에 아무것도 쓰지 않음)
 ```
 
 > 스파이디 트래커 화면은 외부 사이트(spideytracker.net)를 iframe으로 띄웁니다.

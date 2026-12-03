@@ -18,6 +18,7 @@ import { FRAME, T, fmtDuration } from './components/theme'
 import { unlockAudio } from './lib/audioUnlock'
 import { countVisit, statsRequested } from './lib/visitorCounter'
 import StatsOverlay from './components/StatsOverlay'
+import Guestbook from './components/Guestbook'
 
 const ORDER = ['2016', '2024', '2030']
 
@@ -93,6 +94,7 @@ export default function App() {
   const [lang, setLang] = useState('orig')
   const [sms, setSms] = useState(null)
   const [push, setPush] = useState(null)
+  const [guestbook, setGuestbook] = useState(false)
 
   const meta = ERAS[year]
   const theme = T[year]
@@ -388,6 +390,21 @@ export default function App() {
 
         <div className="flex items-center gap-2.5">
           <div className="hidden text-[11px] tracking-[0.05em] text-white/22 sm:block">{L(lang, HINT_EN[year], HINT[year])}</div>
+          <button
+            type="button"
+            onClick={() => setGuestbook(true)}
+            className="tap flex items-center gap-1.5 rounded-full px-2.5 py-[6px] text-[10.5px] font-medium transition-transform hover:brightness-110"
+            style={{
+              background: 'linear-gradient(135deg, rgba(255,209,122,0.18), rgba(255,161,84,0.10))',
+              border: '1px solid rgba(255,209,122,0.4)',
+              color: '#ffe2a8',
+              boxShadow: '0 2px 12px rgba(255,180,90,0.14)',
+            }}
+            aria-haspopup="dialog"
+          >
+            <span aria-hidden>📝</span>
+            <span>{L(lang, 'Guestbook', '방명록')}</span>
+          </button>
           <LangToggle era={year} />
         </div>
       </header>
@@ -571,6 +588,23 @@ export default function App() {
             <span>{L(lang, 'Fit to screen', '화면에 맞추기')}</span>
           </button>
 
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setGuestbook(true)}
+              className="tap grid h-9 w-9 place-items-center rounded-full text-[14px]"
+              style={{
+                background: 'rgba(10,13,20,0.62)',
+                border: '1px solid rgba(255,209,122,0.42)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                boxShadow: '0 6px 18px rgba(0,0,0,0.35)',
+              }}
+              aria-label={L(lang, 'Guestbook', '방명록')}
+            >
+              📝
+            </button>
+
           <div
             className="flex items-center gap-0.5 rounded-full p-1"
             style={{
@@ -605,6 +639,7 @@ export default function App() {
             >
               <Home size={12} />
             </button>
+          </div>
           </div>
         </div>
       )}
@@ -671,6 +706,9 @@ export default function App() {
       <footer className="relative z-10 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-5 pb-4 pt-1 text-[7.5px] tracking-[0.14em] text-white/18 sm:px-9">
         <span>PETER PARKER · 3 TIMELINES</span>
         <span className="flex items-center gap-3">
+          <button type="button" onClick={() => setGuestbook(true)} className="tap text-[#ffe2a8]/70 hover:text-[#ffe2a8]">
+            {L(lang, '📝 Guestbook', '📝 방명록')}
+          </button>
           <button type="button" onClick={() => setZoom((z) => !z)} className="tap hover:text-white/45">
             {L(lang, zoom ? 'Fit to screen' : 'Zoom in', zoom ? '화면에 맞추기' : '기기 크게 보기')}
           </button>
@@ -682,6 +720,8 @@ export default function App() {
       </footer>
 
       {showStats && <StatsOverlay lang={lang} />}
+
+      <Guestbook open={guestbook} onClose={() => setGuestbook(false)} era={year} />
 
       {help && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center px-4" style={{ background: 'rgba(3,3,6,0.78)', backdropFilter: 'blur(8px)' }} onClick={() => setHelp(false)}>
@@ -706,6 +746,7 @@ export default function App() {
                   <li><b className="text-white/85">3. 음성/통화</b> — 음성사서함 카드나 전화 앱의 기록을 누르면 자막과 함께 재생됩니다. 연락처를 누르면 그 사람에게 전화가 걸리고 실제 음성이 재생됩니다. 네드의 굵은 ‘슈트’ 문자를 탭하면 슈트 음성사서함이 바로 재생됩니다.</li>
                   <li><b className="text-white/85">4. 타임슬립</b> — 캘린더의 <b className="text-[#ffcf7a]">TIMESLIP</b> 카드를 누르면 2016 → 2024 → 2030으로 넘어갑니다. 상단의 년도 칩으로도 이동할 수 있습니다.</li>
                   <li><b className="text-white/85">5. 2030</b> — 스파이디 트래커는 실제 사이트(spideytracker.net)를 iframe으로 띄웁니다. 차단 시 HUD/새 창 버튼을 사용하세요. 범죄 알림 → 스캐너 → DeWolff 통화로 이어집니다.</li>
+                  <li><b className="text-white/85">6. 방명록 · 여러분의 커뮤니티</b> — 상단의 <b className="text-[#ffe2a8]">📝 방명록</b>에서 피터의 폰을 본 소감을 남기고, Safari의 학교 커뮤니티 바로 아래 <b className="text-[#c7c2ff]">🌐 여러분의 커뮤니티</b>에서 세계관 속 글·댓글을 쓸 수 있어요. 쓴 글은 다음 방문자도 그대로 봅니다.</li>
                 </>
               ) : (
                 <>
@@ -714,6 +755,7 @@ export default function App() {
                   <li><b className="text-white/85">3. Calls &amp; voicemail</b> — open a voicemail card or a call in the Phone app to hear it with synced captions. Tap a contact to call them and hear a real recording. Tap Ned’s bold “suit” message to play that voicemail instantly.</li>
                   <li><b className="text-white/85">4. Timeslip</b> — tap the <b className="text-[#ffcf7a]">TIMESLIP</b> card in Calendar to move 2016 → 2024 → 2030. The year chip at the top works too.</li>
                   <li><b className="text-white/85">5. 2030</b> — the Spidey tracker embeds the real spideytracker.net. If it is blocked, use the HUD / new-window buttons. Crime alert → scanner → call with DeWolff.</li>
+                  <li><b className="text-white/85">6. Guestbook &amp; Your Community</b> — tap <b className="text-[#ffe2a8]">📝 Guestbook</b> up top to leave a note about Peter’s phone, and open <b className="text-[#c7c2ff]">🌐 Your Community</b> just below the school board in Safari to write posts and replies inside the story. Everything you write stays for the next visitor.</li>
                 </>
               )}
             </ol>
