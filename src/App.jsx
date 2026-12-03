@@ -16,6 +16,8 @@ import { CALLS, CONTACTS, addExtraMessage, clockNow } from './data/master'
 import { Avatar } from './components/Art'
 import { FRAME, T, fmtDuration } from './components/theme'
 import { unlockAudio } from './lib/audioUnlock'
+import { countVisit, statsRequested } from './lib/visitorCounter'
+import StatsOverlay from './components/StatsOverlay'
 
 const ORDER = ['2016', '2024', '2030']
 
@@ -95,6 +97,12 @@ export default function App() {
   const meta = ERAS[year]
   const theme = T[year]
   const f = FRAME[year]
+  const showStats = useMemo(() => statsRequested(), [])
+
+  /* visitor counter: silent, once per tab session / once per browser */
+  useEffect(() => {
+    countVisit()
+  }, [])
 
   useEffect(() => {
     const onResize = () => setVp({ w: window.innerWidth, h: window.innerHeight })
@@ -672,6 +680,8 @@ export default function App() {
           </button>
         </span>
       </footer>
+
+      {showStats && <StatsOverlay lang={lang} />}
 
       {help && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center px-4" style={{ background: 'rgba(3,3,6,0.78)', backdropFilter: 'blur(8px)' }} onClick={() => setHelp(false)}>
