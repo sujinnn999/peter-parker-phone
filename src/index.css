@@ -282,6 +282,13 @@ button:focus-visible,
   mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
+/* a scroll box whose top and bottom edge soften instead of slicing a line in
+   half — padding at both ends keeps real text clear of the fade */
+.transcript-fade {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 18px), transparent 100%);
+}
+
 .phone-shadow {
   filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.7));
 }

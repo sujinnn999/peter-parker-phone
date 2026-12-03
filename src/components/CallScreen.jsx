@@ -294,6 +294,13 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
   const [activeCue, setActiveCue] = useState(-1)
   const listRef = useRef(null)
   const cueRefs = useRef([])
+  /* follow the playback while the reader stays at the live edge of the
+     transcript — a deliberate scroll (to re-read, or ahead) is left alone
+     until the live line comes back into view */
+  const followRef = useRef(true)
+  const onUserScroll = useCallback(() => {
+    followRef.current = false
+  }, [])
   const tickRef = useRef(null)
   const rafRef = useRef(0)
   const mediaRef = useRef(null)
@@ -412,9 +419,20 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
       setActiveCue(idx)
       if (idx >= 0) audio.cueBlip(idx)
       const node = cueRefs.current[idx]
-      if (node && node.scrollIntoView) {
+      const box = listRef.current
+      if (idx >= 0 && node && box) {
         try {
-          node.scrollIntoView({ block: 'center', behavior: 'smooth' })
+          const nb = node.getBoundingClientRect()
+          const bb = box.getBoundingClientRect()
+          const visible = nb.top >= bb.top - 2 && nb.bottom <= bb.bottom + 2
+          if (idx === 0 || (!visible && followRef.current)) {
+            /* centre the live line inside the transcript box only — scrollIntoView
+               would also drag the page (and the whole phone) around */
+            const top = box.scrollTop + (nb.top - bb.top) - (box.clientHeight - nb.height) / 2
+            box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' })
+          } else if (visible) {
+            followRef.current = true
+          }
         } catch {
           /* ignore */
         }
@@ -672,7 +690,6 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
     const isReady = phase === 'ready'
     const isVM = phase === 'voicemail'
     const isDial = phase === 'dialing'
-    const cue = activeCue >= 0 ? cues[activeCue] : null
     const statusLabel = isDial ? L(lang, 'Calling', '연결 중') : isReady ? L(lang, 'Voicemail', '음성사서함') : fmtDuration(elapsed)
 
     return (
@@ -697,7 +714,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
           </div>
 
           {/* face centre · calling / name */}
-          <div className="flex flex-1 flex-col items-center justify-center px-6 pb-1 text-center">
+          <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-6 pb-1 text-center">
             <div className="text-[13px] tracking-[0.06em] text-white/90" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.9)' }}>
               {statusLabel}
             </div>
@@ -723,11 +740,37 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
             )}
           </div>
 
-          {/* captions — kept for the transcript/voicemail playback */}
-          {cue && (
-            <div className="mx-3 mb-1 max-h-[74px] overflow-hidden rounded-[5px] px-3 py-1.5 text-center" style={{ background: 'rgba(0,0,0,0.42)' }}>
-              <div className="text-[12.5px] font-medium leading-snug">{lang === 'ko' ? cue.ko : cue.en}</div>
-              <div className="mt-0.5 text-[11px] leading-snug text-white/75">{lang === 'ko' ? cue.en : cue.ko}</div>
+          {/* transcript — every line of the call, scrollable so a long script is never cut */}
+          {cues.length > 0 && (isVM || isReady || phase === 'active') && (
+            <div
+              ref={listRef}
+              onWheel={onUserScroll}
+              onTouchStart={onUserScroll}
+              onKeyDown={onUserScroll}
+              tabIndex={0}
+              role="region"
+              aria-label={L(lang, 'Call transcript', '통화 대본')}
+              className="transcript-fade no-scrollbar mx-3 mb-1 shrink overflow-y-auto overscroll-contain rounded-[5px] px-2.5 py-2"
+              style={{ background: 'rgba(0,0,0,0.44)', maxHeight: 170, minHeight: 40 }}
+            >
+              {cues.map((c, i) => {
+                const on = i === activeCue
+                const past = activeCue >= 0 && i < activeCue
+                return (
+                  <div
+                    key={`${c.t}-${i}`}
+                    ref={(n) => { cueRefs.current[i] = n }}
+                    className="rounded-[3px] px-1 py-[3px] transition-colors"
+                    style={{ opacity: on ? 1 : past ? 0.42 : 0.64, background: on ? 'rgba(255,255,255,0.1)' : 'transparent' }}
+                  >
+                    <div className="text-[8px] tabular-nums tracking-[0.14em] text-white/45">
+                      {fmtDuration(c.t)} · {c.s}
+                    </div>
+                    <div className="text-[12.5px] font-medium leading-snug">{lang === 'ko' ? c.ko : c.en}</div>
+                    <div className="text-[10.5px] leading-snug text-white/70">{lang === 'ko' ? c.en : c.ko}</div>
+                  </div>
+                )
+              })}
             </div>
           )}
 
@@ -882,7 +925,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
       {mediaEl}
       <Backdrop contact={contact} era={era} hero={call.kind === 'voicemail'} />
       <div className="relative flex h-full flex-col text-white">
-        <div className="flex items-center justify-between px-4 pt-3 text-[9px] tracking-[0.14em]">
+        <div className="flex shrink-0 items-center justify-between px-4 pt-3 text-[9px] tracking-[0.14em]">
           <div className="flex items-center gap-1.5">
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: isDial ? '#ffcf5a' : is30 ? '#5aa9ff' : '#5ee27a' }} />
             <span style={{ color: is30 ? '#a8c8ff' : '#fff', opacity: 0.85 }}>
@@ -895,7 +938,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
           </div>
         </div>
 
-        <div className="mt-1 flex flex-col items-center">
+        <div className="mt-1 flex shrink-0 flex-col items-center">
           <div className={`text-[18px] font-semibold tracking-[0.08em] `}>{contact.name.toUpperCase()}</div>
           <div className="text-[9px] opacity-60">{isVM ? L(lang, 'Playing voicemail', '음성사서함 재생 중') : phase === 'ready' ? L(lang, 'Voicemail', '음성사서함') : isDial ? L(lang, 'Connecting…', '연결 중…') : call.kind === 'radio' ? L(lang, 'Encrypted radio link', '암호화 무전 연결') : L(lang, 'In call', '통화 중')}</div>
           {phase === 'ready' && call.kind === 'voicemail' && (
@@ -917,8 +960,17 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
           )}
         </div>
 
-        <div ref={listRef} className="mask-fade mt-3 flex-1 overflow-y-auto no-scrollbar px-3 pb-2">
-          <div className="space-y-1.5 py-4">
+        <div
+          ref={listRef}
+          onWheel={onUserScroll}
+          onTouchStart={onUserScroll}
+          onKeyDown={onUserScroll}
+          tabIndex={0}
+          role="region"
+          aria-label={L(lang, 'Call transcript', '통화 대본')}
+          className="transcript-fade mt-3 min-h-0 flex-1 overflow-y-auto overscroll-contain no-scrollbar px-3 pb-3"
+        >
+          <div className="space-y-2 pb-8 pt-3">
             {cues.map((c, i) => {
               const on = i === activeCue
               const past = i < activeCue
@@ -953,7 +1005,7 @@ export default function CallScreen({ era, call, mode = 'incoming', onClose, onSm
           </div>
         </div>
 
-        <div className="px-6 pb-5">
+        <div className="shrink-0 px-6 pb-5">
           <div className="mb-3 flex items-center justify-center gap-4 text-[9px] opacity-70">
             <button type="button" onClick={() => setMuted((m) => !m)} className="tap grid h-10 w-10 place-items-center rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }} aria-label={L(lang, 'Mute', '음소거')}>
               {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
