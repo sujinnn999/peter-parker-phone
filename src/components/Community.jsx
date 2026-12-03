@@ -24,7 +24,49 @@ const ERA_META = {
   2024: { color: '#0a6bd6', soft: 'rgba(10,107,214,0.09)', ko: '2024 · 블립 이후', en: '2024 · After the Blip' },
   2030: { color: '#3d8bfd', soft: 'rgba(61,139,253,0.14)', ko: '2030 · 스파이디', en: '2030 · Spider-Man' },
 }
-const ERA_TAGS = ['2016', '2024', '2030']
+const POST_ERAS = ['2016', '2024', '2030']
+/* a row written before the era column was used belongs to 2016, like addPost’s default */
+const postEra = (p) => (POST_ERAS.includes(p && p.era) ? p.era : '2016')
+
+/* the board is split by timeline: every phone reads and writes only its own era */
+const ERA_GUIDE = {
+  2016: {
+    introKo:
+      '이 2016년 폰을 구경한 사람들이 피터의 세계 속에서 직접 쓴 글과 댓글이에요. 스파이더맨을 봤든, 스타크 인턴십에 붙었든, 그냥 퀸즈에 살든 — 10학년 사람처럼 남겨 보세요. 여기 쓴 글은 2016 타임라인에만 남습니다.',
+    introEn:
+      'Everything here was written by people who peeked at this phone in 2016, posted as if they live in Peter’s world. Saw Spider-Man? Got the Stark Internship? Just live in Queens? Write as a sophomore — your post stays on the 2016 timeline only.',
+    exKo: '예) “방금 퀸즈에서 스파이더맨 지나가는 거 봤는데 진짜 맞냐?” / “스타크 인턴십 합격한 사람 후기 좀”',
+    exEn: 'e.g. “Just saw Spider-Man swinging past Queens — anyone else?” / “Anyone hear back from the Stark Internship?”',
+    emptyKo: '10학년 가을의 퀸즈에서 온 첫 글의 주인공이 되어 보세요. 스타크 인턴십에 붙었다거나, 방금 스파이더맨을 봤다거나 — 뭐든 좋아요.',
+    emptyEn: 'Be the first voice from sophomore year in Queens. Landed the Stark Internship? Saw Spider-Man? Anything goes.',
+    writeKo: '이 글은 지금 열려 있는 2016 타임라인에 올라가고, 2016 폰에서만 보여요.',
+    writeEn: 'This post goes to the 2016 timeline and shows up only on the 2016 phone.',
+  },
+  2024: {
+    introKo:
+      '이 2024년 폰을 구경한 사람들이 피터의 세계 속에서 직접 쓴 글과 댓글이에요. 5년 만에 돌아온 사람, 이름이 뉴스에 뜬 사람 — 블립 이후 뉴욕 사람처럼 남겨 보세요. 여기 쓴 글은 2024 타임라인에만 남습니다.',
+    introEn:
+      'Everything here was written by people who peeked at this phone in 2024, posted as if they live in Peter’s world. Just back from five years away? Saw a neighbor’s name on the news? Write as someone in post-Blip New York — your post stays on the 2024 timeline only.',
+    exKo: '예) “블립 때 5년 순간이동한 기분인 사람 나뿐인가” / “10월에 돌아온 애들이랑 반이 반반임”',
+    exEn: 'e.g. “Anyone else still feel like they skipped five years?” / “Half my class came back in October and I know nobody.”',
+    emptyKo: '블립에서 돌아온 2024년 여름의 첫 글을 남겨 보세요. 5년 동안 어디 있었는지, 돌아와 보니 뭐가 달라졌는지 — 뭐든 좋아요.',
+    emptyEn: 'Be the first voice from the summer everyone came back. Where were you for five years? Anything goes.',
+    writeKo: '이 글은 지금 열려 있는 2024 타임라인에 올라가고, 2024 폰에서만 보여요.',
+    writeEn: 'This post goes to the 2024 timeline and shows up only on the 2024 phone.',
+  },
+  2030: {
+    introKo:
+      '이 2030년 폰을 구경한 사람들이 피터의 세계 속에서 직접 쓴 글과 댓글이에요. 새벽의 트래커 알림도, 데일리 뷰글 기사도 — 스파이디가 있는 뉴욕 사람처럼 남겨 보세요. 여기 쓴 글은 2030 타임라인에만 남습니다.',
+    introEn:
+      'Everything here was written by people who peeked at this phone in 2030, posted as if they live in Peter’s world. Tracker alerts at 3 a.m., the Bugle’s latest — write as someone in Spider-Man’s New York. Your post stays on the 2030 timeline only.',
+    exKo: '예) “스파이디 트래커 새벽 3시에 울려서 잠 깼음” / “데일리 뷰글 또 스파이디 기사 냈는데 댓글창 난리남”',
+    exEn: 'e.g. “Spidey tracker went off at 3 a.m. and woke my whole floor” / “The Bugle’s new Spidey piece — the comments are a war zone.”',
+    emptyKo: '스파이디가 뉴욕을 뛰어다니는 2030년 여름의 첫 글을 남겨 보세요. 트래커 알림이 울렸다거나, 뷰글 기사가 터졌다거나 — 뭐든 좋아요.',
+    emptyEn: 'Be the first voice from the summer Spider-Man owns the city. Tracker went off? Bugle story blew up? Anything goes.',
+    writeKo: '이 글은 지금 열려 있는 2030 타임라인에 올라가고, 2030 폰에서만 보여요.',
+    writeEn: 'This post goes to the 2030 timeline and shows up only on the 2030 phone.',
+  },
+}
 
 const hueOf = (text) => {
   let h = 0
@@ -92,6 +134,10 @@ function Avatar({ name, size = 18, dark }) {
 export default function CommunityBoard({ era, onBack }) {
   const { lang } = useLang()
   const ko = lang === 'ko'
+  const activeEra = POST_ERAS.includes(era) ? era : '2016'
+  const guide = ERA_GUIDE[activeEra]
+  const eraMeta = ERA_META[activeEra]
+  const eraLabel = L(lang, eraMeta.en.split(' · ')[1], eraMeta.ko.split(' · ')[1])
   const is16 = era === '2016'
   const is30 = era === '2030'
   const theme = T[era]
@@ -129,7 +175,7 @@ export default function CommunityBoard({ era, onBack }) {
   const [openId, setOpenId] = useState(null)
   const [flash, setFlash] = useState('')
 
-  const [form, setForm] = useState({ author: '', title: '', body: '', era })
+  const [form, setForm] = useState({ author: '', title: '', body: '', era: activeEra })
   const [formErr, setFormErr] = useState({})
   const [posting, setPosting] = useState(false)
   const [postErr, setPostErr] = useState('')
@@ -168,6 +214,11 @@ export default function CommunityBoard({ era, onBack }) {
     }
   }, [tick])
 
+  /* the write form always belongs to the phone’s own timeline */
+  useEffect(() => {
+    setForm((f) => (f.era === activeEra ? f : { ...f, era: activeEra }))
+  }, [activeEra])
+
   /* the nickname used last time follows the visitor from note to comment */
   useEffect(() => {
     const saved = loadNickname()
@@ -191,9 +242,15 @@ export default function CommunityBoard({ era, onBack }) {
     return map
   }, [comments])
 
+  /* only this timeline’s posts are shown; comments stay attached by post id */
+  const visiblePosts = useMemo(
+    () => (posts || []).filter((p) => postEra(p) === activeEra),
+    [posts, activeEra],
+  )
+
   const post = useMemo(
-    () => (posts && openId !== null ? posts.find((p) => p.id === openId) || null : null),
-    [posts, openId],
+    () => (visiblePosts && openId !== null ? visiblePosts.find((p) => p.id === openId) || null : null),
+    [visiblePosts, openId],
   )
 
   const openPost = (id) => {
@@ -220,7 +277,7 @@ export default function CommunityBoard({ era, onBack }) {
         author: trimText(form.author),
         title: trimText(form.title),
         body: trimText(form.body),
-        era: form.era,
+        era: activeEra,
       })
       rememberOwn('post', row.id)
       saveNickname(trimText(form.author))
@@ -276,40 +333,33 @@ export default function CommunityBoard({ era, onBack }) {
       >
         <div className="thin-scroll flex-1 overflow-y-auto px-3 pb-5">
           <p className="mt-2 text-[11.5px] leading-[1.6]" style={{ color: sub }}>
-            {ko
-              ? '당신이 이 세계에 사는 사람이라고 생각하고 써 보세요. 어느 시대의 글인지 고르면 그 시대 뱃지가 붙어요.'
-              : 'Write as someone who lives in this world. Pick the era your post belongs to and it gets that badge.'}
+            {ko ? guide.writeKo : guide.writeEn}
           </p>
 
           <form onSubmit={submitPost} noValidate className="mt-2 rounded-lg p-2.5" style={{ background: card, border: edge }}>
             <div className="text-[9px] tracking-[0.16em]" style={{ color: sub }}>
-              {L(lang, 'ERA', '시대')}
+              {L(lang, 'TIMELINE', '타임라인')}
             </div>
-            <div className="mt-1 flex gap-1.5">
-              {ERA_TAGS.map((tag) => {
-                const on = form.era === tag
-                const meta = ERA_META[tag]
-                return (
-                  <button
-                    key={tag}
-                    type="button"
-                    onClick={() => setForm((f) => ({ ...f, era: tag }))}
-                    aria-pressed={on}
-                    className="tap flex-1 rounded-md px-1 py-1.5 text-left"
-                    style={{
-                      background: on ? (is30 ? 'rgba(90,169,255,0.16)' : meta.soft) : 'transparent',
-                      border: `1px solid ${on ? (is30 ? 'rgba(90,169,255,0.5)' : meta.color) : is30 ? 'rgba(255,255,255,0.12)' : '#dcdce2'}`,
-                    }}
-                  >
-                    <span className="block text-[11px] font-bold" style={{ color: is30 ? '#a8c8ff' : meta.color }}>
-                      {tag}
-                    </span>
-                    <span className="block truncate text-[8px]" style={{ color: sub }}>
-                      {L(lang, meta.en.split(' · ')[1], meta.ko.split(' · ')[1])}
-                    </span>
-                  </button>
-                )
-              })}
+            <div
+              className="mt-1 flex items-center gap-1.5 rounded-md px-2 py-1.5"
+              style={{
+                background: is30 ? 'rgba(90,169,255,0.08)' : eraMeta.soft,
+                border: `1px solid ${is30 ? 'rgba(90,169,255,0.32)' : eraMeta.color}`,
+              }}
+            >
+              <span
+                className="shrink-0 rounded px-1 py-[1px] text-[9px] font-bold"
+                style={{
+                  background: is30 ? 'rgba(255,255,255,0.08)' : '#fff',
+                  color: is30 ? '#a8c8ff' : eraMeta.color,
+                }}
+              >
+                {activeEra}
+              </span>
+              <span className="truncate text-[11px] font-semibold" style={{ color: ink }}>{eraLabel}</span>
+              <span className="ml-auto shrink-0 text-[8.5px]" style={{ color: sub }}>
+                {L(lang, 'this timeline', '이 타임라인')}
+              </span>
             </div>
 
             <label className="mt-2.5 block">
@@ -621,7 +671,7 @@ export default function CommunityBoard({ era, onBack }) {
   }
 
   /* ------------------------------------------------------------- list view */
-  const postCount = posts ? posts.length : null
+  const postCount = posts ? visiblePosts.length : null
   const commentCount = (p) => (byPost.get(p.id) || []).length
 
   return (
@@ -638,15 +688,45 @@ export default function CommunityBoard({ era, onBack }) {
           className="mt-2 rounded-lg p-3 text-white"
           style={{ background: bgGrad, boxShadow: '0 6px 18px rgba(24,16,72,0.28)' }}
         >
-          <div className="text-[8.5px] tracking-[0.22em] opacity-70">YOUR COMMUNITY</div>
+          <div className="flex items-center justify-between text-[8.5px] tracking-[0.22em] opacity-70">
+            <span>YOUR COMMUNITY</span>
+            <span
+              className="rounded px-1 py-[1px] text-[9px] font-bold tracking-normal"
+              style={{ background: 'rgba(255,255,255,0.18)' }}
+            >
+              {activeEra}
+            </span>
+          </div>
           <div className="mt-0.5 text-[16px] font-bold leading-tight">
             🌐 {L(lang, 'Your Community', '여러분의 커뮤니티')}
           </div>
           <p className="mt-1.5 text-[11px] leading-[1.6] opacity-85">
-            {ko
-              ? '이 폰을 구경한 사람들이 피터의 세계 속에서 직접 쓴 글과 댓글이에요. 스파이더맨을 봤든, 스타크 인턴십에 붙었든, 그냥 퀸즈에 살든 — 아무 말이나 남겨 보세요. 다음에 오는 사람도 이 글을 그대로 봅니다.'
-              : 'Everything here was written by people who peeked at this phone, posted as if they live in Peter’s world. Saw Spider-Man? Got the Stark internship? Just live in Queens? Say anything — the next visitor reads it exactly as you left it.'}
+            {ko ? guide.introKo : guide.introEn}
           </p>
+        </div>
+
+        {/* which timeline this board is reading and writing */}
+        <div
+          className="mt-1.5 flex items-center gap-1.5 rounded-md px-2.5 py-1.5"
+          style={{
+            background: is30 ? 'rgba(90,169,255,0.08)' : eraMeta.soft,
+            border: is30 ? '1px solid rgba(90,169,255,0.30)' : `1px solid ${eraMeta.color}`,
+          }}
+        >
+          <span
+            className="h-1.5 w-1.5 shrink-0 rounded-full"
+            style={{ background: is30 ? '#5aa9ff' : eraMeta.color }}
+            aria-hidden
+          />
+          <span
+            className="truncate text-[10px] font-bold tracking-wide"
+            style={{ color: is30 ? '#a8c8ff' : eraMeta.color }}
+          >
+            {activeEra} · {eraLabel}
+          </span>
+          <span className="ml-auto shrink-0 text-[8.5px]" style={{ color: sub }}>
+            {L(lang, 'this timeline only', '이 타임라인 글만')}
+          </span>
         </div>
 
         <div
@@ -657,12 +737,10 @@ export default function CommunityBoard({ era, onBack }) {
           }}
         >
           <div className="flex items-center gap-1 text-[8.5px] font-semibold tracking-[0.14em]" style={{ color: accent }}>
-            <Sparkles size={10} /> {L(lang, 'EXAMPLES', '이렇게 써 보세요')}
+            <Sparkles size={10} /> {L(lang, 'EXAMPLES', '이렇게 써 보세요')} · {activeEra}
           </div>
           <p className="mt-1 text-[10.5px] leading-[1.6]" style={{ color: is30 ? '#bfe8f4' : '#3c3c43' }}>
-            {ko
-              ? '예) “방금 퀸즈에서 스파이더맨 지나가는 거 봤는데 진짜 맞냐?” / “스타크 인턴십 합격한 사람 후기 좀”'
-              : 'e.g. “Just saw Spider-Man swinging past Queens—anyone else?” / “Anyone hear back from the Stark Internship?”'}
+            {ko ? guide.exKo : guide.exEn}
           </p>
         </div>
 
@@ -671,8 +749,8 @@ export default function CommunityBoard({ era, onBack }) {
             {loading && postCount === null
               ? L(lang, 'Loading…', '불러오는 중…')
               : ko
-                ? `글 ${postCount ?? 0}개`
-                : `${postCount ?? 0} ${postCount === 1 ? 'post' : 'posts'}`}
+                ? `${activeEra} 글 ${postCount ?? 0}개`
+                : `${postCount ?? 0} ${postCount === 1 ? 'post' : 'posts'} in ${activeEra}`}
           </span>
           <div className="flex items-center gap-1.5">
             <button
@@ -750,19 +828,17 @@ export default function CommunityBoard({ era, onBack }) {
           </div>
         )}
 
-        {!loading && posts && posts.length === 0 && (
+        {!loading && posts && visiblePosts.length === 0 && (
           <div
             className="mt-2 rounded-lg px-3 py-6 text-center"
             style={{ background: card, border: is30 ? '1px dashed rgba(90,169,255,0.25)' : '1px dashed #d0d0d8' }}
           >
             <div className="text-[20px]">📝</div>
             <h3 className="mt-1 text-[13px] font-bold" style={{ color: ink }}>
-              {L(lang, 'No posts yet', '아직 글이 없어요')}
+              {ko ? `${activeEra} 타임라인엔 아직 글이 없어요` : `No ${activeEra} posts yet`}
             </h3>
             <p className="mt-1 text-[11px] leading-[1.6]" style={{ color: sub }}>
-              {ko
-                ? '첫 글의 주인공이 되어 보세요. 퀸즈에서 스파이더맨을 봤다거나, 스타크 인턴십에 붙었다거나 — 뭐든 좋아요.'
-                : 'Be the first. Saw Spider-Man over Queens? Heard back from the Stark internship? Anything goes.'}
+              {ko ? guide.emptyKo : guide.emptyEn}
             </p>
             <button
               type="button"
@@ -775,9 +851,9 @@ export default function CommunityBoard({ era, onBack }) {
           </div>
         )}
 
-        {posts && posts.length > 0 && (
+        {visiblePosts.length > 0 && (
           <ul className="mt-2 space-y-1.5">
-            {posts.map((p) => {
+            {visiblePosts.map((p) => {
               const mine = isOwn('post', p.id)
               const n = commentCount(p)
               return (

@@ -179,12 +179,17 @@ export async function addComment({ postId, author, body }) {
   return row
 }
 
-/* a light post count for the Safari home card — cached for a minute */
-let countCache = { at: 0, n: null }
-export async function countCommunityPosts(force = false) {
-  if (!force && countCache.n !== null && Date.now() - countCache.at < 60000) return countCache.n
+/* a light post count for the Safari home card — cached for a minute.
+   Pass an era to count only that timeline's posts (the board is split by era). */
+const countCache = new Map()
+export async function countCommunityPosts(era, force = false) {
+  const tag = era === '2016' || era === '2024' || era === '2030' ? era : 'all'
+  const hit = countCache.get(tag)
+  if (!force && hit && hit.n !== null && Date.now() - hit.at < 60000) return hit.n
+  /* rows written before the era column was used count as 2016, like addPost does */
+  const filter = tag === 'all' ? '' : tag === '2016' ? '&or=(era.eq.2016,era.is.null)' : `&era=eq.${tag}`
   try {
-    const res = await fetch(`${BASE}/rest/v1/community_posts?select=id&limit=1`, {
+    const res = await fetch(`${BASE}/rest/v1/community_posts?select=id${filter}&limit=1`, {
       headers: headersFor('count=exact'),
     })
     if (!res.ok) return null
@@ -192,7 +197,7 @@ export async function countCommunityPosts(force = false) {
     const m = /\/\s*(\d+)\s*$/.exec(range)
     const n = m ? Number(m[1]) : NaN
     if (Number.isFinite(n)) {
-      countCache = { at: Date.now(), n }
+      countCache.set(tag, { at: Date.now(), n })
       return n
     }
     return null

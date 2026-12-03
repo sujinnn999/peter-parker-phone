@@ -335,16 +335,17 @@ export function SafariApp({ era, onBack }) {
   const list = data.articles
   const trending = TRENDING[era] || []
 
-  /* how many visitor posts the community holds — silent when the DB is away */
+  /* how many visitor posts this timeline's community holds — silent when the DB is away */
   useEffect(() => {
     let alive = true
-    countCommunityPosts().then((n) => {
+    setBoardCount(null)
+    countCommunityPosts(era).then((n) => {
       if (alive && n !== null) setBoardCount(n)
     })
     return () => {
       alive = false
     }
-  }, [])
+  }, [era])
 
   /* 피터가 이미 싫어요를 눌러둔 글은 그 상태로 시작하고, 누르면 토글된다 */
   const voteOf = (a) => (votes[a.id] !== undefined ? votes[a.id] : a.dislikedByPeter ? 'dislike' : null)
@@ -412,7 +413,7 @@ export function SafariApp({ era, onBack }) {
         era={era}
         onBack={() => {
           setCommunity(false)
-          countCommunityPosts(true).then((n) => setBoardCount(n))
+          countCommunityPosts(era, true).then((n) => setBoardCount(n))
         }}
       />
     )
@@ -567,7 +568,7 @@ export function SafariApp({ era, onBack }) {
             <span className="block text-[9px] tracking-[0.2em] opacity-70">YOUR COMMUNITY</span>
             <span className="block truncate text-[13px] font-semibold">{L(lang, 'Your Community', '여러분의 커뮤니티')}</span>
             <span className="block truncate text-[10.5px] opacity-75">
-              {L(lang, 'Write from inside Peter’s world · replies pile up', '세계관 속에서 직접 쓰는 글 · 댓글까지 쌓임')}
+              {L(lang, `Write as someone in ${era} · this timeline only`, `${era} 타임라인에만 쌓이는 글 · 댓글`)}
             </span>
           </span>
           {boardCount !== null && boardCount > 0 && (
