@@ -1040,6 +1040,44 @@
     opacity: 0.75;
   }
 
+
+  .top-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--bg);
+    padding: 8px 0 8px;
+    border-bottom: 1.5px solid var(--line);
+    margin-bottom: 10px;
+  }
+  .tabs {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .tab {
+    border-radius: 8px !important;
+    padding: 8px 4px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    border: 1.5px solid var(--line) !important;
+    background: var(--card) !important;
+    color: var(--ink) !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tab.active {
+    background: var(--accent) !important;
+    color: #fff !important;
+    border-color: var(--accent) !important;
+    box-shadow: 0 2px 8px rgba(217,72,38,0.22);
+  }
+
 </style>
 </head>
 <body>
@@ -1054,6 +1092,16 @@
     <span class="flight-pill">✈️ 1/28(목) 16:10 고베(UKB) → 18:15 인천 T1</span>
   </div>
 </header>
+
+  <nav class="top-nav-wrap"><div class="tabs" role="tablist">
+      <button class="tab active" type="button" onclick="filterDay('all', this)">전체</button>
+      <button class="tab" type="button" onclick="filterDay('day1', this)">Day 1 우메다</button>
+      <button class="tab" type="button" onclick="filterDay('day2', this)">Day 2 USJ</button>
+      <button class="tab" type="button" onclick="filterDay('day3', this)">Day 3 교토</button>
+      <button class="tab" type="button" onclick="filterDay('day4', this)">Day 4 도보</button>
+      <button class="tab" type="button" onclick="filterDay('info', this)">✈️ 항공·🏨 호텔</button>
+      <button class="tab" type="button" onclick="filterDay('calc', this)">🧭 동선 계산</button>
+    </div></nav>
 
 <div class="layout">
   <section class="map-panel">
@@ -1084,15 +1132,7 @@
   </section>
 
   <div class="tabs-wrap">
-    <div class="tabs" role="tablist">
-      <button class="tab active" type="button" onclick="filterDay('all', this)">전체</button>
-      <button class="tab" type="button" onclick="filterDay('day1', this)">Day 1 우메다</button>
-      <button class="tab" type="button" onclick="filterDay('day2', this)">Day 2 USJ</button>
-      <button class="tab" type="button" onclick="filterDay('day3', this)">Day 3 교토</button>
-      <button class="tab" type="button" onclick="filterDay('day4', this)">Day 4 도보</button>
-      <button class="tab" type="button" onclick="filterDay('info', this)">✈️ 항공·🏨 호텔</button>
-      <button class="tab" type="button" onclick="filterDay('calc', this)">🧭 동선 계산</button>
-    </div>
+    
 
     <div class="nick-bar">
       <span>✍️ 식사 블럭 옮길 때 내 이름 표시:</span>
@@ -1257,11 +1297,14 @@
         <h2 class="day-title">✈️ 항공권 비교 & 🏨 호텔 정리</h2>
       </div>
       <div class="info-grid">
-        <div class="warn-box">
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>⚠️ 트립닷컴 항공권 주의 (고베공항 UKB)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div class="warn-box" style="margin-top:6px">
           <strong>⚠️ 트립닷컴 캡처 항공권(1인 405,400원 · 8인 3,243,200원) 체크!</strong><br>
           가는 편은 <b>07:55 인천(ICN) → 09:55 간사이(KIX)</b>(트리니티 TW301 · 위탁 15kg)인데,<br>
           오는 편이 간사이(KIX)가 아니라 <b>16:10 고베공항(UKB T2) → 18:15 인천(ICN)</b>(제주 7C1622 · 위탁 15kg)이에요! 난바에서 고베공항까지 전철+포트라이너로 약 1시간 10분 걸려서 마지막 날 오후 2시 전엔 이동하셔야 해요.
         </div>
+        </details>
 
 
         <details class="fold-sec" style="margin-top:0">
@@ -1337,7 +1380,9 @@
         <h2 class="day-title">🧭 동선 시간 계산기</h2>
       </div>
       <div class="info-grid">
-        <div class="info-box">
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>🧭 출발지 → 도착지 동선·시간·요금 계산기</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:6px"><div class="info-box">
           <div style="display:grid;gap:8px">
             <label style="font-size:12px;font-weight:700">출발지 선택
               <select id="calcFrom" onchange="runRouteCalc()" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px"></select>
@@ -1348,8 +1393,11 @@
             <button type="button" class="wish-add-btn" onclick="swapCalc()" style="background:var(--ink)">⇅ 출발·도착 바꾸기</button>
           </div>
         </div>
-                <div class="info-box" id="calcResult" style="background:var(--card)"></div>
-        <div class="plan-slider-wrap">
+                <div class="info-box" id="calcResult" style="background:var(--card)"></div></div>
+        </details>
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>🔀 전체 경비·일정 전략 (플랜 A~D 슬라이드)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:6px"><div class="plan-slider-wrap">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
             <strong style="font-size:13px">🔀 전체 경비·일정 전략 플랜 A · B · C · D (옆으로 밀어서 보기 👉)</strong>
           </div>
@@ -1375,7 +1423,8 @@
               <p style="margin:0;line-height:1.55">• 공항↔시내는 리무진(OCAT 1,400엔 / 신사이바시 1,800엔)으로 캐리어 편하게 이동<br>• 지하철 4번 이상 타는 날만 <b>오사카 메트로 1일권(평일 820엔)</b> 끊기</p>
             </div>
           </div>
-        </div>
+        </div></div>
+        </details>
         <details class="fold-sec" style="margin-top:0">
           <summary><span>🚌 공항→숙소 전철 vs 리무진 비교</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
           <div style="padding-top:4px">
