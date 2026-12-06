@@ -1410,6 +1410,66 @@
     margin-bottom: 10px;
   }
 
+
+  .cmt-ticker { cursor: pointer; }
+  .ticker-drawer {
+    display: none;
+    margin-top: 6px;
+    background: #1f140e;
+    border: 1.5px solid #fbbf24;
+    border-radius: 10px;
+    padding: 8px 10px;
+    color: #fef9c3;
+    max-height: 220px;
+    overflow-y: auto;
+    font-size: 12px;
+  }
+  .ticker-drawer.open { display: block; }
+  .td-row {
+    padding: 5px 0;
+    border-bottom: 1px dashed rgba(251,191,36,0.28);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .td-row:last-child { border-bottom: 0; }
+  .spot-thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+  }
+  .spot-quote {
+    margin-top: 5px;
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .like-btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .like-btn.liked {
+    border-color: #f43f5e;
+    background: #fff1f2;
+    color: #e11d48;
+  }
+
 </style>
 </head>
 <body>
@@ -1435,10 +1495,11 @@
       <button class="tab" type="button" onclick="filterDay('calc', this)">🧭 동선 계산</button>
       <button class="tab" type="button" onclick="filterDay('chat', this)">💬 채팅</button>
     </div>
-    <div class="cmt-ticker" id="cmtTicker">
-      <span class="cmt-ticker-tag" id="cmtTickerTag">📢 확성기 · 전체</span>
+    <div class="cmt-ticker" id="cmtTicker" onclick="toggleTickerDrawer()">
+      <span class="cmt-ticker-tag" id="cmtTickerTag">📢 확성기 · 전체 ▾</span>
       <div class="cmt-ticker-track"><span class="cmt-ticker-text" id="cmtTickerText">아래 댓글창에서 코멘트를 남기면 상단 확성기 전광판에 지나가요!</span></div>
     </div>
+    <div class="ticker-drawer" id="tickerDrawer"></div>
   </nav>
 
 <div class="layout">
@@ -1447,10 +1508,7 @@
   <div class="tabs-wrap">
     
 
-    <div class="nick-bar">
-      <span>✍️ 식사 블럭 옮길 때 내 이름 표시:</span>
-      <input id="nickInput" type="text" placeholder="예: 소미" maxlength="10" oninput="saveNick(this.value)">
-    </div>
+
 
     <!-- DAY 1 -->
     <section class="day-sec" data-day="day1">
@@ -2093,16 +2151,18 @@ function renderSpotBoard(day) {
              ondragstart="onSpotDragStart(event, '${day}', '${it.uid}')"
              onclick="openPlaceModal('${it.pid}')">
           <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleSpotDone('${day}','${it.uid}')">${done ? '✓' : ''}</button>
+          ${PLACE_PHOTOS[it.pid] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.pid]}" alt="${it.name}">` : ''}
           <div class="meal-info">
             <div class="spot-top">
               <span class="slot">${it.slot}</span>
               ${it.must ? '<span class="must-tag">필수</span>' : ''}
-              
+              ${resBadgeHtml(it.pid)}
             </div>
-            <div class="spot-name">${it.name}</div>
-            <div class="spot-sub">${it.sub}</div>
+            <div class="spot-name" style="${RESERVE_INFO[it.pid]?.level==='must' ? 'color:#dc2626' : ''}">${it.name}</div>
+            <div class="spot-quote">❝ ${it.sub} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
           </div>
           <div class="spot-actions" onclick="event.stopPropagation()">
+            ${likeBtnHtml(it.pid)}
             <div class="spot-actions-row">
               <button type="button" class="mbtn ${it.plan === 'A' ? 'on-a' : ''}" onclick="setSpotState('${day}','${it.uid}','A')">A</button>
               <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setSpotState('${day}','${it.uid}','B')">B</button>
@@ -2587,14 +2647,13 @@ function renderMealBoard(day) {
       <div class="meal-block ${currentPid === it.id ? 'selected' : ''}" draggable="true"
            ondragstart="onDragStart(event, '${day}', '${it.id}')"
            onclick="openPlaceModal('${it.id}')">
+        ${PLACE_PHOTOS[it.id] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.id]}" alt="${it.name}">` : ''}
         <div class="meal-info">
-          <div class="meal-name"><button type="button" class="mbtn" style="margin-right:5px;padding:2px 6px" onclick="event.stopPropagation(); cycleMealType('${day}','${it.id}')" title="눌러서 점심/저녁/간식 변경">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)} ↻</button>${it.name}</div>
-          <div class="meal-meta">
-            <span>${it.kind} · ${it.note}</span>
-            
-          </div>
+          <div class="meal-name" style="${RESERVE_INFO[it.id]?.level==='must' ? 'color:#dc2626' : ''}"><button type="button" class="mbtn" style="margin-right:5px;padding:2px 6px" onclick="event.stopPropagation(); cycleMealType('${day}','${it.id}')" title="눌러서 점심/저녁/간식 변경">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)} ↻</button>${it.name}${resBadgeHtml(it.id)}</div>
+          <div class="spot-quote">❝ ${it.kind} · ${it.note} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
         </div>
         <div class="meal-btns" onclick="event.stopPropagation()">
+          ${likeBtnHtml(it.id)}
           <button type="button" class="mbtn ${it.plan === 'A' ? 'on-a' : ''}" onclick="setMealState('${day}','${it.id}','A')">A</button>
           <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setMealState('${day}','${it.id}','B')">B</button>
           <button type="button" class="mbtn ${it.plan === 'pool' ? 'on-p' : ''}" onclick="setMealState('${day}','${it.id}','pool')">보관</button>
@@ -2842,6 +2901,43 @@ const RESERVE_INFO = {
   toei_park: { level: 'rec', label: '🟠 사전예매 권장', msg: '📌 사전 입장권 예매 시 매표소 대기 없이 바로 입장 가능해요.' },
   fukutaro: { level: 'rec', label: '🟠 8명 분산/대기', msg: '📌 오코노미야키 카운터 위주 매장이라 8명은 2팀(4+4)으로 나눠 앉거나 오픈런 대기가 필요해요.' }
 };
+
+function getMyVoterId() {
+  const nick = (localStorage.getItem('my_osaka_nick') || '').trim();
+  if (nick) return 'n_' + nick;
+  let vid = localStorage.getItem('my_osaka_voter_id');
+  if (!vid) {
+    vid = 'v_' + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem('my_osaka_voter_id', vid);
+  }
+  return vid;
+}
+function getPlaceLikes(pid) {
+  try {
+    const arr = JSON.parse(localStorage.getItem('osaka_likes_' + pid) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function togglePlaceLike(pid) {
+  const vid = getMyVoterId();
+  let arr = getPlaceLikes(pid);
+  if (arr.includes(vid)) {
+    arr = arr.filter(x => x !== vid);
+  } else {
+    arr.push(vid);
+  }
+  localStorage.setItem('osaka_likes_' + pid, JSON.stringify(arr));
+  ['day1','day2','day3','day4'].forEach(renderSpotBoard);
+  ['day1','day3','day4'].forEach(renderMealBoard);
+  if (typeof pushCloudState === 'function') pushCloudState();
+}
+function likeBtnHtml(pid) {
+  const vid = getMyVoterId();
+  const arr = getPlaceLikes(pid);
+  const liked = arr.includes(vid);
+  return `<button type="button" class="like-btn ${liked ? 'liked' : ''}" onclick="event.stopPropagation(); togglePlaceLike('${pid}')">${liked ? '♥' : '♡'} ${arr.length}</button>`;
+}
+
 function resBadgeHtml(pid) {
   const r = RESERVE_INFO[pid];
   if (!r) return '';
@@ -3532,6 +3628,12 @@ function getAllComments() {
   return rows;
 }
 
+
+function toggleTickerDrawer() {
+  const d = document.getElementById('tickerDrawer');
+  if (d) d.classList.toggle('open');
+}
+
 function updateTicker() {
   const txtEl = document.getElementById('cmtTickerText');
   const tagEl = document.getElementById('cmtTickerTag');
@@ -3549,6 +3651,14 @@ function updateTicker() {
       const badge = (r.scope && r.scope !== 'all') ? `[${SCOPE_LABELS[r.scope] || r.scope}] ` : '';
       return `${badge}${r.by || '친구'}: ${r.text}`;
     }).join('   ✦   ');
+  }
+  const drw = document.getElementById('tickerDrawer');
+  if (drw) {
+    drw.innerHTML = rows.length ? rows.map(r => {
+      const sc = r.scope || 'all';
+      const scTag = sc === 'all' ? '전체' : (SCOPE_LABELS[sc] || sc);
+      return `<div class="td-row"><div><span style="color:#fbbf24;font-weight:800">[${scTag}] ${r.by || '친구'}</span>: ${r.text}</div><span style="font-size:10.5px;color:#d6d3d1;flex-shrink:0">${r.time || ''}</span></div>`;
+    }).join('') : '<div style="color:#d6d3d1">아직 등록된 확성기 코멘트가 없어요.</div>';
   }
 }
 
@@ -3658,7 +3768,7 @@ function sendChatMsg() {
 }
 
 (function init() {
-  document.getElementById('nickInput').value = getNick();
+  
   document.querySelectorAll('.spot').forEach(row => {
     const uid = row.dataset.uid;
     const pid = row.dataset.pid;
