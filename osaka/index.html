@@ -2278,6 +2278,18 @@ function applySvgVb() {
   if (!svg) return;
   svg.setAttribute('viewBox', `${SVG_VB.x.toFixed(1)} ${SVG_VB.y.toFixed(1)} ${SVG_VB.w.toFixed(1)} ${SVG_VB.h.toFixed(1)}`);
   svg.style.touchAction = SVG_VB.w < 395 ? 'none' : 'pan-y';
+  const z = Math.max(0.14, SVG_VB.w / 400);
+  svg.querySelectorAll('circle[data-r]').forEach(c => {
+    c.setAttribute('r', (parseFloat(c.dataset.r) * z).toFixed(2));
+    c.setAttribute('stroke-width', (parseFloat(c.dataset.sw || '1.6') * z).toFixed(2));
+  });
+  svg.querySelectorAll('text[data-fs]').forEach(t => {
+    t.setAttribute('font-size', (parseFloat(t.dataset.fs) * z).toFixed(2));
+    t.setAttribute('y', (parseFloat(t.dataset.cy) + 3.3 * z).toFixed(2));
+  });
+  svg.querySelectorAll('line[data-sw]').forEach(l => {
+    l.setAttribute('stroke-width', (parseFloat(l.dataset.sw) * z).toFixed(2));
+  });
 }
 function zoomSvg(factor) {
   const nw = Math.max(50, Math.min(400, SVG_VB.w * factor));
@@ -2389,8 +2401,8 @@ function drawRouteSvg(dayKey) {
       const idA = r.stops[i], idB = r.stops[i + 1];
       const [x1, y1] = proj(PLACES[idA].lat, PLACES[idA].lng);
       const [x2, y2] = proj(PLACES[idB].lat, PLACES[idB].lng);
-      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${r.color}" stroke-width="${sw}" stroke-linecap="round" stroke-opacity="0.88"/>`;
-      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="transparent" stroke-width="18" stroke-linecap="round" style="cursor:pointer" onclick="openRouteSeg('${idA}','${idB}')"/>`;
+      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${r.color}" data-sw="${sw}" stroke-width="${sw}" stroke-linecap="round" stroke-opacity="0.88"/>`;
+      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="transparent" data-sw="18" stroke-width="18" stroke-linecap="round" style="cursor:pointer" onclick="openRouteSeg('${idA}','${idB}')"/>`;
     }
   });
 
@@ -2400,8 +2412,8 @@ function drawRouteSvg(dayKey) {
       const [x, y] = proj(p.lat, p.lng);
       const isSel = id === currentPid;
       html += `<g style="cursor:pointer" onclick="selectPlace('${id}')">
-        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${isSel ? 10 : 7.5}" fill="#b45309" stroke="#fff" stroke-width="1.8"/>
-        <text x="${x.toFixed(1)}" y="${(y + 3.2).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">밥</text>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" data-r="${isSel ? 10 : 7.5}" r="${isSel ? 10 : 7.5}" fill="#b45309" stroke="#fff" data-sw="1.8" stroke-width="1.8"/>
+        <text x="${x.toFixed(1)}" data-cy="${y.toFixed(1)}" y="${(y + 3.2).toFixed(1)}" text-anchor="middle" data-fs="8.5" font-size="8.5" font-weight="700" fill="#fff">밥</text>
       </g>`;
     });
   }
@@ -2421,8 +2433,8 @@ function drawRouteSvg(dayKey) {
       const fill = isHostel ? '#191815' : r.color;
       const label = isHostel ? '숙' : (isOverview ? '' : String(idx));
       html += `<g style="cursor:pointer" onclick="selectPlace('${id}')">
-        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="${fill}" stroke="#fff" stroke-width="${isSel ? 2.5 : 1.6}"/>
-        ${label ? `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">${label}</text>` : ''}
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" data-r="${rad}" r="${rad}" fill="${fill}" stroke="#fff" data-sw="${isSel ? 2.5 : 1.6}" stroke-width="${isSel ? 2.5 : 1.6}"/>
+        ${label ? `<text x="${x.toFixed(1)}" data-cy="${y.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" data-fs="9.5" font-size="9.5" font-weight="700" fill="#fff">${label}</text>` : ''}
       </g>`;
     });
   });
