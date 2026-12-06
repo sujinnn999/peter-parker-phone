@@ -1510,6 +1510,14 @@
 
 
   details.fold-sec > summary span:last-child { white-space: nowrap; flex-shrink: 0; }
+
+  .spot-block { display: flex !important; flex-direction: column !important; gap: 8px !important; align-items: stretch !important; }
+  .spot-main-row { display: flex; gap: 10px; align-items: flex-start; width: 100%; }
+  .spot-main-row .meal-info { flex: 1; min-width: 0; }
+  .spot-head-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .spot-bottom-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+  .spot-bottom-bar .spot-actions-row { display: flex; gap: 4px; }
+
 </style>
 </head>
 <body>
@@ -2251,27 +2259,31 @@ function renderSpotBoard(day) {
         <div class="spot-block ${done ? 'done' : ''} ${currentPid === it.pid ? 'selected' : ''}" draggable="true"
              ondragstart="onSpotDragStart(event, '${day}', '${it.uid}')"
              onclick="openPlaceModal('${it.pid}')">
-          <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleSpotDone('${day}','${it.uid}')">${done ? '✓' : ''}</button>
-          ${PLACE_PHOTOS[it.pid] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.pid]}" alt="${it.name}">` : ''}
-          <div class="meal-info">
-            <div class="spot-top">
-              <span class="slot">${it.slot}</span>
-              ${it.must ? '<span class="must-tag">필수</span>' : ''}
-              ${resBadgeHtml(it.pid)}
+          <div class="spot-main-row">
+            <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleSpotDone('${day}','${it.uid}')">${done ? '✓' : ''}</button>
+            ${PLACE_PHOTOS[it.pid] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.pid]}" alt="${it.name}">` : ''}
+            <div class="meal-info">
+              <div class="spot-head-line">
+                <div style="min-width:0">
+                  <div class="spot-top">
+                    <span class="slot">${it.slot}</span>
+                    ${it.must ? '<span class="must-tag">필수</span>' : ''}
+                    ${resBadgeHtml(it.pid)}
+                  </div>
+                  <div class="spot-name" style="${RESERVE_INFO[it.pid]?.level==='must' ? 'color:#dc2626' : ''}">${it.name}</div>
+                </div>
+                <div onclick="event.stopPropagation()" style="flex-shrink:0">${likeBtnHtml(it.pid)}</div>
+              </div>
+              <div class="spot-quote">❝ ${it.sub} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
             </div>
-            <div class="spot-name" style="${RESERVE_INFO[it.pid]?.level==='must' ? 'color:#dc2626' : ''}">${it.name}</div>
-            <div class="spot-quote">❝ ${it.sub} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
           </div>
-          <div class="spot-actions" onclick="event.stopPropagation()">
-            ${likeBtnHtml(it.pid)}
+          <div class="spot-bottom-bar" onclick="event.stopPropagation()">
             <div class="spot-actions-row">
               <button type="button" class="mbtn ${it.plan === 'A' ? 'on-a' : ''}" onclick="setSpotState('${day}','${it.uid}','A')">A</button>
               <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setSpotState('${day}','${it.uid}','B')">B</button>
               <button type="button" class="mbtn ${it.plan === 'pool' ? 'on-p' : ''}" onclick="setSpotState('${day}','${it.uid}','pool')">보관</button>
             </div>
-            <div class="spot-actions-row">
-              <button type="button" class="add-tl-btn" onclick="addToTimeline('${day}','${it.name}','${it.pid}',720)">+탐라</button>
-            </div>
+            <button type="button" class="add-tl-btn" onclick="addToTimeline('${day}','${it.name}','${it.pid}',720)">+탐라</button>
           </div>
         </div>
       `;
@@ -3713,11 +3725,17 @@ function renderTimeline(day) {
       const gapTop = top + height;
       const nextTop = Math.round((next.startMin - 360) * PX_PER_MIN);
       const gapH = nextTop - gapTop;
-      if (gapH >= 14) {
-        const label = getGapTransitLabel(it.pid, next.pid);
+      const label = getGapTransitLabel(it.pid, next.pid);
+      if (gapH >= 16) {
         evsHtml += `
           <div class="tl-gap-box" style="top:${gapTop + 1}px;height:${gapH - 2}px" onclick="openRouteSeg('${it.pid}','${next.pid}')">
             ${label} · 눌러서 이동방법 보기
+          </div>
+        `;
+      } else {
+        evsHtml += `
+          <div class="tl-gap-box" style="top:${Math.max(0, gapTop - 7)}px;height:16px;right:8px;left:auto;padding:0 6px;font-size:10px;border-style:solid;background:var(--card);z-index:4" onclick="openRouteSeg('${it.pid}','${next.pid}')">
+            ${label} ⓘ
           </div>
         `;
       }
