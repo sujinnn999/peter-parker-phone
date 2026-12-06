@@ -1256,6 +1256,47 @@
     z-index: 1;
   }
 
+
+  .cmt-ticker {
+    margin-top: 6px;
+    background: linear-gradient(90deg, #1e1b18, #2d2219);
+    color: #fff7ed;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 5px 9px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(245,158,11,0.18);
+  }
+  .cmt-ticker-tag {
+    background: #f59e0b;
+    color: #191815;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+  .cmt-ticker-track {
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+  }
+  .cmt-ticker-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: cmtScroll 18s linear infinite;
+  }
+  @keyframes cmtScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
 </style>
 </head>
 <body>
@@ -1699,9 +1740,13 @@
     <section class="cmt-box" style="background:var(--card);padding:14px;border-radius:16px;margin-top:12px">
       <div class="cmt-head" style="font-size:15px"><span>💬 전체 여행 코멘트 · 의견 남기기</span><span id="cmtCnt_all" style="font-size:11.5px;color:var(--muted)">0개</span></div>
       <div class="cmt-list" id="cmtList_all"></div>
-      <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+      <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;flex-wrap:wrap">
         <span style="font-size:11.5px;color:var(--muted);font-weight:700;flex-shrink:0">내 닉네임</span>
-        <input id="cmtNick" type="text" placeholder="한 번 입력하면 고정됨 (예: 소미)" maxlength="14" oninput="saveMyNick()" style="width:160px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700">
+        <input id="cmtNick" type="text" placeholder="고정 닉네임 (예: 소미)" maxlength="14" oninput="saveMyNick()" style="width:130px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700">
+        <select id="cmtScope" style="padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700">
+          <option value="all">📢 전체 탭에 띄우기</option>
+          <option value="current">📍 지금 보는 탭에만</option>
+        </select>
       </div>
       <div class="cmt-form">
         <input id="cmtInp_all" type="text" placeholder="일정·숙소·항공에 대한 의견 남기기" maxlength="160" onkeydown="if(event.key==='Enter')addComment('all')">
@@ -3244,6 +3289,98 @@ function onTlPointerUp() {
   } else {
     setTlState(st.day, st.id, st.curMin, st.curDur);
   }
+}
+
+
+const CMT_SECS = ['all'];
+const SCOPE_LABELS = { all:'전체', day1:'Day1', day2:'Day2', day3:'Day3', day4:'Day4', info:'항공·호텔', calc:'동선계산' };
+
+function loadMyNick() {
+  const saved = localStorage.getItem('my_osaka_nick') || '';
+  const el = document.getElementById('cmtNick');
+  if (el && saved) el.value = saved;
+}
+function saveMyNick() {
+  const el = document.getElementById('cmtNick');
+  if (el) localStorage.setItem('my_osaka_nick', el.value.trim());
+}
+
+function getAllComments() {
+  const rows = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('osaka_cmt_')) {
+      try { rows.push({ key: k, ...JSON.parse(localStorage.getItem(k)) }); } catch {}
+    }
+  }
+  rows.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  return rows;
+}
+
+function updateTicker() {
+  const txtEl = document.getElementById('cmtTickerText');
+  const tagEl = document.getElementById('cmtTickerTag');
+  if (!txtEl) return;
+  const tab = (typeof currentDay !== 'undefined' && currentDay) ? currentDay : 'all';
+  const rows = getAllComments().filter(r => {
+    const sc = r.scope || 'all';
+    return sc === 'all' || sc === tab;
+  });
+  if (tagEl) tagEl.textContent = tab === 'all' ? '📢 확성기 · 전체' : '📢 확성기 · ' + (SCOPE_LABELS[tab] || tab);
+  if (!rows.length) {
+    txtEl.textContent = '아래 댓글창에서 코멘트를 남기면 상단 확성기 전광판에 지나가요!';
+  } else {
+    txtEl.textContent = rows.map(r => {
+      const badge = (r.scope && r.scope !== 'all') ? `[${SCOPE_LABELS[r.scope] || r.scope}] ` : '';
+      return `${badge}${r.by || '친구'}: ${r.text}`;
+    }).join('   ✦   ');
+  }
+}
+
+function renderComments(sec) {
+  const listEl = document.getElementById('cmtList_' + sec);
+  const cntEl = document.getElementById('cmtCnt_' + sec);
+  if (!listEl) return;
+  const rows = getAllComments();
+  if (cntEl) cntEl.textContent = rows.length + '개';
+  listEl.innerHTML = rows.length ? rows.map(r => {
+    const sc = r.scope || 'all';
+    const scTag = sc === 'all' ? '전체' : (SCOPE_LABELS[sc] || sc);
+    return `
+    <div class="cmt-item">
+      <div style="min-width:0;word-break:break-word">
+        <span style="font-size:10px;font-weight:700;padding:1px 5px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:4px">${scTag}</span>
+        <b style="color:var(--accent)">${r.by || '친구'}</b> · <span style="font-size:11px;color:var(--muted)">${r.time || ''}</span><br>
+        ${r.text}
+      </div>
+      <button type="button" class="cmt-del" onclick="delComment('${sec}','${r.key}')" title="삭제">✕</button>
+    </div>`;
+  }).join('') : '<div style="font-size:12px;color:var(--muted)">아직 코멘트가 없어요.</div>';
+  updateTicker();
+}
+
+function addComment(sec) {
+  const inp = document.getElementById('cmtInp_' + sec);
+  if (!inp) return;
+  const text = inp.value.trim();
+  if (!text) return;
+  const nickEl = document.getElementById('cmtNick');
+  const by = (nickEl && nickEl.value.trim()) ? nickEl.value.trim() : getUserName();
+  const scEl = document.getElementById('cmtScope');
+  const scope = (scEl && scEl.value === 'current' && currentDay !== 'all') ? currentDay : 'all';
+  const d = new Date();
+  const time = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const key = `osaka_cmt_all_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
+  localStorage.setItem(key, JSON.stringify({ by, text, time, scope, ts: Date.now() }));
+  inp.value = '';
+  renderComments(sec);
+  if (typeof pushCloudState === 'function') pushCloudState();
+}
+
+function delComment(sec, key) {
+  localStorage.removeItem(key);
+  renderComments(sec);
+  if (typeof pushCloudState === 'function') pushCloudState();
 }
 
 (function init() {
