@@ -1511,7 +1511,7 @@
 
   details.fold-sec > summary span:last-child { white-space: nowrap; flex-shrink: 0; }
 
-  .spot-block { display: flex !important; flex-direction: column !important; gap: 8px !important; align-items: stretch !important; }
+  .spot-block, .meal-block { display: flex !important; flex-direction: column !important; gap: 8px !important; align-items: stretch !important; }
   .spot-main-row { display: flex; gap: 10px; align-items: flex-start; width: 100%; }
   .spot-main-row .meal-info { flex: 1; min-width: 0; }
   .spot-head-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
@@ -2868,16 +2868,28 @@ function renderMealBoard(day) {
       <div class="meal-block ${currentPid === it.id ? 'selected' : ''}" draggable="true"
            ondragstart="onDragStart(event, '${day}', '${it.id}')"
            onclick="openPlaceModal('${it.id}')">
-        ${PLACE_PHOTOS[it.id] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.id]}" alt="${it.name}">` : ''}
-        <div class="meal-info">
-          <div class="meal-name" style="${RESERVE_INFO[it.id]?.level==='must' ? 'color:#dc2626' : ''}"><button type="button" class="mbtn" style="margin-right:5px;padding:2px 6px" onclick="event.stopPropagation(); cycleMealType('${day}','${it.id}')" title="눌러서 점심/저녁/간식 변경">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)} ↻</button>${it.name}${resBadgeHtml(it.id)}</div>
-          <div class="spot-quote">❝ ${it.kind} · ${it.note} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
+        <div class="spot-main-row">
+          ${PLACE_PHOTOS[it.id] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.id]}" alt="${it.name}">` : ''}
+          <div class="meal-info">
+            <div class="spot-head-line">
+              <div style="min-width:0">
+                <div class="spot-top" style="margin-bottom:3px">
+                  <button type="button" class="mbtn" style="padding:2px 6px" onclick="event.stopPropagation(); cycleMealType('${day}','${it.id}')" title="눌러서 점심/저녁/간식 변경">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)} ↻</button>
+                  ${resBadgeHtml(it.id)}
+                </div>
+                <div class="meal-name" style="${RESERVE_INFO[it.id]?.level==='must' ? 'color:#dc2626' : ''}">${it.name}</div>
+              </div>
+              <div onclick="event.stopPropagation()" style="flex-shrink:0">${likeBtnHtml(it.id)}</div>
+            </div>
+            <div class="spot-quote">❝ ${it.kind} · ${it.note} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
+          </div>
         </div>
-        <div class="meal-btns" onclick="event.stopPropagation()">
-          ${likeBtnHtml(it.id)}
-          <button type="button" class="mbtn ${it.plan === 'A' ? 'on-a' : ''}" onclick="setMealState('${day}','${it.id}','A')">A</button>
-          <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setMealState('${day}','${it.id}','B')">B</button>
-          <button type="button" class="mbtn ${it.plan === 'pool' ? 'on-p' : ''}" onclick="setMealState('${day}','${it.id}','pool')">보관</button>
+        <div class="spot-bottom-bar" onclick="event.stopPropagation()">
+          <div class="spot-actions-row">
+            <button type="button" class="mbtn ${it.plan === 'A' ? 'on-a' : ''}" onclick="setMealState('${day}','${it.id}','A')">A</button>
+            <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setMealState('${day}','${it.id}','B')">B</button>
+            <button type="button" class="mbtn ${it.plan === 'pool' ? 'on-p' : ''}" onclick="setMealState('${day}','${it.id}','pool')">보관</button>
+          </div>
           <button type="button" class="add-tl-btn" onclick="addToTimeline('${day}','${it.name.replace(/'/g,'')}','${it.id}',750)">+탐라</button>
         </div>
       </div>
