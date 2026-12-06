@@ -2017,9 +2017,23 @@ function applyFlightPlan(updateBudgetInputs = false) {
         '3. 간사이공항역 하차 → T1 출국장 이동 (도보 5분) · 18:20 출발!';
     }
     // Update Day 1 arrival & Day 4 departure defaults in timeline
-    TL_DEFAULTS.day1[0] = { id: 'd1_1', min: 530, dur: 95, name: '공항→숙소(08:50착)', pid: 'hostel' };
-    TL_DEFAULTS.day4[2] = { id: 'd4_3', min: 940, dur: 60, name: '난바→KIX 공항', pid: 'hostel' };
-    TL_DEFAULTS.day4[3] = { id: 'd4_4', min: 1100, dur: 110, name: 'KIX→ICN 귀국(18:20)', pid: 'hostel' };
+    TL_DEFAULTS.day1 = [
+      { id: 'd1_1', min: 530, dur: 95, name: '공항→숙소(08:50착)', pid: 'hostel' },
+      { id: 'd1_2', min: 655, dur: 80, name: '다이마루(포켓몬·점프샵)', pid: 'daimaru_umeda' },
+      { id: 'd1_3', min: 740, dur: 55, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+      { id: 'd1_4', min: 805, dur: 75, name: '치이카와 랜드·리락쿠마', pid: 'chiikawa_umeda' },
+      { id: 'd1_5', min: 885, dur: 90, name: '반다이 남코·PLAZA', pid: 'bandai_umeda' },
+      { id: 'd1_6', min: 980, dur: 95, name: '#C-pla·스카이빌딩 노을', pid: 'umeda_sky' },
+      { id: 'd1_7', min: 1095, dur: 90, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+      { id: 'd1_8', min: 1215, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+    ];
+    TL_DEFAULTS.day4 = [
+      { id: 'd4_1', min: 600, dur: 80, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
+      { id: 'd4_2', min: 685, dur: 100, name: '구로몬·도톤보리 점심', pid: 'kuromon' },
+      { id: 'd4_2b', min: 795, dur: 125, name: '덴덴타운(애니메이트·라신반)', pid: 'animate' },
+      { id: 'd4_3', min: 940, dur: 60, name: '난바→간사이공항(KIX)', pid: 'hostel' },
+      { id: 'd4_4', min: 1100, dur: 110, name: 'KIX→ICN 귀국(18:20)', pid: 'hostel' }
+    ];
     if (updateBudgetInputs) {
       document.getElementById('bFlight').value = 400500;
       document.getElementById('bTransit').value = 57000;
@@ -2039,9 +2053,22 @@ function applyFlightPlan(updateBudgetInputs = false) {
         '3. 한신 개찰구 → 포트라이너 승강장 (역내 도보 7~8분)<br>' +
         '4. 포트라이너 탑승(18분) → 고베공항역 (T2 셔틀·도보 5분)';
     }
-    TL_DEFAULTS.day1[0] = { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국)', pid: 'hostel' };
-    TL_DEFAULTS.day4[2] = { id: 'd4_3', min: 815, dur: 85, name: '고베공항 이동', pid: 'hostel' };
-    TL_DEFAULTS.day4[3] = { id: 'd4_4', min: 970, dur: 125, name: 'UKB→ICN 귀국', pid: 'hostel' };
+    TL_DEFAULTS.day1 = [
+      { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국·짐보관)', pid: 'hostel' },
+      { id: 'd1_2', min: 720, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+      { id: 'd1_3', min: 775, dur: 80, name: '다이마루(포켓몬·점프샵)', pid: 'daimaru_umeda' },
+      { id: 'd1_4', min: 865, dur: 70, name: '치이카와 랜드·리락쿠마', pid: 'chiikawa_umeda' },
+      { id: 'd1_5', min: 940, dur: 90, name: '반다이 남코·PLAZA', pid: 'bandai_umeda' },
+      { id: 'd1_6', min: 1035, dur: 70, name: '#C-pla·차야마치 가챠', pid: 'cpla_umeda' },
+      { id: 'd1_7', min: 1110, dur: 90, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+      { id: 'd1_8', min: 1230, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+    ];
+    TL_DEFAULTS.day4 = [
+      { id: 'd4_1', min: 600, dur: 80, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
+      { id: 'd4_2', min: 685, dur: 105, name: '구로몬·도톤보리 점심', pid: 'kuromon' },
+      { id: 'd4_3', min: 815, dur: 85, name: '난바→고베공항(UKB)', pid: 'hostel' },
+      { id: 'd4_4', min: 970, dur: 125, name: 'UKB→ICN 귀국(16:10)', pid: 'hostel' }
+    ];
     if (updateBudgetInputs) {
       document.getElementById('bFlight').value = 405400;
       document.getElementById('bTransit').value = 52900;
@@ -2862,32 +2889,34 @@ function toggleDone(uid, btn) {
 
 const TL_DEFAULTS = {
   day1: [
-    { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국)', pid: 'hostel' },
-    { id: 'd1_2', min: 720, dur: 80, name: '포켓몬센터', pid: 'daimaru_umeda' },
-    { id: 'd1_3', min: 810, dur: 60, name: '치이카와 랜드', pid: 'chiikawa_umeda' },
-    { id: 'd1_4', min: 880, dur: 90, name: '반다이 남코', pid: 'bandai_umeda' },
-    { id: 'd1_5', min: 985, dur: 75, name: '우메다 가챠', pid: 'cpla_umeda' },
-    { id: 'd1_6', min: 1080, dur: 90, name: '야키니쿠 고리찬', pid: 'gorichan' },
-    { id: 'd1_7', min: 1200, dur: 45, name: '🏨 숙소 복귀', pid: 'hostel' }
+    { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국·짐보관)', pid: 'hostel' },
+    { id: 'd1_2', min: 720, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+    { id: 'd1_3', min: 775, dur: 80, name: '다이마루(포켓몬·점프샵)', pid: 'daimaru_umeda' },
+    { id: 'd1_4', min: 865, dur: 70, name: '치이카와 랜드·리락쿠마', pid: 'chiikawa_umeda' },
+    { id: 'd1_5', min: 940, dur: 90, name: '반다이 남코·PLAZA', pid: 'bandai_umeda' },
+    { id: 'd1_6', min: 1035, dur: 70, name: '#C-pla·차야마치 가챠', pid: 'cpla_umeda' },
+    { id: 'd1_7', min: 1110, dur: 90, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+    { id: 'd1_8', min: 1230, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
   ],
   day2: [
     { id: 'd2_1', min: 450, dur: 50, name: '숙소→USJ 이동', pid: 'hostel' },
-    { id: 'd2_2', min: 510, dur: 600, name: 'USJ 종일', pid: 'usj' },
-    { id: 'd2_3', min: 1140, dur: 110, name: '소라니와온천', pid: 'solaniwa' },
-    { id: 'd2_4', min: 1280, dur: 45, name: '🏨 숙소 복귀', pid: 'hostel' }
+    { id: 'd2_2', min: 510, dur: 600, name: '🎢 USJ 종일', pid: 'usj' },
+    { id: 'd2_3', min: 1130, dur: 120, name: '♨️ 소라니와온천·저녁', pid: 'solaniwa' },
+    { id: 'd2_4', min: 1280, dur: 30, name: '🏨 숙소 복귀', pid: 'hostel' }
   ],
   day3: [
-    { id: 'd3_1', min: 570, dur: 150, name: '치쿠린 대나무숲', pid: 'chikurin' },
-    { id: 'd3_2', min: 735, dur: 75, name: '기주로 점심', pid: 'kijuro' },
-    { id: 'd3_3', min: 830, dur: 120, name: '도에이 영화촌', pid: 'toei_park' },
-    { id: 'd3_4', min: 1000, dur: 80, name: '키디랜드 교토', pid: 'kiddyland_kyoto' },
-    { id: 'd3_5', min: 1150, dur: 45, name: '🏨 숙소 복귀', pid: 'hostel' }
+    { id: 'd3_0', min: 490, dur: 85, name: '숙소→교토 아라시야마', pid: 'hostel' },
+    { id: 'd3_1', min: 575, dur: 130, name: '치쿠린 대나무숲·도게쓰교', pid: 'chikurin' },
+    { id: 'd3_2', min: 715, dur: 65, name: '점심 · 기주로·미피키친', pid: 'kijuro' },
+    { id: 'd3_3', min: 795, dur: 135, name: '도에이 우즈마사 영화촌', pid: 'toei_park' },
+    { id: 'd3_4', min: 960, dur: 105, name: '가와라마치·키디랜드 교토', pid: 'kiddyland_kyoto' },
+    { id: 'd3_5', min: 1125, dur: 45, name: '🏨 숙소 복귀', pid: 'hostel' }
   ],
   day4: [
-    { id: 'd4_1', min: 600, dur: 80, name: '파르코 치이카와', pid: 'chiikawa_shinsaibashi' },
-    { id: 'd4_2', min: 690, dur: 90, name: '구로몬·도톤보리', pid: 'kuromon' },
-    { id: 'd4_3', min: 815, dur: 85, name: '고베공항 이동', pid: 'hostel' },
-    { id: 'd4_4', min: 970, dur: 125, name: 'UKB→ICN 귀국', pid: 'hostel' }
+    { id: 'd4_1', min: 600, dur: 80, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
+    { id: 'd4_2', min: 685, dur: 105, name: '구로몬·도톤보리 점심', pid: 'kuromon' },
+    { id: 'd4_3', min: 815, dur: 85, name: '난바→고베공항(UKB)', pid: 'hostel' },
+    { id: 'd4_4', min: 970, dur: 125, name: 'UKB→ICN 귀국(16:10)', pid: 'hostel' }
   ]
 };
 
