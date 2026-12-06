@@ -1479,6 +1479,8 @@
     color: #e11d48;
   }
 
+
+  details.fold-sec > summary span:last-child { white-space: nowrap; flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -1734,6 +1736,37 @@
         </div>
         </details>
 
+        
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>🏨 대안 숙소 플랜 B · C · D · E (1/24~27 · 여성 8명 독채!)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:6px;display:grid;gap:8px">
+            <div class="t-leg">
+              <div class="t-leg-title">🅱️ 숙소 플랜 B · 青い城 (욕실 3개 · 1인 약 2.5만!)</div>
+              • <b>구성</b>: 단독 3베드룸 아파트 (72㎡ · <b>침실 3 · 욕실 3</b> · 침대 5개)<br>
+              • <b>위치/평점</b>: 지하철 연결 · 부킹닷컴 <b>8.3 매우 좋음</b><br>
+              • <b>3박 8명 총액</b>: ₩149,431 + 세금 ₩53,459 = <b>총 ₩202,890 (1인 ₩25,361)</b><br>
+              • 8명 여자끼리 씻을 때 욕실 3개라 제일 편해요!
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">©️ 숙소 플랜 C · 難波心斎橋10 minutes民宿4号室 (침대 10개!)</div>
+              • <b>구성</b>: 단독 3베드룸 아파트 (60㎡ · 침실 3 · 욕실 1 · <b>침대/요이불 10개</b>)<br>
+              • <b>위치/평점</b>: 난바/신사이바시 권역 · <b>평점 8.9 (위치 9.4)</b><br>
+              • <b>3박 8명 총액</b>: ₩152,123 + 세금 ₩74,134 = <b>총 ₩226,257 (1인 ₩28,282)</b>
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">🇩 숙소 플랜 D · hite yoshino 402 (평점 9.3 최고 · 무료취소)</div>
+              • <b>구성</b>: 다이코쿠초역 도보 5분 · 난바 인근 단독 아파트 (50㎡ · 무료 취소)<br>
+              • <b>위치/평점</b>: 지하철 연결 · <b>평점 9.3 최고</b><br>
+              • <b>3박 8명 총액</b>: ₩198,926 + 세금 ₩41,186 = <b>총 ₩240,112 (1인 ₩30,014)</b>
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">🇪 숙소 플랜 E · Sakura House (4베드룸 단독주택 · 욕실 2개)</div>
+              • <b>구성</b>: 난바 직통 쓰루하시 · <b>4베드룸 단독주택 80㎡ · 욕실 2개</b> · 무료 취소<br>
+              • <b>3박 8명 총액</b>: ₩205,104 + 세금 ₩35,420 = <b>총 ₩240,524 (1인 ₩30,066)</b>
+            </div>
+            <a class="pm-link" style="display:inline-block;text-align:center;text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;font-size:12.5px" href="https://www.booking.com/searchresults.ko.html?ss=%EC%98%A4%EC%82%AC%EC%B9%B4&checkin=2027-01-24&checkout=2027-01-27&group_adults=8&no_rooms=2&group_children=0&order=price">🔗 부킹닷컴 1/24~27 (8명) 바로 보기 ↗</a>
+          </div>
+        </details>
         <details class="fold-sec" style="margin-top:0">
           <summary><span>🏨 숙소 정리 (1/25~28 · 8명)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
           <div style="padding-top:4px">
@@ -1903,6 +1936,7 @@
             <button type="button" class="mbtn" onclick="setBudgetPreset(405400,482000,95000,52900)">플랜A (1/25·UKB)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(400500,482000,95000,57000)">플랜B (ICN)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(437100,482000,95000,57000)">플랜C (GMP)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(400500,202890,95000,57000)">숙소B (20.3만)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(344000,482000,95000,30600)">최저가 (교토제외)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(405400,482000,220000,60000)">USJ익스+리무진</button>
           </div>
