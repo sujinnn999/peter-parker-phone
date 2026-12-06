@@ -4637,6 +4637,17 @@ function renderWishes() {
 
 const FEED_DEFAULTS = [
   {
+    id: 'def_martlist',
+    cat: '🍙 쇼핑/먹거리',
+    title: '🛒 일본 편의점·마트(로손·세븐·패미마·칼디·이온 등) 먹킷 이미지 모음!',
+    imgs: ['photos/mart_lawson.jpg','photos/mart_711.jpg','photos/mart_famima.jpg','photos/mart_ministop.jpg','photos/mart_yamazaki.jpg','photos/mart_kaldi.jpg','photos/mart_aeon.jpg','photos/mart_gyomu.jpg','photos/mart_seijo.jpg'],
+    body: '[또떠남 꿀조합 추가!]\n• **패밀리마트**: 컵라면 마라탕(강추!), 일본 신라면+동파육+맛계란 조합, 도쿄바나나 아이스크림\n• **로손**: 피자 포테이토 맛 치타라(강추!), 가르보 초콜릿\n• **세븐일레븐**: 슈가 버터 샌드 트리, 카스테라\n• **돈키호테**: **모리나가 베이크 치즈케이크(강추!)**, 군고구마 라떼 포션, 타마고 카케\n\n[아래 이미지로 한눈에 보기!]',
+    link: '',
+    by: '소미 공유',
+    time: '먹킷 총정리',
+    ts: 1700000016
+  },
+  {
     id: 'def_convfood',
     cat: '🍙 쇼핑/먹거리',
     title: '🍙 일본 편의점 꼭 먹어야 할 간식·야식 모음 (릴스!)',
@@ -4861,6 +4872,7 @@ function openBlogModal(id) {
     .replace(/\n?\*\*(\d+\.[^*]+)\*\*/g, '<span class="blog-h">$1</span>')
     .replace(/\[([^\]]+)\]/g, '<span class="blog-h">$1</span>')
     .replace(/\*\*(.+?)\*\*/g, '<span class="blog-em">$1</span>');
+    + (r.imgs && r.imgs.length ? '<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">' + r.imgs.map(src => '<img src="'+src+'" style="width:100%;border-radius:10px;border:1px solid var(--border)" loading="lazy">').join('') + '</div>' : '');
   document.getElementById('bmLinkWrap').innerHTML = r.link
     ? `<a class="feed-link" href="${r.link}" target="_blank" rel="noopener">🔗 참고 링크 열기 ↗</a>`
     : '';
