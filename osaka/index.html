@@ -1202,20 +1202,20 @@ function renderSpotBoard(day) {
 
 const MEALS = {
   day1: [
-    { id: 'mugito', name: '무기토 멘스케', kind: '라멘', note: 'HEP FIVE/차야마치 → 라멘집 도보 6분', def: 'A' },
-    { id: 'moheji', name: '모헤지 우메다 루쿠아점', kind: '몬자야키', note: '다이마루/한큐 → 루쿠아 10F 도보 4분', def: 'B' },
-    { id: 'gorichan', name: '야키니쿠 고리짱 우메다 본점', kind: '야키니쿠', note: 'HEP FIVE → 야키니쿠집 도보 4분', def: 'A' },
-    { id: 'nikuno_asatsu', name: '니쿠노 아사츠', kind: '샤부·스키야키', note: 'HEP FIVE → 오하츠텐진 도보 6분', def: 'B' }
+    { id: 'mugito', meal: '점심', name: '무기토 멘스케', kind: '라멘', note: '차야마치/HEP FIVE → 라멘집 도보 6분', def: 'A' },
+    { id: 'moheji', meal: '점심', name: '모헤지 우메다 루쿠아점', kind: '몬자야키', note: '다이마루/한큐 → 루쿠아 10F 도보 4분', def: 'B' },
+    { id: 'gorichan', meal: '저녁', name: '야키니쿠 고리짱 우메다 본점', kind: '야키니쿠', note: 'HEP FIVE → 야키니쿠집 도보 4분', def: 'A' },
+    { id: 'nikuno_asatsu', meal: '저녁', name: '니쿠노 아사츠', kind: '샤부·스키야키', note: 'HEP FIVE → 오하츠텐진 도보 6분', def: 'B' }
   ],
   day3: [
-    { id: 'kijuro', name: '아라시야마 키주로', kind: '와규 스테이크', note: '치쿠린 입구 → 키주로 도보 7분', def: 'A' },
-    { id: 'miffy_arashiyama', name: '미피 사쿠라 키친', kind: '베이커리·간식', note: '치쿠린 입구 → 미피 키친 도보 7분', def: 'B' },
-    { id: 'rilakkuma_arashiyama', name: '리락쿠마 카페', kind: '테마 카페', note: '미피 키친 → 리락쿠마 카페 도보 2분', def: 'pool' }
+    { id: 'kijuro', meal: '점심', name: '아라시야마 키주로', kind: '와규 스테이크', note: '치쿠린 입구 → 키주로 도보 7분', def: 'A' },
+    { id: 'miffy_arashiyama', meal: '점심', name: '미피 사쿠라 키친', kind: '베이커리·간식', note: '치쿠린 입구 → 미피 키친 도보 7분', def: 'B' },
+    { id: 'rilakkuma_arashiyama', meal: '간식·저녁', name: '리락쿠마 카페 / 오사카 복귀 후 식사', kind: '테마 카페', note: '미피 키친 → 리락쿠마 카페 도보 2분', def: 'A' }
   ],
   day4: [
-    { id: 'fukutaro', name: '후쿠타로 본점', kind: '오코노미야키', note: '치쿠린 입구 → 미피 키친 도보 7분', def: 'A' },
-    { id: 'gyukatsu_tomita', name: '규카츠 토미타 난바점', kind: '규카츠', note: 'HEP FIVE → 오하츠텐진 도보 6분', def: 'B' },
-    { id: 'kukuru', name: '타코야키 쿠쿠루 도톤보리', kind: '타코야키', note: '산리오 신사이바시 → 쿠쿠루 도보 5분', def: 'pool' }
+    { id: 'fukutaro', meal: '점심', name: '후쿠타로 본점', kind: '오코노미야키', note: '도톤보리/산리오 → 후쿠타로 도보 7분', def: 'A' },
+    { id: 'gyukatsu_tomita', meal: '점심', name: '규카츠 토미타 난바점', kind: '규카츠', note: '도톤보리 → 난바 규카츠 도보 6분', def: 'B' },
+    { id: 'kukuru', meal: '간식', name: '타코야키 쿠쿠루 도톤보리', kind: '타코야키', note: '산리오 신사이바시 → 쿠쿠루 도보 5분', def: 'pool' }
   ]
 };
 
@@ -1333,7 +1333,7 @@ function renderMealBoard(day) {
            ondragstart="onDragStart(event, '${day}', '${it.id}')"
            onclick="selectPlace('${it.id}')">
         <div class="meal-info">
-          <div class="meal-name">${it.name}</div>
+          <div class="meal-name"><span class="slot" style="margin-right:4px">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)}</span>${it.name}</div>
           <div class="meal-meta">
             <span>${it.kind} · ${it.note}</span>
             ${it.by ? `<span class="who-tag">${it.by}</span>` : ''}
