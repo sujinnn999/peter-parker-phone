@@ -113,13 +113,42 @@
     gap: 16px;
     padding: 12px 14px 0;
   }
+  .ipad-tl-panel { display: none; }
   @media (min-width: 820px) {
     .layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr) 390px;
       align-items: start;
+      gap: 16px;
     }
-    .days {
+    .tabs-wrap {
+      grid-column: 1;
       min-width: 0;
+    }
+    .ipad-tl-panel {
+      display: block;
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 12px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.04);
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
+    }
+    .day-body-grid {
+      grid-template-columns: 1fr !important;
+    }
+    .day-body-grid > details.fold-sec {
+      display: none;
+    }
+    .layout.chat-wide {
+      grid-template-columns: 1fr;
+    }
+    .layout.chat-wide .ipad-tl-panel {
+      display: none;
     }
     .layout.chat-wide {
       grid-template-columns: 1fr;
@@ -2010,6 +2039,18 @@
       </div>
     </section>
   </div>
+  <aside class="ipad-tl-panel" id="ipadTimelinePanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px">
+      <div style="font-size:15px;font-weight:800">⏰ 06~24시 타임라인</div>
+      <div style="display:flex;gap:4px" id="ipadTlTabs">
+        <button type="button" class="mbtn" data-tday="day1" onclick="setIpadTlDay('day1')">D1</button>
+        <button type="button" class="mbtn" data-tday="day2" onclick="setIpadTlDay('day2')">D2</button>
+        <button type="button" class="mbtn" data-tday="day3" onclick="setIpadTlDay('day3')">D3</button>
+        <button type="button" class="mbtn" data-tday="day4" onclick="setIpadTlDay('day4')">D4</button>
+      </div>
+    </div>
+    <div id="ipadTlRailWrap"></div>
+  </aside>
 </div>
 
 
@@ -3259,6 +3300,7 @@ function selectPlace(pid, el) {
 }
 
 function filterDay(day, btn) {
+  if (['day1','day2','day3','day4'].includes(day)) setIpadTlDay(day);
   currentDay = day;
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
@@ -3387,8 +3429,8 @@ function addToTimeline(day, name, pid, defaultMin) {
   pushCloudState();
 }
 
-function addCustomTl(day) {
-  const inp = document.getElementById('tlInp_' + day);
+function addCustomTl(day, inputId) {
+  const inp = document.getElementById(inputId || ('tlInp_' + day));
   if (!inp) return;
   const val = inp.value.trim();
   if (!val) return;
@@ -3482,6 +3524,27 @@ function getGapTransitLabel(pidA, pidB) {
   return '🚃 ' + Math.round(km * 3.5 + 14) + '분';
 }
 
+
+let ipadTlDay = 'day1';
+function setIpadTlDay(d) {
+  ipadTlDay = d;
+  document.querySelectorAll('#ipadTlTabs .mbtn').forEach(b => {
+    const on = b.getAttribute('data-tday') === d;
+    b.style.background = on ? 'var(--accent)' : '';
+    b.style.color = on ? '#fff' : '';
+  });
+  renderIpadTimeline();
+}
+function renderIpadTimeline() {
+  const wrap = document.getElementById('ipadTlRailWrap');
+  const src = document.getElementById('tlRail_' + ipadTlDay);
+  if (!wrap || !src) return;
+  wrap.innerHTML = src.innerHTML
+    .replace('id="tlInp_' + ipadTlDay + '"', 'id="ipadTlInp_' + ipadTlDay + '"')
+    .replace("addCustomTl('" + ipadTlDay + "')", "addCustomTl('" + ipadTlDay + "','ipadTlInp_" + ipadTlDay + "')")
+    .replace('id="tlCal_' + ipadTlDay + '"', 'id="ipadTlCal_' + ipadTlDay + '"');
+}
+
 function renderTimeline(day) {
   const el = document.getElementById('tlRail_' + day);
   if (!el) return;
@@ -3555,6 +3618,7 @@ function renderTimeline(day) {
     </div>
     <div class="tl-cal" id="tlCal_${day}">${rowsHtml}${evsHtml}</div>
   `;
+  if (day === ipadTlDay) renderIpadTimeline();
 }
 
 let PTR_STATE = null;
@@ -3857,9 +3921,7 @@ function sendChatMsg() {
   loadBudget();
   applyFlightPlan(false);
   drawRouteSvg('all');
-  pullCloudState(true);
-  setInterval(() => pullCloudState(true), 4000);
-  window.addEventListener('focus', () => pullCloudState(true));
+  setIpadTlDay('day1');
 })();
 </script>
 </body>
