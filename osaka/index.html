@@ -862,6 +862,70 @@
     margin-bottom: 6px;
   }
 
+
+  .tl-modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 999;
+    padding: 14px;
+  }
+  .tl-modal-bg.open { display: flex; }
+  .tl-modal {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+  }
+  .tl-modal h3 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+  .tl-modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .tl-modal-grid label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    display: block;
+  }
+  .tl-modal-grid select {
+    width: 100%;
+    margin-top: 5px;
+    padding: 9px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+  }
+  .tl-modal-btns {
+    display: flex;
+    gap: 8px;
+  }
+  .tl-modal-btns button {
+    flex: 1;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
 </style>
 </head>
 <body>
@@ -1157,6 +1221,29 @@
 
     <div class="excluded">
       <strong>동선상 뺀 곳:</strong> 간사이 사이클 스포츠센터(왕복 3시간) · 컵라면 박물관(화요일 휴무·교외) · 해유관(베이 지역 분리 — 교토 대신 오사카만 돌 때 추천)
+    </div>
+  </div>
+</div>
+
+
+<div class="tl-modal-bg" id="tlModalBg" onclick="if(event.target===this)closeTlModal()">
+  <div class="tl-modal">
+    <h3 id="tlModalTitle">⏰ 시간 설정</h3>
+    <div class="tl-modal-grid">
+      <label>시작 시간
+        <select id="tlStartSel"></select>
+      </label>
+      <label>끝나는 시간
+        <select id="tlEndSel"></select>
+      </label>
+    </div>
+    <div class="tl-modal-btns" style="margin-bottom:8px">
+      <button type="button" style="background:var(--bg);color:var(--ink);border:1px solid var(--line)" onclick="tlModalPin()">📍 지도 핀 보기</button>
+      <button type="button" style="background:var(--plan-a-soft);color:var(--plan-a)" onclick="tlModalDelete()">🗑️ 빼기</button>
+    </div>
+    <div class="tl-modal-btns">
+      <button type="button" style="background:var(--bg);color:var(--muted);border:1px solid var(--line)" onclick="closeTlModal()">취소</button>
+      <button type="button" style="background:var(--accent);color:#fff" onclick="saveTlModal()">저장</button>
     </div>
   </div>
 </div>
@@ -1902,6 +1989,59 @@ function onTlDrop(e, day, hour) {
   tlDrag = null;
 }
 
+
+let ACTIVE_TL_EDIT = null;
+
+function buildTimeOptions(sel, minVal, maxVal, step = 10) {
+  let out = '';
+  for (let m = minVal; m <= maxVal; m += step) {
+    out += `<option value="${m}">${fmtMin(m)}</option>`;
+  }
+  sel.innerHTML = out;
+}
+
+function openTlModal(day, id, name, pid, min, dur) {
+  ACTIVE_TL_EDIT = { day, id, pid };
+  document.getElementById('tlModalTitle').textContent = '⏰ ' + name;
+  const sSel = document.getElementById('tlStartSel');
+  const eSel = document.getElementById('tlEndSel');
+  buildTimeOptions(sSel, 360, 1410, 10);
+  buildTimeOptions(eSel, 370, 1440, 10);
+  const roundedStart = Math.round(min / 10) * 10;
+  const roundedEnd = Math.min(1440, Math.max(roundedStart + 10, Math.round((min + dur) / 10) * 10));
+  sSel.value = String(roundedStart);
+  eSel.value = String(roundedEnd);
+  document.getElementById('tlModalBg').classList.add('open');
+}
+
+function closeTlModal() {
+  document.getElementById('tlModalBg').classList.remove('open');
+  ACTIVE_TL_EDIT = null;
+}
+
+function saveTlModal() {
+  if (!ACTIVE_TL_EDIT) return;
+  const start = parseInt(document.getElementById('tlStartSel').value, 10);
+  const end = parseInt(document.getElementById('tlEndSel').value, 10);
+  const dur = Math.max(10, end - start);
+  setTlState(ACTIVE_TL_EDIT.day, ACTIVE_TL_EDIT.id, start, dur);
+  closeTlModal();
+}
+
+function tlModalPin() {
+  if (!ACTIVE_TL_EDIT) return;
+  const pid = ACTIVE_TL_EDIT.pid;
+  closeTlModal();
+  selectPlace(pid);
+}
+
+function tlModalDelete() {
+  if (!ACTIVE_TL_EDIT) return;
+  const { day, id } = ACTIVE_TL_EDIT;
+  closeTlModal();
+  removeTlItem(day, id);
+}
+
 function renderTimeline(day) {
   const el = document.getElementById('tlRail_' + day);
   if (!el) return;
@@ -1925,7 +2065,7 @@ function renderTimeline(day) {
 
   const items = [...baseItems, ...customItems].sort((a, b) => a.min - b.min);
 
-  let html = `<div class="tl-rail-head"><span>⏰ 06~24시</span><span>드래그/▲▼</span></div>
+  let html = `<div class="tl-rail-head"><span>⏰ 06~24시</span><span>눌러서 시간 설정</span></div>
     <div class="tl-custom-add">
       <input id="tlInp_${day}" type="text" placeholder="직접 추가" maxlength="20">
       <button type="button" onclick="addCustomTl('${day}')">+</button>
@@ -1942,19 +2082,14 @@ function renderTimeline(day) {
       const dur = it.dur || 60;
       const endMin = Math.min(1440, it.min + dur);
       const extraPad = Math.min(28, Math.max(0, Math.round((dur - 30) / 30) * 5));
-      html += `<div class="tl-blk" style="padding-bottom:${4 + extraPad}px" draggable="true" ondragstart="onTlDragStart(event,'${day}','${it.id}')" onclick="selectPlace('${it.pid}')">
-        <div class="tl-blk-top">
-          <span>${fmtMin(it.min)}~${fmtMin(endMin)} (${dur}분)</span>
-          <span class="tl-nudge" onclick="event.stopPropagation()">
-            <button type="button" title="시작 30분 앞당기기" onclick="setTlState('${day}','${it.id}',${it.min - 30},${dur})">▲</button>
-            <button type="button" title="시작 30분 미루기" onclick="setTlState('${day}','${it.id}',${it.min + 30},${dur})">▼</button>
-            <button type="button" title="30분 줄이기" onclick="setTlState('${day}','${it.id}',${it.min},${dur - 30})">−</button>
-            <button type="button" title="30분 늘리기" onclick="setTlState('${day}','${it.id}',${it.min},${dur + 30})">+</button>
-            <button type="button" title="타임라인에서 빼기" onclick="removeTlItem('${day}','${it.id}')">×</button>
-          </span>
+      const safeName = it.name.replace(/'/g, '');
+      html += `<div class="tl-blk" style="padding:6px 8px ${6 + extraPad}px" draggable="true" ondragstart="onTlDragStart(event,'${day}','${it.id}')" onclick="openTlModal('${day}','${it.id}','${safeName}','${it.pid}',${it.min},${dur})">
+        <div class="tl-blk-top" style="font-size:11px;margin-bottom:2px">
+          <span>${fmtMin(it.min)} ~ ${fmtMin(endMin)}</span>
+          <span style="font-size:10px;color:var(--muted);font-weight:600">수정 ✎</span>
         </div>
-        <div class="tl-blk-name">${it.name}</div>
-        ${it.by ? `<div class="tl-blk-by">${it.by}</div>` : ''}
+        <div class="tl-blk-name" style="font-size:12.5px">${it.name}</div>
+        ${it.by ? `<div class="tl-blk-by" style="font-size:10px">${it.by}</div>` : ''}
       </div>`;
     });
     html += `</div>`;
