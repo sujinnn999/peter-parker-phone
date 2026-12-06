@@ -993,7 +993,7 @@
   .tl-ev {
     position: absolute;
     left: 44px;
-    right: 6px;
+    right: 74px;
     background: var(--accent-soft);
     border: 1px solid var(--accent);
     border-left: 4px solid var(--accent);
@@ -1082,10 +1082,10 @@
   .tl-gap {
     position: absolute;
     left: 52px;
-    right: 12px;
+    right: 6px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     pointer-events: none;
     z-index: 1;
   }
@@ -2734,7 +2734,7 @@ function renderTimeline(day) {
         evsHtml += `
           <div class="tl-gap" style="top:${gapTop}px;height:${gapH}px">
             <div class="tl-gap-line"></div>
-            ${gapH >= 16 ? `<span class="tl-gap-pill">${label}</span>` : ''}
+            ${gapH >= 8 ? `<span class="tl-gap-pill">${label}</span>` : ''}
           </div>
         `;
       }
