@@ -1066,38 +1066,38 @@ const ROUTES = {
 
 const SPOTS_DATA = {
   day1: [
-    { uid: 'day1_hostel_0', pid: 'hostel', slot: '11:30', name: '숙소 짐 보관 후 출발', sub: '도보 6분 → 마쓰야마치역', def: 'A' },
-    { uid: 'day1_daimaru_umeda_1', pid: 'daimaru_umeda', slot: '12:00', name: '포켓몬센터 오사카', sub: '다이마루 13F · 도보 3분', def: 'A' },
-    { uid: 'day1_jump_shop_2', pid: 'jump_shop', slot: '오후', name: '점프 샵 우메다점', sub: '다이마루 13F 같은 층', def: 'A' },
-    { uid: 'day1_chiikawa_umeda_3', pid: 'chiikawa_umeda', slot: '오후', must: true, name: '치이카와 랜드 우메다', sub: '한큐 산반가이 · 도보 5분', def: 'A' },
-    { uid: 'day1_rilakkuma_umeda_4', pid: 'rilakkuma_umeda', slot: '오후', name: '리락쿠마 스토어', sub: '한큐 산반가이 같은 건물', def: 'A' },
-    { uid: 'day1_chiikawa_bakery_5', pid: 'chiikawa_bakery', slot: '오후', name: '치이카와 베이커리', sub: '도보 7분', def: 'A' },
-    { uid: 'day1_bandai_umeda_6', pid: 'bandai_umeda', slot: '오후', must: true, name: '반다이 남코 크로스 스토어', sub: 'HEP FIVE 8·9F · 도보 8분', def: 'A' },
-    { uid: 'day1_plaza_hep_7', pid: 'plaza_hep', slot: '오후', name: 'PLAZA HEP FIVE점', sub: '같은 건물', def: 'B' },
-    { uid: 'day1_cpla_umeda_8', pid: 'cpla_umeda', slot: '오후', name: '#C-pla 차야마치 (가챠)', sub: '도보 4분', def: 'A' },
-    { uid: 'day1_gacha_mori_9', pid: 'gacha_mori', slot: '오후', name: '가챠가챠노모리 차야마치', sub: '도보 2분', def: 'B' },
-    { uid: 'day1_umeda_loft_10', pid: 'umeda_loft', slot: '오후', name: 'Umeda LOFT', sub: '도보 7분', def: 'B' },
-    { uid: 'day1_umeda_sky_15', pid: 'umeda_sky', slot: '밤', name: '우메다 스카이빌딩 야경', sub: '도보 12분', def: 'A' }
+    { uid: 'day1_hostel_0', pid: 'hostel', slot: '11:30', name: '숙소 짐 보관 후 출발', sub: '숙소 → 마쓰야마치역 도보 6분', def: 'A' },
+    { uid: 'day1_daimaru_umeda_1', pid: 'daimaru_umeda', slot: '12:00', name: '포켓몬센터 오사카', sub: '우메다역 남쪽 개찰구 → 다이마루 13F 도보 6~8분', def: 'A' },
+    { uid: 'day1_jump_shop_2', pid: 'jump_shop', slot: '오후', name: '점프 샵 우메다점', sub: '포켓몬센터(다이마루 13F) → 같은 층 도보 1분', def: 'A' },
+    { uid: 'day1_chiikawa_umeda_3', pid: 'chiikawa_umeda', slot: '오후', must: true, name: '치이카와 랜드 우메다', sub: '다이마루 우메다 → 한큐 산반가이 B1F 도보 5분', def: 'A' },
+    { uid: 'day1_rilakkuma_umeda_4', pid: 'rilakkuma_umeda', slot: '오후', name: '리락쿠마 스토어', sub: '치이카와 랜드 → 같은 한큐 산반가이 내 도보 1분', def: 'A' },
+    { uid: 'day1_chiikawa_bakery_5', pid: 'chiikawa_bakery', slot: '오후', name: '치이카와 베이커리', sub: '한큐 산반가이 → 우메다 3-2-2(3F) 도보 7분', def: 'A' },
+    { uid: 'day1_bandai_umeda_6', pid: 'bandai_umeda', slot: '오후', must: true, name: '반다이 남코 크로스 스토어', sub: '치이카와 베이커리 → HEP FIVE 8·9F 도보 8분', def: 'A' },
+    { uid: 'day1_plaza_hep_7', pid: 'plaza_hep', slot: '오후', name: 'PLAZA HEP FIVE점', sub: '반다이 남코 → 같은 HEP FIVE 건물 내 도보 2분', def: 'B' },
+    { uid: 'day1_cpla_umeda_8', pid: 'cpla_umeda', slot: '오후', name: '#C-pla 차야마치 (가챠)', sub: 'HEP FIVE → 차야마치 도보 4분', def: 'A' },
+    { uid: 'day1_gacha_mori_9', pid: 'gacha_mori', slot: '오후', name: '가챠가챠노모리 차야마치', sub: '#C-pla → 차야마치 옆골목 도보 2분', def: 'B' },
+    { uid: 'day1_umeda_loft_10', pid: 'umeda_loft', slot: '오후', name: 'Umeda LOFT', sub: '가챠가챠노모리 → 로프트 도보 7분', def: 'B' },
+    { uid: 'day1_umeda_sky_15', pid: 'umeda_sky', slot: '밤', name: '우메다 스카이빌딩 야경', sub: '차야마치/로프트 → 스카이빌딩 도보 12분', def: 'A' }
   ],
   day2: [
-    { uid: 'day2_usj_0', pid: 'usj', slot: '종일', must: true, name: '유니버설 스튜디오 재팬', sub: '07:30 숙소 출발 오픈런', def: 'A' },
-    { uid: 'day2_solaniwa_1', pid: 'solaniwa', slot: '밤(선택)', name: '소라니와온천', sub: 'JR 벤텐초역 · 2정거장', def: 'B' }
+    { uid: 'day2_usj_0', pid: 'usj', slot: '종일', must: true, name: '유니버설 스튜디오 재팬', sub: '유니버설시티역 개찰구 → USJ 게이트 도보 6~7분', def: 'A' },
+    { uid: 'day2_solaniwa_1', pid: 'solaniwa', slot: '밤(선택)', name: '소라니와온천', sub: 'JR 벤텐초역 북쪽 출구 → 직결 통로 도보 4분', def: 'B' }
   ],
   day3: [
-    { uid: 'day3_chikurin_0', pid: 'chikurin', slot: '오전', name: '아라시야마 치쿠린', sub: '역에서 도보 12분', def: 'A' },
-    { uid: 'day3_toei_park_4', pid: 'toei_park', slot: '오후(선택)', name: '도에이 우즈마사영화촌', sub: '란덴 전철 10분', def: 'B' },
-    { uid: 'day3_kiddyland_kyoto_5', pid: 'kiddyland_kyoto', slot: '오후(선택)', name: '키디랜드 교토 가와라마치', sub: '오사카 복귀 경유', def: 'pool' }
+    { uid: 'day3_chikurin_0', pid: 'chikurin', slot: '오전', name: '아라시야마 치쿠린', sub: '한큐/JR 아라시야마역 → 치쿠린 도보 12~15분', def: 'A' },
+    { uid: 'day3_toei_park_4', pid: 'toei_park', slot: '오후(선택)', name: '도에이 우즈마사영화촌', sub: '란덴 우즈마사코류지역 → 영화촌 도보 5분', def: 'B' },
+    { uid: 'day3_kiddyland_kyoto_5', pid: 'kiddyland_kyoto', slot: '오후(선택)', name: '키디랜드 교토 가와라마치', sub: '한큐 교토카와라마치역 → 매장 도보 3분', def: 'pool' }
   ],
   day4: [
-    { uid: 'day4_chiikawa_shinsaibashi_0', pid: 'chiikawa_shinsaibashi', slot: '10:00', must: true, name: '치이카와 랜드 신사이바시', sub: '파르코 6F · 도보 13분', def: 'A' },
-    { uid: 'day4_sylvanian_shinsaibashi_1', pid: 'sylvanian_shinsaibashi', slot: '오전', name: '실바니아 패밀리', sub: '다이마루 바로 옆', def: 'A' },
-    { uid: 'day4_sanrio_shinsaibashi_2', pid: 'sanrio_shinsaibashi', slot: '오전', name: '산리오 신사이바시점', sub: '도보 4분', def: 'A' },
-    { uid: 'day4_kuromon_6', pid: 'kuromon', slot: '점심 전후', name: '구로몬 시장', sub: '도톤보리 도보 5분', def: 'A' },
-    { uid: 'day4_animate_7', pid: 'animate', slot: '여유시', name: '애니메이트 닛폰바시', sub: '도보 6분', def: 'B' },
-    { uid: 'day4_lashinbang_8', pid: 'lashinbang', slot: '여유시', name: '라신반 닛폰바시', sub: '도보 1분', def: 'B' },
-    { uid: 'day4_melonbooks_9', pid: 'melonbooks', slot: '여유시', name: '멜론북스 닛폰바시', sub: '도보 1분', def: 'pool' },
-    { uid: 'day4_mandarake_10', pid: 'mandarake', slot: '여유시', name: '만다라케 그랜드카오스', sub: '도보 3분', def: 'pool' },
-    { uid: 'day4_namba_yasaka_11', pid: 'namba_yasaka', slot: '여유시', name: '난바 야사카 신사', sub: '도보 10분', def: 'pool' }
+    { uid: 'day4_chiikawa_shinsaibashi_0', pid: 'chiikawa_shinsaibashi', slot: '10:00', must: true, name: '치이카와 랜드 신사이바시', sub: '숙소 → 신사이바시 파르코 6F 도보 13분', def: 'A' },
+    { uid: 'day4_sylvanian_shinsaibashi_1', pid: 'sylvanian_shinsaibashi', slot: '오전', name: '실바니아 패밀리', sub: '신사이바시 파르코 → 바로 옆 다이마루 도보 1분', def: 'A' },
+    { uid: 'day4_sanrio_shinsaibashi_2', pid: 'sanrio_shinsaibashi', slot: '오전', name: '산리오 신사이바시점', sub: '다이마루 신사이바시 → 산리오 도보 4분', def: 'A' },
+    { uid: 'day4_kuromon_6', pid: 'kuromon', slot: '점심 전후', name: '구로몬 시장', sub: '도톤보리 중심 → 구로몬 시장 도보 5분', def: 'A' },
+    { uid: 'day4_animate_7', pid: 'animate', slot: '여유시', name: '애니메이트 닛폰바시', sub: '구로몬 시장 → 덴덴타운 애니메이트 도보 6분', def: 'B' },
+    { uid: 'day4_lashinbang_8', pid: 'lashinbang', slot: '여유시', name: '라신반 닛폰바시', sub: '애니메이트 → 같은/바로 옆 건물 도보 1분', def: 'B' },
+    { uid: 'day4_melonbooks_9', pid: 'melonbooks', slot: '여유시', name: '멜론북스 닛폰바시', sub: '라신반 → 같은 건물/옆 도보 1분', def: 'pool' },
+    { uid: 'day4_mandarake_10', pid: 'mandarake', slot: '여유시', name: '만다라케 그랜드카오스', sub: '멜론북스 → 만다라케 도보 3분', def: 'pool' },
+    { uid: 'day4_namba_yasaka_11', pid: 'namba_yasaka', slot: '여유시', name: '난바 야사카 신사', sub: '덴덴타운/난바역 → 야사카 신사 도보 10분', def: 'pool' }
   ]
 };
 
@@ -1202,20 +1202,20 @@ function renderSpotBoard(day) {
 
 const MEALS = {
   day1: [
-    { id: 'mugito', name: '무기토 멘스케', kind: '라멘', note: '차야마치 도보 6분', def: 'A' },
-    { id: 'moheji', name: '모헤지 우메다 루쿠아점', kind: '몬자야키', note: '루쿠아 10F', def: 'B' },
-    { id: 'gorichan', name: '야키니쿠 고리짱 우메다 본점', kind: '야키니쿠', note: 'HEP FIVE 도보 4분', def: 'A' },
-    { id: 'nikuno_asatsu', name: '니쿠노 아사츠', kind: '샤부·스키야키', note: '도보 6분', def: 'B' }
+    { id: 'mugito', name: '무기토 멘스케', kind: '라멘', note: 'HEP FIVE/차야마치 → 라멘집 도보 6분', def: 'A' },
+    { id: 'moheji', name: '모헤지 우메다 루쿠아점', kind: '몬자야키', note: '다이마루/한큐 → 루쿠아 10F 도보 4분', def: 'B' },
+    { id: 'gorichan', name: '야키니쿠 고리짱 우메다 본점', kind: '야키니쿠', note: 'HEP FIVE → 야키니쿠집 도보 4분', def: 'A' },
+    { id: 'nikuno_asatsu', name: '니쿠노 아사츠', kind: '샤부·스키야키', note: 'HEP FIVE → 오하츠텐진 도보 6분', def: 'B' }
   ],
   day3: [
-    { id: 'kijuro', name: '아라시야마 키주로', kind: '와규 스테이크', note: '치쿠린 도보 7분', def: 'A' },
-    { id: 'miffy_arashiyama', name: '미피 사쿠라 키친', kind: '베이커리·간식', note: '도보 7분', def: 'B' },
-    { id: 'rilakkuma_arashiyama', name: '리락쿠마 카페', kind: '테마 카페', note: '도보 2분', def: 'pool' }
+    { id: 'kijuro', name: '아라시야마 키주로', kind: '와규 스테이크', note: '치쿠린 입구 → 키주로 도보 7분', def: 'A' },
+    { id: 'miffy_arashiyama', name: '미피 사쿠라 키친', kind: '베이커리·간식', note: '치쿠린 입구 → 미피 키친 도보 7분', def: 'B' },
+    { id: 'rilakkuma_arashiyama', name: '리락쿠마 카페', kind: '테마 카페', note: '미피 키친 → 리락쿠마 카페 도보 2분', def: 'pool' }
   ],
   day4: [
-    { id: 'fukutaro', name: '후쿠타로 본점', kind: '오코노미야키', note: '도보 7분', def: 'A' },
-    { id: 'gyukatsu_tomita', name: '규카츠 토미타 난바점', kind: '규카츠', note: '도보 6분', def: 'B' },
-    { id: 'kukuru', name: '타코야키 쿠쿠루 도톤보리', kind: '타코야키', note: '도보 5분', def: 'pool' }
+    { id: 'fukutaro', name: '후쿠타로 본점', kind: '오코노미야키', note: '치쿠린 입구 → 미피 키친 도보 7분', def: 'A' },
+    { id: 'gyukatsu_tomita', name: '규카츠 토미타 난바점', kind: '규카츠', note: 'HEP FIVE → 오하츠텐진 도보 6분', def: 'B' },
+    { id: 'kukuru', name: '타코야키 쿠쿠루 도톤보리', kind: '타코야키', note: '산리오 신사이바시 → 쿠쿠루 도보 5분', def: 'pool' }
   ]
 };
 
