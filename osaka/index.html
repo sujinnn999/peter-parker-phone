@@ -564,13 +564,13 @@
   /* Slim 06:00~24:00 Timeline Rail */
   .day-body-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 136px;
-    gap: 10px;
+    grid-template-columns: 1fr;
+    gap: 12px;
     align-items: start;
   }
-  @media (min-width: 560px) {
+  @media (min-width: 700px) {
     .day-body-grid {
-      grid-template-columns: minmax(0, 1fr) 168px;
+      grid-template-columns: minmax(0, 1fr) 185px;
     }
   }
   .tl-rail {
@@ -781,6 +781,39 @@
     font-size: 11px;
     cursor: pointer;
   }
+
+  .spot-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 9px 10px;
+    margin-bottom: 7px;
+    cursor: grab;
+  }
+  .spot-block:last-child { margin-bottom: 0; }
+  .spot-block.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .spot-block.done .spot-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .spot-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  .spot-actions-row {
+    display: flex;
+    gap: 3px;
+  }
+
 </style>
 </head>
 <body>
@@ -855,126 +888,7 @@
       <div class="day-body-grid">
         <div>
           <div class="sec-split"><span>🛍️ 관광 · 쇼핑 동선</span><span>11곳</span></div>
-      <div class="spot" data-pid="hostel" data-uid="day1_hostel_0" onclick="selectPlace('hostel', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_hostel_0', this)"></button>
-        <span class="num-badge">숙</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">11:30</span></div>
-          <div class="spot-name">숙소 짐 보관 후 마쓰야마치역 출발</div>
-          <div class="spot-sub">도보 6분 → 역</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="daimaru_umeda" data-uid="day1_daimaru_umeda_1" onclick="selectPlace('daimaru_umeda', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_daimaru_umeda_1', this)"></button>
-        <span class="num-badge">1</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">12:00</span></div>
-          <div class="spot-name">포켓몬센터 오사카 (다이마루 우메다 13F)</div>
-          <div class="spot-sub">우메다역 도보 3분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="jump_shop" data-uid="day1_jump_shop_2" onclick="selectPlace('jump_shop', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_jump_shop_2', this)"></button>
-        <span class="num-badge">2</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span></div>
-          <div class="spot-name">점프 샵 오사카 우메다점 (다이마루 13F)</div>
-          <div class="spot-sub">같은 층</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="chiikawa_umeda" data-uid="day1_chiikawa_umeda_3" onclick="selectPlace('chiikawa_umeda', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_chiikawa_umeda_3', this)"></button>
-        <span class="num-badge">3</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span><span class="must-tag">필수</span></div>
-          <div class="spot-name">치이카와 랜드 오사카 우메다점 ★필수</div>
-          <div class="spot-sub">도보 5분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="rilakkuma_umeda" data-uid="day1_rilakkuma_umeda_4" onclick="selectPlace('rilakkuma_umeda', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_rilakkuma_umeda_4', this)"></button>
-        <span class="num-badge">4</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span></div>
-          <div class="spot-name">리락쿠마 스토어 (한큐 산반가이)</div>
-          <div class="spot-sub">같은 건물</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="chiikawa_bakery" data-uid="day1_chiikawa_bakery_5" onclick="selectPlace('chiikawa_bakery', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_chiikawa_bakery_5', this)"></button>
-        <span class="num-badge">5</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span></div>
-          <div class="spot-name">치이카와 베이커리 OSAKA</div>
-          <div class="spot-sub">도보 7분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="bandai_umeda" data-uid="day1_bandai_umeda_6" onclick="selectPlace('bandai_umeda', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_bandai_umeda_6', this)"></button>
-        <span class="num-badge">6</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span><span class="must-tag">필수</span></div>
-          <div class="spot-name">반다이 남코 크로스 스토어 (HEP FIVE 8·9F) ★필수</div>
-          <div class="spot-sub">도보 8분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="plaza_hep" data-uid="day1_plaza_hep_7" onclick="selectPlace('plaza_hep', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_plaza_hep_7', this)"></button>
-        <span class="num-badge">7</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span></div>
-          <div class="spot-name">PLAZA 梅田ヘップファイブ店</div>
-          <div class="spot-sub">같은 HEP FIVE</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="cpla_umeda" data-uid="day1_cpla_umeda_8" onclick="selectPlace('cpla_umeda', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_cpla_umeda_8', this)"></button>
-        <span class="num-badge">8</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span></div>
-          <div class="spot-name">#C-pla 우메다 차야마치점 (가챠)</div>
-          <div class="spot-sub">도보 4분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="gacha_mori" data-uid="day1_gacha_mori_9" onclick="selectPlace('gacha_mori', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_gacha_mori_9', this)"></button>
-        <span class="num-badge">9</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span></div>
-          <div class="spot-name">가챠가챠노모리 차야마치점</div>
-          <div class="spot-sub">도보 2분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="umeda_loft" data-uid="day1_umeda_loft_10" onclick="selectPlace('umeda_loft', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_umeda_loft_10', this)"></button>
-        <span class="num-badge">10</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후</span></div>
-          <div class="spot-name">Umeda LOFT</div>
-          <div class="spot-sub">도보 7분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="umeda_sky" data-uid="day1_umeda_sky_15" onclick="selectPlace('umeda_sky', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day1_umeda_sky_15', this)"></button>
-        <span class="num-badge">11</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">밤</span></div>
-          <div class="spot-name">우메다 스카이빌딩 야경 → 숙소 체크인</div>
-          <div class="spot-sub">도보 12분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
+      <div class="meal-board" id="spotBoard_day4"></div>
 
       <div class="sec-split food-head"><span>🍽️ Day 1 식사 플랜 A / 플랜 B</span><span>블럭 이동</span></div>
       <div class="meal-board" id="mealBoard_day1"></div>
@@ -998,26 +912,7 @@
       <div class="day-body-grid">
         <div>
           <div class="sec-split"><span>🎢 종일 코스 (식사는 파크 내부/시티워크)</span><span>2곳</span></div>
-      <div class="spot" data-pid="usj" data-uid="day2_usj_0" onclick="selectPlace('usj', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day2_usj_0', this)"></button>
-        <span class="num-badge">1</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">종일</span><span class="must-tag">필수</span></div>
-          <div class="spot-name">유니버설 스튜디오 재팬 ★필수</div>
-          <div class="spot-sub">07:30 숙소 출발 오픈런</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="solaniwa" data-uid="day2_solaniwa_1" onclick="selectPlace('solaniwa', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day2_solaniwa_1', this)"></button>
-        <span class="num-badge">2</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">밤(선택)</span></div>
-          <div class="spot-name">소라니와온천 (JR 벤텐초역)</div>
-          <div class="spot-sub">USJ서 JR 2정거장</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
+      <div class="meal-board" id="spotBoard_day2"></div>
         </div>
         <aside class="tl-rail" id="tlRail_day2"></aside>
       </div>
@@ -1039,36 +934,7 @@
       <div class="day-body-grid">
         <div>
           <div class="sec-split"><span>🎍 관광 · 쇼핑 동선</span><span>3곳</span></div>
-      <div class="spot" data-pid="chikurin" data-uid="day3_chikurin_0" onclick="selectPlace('chikurin', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day3_chikurin_0', this)"></button>
-        <span class="num-badge">1</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오전</span></div>
-          <div class="spot-name">아라시야마 치쿠린 (대나무숲)</div>
-          <div class="spot-sub">역에서 도보 12분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="toei_park" data-uid="day3_toei_park_4" onclick="selectPlace('toei_park', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day3_toei_park_4', this)"></button>
-        <span class="num-badge">2</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후(선택)</span></div>
-          <div class="spot-name">도에이 우즈마사영화촌</div>
-          <div class="spot-sub">란덴 전철 10분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="kiddyland_kyoto" data-uid="day3_kiddyland_kyoto_5" onclick="selectPlace('kiddyland_kyoto', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day3_kiddyland_kyoto_5', this)"></button>
-        <span class="num-badge">3</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오후(선택)</span></div>
-          <div class="spot-name">키디랜드 교토 시조 가와라마치점</div>
-          <div class="spot-sub">오사카 복귀 경유</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
+      <div class="meal-board" id="spotBoard_day4"></div>
 
       <div class="sec-split food-head"><span>🍽️ Day 3 식사 플랜 A / 플랜 B</span><span>블럭 이동</span></div>
       <div class="meal-board" id="mealBoard_day3"></div>
@@ -1093,96 +959,7 @@
       <div class="day-body-grid">
         <div>
           <div class="sec-split"><span>🛍️ 관광 · 쇼핑 동선 (시간 맞춰 선택)</span><span>9곳</span></div>
-      <div class="spot" data-pid="chiikawa_shinsaibashi" data-uid="day4_chiikawa_shinsaibashi_0" onclick="selectPlace('chiikawa_shinsaibashi', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_chiikawa_shinsaibashi_0', this)"></button>
-        <span class="num-badge">1</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">10:00 오픈</span><span class="must-tag">필수</span></div>
-          <div class="spot-name">치이카와 랜드 신사이바시 파르코 6F (키디랜드·디즈니) ★필수</div>
-          <div class="spot-sub">숙소 도보 13분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="sylvanian_shinsaibashi" data-uid="day4_sylvanian_shinsaibashi_1" onclick="selectPlace('sylvanian_shinsaibashi', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_sylvanian_shinsaibashi_1', this)"></button>
-        <span class="num-badge">2</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오전</span></div>
-          <div class="spot-name">실바니아 패밀리 숲속의 집 (다이마루 신사이바시)</div>
-          <div class="spot-sub">바로 옆 건물</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="sanrio_shinsaibashi" data-uid="day4_sanrio_shinsaibashi_2" onclick="selectPlace('sanrio_shinsaibashi', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_sanrio_shinsaibashi_2', this)"></button>
-        <span class="num-badge">3</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">오전</span></div>
-          <div class="spot-name">산리오 기프트 게이트 신사이바시점</div>
-          <div class="spot-sub">도보 4분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="kuromon" data-uid="day4_kuromon_6" onclick="selectPlace('kuromon', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_kuromon_6', this)"></button>
-        <span class="num-badge">4</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">점심 전후</span></div>
-          <div class="spot-name">구로몬 시장</div>
-          <div class="spot-sub">도톤보리서 도보 5분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="animate" data-uid="day4_animate_7" onclick="selectPlace('animate', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_animate_7', this)"></button>
-        <span class="num-badge">5</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">시간 여유시</span></div>
-          <div class="spot-name">애니메이트 오사카 닛폰바시점 (덴덴타운)</div>
-          <div class="spot-sub">도보 6분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="lashinbang" data-uid="day4_lashinbang_8" onclick="selectPlace('lashinbang', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_lashinbang_8', this)"></button>
-        <span class="num-badge">6</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">시간 여유시</span></div>
-          <div class="spot-name">라신반 오사카 닛폰바시점</div>
-          <div class="spot-sub">도보 1분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="melonbooks" data-uid="day4_melonbooks_9" onclick="selectPlace('melonbooks', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_melonbooks_9', this)"></button>
-        <span class="num-badge">7</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">시간 여유시</span></div>
-          <div class="spot-name">멜론북스 오사카닛폰바시점</div>
-          <div class="spot-sub">도보 1분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="mandarake" data-uid="day4_mandarake_10" onclick="selectPlace('mandarake', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_mandarake_10', this)"></button>
-        <span class="num-badge">8</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">시간 여유시</span></div>
-          <div class="spot-name">만다라케 그랜드카오스점</div>
-          <div class="spot-sub">도보 3분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
-      <div class="spot" data-pid="namba_yasaka" data-uid="day4_namba_yasaka_11" onclick="selectPlace('namba_yasaka', this)">
-        <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleDone('day4_namba_yasaka_11', this)"></button>
-        <span class="num-badge">9</span>
-        <div class="spot-body">
-          <div class="spot-top"><span class="slot">시간 여유시</span></div>
-          <div class="spot-name">난바 야사카 신사 (사자머리 신사)</div>
-          <div class="spot-sub">도보 10분</div>
-        </div>
-        <span class="pin-hint">📍</span>
-      </div>
+      <div class="meal-board" id="spotBoard_day4"></div>
 
       <div class="sec-split food-head"><span>🍽️ Day 4 식사 플랜 A / 플랜 B</span><span>블럭 이동</span></div>
       <div class="meal-board" id="mealBoard_day4"></div>
@@ -1286,6 +1063,143 @@ const ROUTES = {
   }
 };
 
+
+const SPOTS_DATA = {
+  day1: [
+    { uid: 'day1_hostel_0', pid: 'hostel', slot: '11:30', name: '숙소 짐 보관 후 출발', sub: '도보 6분 → 마쓰야마치역', def: 'A' },
+    { uid: 'day1_daimaru_umeda_1', pid: 'daimaru_umeda', slot: '12:00', name: '포켓몬센터 오사카', sub: '다이마루 13F · 도보 3분', def: 'A' },
+    { uid: 'day1_jump_shop_2', pid: 'jump_shop', slot: '오후', name: '점프 샵 우메다점', sub: '다이마루 13F 같은 층', def: 'A' },
+    { uid: 'day1_chiikawa_umeda_3', pid: 'chiikawa_umeda', slot: '오후', must: true, name: '치이카와 랜드 우메다', sub: '한큐 산반가이 · 도보 5분', def: 'A' },
+    { uid: 'day1_rilakkuma_umeda_4', pid: 'rilakkuma_umeda', slot: '오후', name: '리락쿠마 스토어', sub: '한큐 산반가이 같은 건물', def: 'A' },
+    { uid: 'day1_chiikawa_bakery_5', pid: 'chiikawa_bakery', slot: '오후', name: '치이카와 베이커리', sub: '도보 7분', def: 'A' },
+    { uid: 'day1_bandai_umeda_6', pid: 'bandai_umeda', slot: '오후', must: true, name: '반다이 남코 크로스 스토어', sub: 'HEP FIVE 8·9F · 도보 8분', def: 'A' },
+    { uid: 'day1_plaza_hep_7', pid: 'plaza_hep', slot: '오후', name: 'PLAZA HEP FIVE점', sub: '같은 건물', def: 'B' },
+    { uid: 'day1_cpla_umeda_8', pid: 'cpla_umeda', slot: '오후', name: '#C-pla 차야마치 (가챠)', sub: '도보 4분', def: 'A' },
+    { uid: 'day1_gacha_mori_9', pid: 'gacha_mori', slot: '오후', name: '가챠가챠노모리 차야마치', sub: '도보 2분', def: 'B' },
+    { uid: 'day1_umeda_loft_10', pid: 'umeda_loft', slot: '오후', name: 'Umeda LOFT', sub: '도보 7분', def: 'B' },
+    { uid: 'day1_umeda_sky_15', pid: 'umeda_sky', slot: '밤', name: '우메다 스카이빌딩 야경', sub: '도보 12분', def: 'A' }
+  ],
+  day2: [
+    { uid: 'day2_usj_0', pid: 'usj', slot: '종일', must: true, name: '유니버설 스튜디오 재팬', sub: '07:30 숙소 출발 오픈런', def: 'A' },
+    { uid: 'day2_solaniwa_1', pid: 'solaniwa', slot: '밤(선택)', name: '소라니와온천', sub: 'JR 벤텐초역 · 2정거장', def: 'B' }
+  ],
+  day3: [
+    { uid: 'day3_chikurin_0', pid: 'chikurin', slot: '오전', name: '아라시야마 치쿠린', sub: '역에서 도보 12분', def: 'A' },
+    { uid: 'day3_toei_park_4', pid: 'toei_park', slot: '오후(선택)', name: '도에이 우즈마사영화촌', sub: '란덴 전철 10분', def: 'B' },
+    { uid: 'day3_kiddyland_kyoto_5', pid: 'kiddyland_kyoto', slot: '오후(선택)', name: '키디랜드 교토 가와라마치', sub: '오사카 복귀 경유', def: 'pool' }
+  ],
+  day4: [
+    { uid: 'day4_chiikawa_shinsaibashi_0', pid: 'chiikawa_shinsaibashi', slot: '10:00', must: true, name: '치이카와 랜드 신사이바시', sub: '파르코 6F · 도보 13분', def: 'A' },
+    { uid: 'day4_sylvanian_shinsaibashi_1', pid: 'sylvanian_shinsaibashi', slot: '오전', name: '실바니아 패밀리', sub: '다이마루 바로 옆', def: 'A' },
+    { uid: 'day4_sanrio_shinsaibashi_2', pid: 'sanrio_shinsaibashi', slot: '오전', name: '산리오 신사이바시점', sub: '도보 4분', def: 'A' },
+    { uid: 'day4_kuromon_6', pid: 'kuromon', slot: '점심 전후', name: '구로몬 시장', sub: '도톤보리 도보 5분', def: 'A' },
+    { uid: 'day4_animate_7', pid: 'animate', slot: '여유시', name: '애니메이트 닛폰바시', sub: '도보 6분', def: 'B' },
+    { uid: 'day4_lashinbang_8', pid: 'lashinbang', slot: '여유시', name: '라신반 닛폰바시', sub: '도보 1분', def: 'B' },
+    { uid: 'day4_melonbooks_9', pid: 'melonbooks', slot: '여유시', name: '멜론북스 닛폰바시', sub: '도보 1분', def: 'pool' },
+    { uid: 'day4_mandarake_10', pid: 'mandarake', slot: '여유시', name: '만다라케 그랜드카오스', sub: '도보 3분', def: 'pool' },
+    { uid: 'day4_namba_yasaka_11', pid: 'namba_yasaka', slot: '여유시', name: '난바 야사카 신사', sub: '도보 10분', def: 'pool' }
+  ]
+};
+
+function getSpotState(day, item) {
+  const raw = localStorage.getItem(`osaka_spot_${day}_${item.uid}`);
+  if (!raw) return { plan: item.def, by: '' };
+  try {
+    const p = JSON.parse(raw);
+    return { plan: p.plan || item.def, by: p.by || '' };
+  } catch {
+    return { plan: item.def, by: '' };
+  }
+}
+
+function setSpotState(day, uid, plan) {
+  const by = getNick();
+  localStorage.setItem(`osaka_spot_${day}_${uid}`, JSON.stringify({ plan, by }));
+  renderSpotBoard(day);
+  pushCloudState();
+}
+
+let spotDrag = null;
+function onSpotDragStart(e, day, uid) {
+  spotDrag = { day, uid };
+  e.dataTransfer.effectAllowed = 'move';
+}
+function onSpotDrop(e, targetDay, targetPlan) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (spotDrag && spotDrag.day === targetDay) {
+    setSpotState(targetDay, spotDrag.uid, targetPlan);
+  }
+  spotDrag = null;
+}
+
+function toggleSpotDone(day, uid) {
+  const key = 'osaka_trip_done_' + uid;
+  if (localStorage.getItem(key) === '1') {
+    localStorage.removeItem(key);
+  } else {
+    localStorage.setItem(key, '1');
+  }
+  renderSpotBoard(day);
+  pushCloudState();
+}
+
+function renderSpotBoard(day) {
+  const box = document.getElementById('spotBoard_' + day);
+  if (!box) return;
+  const items = SPOTS_DATA[day] || [];
+  const zones = { A: [], B: [], pool: [] };
+  items.forEach(it => {
+    const st = getSpotState(day, it);
+    (zones[st.plan] || zones.pool).push({ ...it, plan: st.plan, by: st.by });
+  });
+
+  const makeZone = (key, title, cls) => {
+    const list = zones[key];
+    const blocks = list.length ? list.map(it => {
+      const done = localStorage.getItem('osaka_trip_done_' + it.uid) === '1';
+      return `
+        <div class="spot-block ${done ? 'done' : ''} ${currentPid === it.pid ? 'selected' : ''}" draggable="true"
+             ondragstart="onSpotDragStart(event, '${day}', '${it.uid}')"
+             onclick="selectPlace('${it.pid}')">
+          <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleSpotDone('${day}','${it.uid}')">${done ? '✓' : ''}</button>
+          <div class="meal-info">
+            <div class="spot-top">
+              <span class="slot">${it.slot}</span>
+              ${it.must ? '<span class="must-tag">필수</span>' : ''}
+              ${it.by ? `<span class="who-tag">${it.by}</span>` : ''}
+            </div>
+            <div class="spot-name">${it.name}</div>
+            <div class="spot-sub">${it.sub}</div>
+          </div>
+          <div class="spot-actions" onclick="event.stopPropagation()">
+            <div class="spot-actions-row">
+              <button type="button" class="mbtn ${it.plan === 'A' ? 'on-a' : ''}" onclick="setSpotState('${day}','${it.uid}','A')">A</button>
+              <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setSpotState('${day}','${it.uid}','B')">B</button>
+              <button type="button" class="mbtn ${it.plan === 'pool' ? 'on-p' : ''}" onclick="setSpotState('${day}','${it.uid}','pool')">보관</button>
+            </div>
+            <div class="spot-actions-row">
+              <button type="button" class="add-tl-btn" onclick="addToTimeline('${day}','${it.name}','${it.pid}',720)">+탐라</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('') : '<div class="meal-empty">여기로 블럭을 옮겨보세요</div>';
+
+    return `
+      <div class="meal-zone ${cls}" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onSpotDrop(event, '${day}', '${key}')">
+        <div class="meal-zone-head"><span>${title}</span><span>${list.length}곳</span></div>
+        ${blocks}
+      </div>
+    `;
+  };
+
+  box.innerHTML =
+    makeZone('A', '🅰️ 플랜 A (메인 코스)', 'zone-a') +
+    makeZone('B', '🅱️ 플랜 B (대안 · 여유시)', 'zone-b') +
+    makeZone('pool', '🧺 보류 / 후보 보관함', 'zone-pool');
+}
+
 const MEALS = {
   day1: [
     { id: 'mugito', name: '무기토 멘스케', kind: '라멘', note: '차야마치 도보 6분', def: 'A' },
@@ -1322,9 +1236,7 @@ function collectSharedState() {
   const out = {};
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && k.startsWith('osaka_')) {
-      out[k] = localStorage.getItem(k);
-    }
+    if (k && k.startsWith('osaka_')) out[k] = localStorage.getItem(k);
   }
   return out;
 }
@@ -1358,29 +1270,18 @@ async function pullCloudState(forceRender = false) {
     const keys = Object.keys(data);
     if (!keys.some(k => k.startsWith('osaka_'))) return;
     CLOUD_LAST_JSON = txt;
-    // Apply remote keys
     for (let i = localStorage.length - 1; i >= 0; i--) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('osaka_') && !(k in data)) {
-        localStorage.removeItem(k);
-      }
+      if (k && k.startsWith('osaka_') && !(k in data)) localStorage.removeItem(k);
     }
-    keys.forEach(k => {
-      if (k.startsWith('osaka_')) localStorage.setItem(k, data[k]);
-    });
+    keys.forEach(k => { if (k.startsWith('osaka_')) localStorage.setItem(k, data[k]); });
     if (forceRender) refreshAllViews();
     setSyncBadge('🟢 실시간 공유', true);
   } catch {}
 }
 
 function refreshAllViews() {
-  document.querySelectorAll('.spot').forEach(row => {
-    const uid = row.dataset.uid;
-    const isDone = localStorage.getItem('osaka_trip_done_' + uid) === '1';
-    row.classList.toggle('done', isDone);
-    const b = row.querySelector('.chk');
-    if (b) b.textContent = isDone ? '✓' : '';
-  });
+  ['day1','day2','day3','day4'].forEach(renderSpotBoard);
   ['day1','day3','day4'].forEach(renderMealBoard);
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
@@ -1585,6 +1486,8 @@ function selectPlace(pid, el) {
     const match = document.querySelector(`.spot[data-pid="${pid}"]`);
     if (match) match.classList.add('selected');
   }
+  ['day1','day2','day3','day4'].forEach(renderSpotBoard);
+  ['day1','day2','day3','day4'].forEach(renderSpotBoard);
   ['day1','day3','day4'].forEach(renderMealBoard);
   drawRouteSvg(currentDay);
 }
@@ -1610,7 +1513,6 @@ function toggleDone(uid, btn) {
   } else {
     localStorage.removeItem(key);
   }
-  pushCloudState();
 }
 
 const TL_DEFAULTS = {
@@ -1866,6 +1768,8 @@ function renderWishes() {
       if (b) b.textContent = '✓';
     }
   });
+  ['day1','day2','day3','day4'].forEach(renderSpotBoard);
+  ['day1','day2','day3','day4'].forEach(renderSpotBoard);
   ['day1','day3','day4'].forEach(renderMealBoard);
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
