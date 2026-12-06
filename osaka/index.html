@@ -2613,7 +2613,7 @@ function applyHotelPlan(updateBudgetInputs = false) {
     PLACES.conv.address = cv.address;
     PLACES.conv.maps_url = cv.maps_url;
   }
-  if (typeof HOURS_INFO !== 'undefined' && hp.checkin) HOURS_INFO.hostel = hp.checkin;
+  if (typeof HOURS_INFO !== 'undefined' && h.checkin) HOURS_INFO.hostel = h.checkin;
   if (typeof PLACE_GUIDE !== 'undefined' && PLACE_GUIDE.conv) {
     PLACE_GUIDE.conv = [
       '<b>🏪 ' + cv.name + '</b> (' + cv.dist + ')<br>📏 <b>매장 크기</b>: ' + (cv.size || '일반 도심형 편의점') + '<br>주소: ' + cv.address,
