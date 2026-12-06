@@ -1345,6 +1345,38 @@
   }
   .chat-time { font-size: 10px; color: var(--muted); white-space: nowrap; }
 
+
+  @keyframes megaphoneGlow {
+    0%, 100% {
+      border-color: #fbbf24;
+      box-shadow: 0 0 8px rgba(251,191,36,0.55), 0 0 18px rgba(245,158,11,0.28);
+    }
+    50% {
+      border-color: #fef08a;
+      box-shadow: 0 0 14px rgba(254,240,138,0.9), 0 0 26px rgba(217,72,38,0.45);
+    }
+  }
+  @keyframes megaphoneShine {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .cmt-ticker {
+    position: relative;
+    background: linear-gradient(110deg, #1f140e 25%, #3b2312 45%, #523015 50%, #3b2312 55%, #1f140e 75%) !important;
+    background-size: 250% 100% !important;
+    border: 2px solid #fbbf24 !important;
+    animation: megaphoneGlow 1.6s ease-in-out infinite, megaphoneShine 3.6s linear infinite !important;
+  }
+  .cmt-ticker-tag {
+    background: linear-gradient(135deg, #fde047, #f59e0b) !important;
+    color: #191815 !important;
+    box-shadow: 0 0 8px rgba(253,224,71,0.7);
+  }
+  .cmt-ticker-text {
+    color: #fef9c3 !important;
+    text-shadow: 0 0 6px rgba(253,224,71,0.5);
+  }
+
 </style>
 </head>
 <body>
