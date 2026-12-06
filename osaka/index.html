@@ -106,21 +106,30 @@
     white-space: nowrap;
   }
   .layout {
-    max-width: 1120px;
+    max-width: 1280px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
     padding: 12px 14px 0;
   }
   @media (min-width: 820px) {
     .layout {
-      grid-template-columns: 440px 1fr;
+      grid-template-columns: minmax(0, 1fr) 420px;
       align-items: start;
     }
+    .days {
+      grid-column: 1;
+      min-width: 0;
+    }
     .map-panel {
+      grid-column: 2;
+      grid-row: 1;
       position: sticky;
       top: 12px;
+    }
+    .layout.chat-wide {
+      grid-template-columns: 1fr;
     }
   }
   .map-panel {
@@ -3215,6 +3224,7 @@ function filterDay(day, btn) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
   const isChat = day === 'chat';
+  const lay = document.querySelector('.layout'); if (lay) lay.classList.toggle('chat-wide', isChat);
   document.querySelectorAll('.day-sec').forEach(sec => {
     if (isChat) {
       sec.style.display = (sec.dataset.day === 'chat') ? 'block' : 'none';
