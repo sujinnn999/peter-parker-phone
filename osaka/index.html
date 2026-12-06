@@ -4044,14 +4044,16 @@ function toggleDone(uid, btn) {
 const TL_DEFAULTS = {
   day1: [
     { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국·짐보관)', pid: 'hostel' },
-    { id: 'd1_3', min: 695, dur: 75, name: '오전 굿즈 · 포켓몬·점프·치이카와', pid: 'daimaru_umeda' },
-    { id: 'd1_2', min: 775, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
-    { id: 'd1_cup', min: 850, dur: 90, name: '🍜 컵누들 뮤지엄 (15:30마감)', pid: 'cupnoodles' },
-    { id: 'd1_5', min: 965, dur: 110, name: '우메다 복귀 · 반다이·PLAZA·가챠', pid: 'bandai_umeda' },
-    { id: 'd1_7', min: 1085, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
-    { id: 'd1_sky', min: 1180, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
-    { id: 'd1_7b', min: 1260, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
-    { id: 'd1_8', min: 1277, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+    { id: 'd1_3', min: 695, dur: 20, name: '포켓몬·점프샵 (20분)', pid: 'daimaru_umeda' },
+    { id: 'd1_4', min: 720, dur: 20, name: '치이카와 랜드·리락쿠마 (20분)', pid: 'chiikawa_umeda' },
+    { id: 'd1_2', min: 745, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+    { id: 'd1_cup', min: 810, dur: 180, name: '🍜 컵누들 뮤지엄 (이동포함 3시간)', pid: 'cupnoodles' },
+    { id: 'd1_5', min: 1010, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
+    { id: 'd1_6', min: 1035, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
+    { id: 'd1_7', min: 1075, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+    { id: 'd1_sky', min: 1170, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
+    { id: 'd1_7b', min: 1250, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
+    { id: 'd1_8', min: 1267, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
   ],
   day2: [
     { id: 'd2_1', min: 450, dur: 50, name: '숙소→USJ 이동', pid: 'hostel' },
@@ -4440,6 +4442,74 @@ function renderIpadTimeline() {
     .replace('id="tlCal_' + ipadTlDay + '"', 'id="ipadTlCal_' + ipadTlDay + '"');
 }
 
+
+let _tlDrag = null;
+function initTlDragEvents(railEl) {
+  if (!railEl || railEl.dataset.dragBound) return;
+  railEl.dataset.dragBound = '1';
+  railEl.addEventListener('pointerdown', e => {
+    const card = e.target.closest('.tl-ev');
+    if (!card) return;
+    const startY = e.clientY;
+    const origMin = parseInt(card.dataset.min, 10);
+    const origDur = parseInt(card.dataset.dur, 10);
+    const day = card.dataset.day;
+    const id = card.dataset.id;
+    const isCustom = card.dataset.custom === '1';
+    let timer = setTimeout(() => {
+      _tlDrag = { card, startY, origMin, origDur, day, id, isCustom, moved: false, newMin: origMin };
+      card.style.zIndex = '50';
+      card.style.boxShadow = '0 10px 26px rgba(37,99,235,0.35)';
+      card.style.transform = 'scale(1.02)';
+      card.style.opacity = '0.92';
+      card.setPointerCapture && card.setPointerCapture(e.pointerId);
+    }, 280);
+    const cancel = () => { clearTimeout(timer); };
+    const onMove = mv => {
+      if (!_tlDrag) {
+        if (Math.abs(mv.clientY - startY) > 8) cancel();
+        return;
+      }
+      mv.preventDefault();
+      const dy = mv.clientY - _tlDrag.startY;
+      if (Math.abs(dy) > 3) _tlDrag.moved = true;
+      const dMin = Math.round((dy / PX_PER_MIN) / 5) * 5;
+      _tlDrag.newMin = Math.max(360, Math.min(1440 - _tlDrag.origDur, _tlDrag.origMin + dMin));
+      _tlDrag.card.style.top = Math.round((_tlDrag.newMin - 360) * PX_PER_MIN) + 'px';
+      const tEl = _tlDrag.card.querySelector('.tl-ev-time');
+      if (tEl) tEl.textContent = `${fmtMin(_tlDrag.newMin)} - ${fmtMin(_tlDrag.newMin + _tlDrag.origDur)}`;
+    };
+    const onUp = () => {
+      cancel();
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+      if (!_tlDrag) return;
+      const d = _tlDrag;
+      _tlDrag = null;
+      d.card.style.zIndex = '';
+      d.card.style.boxShadow = '';
+      d.card.style.transform = '';
+      d.card.style.opacity = '';
+      if (d.newMin !== d.origMin) {
+        window._tlJustDragged = Date.now();
+        if (d.isCustom) {
+          const custom = JSON.parse(localStorage.getItem(`osaka_tlcustom_${d.day}`) || '[]');
+          const tc = custom.find(x => x.id === d.id);
+          if (tc) { tc.min = d.newMin; localStorage.setItem(`osaka_tlcustom_${d.day}`, JSON.stringify(custom)); }
+        } else {
+          localStorage.setItem(`osaka_tl_${d.day}_${d.id}`, JSON.stringify({ min: d.newMin, dur: d.origDur }));
+        }
+        renderTimeline(d.day);
+        if (typeof renderIpadTimeline === 'function') renderIpadTimeline();
+      }
+    };
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  });
+}
+
 function renderTimeline(day) {
   const el = document.getElementById('tlRail_' + day);
   if (!el) return;
@@ -4469,7 +4539,7 @@ function renderTimeline(day) {
   // Prevent any overlap by clamping/pushing start times forward cleanly
   let prevEnd = 360;
   const laid = items.map(it => {
-    const dur = Math.max(25, it.dur || 60);
+    const dur = Math.max(15, it.dur || 60);
     let startMin = Math.max(360, Math.min(1415, it.min));
     if (startMin < prevEnd) startMin = prevEnd;
     const endMin = Math.min(1440, startMin + dur);
@@ -4480,11 +4550,11 @@ function renderTimeline(day) {
   let evsHtml = '';
   laid.forEach((it, idx) => {
     const top = Math.round((it.startMin - 360) * PX_PER_MIN);
-    const height = Math.max(24, Math.round(it.dur * PX_PER_MIN));
+    const height = Math.max(20, Math.round(it.dur * PX_PER_MIN));
     const safeName = it.name.replace(/'/g, '');
     evsHtml += `
-      <div class="tl-ev" style="top:${top}px;height:${height}px"
-           onclick="openTlModal('${day}','${it.id}','${safeName}','${it.pid}',${it.startMin},${it.dur})">
+      <div class="tl-ev" data-day="${day}" data-id="${it.id}" data-min="${it.startMin}" data-dur="${it.dur}" data-custom="${it.isCustom ? 1 : 0}" style="top:${top}px;height:${height}px;touch-action:pan-y"
+           onclick="if(Date.now()-(window._tlJustDragged||0)<350)return;openTlModal('${day}','${it.id}','${safeName}','${it.pid}',${it.startMin},${it.dur})">
         <div class="tl-ev-name">${it.name}</div>
         ${height >= 34 ? `<div class="tl-ev-time">${fmtMin(it.startMin)} - ${fmtMin(it.endMin)}</div>` : ''}
       </div>
