@@ -4143,6 +4143,47 @@ function getActiveTlBlocks(day) {
   return blocks.sort((a,b) => a.min - b.min);
 }
 
+
+function getDayWeekday(day) {
+  const fp = localStorage.getItem('osaka_flight_plan') || 'A';
+  // A: 1/25(Mon), 1/26(Tue), 1/27(Wed), 1/28(Thu)
+  // B/C: 1/24(Sun), 1/25(Mon), 1/26(Tue), 1/27(Wed)
+  const mapA = { day1:'월', day2:'화', day3:'수', day4:'목' };
+  const mapB = { day1:'일', day2:'월', day3:'화', day4:'수' };
+  return (fp === 'A' ? mapA : mapB)[day] || '월';
+}
+
+function getHoursBounds(pid, day) {
+  const txt = (typeof HOURS_INFO !== 'undefined' && HOURS_INFO[pid]) || '';
+  if (!txt) return { open: 480, close: 1350, closedToday: false, txt: '' };
+  const wd = getDayWeekday(day);
+  // Check closed days like "화요일 휴관", "화·일 휴무", "목요일 휴무", "일요일 휴무"
+  let closedToday = false;
+  const mClosed = txt.match(/([월화수목금토일·]+)(?:요일)?\s*휴[관무]/);
+  if (mClosed && mClosed[1].includes(wd)) closedToday = true;
+
+  if (txt.includes('24시간')) return { open: 360, close: 1440, closedToday, txt };
+
+  // Parse all HH:MM~HH:MM ranges and take earliest open & latest close (or last entry if noted)
+  const ranges = [...txt.matchAll(/(\d{1,2}):(\d{2})\s*~\s*(\d{1,2}):(\d{2})/g)];
+  if (!ranges.length) return { open: 480, close: 1350, closedToday, txt };
+  let minOpen = 1440, maxClose = 0;
+  ranges.forEach(m => {
+    const o = parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+    let c = parseInt(m[3], 10) * 60 + parseInt(m[4], 10);
+    if (c < o || c <= 240) c += 1440; // past midnight like 24:30 or 02:30
+    if (o < minOpen) minOpen = o;
+    if (c > maxClose) maxClose = c;
+  });
+  // Respect 마감 (last admission) if specified like "입장 마감 15:30"
+  const mLast = txt.match(/(?:입장\s*마감|라스트오더)\s*(\d{1,2}):(\d{2})/);
+  if (mLast) {
+    const lm = parseInt(mLast[1], 10) * 60 + parseInt(mLast[2], 10);
+    if (lm < maxClose) maxClose = lm + 30;
+  }
+  return { open: minOpen, close: Math.min(1440, maxClose), closedToday, txt };
+}
+
 function autoSyncToTimeline(day, pid, label, kind) {
   if (!day || !pid) return;
   const defs = (typeof getActiveTlDefaults === 'function' ? getActiveTlDefaults(day) : (TL_DEFAULTS[day] || []));
@@ -4157,25 +4198,37 @@ function autoSyncToTimeline(day, pid, label, kind) {
   if (blocks.some(b => b.pid === pid)) return; // 이미 있음
 
   const dur = kind === '점심' ? 50 : kind === '저녁' ? 70 : kind === '간식' ? 30 : 60;
+  const hb = getHoursBounds(pid, day);
+  if (hb.closedToday) {
+    alert(`🚫 [${label}]은(는) 해당 요일(${getDayWeekday(day)}) 휴무라서 이 날 타임라인에 넣을 수 없어요! (${hb.txt})`);
+    return;
+  }
   const isFlightOrNight = b => b.pid === 'conv' || b.pid === 'hostel' || (b.name && (b.name.includes('귀국') || b.name.includes('공항') || b.name.includes('숙소')));
   const flightBlock = day === 'day4' ? blocks.find(b => b.name && (b.name.includes('공항') || b.name.includes('귀국'))) : null;
-  const maxEnd = flightBlock ? Math.max(540, flightBlock.min - 10) : 1350;
-  const busy = blocks.filter(b => !isFlightOrNight(b) && (b.min + b.dur) <= maxEnd + 30);
+  const flightLimit = flightBlock ? Math.max(540, flightBlock.min - 10) : 1350;
+  const minStart = Math.max(480, hb.open);
+  const maxEnd = Math.min(flightLimit, hb.close);
+  if (maxEnd - minStart < dur) {
+    alert(`⏰ [${label}] 영업시간(${hb.txt})이 이날 일정 시간대와 맞지 않아 배치할 수 없어요!`);
+    return;
+  }
+  const busy = blocks.filter(b => !isFlightOrNight(b) && (b.min + b.dur) <= flightLimit + 30);
 
-  let targetMin = 630;
-  if (kind === '점심') targetMin = Math.min(720, maxEnd - dur);
-  else if (kind === '저녁') targetMin = Math.min(1080, maxEnd - dur);
-  else if (kind === '간식') targetMin = Math.min(900, maxEnd - dur);
+  let targetMin = Math.max(minStart, 630);
+  if (kind === '점심') targetMin = Math.max(minStart, Math.min(720, maxEnd - dur));
+  else if (kind === '저녁') targetMin = Math.max(minStart, Math.min(1080, maxEnd - dur));
+  else if (kind === '간식') targetMin = Math.max(minStart, Math.min(900, maxEnd - dur));
   else {
     const lastSpot = busy[busy.length - 1];
-    targetMin = lastSpot ? (lastSpot.min + lastSpot.dur + 10) : 570;
-    if (targetMin + dur > maxEnd) targetMin = Math.max(540, maxEnd - dur);
+    targetMin = lastSpot ? (lastSpot.min + lastSpot.dur + 10) : Math.max(minStart, 570);
+    if (targetMin < minStart) targetMin = minStart;
+    if (targetMin + dur > maxEnd) targetMin = Math.max(minStart, maxEnd - dur);
   }
 
   function overlaps(s, d) {
-    return busy.some(b => s < (b.min + b.dur) && (s + d) > b.min) || (s + d > maxEnd);
+    return busy.some(b => s < (b.min + b.dur) && (s + d) > b.min) || s < minStart || (s + d > maxEnd);
   }
-  let chosen = Math.max(480, Math.min(maxEnd - dur, targetMin));
+  let chosen = Math.max(minStart, Math.min(maxEnd - dur, targetMin));
   if (overlaps(chosen, dur)) {
     for (let offset = 10; offset <= 480; offset += 10) {
       if (chosen - offset >= 480 && !overlaps(chosen - offset, dur)) { chosen = chosen - offset; break; }
