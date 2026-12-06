@@ -1458,7 +1458,14 @@
         <span class="route-label" id="routeLabel">전체 동선 선 지도 (Day 1~4)</span>
         <a class="route-dir-btn" id="routeDirLink" href="https://www.google.com/maps/dir/34.678992,135.512441/34.701858,135.496470/34.704716,135.498640/34.704144,135.500436/34.705287,135.489653">구글 지도 길찾기 ↗</a>
       </div>
-      <svg id="routeSvg" viewBox="0 0 400 205" aria-label="날짜별 동선 지도"></svg>
+      <div class="route-svg-wrap">
+        <svg id="routeSvg" viewBox="0 0 400 205" aria-label="날짜별 동선 지도" style="touch-action:pan-y"></svg>
+        <div class="svg-zoom-ctrl">
+          <button type="button" onclick="zoomSvg(0.65)" title="확대">＋</button>
+          <button type="button" onclick="zoomSvg(1.45)" title="축소">－</button>
+          <button type="button" onclick="resetSvgZoom()" title="원래대로">↺</button>
+        </div>
+      </div>
       <div class="route-legend" id="routeLegend">
         <span class="legend-dot"><i style="background:#d94826"></i>Day1 우메다</span>
         <span class="legend-dot"><i style="background:#7c3aed"></i>Day2 USJ</span>
@@ -1678,6 +1685,21 @@
     <div class="tl-modal-btns">
       <a id="pmLink" href="#" style="flex:1;text-align:center;text-decoration:none;background:var(--accent);color:#fff;border-radius:10px;padding:10px;font-size:13px;font-weight:700">📍 구글 지도 보기 ↗</a>
       <button type="button" style="flex:0 0 76px;background:var(--bg);color:var(--ink);border:1px solid var(--line)" onclick="closePlaceModal()">닫기 ✕</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="tl-modal-bg" id="segModalBg" onclick="if(event.target===this)closeSegModal()">
+  <div class="tl-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 id="segTitle" style="margin:0;font-size:15px">🧭 구간 이동 안내</h3>
+      <button type="button" onclick="closeSegModal()" style="border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;width:28px;height:28px;font-weight:700;cursor:pointer">✕</button>
+    </div>
+    <div id="segBody" style="font-size:13px;line-height:1.65;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px"></div>
+    <div class="tl-modal-btns">
+      <a id="segLink" href="#" style="flex:1;text-align:center;text-decoration:none;background:var(--accent);color:#fff;border-radius:10px;padding:9px;font-size:13px;font-weight:700">📍 구글 지도 길찾기 ↗</a>
+      <button type="button" style="flex:0 0 72px;background:var(--bg);color:var(--ink);border:1px solid var(--line)" onclick="closeSegModal()">닫기</button>
     </div>
   </div>
 </div>
@@ -2222,26 +2244,26 @@ function onDrop(e, targetDay, targetPlan) {
 }
 
 
-let SVG_VB = { x: 0, y: 0, w: 360, h: 190 };
+let SVG_VB = { x: 0, y: 0, w: 400, h: 205 };
 function applySvgVb() {
   const svg = document.getElementById('routeSvg');
   if (!svg) return;
   svg.setAttribute('viewBox', `${SVG_VB.x.toFixed(1)} ${SVG_VB.y.toFixed(1)} ${SVG_VB.w.toFixed(1)} ${SVG_VB.h.toFixed(1)}`);
-  svg.style.touchAction = SVG_VB.w < 355 ? 'none' : 'pan-y';
+  svg.style.touchAction = SVG_VB.w < 395 ? 'none' : 'pan-y';
 }
 function zoomSvg(factor) {
-  const nw = Math.max(45, Math.min(360, SVG_VB.w * factor));
-  const nh = nw * (190 / 360);
+  const nw = Math.max(50, Math.min(400, SVG_VB.w * factor));
+  const nh = nw * (205 / 400);
   const cx = SVG_VB.x + SVG_VB.w / 2;
   const cy = SVG_VB.y + SVG_VB.h / 2;
   SVG_VB.w = nw;
   SVG_VB.h = nh;
-  SVG_VB.x = Math.max(0, Math.min(360 - nw, cx - nw / 2));
-  SVG_VB.y = Math.max(0, Math.min(190 - nh, cy - nh / 2));
+  SVG_VB.x = Math.max(0, Math.min(400 - nw, cx - nw / 2));
+  SVG_VB.y = Math.max(0, Math.min(205 - nh, cy - nh / 2));
   applySvgVb();
 }
 function resetSvgZoom() {
-  SVG_VB = { x: 0, y: 0, w: 360, h: 190 };
+  SVG_VB = { x: 0, y: 0, w: 400, h: 205 };
   applySvgVb();
 }
 (function initSvgPan() {
@@ -2249,7 +2271,7 @@ function resetSvgZoom() {
   if (!svg) return;
   let pan = null;
   svg.addEventListener('pointerdown', (e) => {
-    if (SVG_VB.w >= 355 || e.target.closest('g[onclick]')) return;
+    if (SVG_VB.w >= 395 || e.target.closest('g[onclick]')) return;
     pan = { sx: e.clientX, sy: e.clientY, vx: SVG_VB.x, vy: SVG_VB.y };
   });
   window.addEventListener('pointermove', (e) => {
@@ -2257,12 +2279,47 @@ function resetSvgZoom() {
     const rect = svg.getBoundingClientRect();
     const dx = (e.clientX - pan.sx) * (SVG_VB.w / rect.width);
     const dy = (e.clientY - pan.sy) * (SVG_VB.h / rect.height);
-    SVG_VB.x = Math.max(0, Math.min(360 - SVG_VB.w, pan.vx - dx));
-    SVG_VB.y = Math.max(0, Math.min(190 - SVG_VB.h, pan.vy - dy));
+    SVG_VB.x = Math.max(0, Math.min(400 - SVG_VB.w, pan.vx - dx));
+    SVG_VB.y = Math.max(0, Math.min(205 - SVG_VB.h, pan.vy - dy));
     applySvgVb();
   });
   window.addEventListener('pointerup', () => { pan = null; });
 })();
+
+
+function openRouteSeg(idA, idB) {
+  const a = PLACES[idA], b = PLACES[idB];
+  if (!a || !b) return;
+  const km = haversineKm(a.lat, a.lng, b.lat, b.lng);
+  const walkMin = Math.max(2, Math.round(km * 14.5));
+  let recMode = '', detail = '';
+  if (km < 1.2) {
+    recMode = '🚶 걸어서 이동 추천!';
+    detail = `• 예상 거리: <b>약 ${(km * 1000).toFixed(0)}m</b><br>• 예상 도보: <b>약 ${walkMin}분</b> (요금 0원)<br>• 팁: 가까운 거리라 전철 타는 것보다 걷는 게 훨씬 빨라요.`;
+  } else if (km < 7.5) {
+    const subMin = Math.round(km * 3.5 + 14);
+    const fare = km < 3 ? 190 : 240;
+    const taxiTotal = Math.round((500 + Math.max(0, km - 1.3) * 380) / 100) * 100;
+    const taxi1p = Math.round((taxiTotal * 2) / 8);
+    recMode = '🚃 지하철/전철 (또는 🚕 택시 2대 쉐어)';
+    detail = `• 예상 거리: <b>약 ${km.toFixed(1)}km</b><br>` +
+      `• 🚃 전철(출구 이동 포함): <b>약 ${subMin}분</b> · 1인 약 ${fare}엔<br>` +
+      `• 🚕 택시 2대(8명 쉐어): <b>약 ${Math.round(km * 3 + 5)}분</b> · 1인 약 ${taxi1p.toLocaleString()}엔 (${Math.round(taxi1p*9.3).toLocaleString()}원)<br>` +
+      `• 팁: 4명씩 택시 2대 타면 편하고 전철이랑 가격 차이도 크지 않아요!`;
+  } else {
+    const trainMin = Math.round(km * 2.2 + 20);
+    const fare = km > 25 ? 1100 : 420;
+    recMode = '🚆 전철/JR 이동 추천!';
+    detail = `• 예상 거리: <b>약 ${km.toFixed(1)}km</b><br>• 🚆 전철(환승·출구 포함): <b>약 ${trainMin}분</b> · 1인 약 ${fare.toLocaleString()}엔<br>• 팁: 거리가 멀어서 전철 이동이 가장 빠르고 저렴해요.`;
+  }
+  document.getElementById('segTitle').textContent = `${a.name} → ${b.name}`;
+  document.getElementById('segBody').innerHTML = `<div style="font-weight:800;color:var(--accent);margin-bottom:5px">${recMode}</div>${detail}`;
+  document.getElementById('segLink').href = `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=${km < 1.2 ? 'walking' : 'transit'}&hl=ko`;
+  document.getElementById('segModalBg').classList.add('open');
+}
+function closeSegModal() {
+  document.getElementById('segModalBg').classList.remove('open');
+}
 
 function drawRouteSvg(dayKey) {
   const svg = document.getElementById('routeSvg');
@@ -2299,9 +2356,14 @@ function drawRouteSvg(dayKey) {
 
   days.forEach(d => {
     const r = ROUTES[d];
-    const coords = r.stops.map(id => proj(PLACES[id].lat, PLACES[id].lng));
-    const poly = coords.map(c => c[0].toFixed(1) + ',' + c[1].toFixed(1)).join(' ');
-    html += `<polyline points="${poly}" fill="none" stroke="${r.color}" stroke-width="${dayKey === 'all' ? 2.5 : 3.2}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>`;
+    const sw = dayKey === 'all' ? 2.8 : 3.6;
+    for (let i = 0; i < r.stops.length - 1; i++) {
+      const idA = r.stops[i], idB = r.stops[i + 1];
+      const [x1, y1] = proj(PLACES[idA].lat, PLACES[idA].lng);
+      const [x2, y2] = proj(PLACES[idB].lat, PLACES[idB].lng);
+      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${r.color}" stroke-width="${sw}" stroke-linecap="round" stroke-opacity="0.88"/>`;
+      html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="transparent" stroke-width="18" stroke-linecap="round" style="cursor:pointer" onclick="openRouteSeg('${idA}','${idB}')"/>`;
+    }
   });
 
   if (dayKey !== 'all' && dayKey !== 'info' && dayKey !== 'calc') {
