@@ -2492,7 +2492,8 @@ const HOTEL_PLANS = {
     lat: 34.678992, lng: 135.512441,
     address: '4-chōme-3-6 Uchikyūhōjimachi, Chuo Ward, Osaka',
     total8: 469239,
-    note: '마쓰야마치역 도보 6분 · 신사이바시/난바 이동 편함'
+    checkin: '체크인 16:00~23:00 / 체크아웃 ~10:00',
+    note: '마쓰야마치역 도보 6분 · 신사이바시/난바 이동 편함 · ⏰ 체크인 16:00~23:00 / 체크아웃 ~10:00'
   },
   B: {
     name: '青い城 (독채 · 욕실 3개)',
@@ -2500,7 +2501,8 @@ const HOTEL_PLANS = {
     lat: 34.6438, lng: 135.4995,
     address: 'Osaka Nishinari/Hanazonocho area (지하철 연결)',
     total8: 202890,
-    note: '난바까지 요쓰바시선 3정거장(약 6분) · 욕실 3개라 8명 씻기 최고!'
+    checkin: '체크인 15:00~23:59 / 체크아웃 ~10:00',
+    note: '난바까지 요쓰바시선 3정거장(약 6분) · 욕실 3개! · ⏰ 체크인 15:00~23:59 / 체크아웃 ~10:00'
   },
   C: {
     name: '難波心斎橋10 minutes民宿4号室',
@@ -2508,7 +2510,8 @@ const HOTEL_PLANS = {
     lat: 34.6712, lng: 135.5065,
     address: 'Namba / Shinsaibashi area, Osaka',
     total8: 226257,
-    note: '난바·신사이바시 도보권 · 침대/요이불 10개 · 위치 평점 9.4'
+    checkin: '체크인 16:00~18:00 (마감 빠름 주의!) / 체크아웃 06:00~10:00',
+    note: '난바·신사이바시 도보권 · 침대/요이불 10개 · ⏰ 체크인 16:00~18:00(마감 빠름!) / 체크아웃 ~10:00'
   },
   D: {
     name: 'hite yoshino 402 (다이코쿠초역 도보 5분)',
@@ -2516,7 +2519,8 @@ const HOTEL_PLANS = {
     lat: 34.6556, lng: 135.4979,
     address: 'Daikokucho Station 5min walk, Naniwa Ward, Osaka',
     total8: 240112,
-    note: '난바 1정거장(도보 15분) · 미도스지선/요쓰바시선 환승 최고 · 평점 9.3'
+    checkin: '체크인/체크아웃 예약 시 최종 확인 필요 (일반 오사카 민박 15:00~16:00대)',
+    note: '난바 1정거장(도보 15분) · 미도스지선 환승 최고 · ⏰ 체크인 시간 예약 페이지 최종 확인'
   },
   E: {
     name: 'Sakura House (쓰루하시 4베드룸 단독주택)',
@@ -2573,6 +2577,7 @@ function applyHotelPlan(updateBudgetInputs = false) {
     PLACES.conv.address = cv.address;
     PLACES.conv.maps_url = cv.maps_url;
   }
+  if (typeof HOURS_INFO !== 'undefined' && hp.checkin) HOURS_INFO.hostel = hp.checkin;
   if (typeof PLACE_GUIDE !== 'undefined' && PLACE_GUIDE.conv) {
     PLACE_GUIDE.conv = [
       '<b>🏪 ' + cv.name + '</b> (' + cv.dist + ')<br>📏 <b>매장 크기</b>: ' + (cv.size || '일반 도심형 편의점') + '<br>주소: ' + cv.address,
