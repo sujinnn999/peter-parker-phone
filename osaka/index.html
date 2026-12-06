@@ -1137,6 +1137,65 @@
     padding: 0;
   }
 
+
+  .cmt-box {
+    margin-top: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    padding: 10px;
+  }
+  .cmt-head {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .cmt-list { display: grid; gap: 6px; margin-bottom: 8px; }
+  .cmt-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 7px 9px;
+    font-size: 12.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .cmt-del {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .cmt-form { display: flex; gap: 6px; }
+  .cmt-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 12.5px;
+  }
+  .cmt-form button {
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 11px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
 </style>
 </head>
 <body>
@@ -1238,6 +1297,15 @@
         </div>
         <details class="fold-sec"><summary style="color:var(--accent)"><span>⏰ 06~24시 타임라인</span><span>펼쳐보기 ▾</span></summary><aside class="tl-rail" id="tlRail_day1" style="border:0;padding:2px 0 0"></aside></details>
       </div>
+    
+      <div class="cmt-box">
+        <div class="cmt-head"><span>💬 코멘트 · 의견 남기기</span><span id="cmtCnt_day1" style="font-size:11px;color:var(--muted)">0개</span></div>
+        <div class="cmt-list" id="cmtList_day1"></div>
+        <div class="cmt-form">
+          <input id="cmtInp_day1" type="text" placeholder="이 탭에 대한 의견·메모 남기기" maxlength="140" onkeydown="if(event.key==='Enter')addComment('day1')">
+          <button type="button" onclick="addComment('day1')">등록</button>
+        </div>
+      </div>
     </section>
 
     <!-- DAY 2 -->
@@ -1271,6 +1339,15 @@
           <details class="fold-sec"><summary><span>🎢 종일 코스 (식사는 파크 내부/시티워크)</span><span>2곳</span>  <span style="font-weight:500;color:var(--muted);font-size:11px">(장소 누르면 요약)</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="spotBoard_day2"></div></details>
         </div>
         <details class="fold-sec"><summary style="color:var(--accent)"><span>⏰ 06~24시 타임라인</span><span>펼쳐보기 ▾</span></summary><aside class="tl-rail" id="tlRail_day2" style="border:0;padding:2px 0 0"></aside></details>
+      </div>
+    
+      <div class="cmt-box">
+        <div class="cmt-head"><span>💬 코멘트 · 의견 남기기</span><span id="cmtCnt_day2" style="font-size:11px;color:var(--muted)">0개</span></div>
+        <div class="cmt-list" id="cmtList_day2"></div>
+        <div class="cmt-form">
+          <input id="cmtInp_day2" type="text" placeholder="이 탭에 대한 의견·메모 남기기" maxlength="140" onkeydown="if(event.key==='Enter')addComment('day2')">
+          <button type="button" onclick="addComment('day2')">등록</button>
+        </div>
       </div>
     </section>
 
@@ -1309,6 +1386,15 @@
         </div>
         <details class="fold-sec"><summary style="color:var(--accent)"><span>⏰ 06~24시 타임라인</span><span>펼쳐보기 ▾</span></summary><aside class="tl-rail" id="tlRail_day3" style="border:0;padding:2px 0 0"></aside></details>
       </div>
+    
+      <div class="cmt-box">
+        <div class="cmt-head"><span>💬 코멘트 · 의견 남기기</span><span id="cmtCnt_day3" style="font-size:11px;color:var(--muted)">0개</span></div>
+        <div class="cmt-list" id="cmtList_day3"></div>
+        <div class="cmt-form">
+          <input id="cmtInp_day3" type="text" placeholder="이 탭에 대한 의견·메모 남기기" maxlength="140" onkeydown="if(event.key==='Enter')addComment('day3')">
+          <button type="button" onclick="addComment('day3')">등록</button>
+        </div>
+      </div>
     </section>
 
     <!-- DAY 4 -->
@@ -1346,6 +1432,15 @@
       <details class="fold-sec"><summary style="color:var(--food)"><span>🍽️ Day 4 식사 플랜 A / 플랜 B</span><span>블럭 이동</span>  <span style="font-weight:500;color:var(--muted);font-size:11px">(장소 누르면 요약)</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="mealBoard_day4"></div></details>
         </div>
         <details class="fold-sec"><summary style="color:var(--accent)"><span>⏰ 06~24시 타임라인</span><span>펼쳐보기 ▾</span></summary><aside class="tl-rail" id="tlRail_day4" style="border:0;padding:2px 0 0"></aside></details>
+      </div>
+    
+      <div class="cmt-box">
+        <div class="cmt-head"><span>💬 코멘트 · 의견 남기기</span><span id="cmtCnt_day4" style="font-size:11px;color:var(--muted)">0개</span></div>
+        <div class="cmt-list" id="cmtList_day4"></div>
+        <div class="cmt-form">
+          <input id="cmtInp_day4" type="text" placeholder="이 탭에 대한 의견·메모 남기기" maxlength="140" onkeydown="if(event.key==='Enter')addComment('day4')">
+          <button type="button" onclick="addComment('day4')">등록</button>
+        </div>
       </div>
     </section>
 
@@ -1405,6 +1500,15 @@
           - <b>COGO TENNOJI</b>: 375,646원~ (후기 8.5)</p>
         </div>
         </details>
+      </div>
+    
+      <div class="cmt-box">
+        <div class="cmt-head"><span>💬 코멘트 · 의견 남기기</span><span id="cmtCnt_info" style="font-size:11px;color:var(--muted)">0개</span></div>
+        <div class="cmt-list" id="cmtList_info"></div>
+        <div class="cmt-form">
+          <input id="cmtInp_info" type="text" placeholder="이 탭에 대한 의견·메모 남기기" maxlength="140" onkeydown="if(event.key==='Enter')addComment('info')">
+          <button type="button" onclick="addComment('info')">등록</button>
+        </div>
       </div>
     </section>
 
@@ -1549,6 +1653,15 @@
           <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">※ 라피트 탑승(+520엔)·영화촌 란덴(+500엔)·소라니와온천(+200엔) 추가 시 1인 약 6,500~7,000엔(6만~6.5만 원) · 오사카 주유패스보다 <b>아이폰 애플페이 이코카/스이카</b> 충전이 훨씬 저렴해요!</p>
         </div>
         </details>
+      </div>
+    
+      <div class="cmt-box">
+        <div class="cmt-head"><span>💬 코멘트 · 의견 남기기</span><span id="cmtCnt_calc" style="font-size:11px;color:var(--muted)">0개</span></div>
+        <div class="cmt-list" id="cmtList_calc"></div>
+        <div class="cmt-form">
+          <input id="cmtInp_calc" type="text" placeholder="이 탭에 대한 의견·메모 남기기" maxlength="140" onkeydown="if(event.key==='Enter')addComment('calc')">
+          <button type="button" onclick="addComment('calc')">등록</button>
+        </div>
       </div>
     </section>
 
@@ -2028,6 +2141,7 @@ function refreshAllViews() {
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
   pushCloudState();
+  CMT_SECS.forEach(renderComments);
   loadBudget();
 }
 
@@ -2947,6 +3061,7 @@ function onTlPointerUp() {
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
   pushCloudState();
+  CMT_SECS.forEach(renderComments);
   initCalcSelects();
   loadBudget();
   drawRouteSvg('all');
