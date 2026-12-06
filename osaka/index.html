@@ -1297,6 +1297,54 @@
     100% { transform: translateX(-100%); }
   }
 
+
+  .chat-room {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 4px 2px;
+  }
+  .chat-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+  }
+  .chat-row.me { align-self: flex-end; align-items: flex-end; }
+  .chat-row.other { align-self: flex-start; align-items: flex-start; }
+  .chat-sender { font-size: 11px; font-weight: 700; color: var(--muted); margin: 0 4px 3px; }
+  .chat-bubble-wrap { display: flex; align-items: flex-end; gap: 5px; }
+  .chat-row.me .chat-bubble-wrap { flex-direction: row-reverse; }
+  .chat-bubble {
+    padding: 9px 12px;
+    border-radius: 15px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    word-break: break-word;
+  }
+  .chat-row.me .chat-bubble {
+    background: var(--accent);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+  .chat-row.other .chat-bubble {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 4px;
+  }
+  .chat-time { font-size: 10px; color: var(--muted); white-space: nowrap; }
+
 </style>
 </head>
 <body>
@@ -1320,6 +1368,7 @@
       <button class="tab" type="button" onclick="filterDay('day4', this)">Day 4 도보</button>
       <button class="tab" type="button" onclick="filterDay('info', this)">✈️ 항공·🏨 호텔</button>
       <button class="tab" type="button" onclick="filterDay('calc', this)">🧭 동선 계산</button>
+      <button class="tab" type="button" onclick="filterDay('chat', this)">💬 채팅</button>
     </div></nav>
 
 <div class="layout">
@@ -1520,6 +1569,18 @@
           </p>
         </div>
         </details>
+        
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>©️ 항공 플랜 C (1/24~27 · 김포↔KIX · 제주+대한항공)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:4px">
+          <p style="margin:0;line-height:1.6">
+            • <b>가는편</b>: 1/24(일) 08:00 김포(GMP) → 09:45 간사이(KIX T2) · 제주항공 7C1325 (위탁 15kg)<br>
+            • <b>오는편</b>: 1/27(수) 20:20 간사이(KIX T1) → 22:25 김포(GMP) · 대한항공 KE2122 (위탁 1개)<br>
+            • <b>요금 (롯데카드 결제 기준)</b>: <b>1인 437,100원 × 8명 = 3,496,800원</b><br>
+            • <b>장점</b>: 서울 도심에서 가깝고(김포공항!) 돌아오는 날 밤 8시 20분 출발이라 4일차 쇼핑 시간이 제일 넉넉해요!
+          </p>
+          </div>
+        </details>
         <details class="fold-sec" style="margin-top:0">
           <summary><span>✈️ 1/25~28 8인 왕복 직항 비교</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
           <div style="padding-top:4px">
@@ -1703,7 +1764,8 @@
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
             <button type="button" class="mbtn" onclick="setBudgetPreset(405400,482000,95000,52900)">플랜A (1/25·UKB)</button>
-            <button type="button" class="mbtn" onclick="setBudgetPreset(400500,482000,95000,57000)">플랜B (1/24·KIX)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(400500,482000,95000,57000)">플랜B (ICN)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(437100,482000,95000,57000)">플랜C (GMP)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(344000,482000,95000,30600)">최저가 (교토제외)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(405400,482000,220000,60000)">USJ익스+리무진</button>
           </div>
@@ -2030,14 +2092,16 @@ function applyFlightPlan(updateBudgetInputs = false) {
   const plan = getFlightPlan();
   const btnA = document.getElementById('fpBtnA');
   const btnB = document.getElementById('fpBtnB');
-  if (btnA && btnB) {
-    if (plan === 'A') {
-      btnA.style.borderColor = 'var(--accent)'; btnA.style.background = 'var(--accent-soft)'; btnA.style.color = 'var(--accent)';
-      btnB.style.borderColor = 'var(--line)'; btnB.style.background = 'var(--card)'; btnB.style.color = 'var(--ink)';
-    } else {
-      btnB.style.borderColor = 'var(--plan-b)'; btnB.style.background = 'var(--plan-b-soft)'; btnB.style.color = 'var(--plan-b)';
-      btnA.style.borderColor = 'var(--line)'; btnA.style.background = 'var(--card)'; btnA.style.color = 'var(--ink)';
-    }
+  const btnC = document.getElementById('fpBtnC');
+  [btnA, btnB, btnC].forEach(b => {
+    if (!b) return;
+    b.style.borderColor = 'var(--line)'; b.style.background = 'var(--card)'; b.style.color = 'var(--ink)';
+  });
+  const activeBtn = plan === 'B' ? btnB : (plan === 'C' ? btnC : btnA);
+  if (activeBtn) {
+    const col = plan === 'B' ? 'var(--plan-b)' : (plan === 'C' ? '#0f766e' : 'var(--accent)');
+    const bg = plan === 'B' ? 'var(--plan-b-soft)' : (plan === 'C' ? 'var(--must-soft)' : 'var(--accent-soft)');
+    activeBtn.style.borderColor = col; activeBtn.style.background = bg; activeBtn.style.color = col;
   }
 
   const hdr = document.getElementById('hdrSub');
@@ -2048,39 +2112,63 @@ function applyFlightPlan(updateBudgetInputs = false) {
   const bi = document.getElementById('badgeInfo');
   const d4Leg = document.getElementById('d4AirportLeg');
 
-  if (plan === 'B') {
-    if (hdr) hdr.textContent = '1/24(일) ~ 1/27(수) · & AND HOSTEL SHINSAIBASHI EAST · 성인 8명 (플랜 B · KIX 왕복)';
-    if (b1) b1.textContent = 'DAY 1 · 1/24(일) · 08:50 KIX 도착';
+  if (plan === 'B' || plan === 'C') {
+    const isC = plan === 'C';
+    if (hdr) hdr.textContent = isC
+      ? '1/24(일) ~ 1/27(수) · & AND HOSTEL SHINSAIBASHI EAST · 성인 8명 (플랜 C · 김포↔KIX)'
+      : '1/24(일) ~ 1/27(수) · & AND HOSTEL SHINSAIBASHI EAST · 성인 8명 (플랜 B · 인천↔KIX)';
+    if (b1) b1.textContent = isC ? 'DAY 1 · 1/24(일) · 09:45 KIX 도착' : 'DAY 1 · 1/24(일) · 08:50 KIX 도착';
     if (b2) b2.textContent = 'DAY 2 · 1/25(월) · USJ 종일';
     if (b3) b3.textContent = 'DAY 3 · 1/26(화) · 교토';
-    if (b4) b4.textContent = 'DAY 4 · 1/27(수) · 18:20 KIX 출발';
-    if (bi) bi.textContent = '1/24(일) ~ 1/27(수) · 성인 8명 (플랜 B)';
+    if (b4) b4.textContent = isC ? 'DAY 4 · 1/27(수) · 20:20 KIX 출발' : 'DAY 4 · 1/27(수) · 18:20 KIX 출발';
+    if (bi) bi.textContent = isC ? '1/24(일) ~ 1/27(수) · 성인 8명 (플랜 C)' : '1/24(일) ~ 1/27(수) · 성인 8명 (플랜 B)';
     if (d4Leg) {
-      d4Leg.innerHTML = '<div class="t-leg-title">✈️ 난바 → 간사이공항 KIX (총 약 55분 · 15:40 출발 권장!)</div>' +
+      const depRec = isC ? '17:30 출발 권장!' : '15:40 출발 권장!';
+      const fltTime = isC ? '20:20 출발(GMP)' : '18:20 출발(ICN)';
+      d4Leg.innerHTML = `<div class="t-leg-title">✈️ 난바 → 간사이공항 KIX (총 약 55분 · ${depRec})</div>` +
         '1. 오사카난바역 지상 → 난카이 난바역 승강장 (도보 6분)<br>' +
         '2. 난카이 라피트(38분·1,490엔) 또는 공항급행(45분·970엔)<br>' +
-        '3. 간사이공항역 하차 → T1 출국장 이동 (도보 5분) · 18:20 출발!';
+        `3. 간사이공항역 하차 → T1 출국장 이동 (도보 5분) · ${fltTime}!`;
     }
-    // Update Day 1 arrival & Day 4 departure defaults in timeline
-    TL_DEFAULTS.day1 = [
-      { id: 'd1_1', min: 530, dur: 95, name: '공항→숙소(08:50착)', pid: 'hostel' },
-      { id: 'd1_2', min: 655, dur: 80, name: '다이마루(포켓몬·점프샵)', pid: 'daimaru_umeda' },
-      { id: 'd1_3', min: 740, dur: 55, name: '점심 · 무기토 멘스케', pid: 'mugito' },
-      { id: 'd1_4', min: 805, dur: 75, name: '치이카와 랜드·리락쿠마', pid: 'chiikawa_umeda' },
-      { id: 'd1_5', min: 885, dur: 90, name: '반다이 남코·PLAZA', pid: 'bandai_umeda' },
-      { id: 'd1_6', min: 980, dur: 95, name: '#C-pla·스카이빌딩 노을', pid: 'umeda_sky' },
-      { id: 'd1_7', min: 1095, dur: 90, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
-      { id: 'd1_8', min: 1215, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
-    ];
-    TL_DEFAULTS.day4 = [
-      { id: 'd4_1', min: 600, dur: 80, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
-      { id: 'd4_2', min: 685, dur: 100, name: '구로몬·도톤보리 점심', pid: 'kuromon' },
-      { id: 'd4_2b', min: 795, dur: 125, name: '덴덴타운(애니메이트·라신반)', pid: 'animate' },
-      { id: 'd4_3', min: 940, dur: 60, name: '난바→간사이공항(KIX)', pid: 'hostel' },
-      { id: 'd4_4', min: 1100, dur: 110, name: 'KIX→ICN 귀국(18:20)', pid: 'hostel' }
-    ];
+    if (isC) {
+      TL_DEFAULTS.day1 = [
+        { id: 'd1_1', min: 585, dur: 95, name: '공항→숙소(09:45착)', pid: 'hostel' },
+        { id: 'd1_2', min: 710, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+        { id: 'd1_3', min: 765, dur: 80, name: '다이마루(포켓몬·점프샵)', pid: 'daimaru_umeda' },
+        { id: 'd1_4', min: 855, dur: 70, name: '치이카와 랜드·리락쿠마', pid: 'chiikawa_umeda' },
+        { id: 'd1_5', min: 930, dur: 90, name: '반다이 남코·PLAZA', pid: 'bandai_umeda' },
+        { id: 'd1_6', min: 1025, dur: 70, name: '#C-pla·차야마치 가챠', pid: 'cpla_umeda' },
+        { id: 'd1_7', min: 1100, dur: 90, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+        { id: 'd1_8', min: 1220, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+      ];
+      TL_DEFAULTS.day4 = [
+        { id: 'd4_1', min: 600, dur: 85, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
+        { id: 'd4_2', min: 690, dur: 110, name: '구로몬·도톤보리 점심', pid: 'kuromon' },
+        { id: 'd4_2b', min: 810, dur: 180, name: '덴덴타운(애니메이트·라신반)', pid: 'animate' },
+        { id: 'd4_3', min: 1050, dur: 60, name: '난바→간사이공항(KIX)', pid: 'hostel' },
+        { id: 'd4_4', min: 1220, dur: 125, name: 'KIX→GMP 귀국(20:20)', pid: 'hostel' }
+      ];
+    } else {
+      TL_DEFAULTS.day1 = [
+        { id: 'd1_1', min: 530, dur: 95, name: '공항→숙소(08:50착)', pid: 'hostel' },
+        { id: 'd1_2', min: 655, dur: 80, name: '다이마루(포켓몬·점프샵)', pid: 'daimaru_umeda' },
+        { id: 'd1_3', min: 740, dur: 55, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+        { id: 'd1_4', min: 805, dur: 75, name: '치이카와 랜드·리락쿠마', pid: 'chiikawa_umeda' },
+        { id: 'd1_5', min: 885, dur: 90, name: '반다이 남코·PLAZA', pid: 'bandai_umeda' },
+        { id: 'd1_6', min: 980, dur: 95, name: '#C-pla·스카이빌딩 노을', pid: 'umeda_sky' },
+        { id: 'd1_7', min: 1095, dur: 90, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+        { id: 'd1_8', min: 1215, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+      ];
+      TL_DEFAULTS.day4 = [
+        { id: 'd4_1', min: 600, dur: 80, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
+        { id: 'd4_2', min: 685, dur: 100, name: '구로몬·도톤보리 점심', pid: 'kuromon' },
+        { id: 'd4_2b', min: 795, dur: 125, name: '덴덴타운(애니메이트·라신반)', pid: 'animate' },
+        { id: 'd4_3', min: 940, dur: 60, name: '난바→간사이공항(KIX)', pid: 'hostel' },
+        { id: 'd4_4', min: 1100, dur: 110, name: 'KIX→ICN 귀국(18:20)', pid: 'hostel' }
+      ];
+    }
     if (updateBudgetInputs) {
-      document.getElementById('bFlight').value = 400500;
+      document.getElementById('bFlight').value = isC ? 437100 : 400500;
       document.getElementById('bTransit').value = 57000;
       calcBudget(true);
     }
@@ -2350,6 +2438,7 @@ function refreshAllViews() {
   renderWishes();
   pushCloudState();
   CMT_SECS.forEach(renderComments);
+  renderChat();
   loadBudget();
   applyFlightPlan(false);
 }
@@ -3384,6 +3473,64 @@ function delComment(sec, key) {
   if (typeof pushCloudState === 'function') pushCloudState();
 }
 
+
+function loadChatNick() {
+  const saved = localStorage.getItem('my_osaka_nick') || '';
+  const el1 = document.getElementById('cmtNick');
+  const el2 = document.getElementById('chatNick');
+  if (el1 && saved) el1.value = saved;
+  if (el2 && saved) el2.value = saved;
+}
+function saveChatNick() {
+  const el2 = document.getElementById('chatNick');
+  if (!el2) return;
+  const v = el2.value.trim();
+  localStorage.setItem('my_osaka_nick', v);
+  const el1 = document.getElementById('cmtNick');
+  if (el1) el1.value = v;
+  renderChat();
+}
+function renderChat() {
+  const box = document.getElementById('chatMessages');
+  if (!box) return;
+  const myNick = (localStorage.getItem('my_osaka_nick') || '').trim();
+  const rows = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('osaka_chat_')) {
+      try { rows.push({ key: k, ...JSON.parse(localStorage.getItem(k)) }); } catch {}
+    }
+  }
+  rows.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+  box.innerHTML = rows.length ? rows.map(r => {
+    const isMe = myNick && r.by === myNick;
+    return `
+      <div class="chat-row ${isMe ? 'me' : 'other'}">
+        ${isMe ? '' : `<div class="chat-sender">${r.by || '친구'}</div>`}
+        <div class="chat-bubble-wrap">
+          <div class="chat-bubble">${r.text}</div>
+          <span class="chat-time">${r.time || ''}</span>
+        </div>
+      </div>`;
+  }).join('') : '<div style="text-align:center;font-size:12.5px;color:var(--muted);padding:30px 0">아직 대화가 없어요. 첫 인사 남겨보세요! 👋</div>';
+  box.scrollTop = box.scrollHeight;
+}
+function sendChatMsg() {
+  const inp = document.getElementById('chatInp');
+  if (!inp) return;
+  const text = inp.value.trim();
+  if (!text) return;
+  const nickEl = document.getElementById('chatNick');
+  const by = (nickEl && nickEl.value.trim()) ? nickEl.value.trim() : ((localStorage.getItem('my_osaka_nick') || '').trim() || '친구');
+  const d = new Date();
+  const time = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const key = `osaka_chat_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
+  localStorage.setItem(key, JSON.stringify({ by, text, time, ts: Date.now() }));
+  inp.value = '';
+  renderChat();
+  if (typeof pushCloudState === 'function') pushCloudState();
+}
+
 (function init() {
   document.getElementById('nickInput').value = getNick();
   document.querySelectorAll('.spot').forEach(row => {
@@ -3418,6 +3565,8 @@ function delComment(sec, key) {
   renderWishes();
   pushCloudState();
   loadMyNick();
+  loadChatNick();
+  renderChat();
   CMT_SECS.forEach(renderComments);
   initCalcSelects();
   loadBudget();
