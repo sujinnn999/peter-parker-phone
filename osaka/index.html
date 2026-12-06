@@ -971,7 +971,7 @@
 
   .tl-cal {
     position: relative;
-    height: 792px; /* 18 hours * 44px */
+    height: 1008px; /* 18 hours * 56px */
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -982,7 +982,7 @@
   .tl-cal-row {
     position: absolute;
     left: 0; right: 0;
-    height: 44px;
+    height: 56px;
     border-top: 1px dashed var(--line);
     padding: 2px 6px;
     font-family: "JetBrains Mono", monospace;
@@ -1076,6 +1076,38 @@
     color: #fff !important;
     border-color: var(--accent) !important;
     box-shadow: 0 2px 8px rgba(217,72,38,0.22);
+  }
+
+
+  .tl-gap {
+    position: absolute;
+    left: 52px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .tl-gap-line {
+    position: absolute;
+    left: 18px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: repeating-linear-gradient(to bottom, var(--accent) 0 4px, transparent 4px 8px);
+    opacity: 0.45;
+  }
+  .tl-gap-pill {
+    position: relative;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 7px;
+    white-space: nowrap;
   }
 
 </style>
@@ -2457,29 +2489,29 @@ function toggleDone(uid, btn) {
 
 const TL_DEFAULTS = {
   day1: [
-    { id: 'f_arr', min: 595, name: '✈️ KIX 도착 (09:55)', pid: 'hostel' },
-    { id: 'bag', min: 690, name: '🏨 숙소 짐 보관', pid: 'hostel' },
-    { id: 'poke', min: 720, name: '포켓몬·점프샵', pid: 'daimaru_umeda' },
-    { id: 'chii', min: 810, name: '★치이카와 랜드', pid: 'chiikawa_umeda' },
-    { id: 'bandai', min: 930, name: '★반다이·가챠', pid: 'bandai_umeda' },
-    { id: 'sky', min: 1140, name: '우메다 스카이빌딩', pid: 'umeda_sky' }
+    { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국)', pid: 'hostel' },
+    { id: 'd1_2', min: 720, dur: 80, name: '포켓몬센터', pid: 'daimaru_umeda' },
+    { id: 'd1_3', min: 810, dur: 60, name: '치이카와 랜드', pid: 'chiikawa_umeda' },
+    { id: 'd1_4', min: 880, dur: 90, name: '반다이 남코', pid: 'bandai_umeda' },
+    { id: 'd1_5', min: 985, dur: 75, name: '우메다 가챠', pid: 'cpla_umeda' },
+    { id: 'd1_6', min: 1080, dur: 90, name: '야키니쿠 고리찬', pid: 'gorichan' }
   ],
   day2: [
-    { id: 'usj_go', min: 450, name: '숙소 출발 (07:30)', pid: 'hostel' },
-    { id: 'usj_in', min: 510, name: '★USJ 종일', pid: 'usj' },
-    { id: 'spa', min: 1200, name: '소라니와온천(선택)', pid: 'solaniwa' }
+    { id: 'd2_1', min: 450, dur: 50, name: '숙소→USJ 이동', pid: 'hostel' },
+    { id: 'd2_2', min: 510, dur: 600, name: 'USJ 종일', pid: 'usj' },
+    { id: 'd2_3', min: 1140, dur: 120, name: '소라니와온천', pid: 'solaniwa' }
   ],
   day3: [
-    { id: 'kyo_go', min: 510, name: '아라시야마 이동', pid: 'hostel' },
-    { id: 'bamboo', min: 600, name: '치쿠린 대나무숲', pid: 'chikurin' },
-    { id: 'toei', min: 840, name: '영화촌·키디랜드', pid: 'toei_park' },
-    { id: 'kyo_bk', min: 1140, name: '오사카 숙소 복귀', pid: 'hostel' }
+    { id: 'd3_1', min: 570, dur: 150, name: '치쿠린 대나무숲', pid: 'chikurin' },
+    { id: 'd3_2', min: 735, dur: 75, name: '기주로 점심', pid: 'kijuro' },
+    { id: 'd3_3', min: 830, dur: 120, name: '도에이 영화촌', pid: 'toei_park' },
+    { id: 'd3_4', min: 1000, dur: 80, name: '키디랜드 교토', pid: 'kiddyland_kyoto' }
   ],
   day4: [
-    { id: 'parco', min: 600, name: '★신사이바시 파르코', pid: 'chiikawa_shinsaibashi' },
-    { id: 'doton', min: 720, name: '도톤보리·구로몬', pid: 'kuromon' },
-    { id: 'kobe_go', min: 825, name: '✈️ 난바→고베 출발', pid: 'hostel' },
-    { id: 'kobe_fly', min: 970, name: '✈️ UKB 출발 (16:10)', pid: 'hostel' }
+    { id: 'd4_1', min: 600, dur: 80, name: '파르코 치이카와', pid: 'chiikawa_shinsaibashi' },
+    { id: 'd4_2', min: 690, dur: 90, name: '구로몬·도톤보리', pid: 'kuromon' },
+    { id: 'd4_3', min: 815, dur: 85, name: '고베공항 이동', pid: 'hostel' },
+    { id: 'd4_4', min: 970, dur: 125, name: 'UKB→ICN 귀국', pid: 'hostel' }
   ]
 };
 
@@ -2628,8 +2660,17 @@ function tlModalDelete() {
   removeTlItem(day, id);
 }
 
-const PX_PER_HR = 44;
+const PX_PER_HR = 56;
 const PX_PER_MIN = PX_PER_HR / 60;
+
+
+function getGapTransitLabel(pidA, pidB) {
+  const a = PLACES[pidA], b = PLACES[pidB];
+  if (!a || !b || pidA === pidB) return '🚶 이동';
+  const km = haversineKm(a.lat, a.lng, b.lat, b.lng);
+  if (km < 1.3) return '🚶 ' + Math.max(2, Math.round(km * 14)) + '분';
+  return '🚃 ' + Math.round(km * 3.5 + 14) + '분';
+}
 
 function renderTimeline(day) {
   const el = document.getElementById('tlRail_' + day);
@@ -2657,23 +2698,46 @@ function renderTimeline(day) {
     rowsHtml += `<div class="tl-cal-row" style="top:${top}px">${String(h).padStart(2,'0')}:00</div>`;
   }
 
-  let evsHtml = '';
-  items.forEach(it => {
-    const dur = Math.max(20, it.dur || 60);
-    const startMin = Math.max(360, Math.min(1420, it.min));
+  // Prevent any overlap by clamping/pushing start times forward cleanly
+  let prevEnd = 360;
+  const laid = items.map(it => {
+    const dur = Math.max(25, it.dur || 60);
+    let startMin = Math.max(360, Math.min(1415, it.min));
+    if (startMin < prevEnd) startMin = prevEnd;
     const endMin = Math.min(1440, startMin + dur);
-    const top = Math.round((startMin - 360) * PX_PER_MIN);
-    const height = Math.max(24, Math.round((endMin - startMin) * PX_PER_MIN));
+    prevEnd = endMin;
+    return { ...it, startMin, endMin, dur: endMin - startMin };
+  });
+
+  let evsHtml = '';
+  laid.forEach((it, idx) => {
+    const top = Math.round((it.startMin - 360) * PX_PER_MIN);
+    const height = Math.max(24, Math.round(it.dur * PX_PER_MIN));
     const safeName = it.name.replace(/'/g, '');
     evsHtml += `
-      <div class="tl-ev" data-day="${day}" data-id="${it.id}" data-name="${safeName}" data-pid="${it.pid}" data-min="${startMin}" data-dur="${dur}"
+      <div class="tl-ev" data-day="${day}" data-id="${it.id}" data-name="${safeName}" data-pid="${it.pid}" data-min="${it.startMin}" data-dur="${it.dur}"
            style="top:${top}px;height:${height}px"
            onpointerdown="startTlPointer(event, 'move')">
-        <div class="tl-ev-time">${fmtMin(startMin)}~${fmtMin(endMin)}</div>
-        <div class="tl-ev-name">${it.name}${it.by ? ' · ' + it.by : ''}</div>
+        <div class="tl-ev-time">${fmtMin(it.startMin)}~${fmtMin(it.endMin)}</div>
+        <div class="tl-ev-name">${it.name}</div>
         <div class="tl-ev-handle" onpointerdown="event.stopPropagation(); startTlPointer(event, 'resize')"></div>
       </div>
     `;
+    if (idx < laid.length - 1) {
+      const next = laid[idx + 1];
+      const gapTop = top + height;
+      const nextTop = Math.round((next.startMin - 360) * PX_PER_MIN);
+      const gapH = nextTop - gapTop;
+      if (gapH >= 8) {
+        const label = getGapTransitLabel(it.pid, next.pid);
+        evsHtml += `
+          <div class="tl-gap" style="top:${gapTop}px;height:${gapH}px">
+            <div class="tl-gap-line"></div>
+            ${gapH >= 16 ? `<span class="tl-gap-pill">${label}</span>` : ''}
+          </div>
+        `;
+      }
+    }
   });
 
   el.innerHTML = `
