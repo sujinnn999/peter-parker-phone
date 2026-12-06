@@ -3094,7 +3094,7 @@ async function pullCloudState(forceRender = false) {
 
     let delList = [];
     try { delList = JSON.parse(data.osaka_deleted_keys || '[]'); } catch {}
-    delList.forEach(dk => _origRemoveItem(dk));
+    delList.forEach(dk => { if (data[dk] === undefined) _origRemoveItem(dk); });
 
     let changed = false;
     keys.forEach(k => {
@@ -4545,16 +4545,13 @@ function initTlDragEvents(railEl) {
   });
 }
 
-if (!localStorage.getItem('osaka_d1_tl_v40')) {
-  const del = new Set(JSON.parse(localStorage.getItem('osaka_deleted_keys') || '[]'));
-  Object.keys(localStorage).forEach(k => {
-    if (k.startsWith('osaka_tl_day1_') || k.startsWith('osaka_tlhide_day1_')) {
-      localStorage.removeItem(k);
-      del.add(k);
-    }
-  });
-  localStorage.setItem('osaka_deleted_keys', JSON.stringify([...del]));
-  localStorage.setItem('osaka_d1_tl_v40', '1');
+if (!localStorage.getItem('osaka_d1_tl_v42')) {
+  try {
+    const del = JSON.parse(localStorage.getItem('osaka_deleted_keys') || '[]')
+      .filter(k => !k.startsWith('osaka_tl_day1_'));
+    localStorage.setItem('osaka_deleted_keys', JSON.stringify(del));
+  } catch {}
+  localStorage.setItem('osaka_d1_tl_v42', '1');
 }
 
 function renderTimeline(day) {
