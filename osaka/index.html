@@ -1639,6 +1639,7 @@
         <div class="feed-compose-top">
           <select id="feedCat" style="flex:1;min-width:130px">
             <option value="📌 일반">📌 일반 정보</option>
+            <option value="🚨 면세/쇼핑">🚨 면세 · 쇼핑</option>
             <option value="🚨 필수/주의">🚨 필수 · 주의</option>
             <option value="🎟️ 예약/티켓">🎟️ 예약 · 티켓</option>
             <option value="🚃 교통/날씨">🚃 교통 · 날씨</option>
@@ -4276,6 +4277,26 @@ function renderWishes() {
 
 const FEED_DEFAULTS = [
   {
+    id: 'def_taxfree',
+    cat: '🚨 면세/쇼핑',
+    title: '🇯🇵 2026년 11월부터 일본 면세 방식이 바뀌었어요! (출국 시 환급)',
+    body: '• 매장 결제: 이제 매장에서 바로 10% 안 빼주고 **세금 포함 정가**로 먼저 결제해요! (실물 여권 필수 · 같은 매장 하루 세별 5,000엔/세후 5,500엔 이상)\n• 특수 밀봉봉투 폐지: 단, 과자·화장품 같은 소모품을 일본 안에서 먹거나 쓰면 환급 안 돼요!\n• ⚠️ 공항 순서 중요: **위탁수하물 부치기 전**에 공항 단말기에 여권 스캔! (초록불=바로 통과 / 빨간불=세관에 실물 보여줘야 함. 짐 먼저 부치면 못 꺼내서 환급 불가!)\n• 영수증에 적힌 물건 중 하나라도 없으면 그 영수증 전체 환급 제외되니 출국 날 공항에 평소보다 30분 일찍 가세요!',
+    link: 'https://www.customs.go.jp/kaigairyoko/taxrefund.htm',
+    by: '꼬물이',
+    time: '필수 안내',
+    ts: 1700000006
+  },
+  {
+    id: 'def_transit',
+    cat: '🚃 교통 정리',
+    title: '오사카·교토 교통 카드 & 이동 꿀팁 총정리',
+    body: '• 모바일 이코카(ICOCA): 아이폰 애플페이 지갑(+) → 교통카드 → 일본 → ICOCA로 바로 발급·충전 가능! (지하철·사철·JR·버스·편의점 다 됨)\n• 오사카 시내(우메다·난바·신사이바시): 오사카 메트로(미도스지선 등) 타면 거의 다 연결돼요. 단, 우메다역은 출구가 엄청 많아서 개찰구 나오기 전에 구글 지도 출구 번호 꼭 확인!\n• USJ(유니버설): JR 유메사키선 이용. 환승할 때 갈아타는 시간 여유 10분 잡기!\n• 교토 아라시야마: 한큐선 또는 JR 이용. 한큐/게이한 등 사철과 오사카 메트로는 회사가 달라 환승 시 개찰구 찍고 다시 들어가요.\n• 8명 이동 팁: 시내 3~4km 이내는 택시 2대(4명씩) 쉐어가 전철 8명 요금이랑 비슷하거나 더 편할 때도 많아요!',
+    link: '',
+    by: '꼬물이',
+    time: '필수 안내',
+    ts: 1700000005
+  },
+  {
     id: 'def_vjw',
     cat: '🚨 필수/주의',
     title: '입국 전 비짓재팬웹(Visit Japan Web) QR 미리 캡처!',
@@ -4283,8 +4304,7 @@ const FEED_DEFAULTS = [
     link: 'https://services.digital.go.jp/ko/visit-japan-web/',
     by: '꼬물이',
     time: '기본 안내',
-    ts: 1700000004,
-    pinned: true
+    ts: 1700000004
   },
   {
     id: 'def_weather',
@@ -4294,19 +4314,7 @@ const FEED_DEFAULTS = [
     link: '',
     by: '꼬물이',
     time: '기본 안내',
-    ts: 1700000003,
-    pinned: false
-  },
-  {
-    id: 'def_pay',
-    cat: '🛍️ 쇼핑/꿀팁',
-    title: '이코카(ICOCA) + 트래블카드 + 현금 조합',
-    body: '• 애플페이 쓰면 아이폰 지갑에 모바일 ICOCA 바로 발급 가능!\n• 백화점/대형매장은 트래블월렛·트래블로그 카드, 가챠·구로몬·소규모 식당은 현금(엔화) 필수예요.',
-    link: '',
-    by: '꼬물이',
-    time: '기본 안내',
-    ts: 1700000002,
-    pinned: false
+    ts: 1700000003
   }
 ];
 
@@ -4395,20 +4403,17 @@ function toggleFeedLike(id) {
 function renderFeed() {
   const box = document.getElementById('feedList');
   if (!box) return;
-  const uid = getMyVoterId();
   const rows = getFeedPosts();
   if (!rows.length) {
     box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:12px">아직 올라온 정보가 없어요. 위에서 첫 글을 올려보세요!</div>';
     return;
   }
   box.innerHTML = rows.map(r => {
-    let likes = [];
-    try { likes = JSON.parse(localStorage.getItem('osaka_feed_like_' + r.id) || '[]'); } catch {}
-    const liked = likes.includes(uid);
-    const isUrgent = (r.cat || '').includes('필수') || (r.cat || '').includes('예약');
+    const isUrgent = (r.cat || '').includes('필수') || (r.cat || '').includes('면세') || (r.cat || '').includes('예약');
     const av = (r.by || '친').slice(0, 1);
+    const bodyHtml = (r.body || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
     return `
-      <article class="feed-card ${r.pinned ? 'pinned' : ''}">
+      <article class="feed-card">
         <div class="feed-head">
           <div class="feed-author-wrap">
             <span class="feed-avatar">${av}</span>
@@ -4416,16 +4421,11 @@ function renderFeed() {
             <span class="feed-time">· ${r.time || ''}</span>
             <span class="feed-cat ${isUrgent ? 'urgent' : ''}">${r.cat || '📌 일반'}</span>
           </div>
-          ${r.pinned ? '<span style="font-size:10.5px;font-weight:800;color:var(--accent)">📌 고정</span>' : ''}
+          <button type="button" class="feed-act-btn" onclick="delFeedPost('${r.id}', ${!!r.isDefault})">삭제</button>
         </div>
         ${r.title ? `<div class="feed-title">${r.title}</div>` : ''}
-        ${r.body ? `<div class="feed-body">${r.body}</div>` : ''}
+        ${bodyHtml ? `<div class="feed-body">${bodyHtml}</div>` : ''}
         ${r.link ? `<a class="feed-link" href="${r.link}" target="_blank" rel="noopener">🔗 참고 링크 열기 ↗</a>` : ''}
-        <div class="feed-actions">
-          <button type="button" class="feed-act-btn ${liked ? 'on' : ''}" onclick="toggleFeedLike('${r.id}')">${liked ? '❤️' : '🤍'} ${likes.length}</button>
-          <button type="button" class="feed-act-btn ${r.pinned ? 'on' : ''}" onclick="toggleFeedPin('${r.id}', ${!!r.isDefault})">📌 ${r.pinned ? '고정 해제' : '상단 고정'}</button>
-          <button type="button" class="feed-act-btn" style="margin-left:auto" onclick="delFeedPost('${r.id}', ${!!r.isDefault})">삭제</button>
-        </div>
       </article>
     `;
   }).join('');
