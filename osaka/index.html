@@ -2289,7 +2289,7 @@ const ROUTES = {
   day4: {
     label: 'Day 4 동선 선 (1/28 · 도보)',
     color: '#2563eb',
-    stops: ['hostel','chiikawa_shinsaibashi','sylvanian_shinsaibashi','sanrio_shinsaibashi','kuromon','animate','mandarake','namba_yasaka','tonbori_cruise','round1_namba','salon_charmer','life_namba','kansai_cycle','harukas_300'],
+    stops: ['hostel','chiikawa_shinsaibashi','sylvanian_shinsaibashi','sanrio_shinsaibashi','kuromon','animate','mandarake','namba_yasaka','tonbori_cruise','round1_namba','salon_charmer','life_namba','kansai_cycle'],
     foods: ['fukutaro','kukuru','gyukatsu_tomita']
   }
 };
@@ -2297,6 +2297,7 @@ const ROUTES = {
 
 const SPOTS_DATA = {
   day1: [
+    { uid: 'day1_harukas300_p', pid: 'harukas_300', slot: '후보', name: '하루카스 300 전망대 (덴노지 야경)', sub: '우메다·난바 → 미도스지선 직통 · 17:30 일몰~야경 추천', def: 'pool' },
     { uid: 'day1_chiikawa_park_p', pid: 'chiikawa_park', slot: '후보', name: '치이카와 파크 스토어 (루쿠아 사우스)', sub: '치이카와 랜드 → 도보 3분 · 도쿄 파크 한정 굿즈', def: 'pool' },
     { uid: 'day1_cupnoodles_p', pid: 'cupnoodles', slot: '후보', name: '컵누들 뮤지엄 오사카 이케다', sub: '우메다 → 전철 20분 · 나만의 컵라면 500엔 (화 휴무)', def: 'pool' },
     { uid: 'day1_hep_wheel_p', pid: 'hep_wheel', slot: '후보', name: 'HEP FIVE 빨간 대관람차', sub: 'HEP FIVE 7층 바로 위 · 4+4 야경/인증샷', def: 'pool' },
@@ -2329,10 +2330,9 @@ const SPOTS_DATA = {
     { uid: 'day3_conv_6', pid: 'conv', slot: '밤(숙소직전)', name: '🏪 숙소 앞 편의점', sub: '숙소 복귀 직전 → 도보 1분 (24시간)', def: 'A' }
   ],
   day4: [
-    { uid: 'day4_harukas300_p', pid: 'harukas_300', slot: '후보', name: '하루카스 300 전망대 (덴노지)', sub: '난바 → 전철 10분 · 17:30 일몰~야경 추천 (16F 발권)', def: 'pool' },
     { uid: 'day4_salon_charmer_p', pid: 'salon_charmer', slot: '후보', name: '헤어살롱 샤르메 (쿠루미 머리)', sub: '난바·신사이바시 도보 5분 · 평일 첫방문 1,500엔', def: 'pool' },
     { uid: 'day4_life_namba_p', pid: 'life_namba', slot: '후보', name: '센트럴 스퀘어 라이프 마켓 난바', sub: 'JR난바역 앞 · 밤 12시까지 초밥·사시미·장보기', def: 'pool' },
-    { uid: 'day4_kansai_cycle_p', pid: 'kansai_cycle', slot: '후보', name: '간사이 사이클 스포츠 센터', sub: '난바 → 전철 45분 · 특이하고 웃긴 자전거 테마파크', def: 'pool' },
+    { uid: 'day4_kansai_cycle_p', pid: 'kansai_cycle', slot: '후보', name: '간사이 사이클 스포츠 센터', sub: '난바 → 전철 45분 · 반나절 소요(귀국일 오전 일찍만 가능)', def: 'pool' },
     { uid: 'day4_tonbori_cruise_p', pid: 'tonbori_cruise', slot: '후보', name: '톤보리 리버 크루즈 (유람선)', sub: '도톤보리 돈키호테 앞 → 도보 1분 · 20분 투어', def: 'pool' },
     { uid: 'day4_round1_namba_p', pid: 'round1_namba', slot: '후보', name: '라운드원 센니치마에 (프리쿠라·볼링)', sub: '도톤보리 → 도보 2분 · 24시간 대형 놀이터', def: 'pool' },
     { uid: 'day4_chiikawa_shinsaibashi_0', pid: 'chiikawa_shinsaibashi', slot: '10:00', must: true, name: '치이카와 랜드 신사이바시', sub: '숙소 → 신사이바시 파르코 6F 도보 13분', def: 'A' },
@@ -2483,6 +2483,7 @@ function renderSpotBoard(day) {
 
 const MEALS = {
   day1: [
+    { id: 'd1_karakaratei', pid: 'karakaratei', kind: '저녁', name: '카라카라테이 난바 (야장 야키니쿠)', note: '17시 오픈! 난바 도보 4분 · Day 1·2 저녁 추천', def: 'hold' },
     { id: 'd1_grenier', pid: 'grenier_umeda', kind: '간식', name: '그르니에 우메다 (브륄레 밀푀유)', note: '우메다 한큐 그랜드 빌딩 1F · 바삭한 밀푀유 파이', def: 'hold' },
     { id: 'd1_isshindo', pid: 'isshindo', kind: '간식', name: '잇신도 한큐 우메다 (과일모찌)', note: '한큐백화점 B1F · 유바리 멜론·딸기 모찌 강추!', def: 'hold' },
     { id: 'd1_kio', pid: 'kyushu_ramen_kio', kind: '점심', name: '규슈라멘 키오 도지마', note: '우메다 도보권 · 토마토라멘 신라면 맵기(치즈X)', def: 'hold' },
@@ -2506,7 +2507,6 @@ const MEALS = {
     { id: 'rilakkuma_arashiyama', meal: '간식·저녁', name: '리락쿠마 카페 / 오사카 복귀 후 식사', kind: '테마 카페', note: '미피 키친 → 리락쿠마 카페 도보 2분', def: 'A' }
   ],
   day4: [
-    { id: 'd4_karakaratei', pid: 'karakaratei', kind: '저녁', name: '카라카라테이 난바 (야장 야키니쿠)', note: '난바 도보 4분 · 웨이팅 필수 노포 곱창/갈비', def: 'hold' },
     { id: 'd4_osa', pid: 'osa_coffee_minami', kind: '간식', name: 'OSA COFFEE 미나미점 (인생 푸딩)', note: '신사이바시 서쪽 · 나카자키초보다 한산한 푸딩 맛집', def: 'hold' },
     { id: 'd4_amato', pid: 'amato_maeda', kind: '간식', name: '아마토 마에다 (난바워크 당고)', note: '난바워크 지하 · 당고·말차 파르페', def: 'hold' },
     { id: 'd4_sushihiro', pid: 'sushihiro', kind: '점심', name: '스시히로 (신사이바시)', note: '신사이바시 · 오징어·중뱃살 무조건 추천!', def: 'hold' },
