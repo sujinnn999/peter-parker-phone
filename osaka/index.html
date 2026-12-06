@@ -115,18 +115,11 @@
   }
   @media (min-width: 820px) {
     .layout {
-      grid-template-columns: minmax(0, 1fr) 420px;
+      grid-template-columns: 1fr;
       align-items: start;
     }
     .days {
-      grid-column: 1;
       min-width: 0;
-    }
-    .map-panel {
-      grid-column: 2;
-      grid-row: 1;
-      position: sticky;
-      top: 12px;
     }
     .layout.chat-wide {
       grid-template-columns: 1fr;
@@ -589,7 +582,14 @@
   }
   @media (min-width: 700px) {
     .day-body-grid {
-      grid-template-columns: minmax(0, 1fr) 185px;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.9fr);
+      gap: 16px;
+    }
+  }
+  @media (min-width: 960px) {
+    .day-body-grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(340px, 1fr);
+      gap: 18px;
     }
   }
   .tl-rail {
@@ -1496,7 +1496,12 @@
   </div>
 </header>
 
-  <nav class="top-nav-wrap"><div class="tabs" role="tablist">
+  <nav class="top-nav-wrap">
+    <div onclick="const btn=document.querySelector('.tab[onclick*=\'chat\']'); if(btn) filterDay('chat', btn);" style="background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:10px;padding:7px 12px;margin-bottom:6px;font-size:12.5px;font-weight:800;color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer">
+      <span>📢 공지사항! 각자 챙길 준비물들(여권·돼지코·eSIM·보조배터리·엔화 등) 💬 채팅에 써놓으세요!</span>
+      <span style="font-size:11.5px;white-space:nowrap;text-decoration:underline;flex-shrink:0">채팅 가기 →</span>
+    </div>
+    <div class="tabs" role="tablist">
       <button class="tab active" type="button" onclick="filterDay('all', this)">전체</button>
       <button class="tab" type="button" onclick="filterDay('day1', this)">Day 1 우메다</button>
       <button class="tab" type="button" onclick="filterDay('day2', this)">Day 2 USJ</button>
@@ -1970,14 +1975,6 @@
       <div class="day-head">
         <div class="day-badge">고정 닉네임 · 친구들과 실시간 대화</div>
         <h2 class="day-title">💬 오사카 여행 단톡방</h2>
-      </div>
-      <div style="background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;line-height:1.55">
-        <div style="font-weight:800;color:var(--accent);margin-bottom:4px">📌 [공지] 각자 챙길 준비물 채팅에 남겨주세요!</div>
-        <div style="color:var(--ink)">
-          • <b>필수</b>: 여권(유효기간 6개월↑) · 비짓재팬웹 QR · 110V 돼지코 어댑터 · 보조배터리(기내 반입) · eSIM/유심<br>
-          • <b>결제</b>: 트래블월렛/토스카드 + 현금 엔화(소액권·동전용 파우치)<br>
-          • <b>기타</b>: 편한 운동화(많이 걸어요!) · 상비약 · 치이카와·가챠 담을 에코백
-        </div>
       </div>
       <div class="chat-room">
         <div style="display:flex;gap:8px;align-items:center">
