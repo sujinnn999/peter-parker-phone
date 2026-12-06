@@ -1554,6 +1554,33 @@
     text-overflow: ellipsis;
   }
 
+
+  .feed-compose { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  .feed-compose-top { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .feed-compose select, .feed-compose input, .feed-compose textarea {
+    width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px;
+    font-size: 12px; background: var(--bg); color: var(--ink); font-family: inherit;
+  }
+  .feed-compose textarea { min-height: 66px; resize: vertical; line-height: 1.5; margin-top: 6px; }
+  .feed-compose-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+  .feed-post-btn { background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; padding: 7px 16px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .feed-list { display: flex; flex-direction: column; gap: 10px; }
+  .feed-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; }
+  .feed-card.pinned { border-color: var(--accent); box-shadow: 0 2px 10px rgba(217,72,38,0.08); }
+  .feed-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .feed-author-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .feed-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+  .feed-author { font-size: 12px; font-weight: 800; color: var(--ink); }
+  .feed-time { font-size: 10.5px; color: var(--muted); }
+  .feed-cat { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--must-soft); color: var(--must); }
+  .feed-cat.urgent { background: #fee2e2; color: #b91c1c; }
+  .feed-title { font-size: 14px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .feed-body { font-size: 12px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; word-break: keep-all; }
+  .feed-link { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--accent); text-decoration: underline; }
+  .feed-actions { display: flex; align-items: center; gap: 10px; margin-top: 9px; padding-top: 7px; border-top: 1px dashed var(--line); }
+  .feed-act-btn { border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 4px; }
+  .feed-act-btn.on { color: var(--accent); }
+
 </style>
 </head>
 <body>
@@ -1582,6 +1609,7 @@
       <button class="tab" type="button" onclick="filterDay('day4', this)">Day 4 도보</button>
       <button class="tab" type="button" onclick="filterDay('info', this)">✈️ 항공·🏨 호텔</button>
       <button class="tab" type="button" onclick="filterDay('calc', this)">🧭 동선 계산</button>
+      <button class="tab" type="button" onclick="filterDay('feed', this)">📰 정보</button>
       <button class="tab" type="button" onclick="filterDay('chat', this)">💬 채팅</button>
     </div>
     <div class="cmt-ticker" id="cmtTicker" onclick="toggleTickerDrawer()">
@@ -1599,6 +1627,33 @@
     
 
 
+
+    
+    <!-- INFO FEED -->
+    <section class="day-sec" data-day="feed" style="display:none">
+      <div class="day-head">
+        <div class="day-badge">트위터처럼 올리는 여행 정보 피드 · 실시간 공유</div>
+        <h2 class="day-title">📰 여행 정보 · 꿀팁 보드</h2>
+      </div>
+      <div class="feed-compose">
+        <div class="feed-compose-top">
+          <select id="feedCat" style="flex:1;min-width:130px">
+            <option value="📌 일반">📌 일반 정보</option>
+            <option value="🚨 필수/주의">🚨 필수 · 주의</option>
+            <option value="🎟️ 예약/티켓">🎟️ 예약 · 티켓</option>
+            <option value="🚃 교통/날씨">🚃 교통 · 날씨</option>
+            <option value="🛍️ 쇼핑/꿀팁">🛍️ 쇼핑 · 꿀팁</option>
+          </select>
+          <input id="feedTitle" type="text" placeholder="한줄 제목 (예: 비짓재팬웹 QR 미리 캡처!)" maxlength="60" style="flex:2;min-width:180px">
+        </div>
+        <textarea id="feedBody" placeholder="여기에 뉴스/트위터 글처럼 자유롭게 적어 주세요! (엔터 줄바꿈 가능)" maxlength="600"></textarea>
+        <div class="feed-compose-foot">
+          <input id="feedLink" type="url" placeholder="참고 링크 (선택 · https://...)" style="flex:1">
+          <button class="feed-post-btn" type="button" onclick="addFeedPost()">올리기</button>
+        </div>
+      </div>
+      <div class="feed-list" id="feedList"></div>
+    </section>
 
     <!-- DAY 1 -->
     <section class="day-sec" data-day="day1">
@@ -2969,6 +3024,7 @@ function refreshAllViews() {
   CMT_SECS.forEach(renderComments);
   if (typeof updateTicker === 'function') updateTicker();
   renderChat();
+  renderFeed();
   loadBudget();
   applyFlightPlan(false);
   applyHotelPlan(false);
@@ -3659,11 +3715,11 @@ function filterDay(day, btn) {
   currentDay = day;
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
-  const isChat = day === 'chat';
+  const isChat = (day === 'chat' || day === 'feed');
   const lay = document.querySelector('.layout'); if (lay) lay.classList.toggle('chat-wide', isChat);
   document.querySelectorAll('.day-sec').forEach(sec => {
     if (isChat) {
-      sec.style.display = (sec.dataset.day === 'chat') ? 'block' : 'none';
+      sec.style.display = (sec.dataset.day === day) ? 'block' : 'none';
     } else {
       sec.style.display = (day === 'all' ? sec.dataset.day !== 'chat' : sec.dataset.day === day) ? 'block' : 'none';
     }
@@ -3674,6 +3730,7 @@ function filterDay(day, btn) {
   if (!isChat) drawRouteSvg(day);
   if (typeof updateTicker === 'function') updateTicker();
   if (isChat && typeof renderChat === 'function') renderChat();
+  renderFeed();
 }
 
 function toggleDone(uid, btn) {
@@ -4216,6 +4273,164 @@ function renderWishes() {
   `).join('');
 }
 
+
+const FEED_DEFAULTS = [
+  {
+    id: 'def_vjw',
+    cat: '🚨 필수/주의',
+    title: '입국 전 비짓재팬웹(Visit Japan Web) QR 미리 캡처!',
+    body: '간사이공항 입국 심사 + 세관 신고를 QR 하나로 끝낼 수 있어요.\n공항 와이파이 느릴 때 대비해서 완성된 QR 화면 미리 캡처해 두기!',
+    link: 'https://services.digital.go.jp/ko/visit-japan-web/',
+    by: '꼬물이',
+    time: '기본 안내',
+    ts: 1700000004,
+    pinned: true
+  },
+  {
+    id: 'def_weather',
+    cat: '🚃 교통/날씨',
+    title: '1월 말 오사카·교토 겨울 옷차림 팁',
+    body: '낮 7~9°C / 아침·밤 1~3°C 정도예요.\n교토 아라시야마·USJ 대기줄은 바람이 꽤 차니 히트텍 + 롱패딩/두꺼운 코트 + 핫팩 챙기면 좋아요!',
+    link: '',
+    by: '꼬물이',
+    time: '기본 안내',
+    ts: 1700000003,
+    pinned: false
+  },
+  {
+    id: 'def_pay',
+    cat: '🛍️ 쇼핑/꿀팁',
+    title: '이코카(ICOCA) + 트래블카드 + 현금 조합',
+    body: '• 애플페이 쓰면 아이폰 지갑에 모바일 ICOCA 바로 발급 가능!\n• 백화점/대형매장은 트래블월렛·트래블로그 카드, 가챠·구로몬·소규모 식당은 현금(엔화) 필수예요.',
+    link: '',
+    by: '꼬물이',
+    time: '기본 안내',
+    ts: 1700000002,
+    pinned: false
+  }
+];
+
+function getFeedPosts() {
+  const rows = [];
+  const deleted = new Set();
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('osaka_feed_del_')) deleted.add(k.replace('osaka_feed_del_', ''));
+  }
+  FEED_DEFAULTS.forEach(d => {
+    if (!deleted.has(d.id)) {
+      const ovRaw = localStorage.getItem('osaka_feed_ov_' + d.id);
+      let ov = {};
+      if (ovRaw) { try { ov = JSON.parse(ovRaw); } catch {} }
+      rows.push({ ...d, ...ov, isDefault: true });
+    }
+  });
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('osaka_feed_post_')) {
+      try { rows.push({ key: k, ...JSON.parse(localStorage.getItem(k)) }); } catch {}
+    }
+  }
+  rows.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.ts || 0) - (a.ts || 0));
+  return rows;
+}
+
+function addFeedPost() {
+  const cat = document.getElementById('feedCat')?.value || '📌 일반';
+  const titleEl = document.getElementById('feedTitle');
+  const bodyEl = document.getElementById('feedBody');
+  const linkEl = document.getElementById('feedLink');
+  const title = titleEl ? titleEl.value.trim() : '';
+  const body = bodyEl ? bodyEl.value.trim() : '';
+  const link = linkEl ? linkEl.value.trim() : '';
+  if (!title && !body) { if (titleEl) titleEl.focus(); return; }
+  const nick = (localStorage.getItem('my_osaka_nick') || '').trim() || '친구';
+  const d = new Date();
+  const time = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const id = `${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
+  localStorage.setItem('osaka_feed_post_' + id, JSON.stringify({ id, cat, title, body, link, by: nick, time, ts: Date.now(), pinned: false }));
+  if (titleEl) titleEl.value = '';
+  if (bodyEl) bodyEl.value = '';
+  if (linkEl) linkEl.value = '';
+  renderFeed();
+}
+
+function delFeedPost(id, isDefault) {
+  if (isDefault) localStorage.setItem('osaka_feed_del_' + id, '1');
+  else localStorage.removeItem('osaka_feed_post_' + id);
+  renderFeed();
+}
+
+function toggleFeedPin(id, isDefault) {
+  if (isDefault) {
+    let ov = {};
+    try { ov = JSON.parse(localStorage.getItem('osaka_feed_ov_' + id) || '{}'); } catch {}
+    const def = FEED_DEFAULTS.find(d => d.id === id);
+    const cur = ('pinned' in ov) ? ov.pinned : !!def?.pinned;
+    ov.pinned = !cur;
+    localStorage.setItem('osaka_feed_ov_' + id, JSON.stringify(ov));
+  } else {
+    const k = 'osaka_feed_post_' + id;
+    try {
+      const p = JSON.parse(localStorage.getItem(k) || '{}');
+      p.pinned = !p.pinned;
+      localStorage.setItem(k, JSON.stringify(p));
+    } catch {}
+  }
+  renderFeed();
+}
+
+function toggleFeedLike(id) {
+  const uid = getMyVoterId();
+  const k = 'osaka_feed_like_' + id;
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(k) || '[]'); } catch {}
+  const idx = arr.indexOf(uid);
+  if (idx >= 0) arr.splice(idx, 1);
+  else arr.push(uid);
+  localStorage.setItem(k, JSON.stringify(arr));
+  renderFeed();
+}
+
+function renderFeed() {
+  const box = document.getElementById('feedList');
+  if (!box) return;
+  const uid = getMyVoterId();
+  const rows = getFeedPosts();
+  if (!rows.length) {
+    box.innerHTML = '<div style="font-size:12px;color:var(--muted);padding:12px">아직 올라온 정보가 없어요. 위에서 첫 글을 올려보세요!</div>';
+    return;
+  }
+  box.innerHTML = rows.map(r => {
+    let likes = [];
+    try { likes = JSON.parse(localStorage.getItem('osaka_feed_like_' + r.id) || '[]'); } catch {}
+    const liked = likes.includes(uid);
+    const isUrgent = (r.cat || '').includes('필수') || (r.cat || '').includes('예약');
+    const av = (r.by || '친').slice(0, 1);
+    return `
+      <article class="feed-card ${r.pinned ? 'pinned' : ''}">
+        <div class="feed-head">
+          <div class="feed-author-wrap">
+            <span class="feed-avatar">${av}</span>
+            <span class="feed-author">${r.by || '친구'}</span>
+            <span class="feed-time">· ${r.time || ''}</span>
+            <span class="feed-cat ${isUrgent ? 'urgent' : ''}">${r.cat || '📌 일반'}</span>
+          </div>
+          ${r.pinned ? '<span style="font-size:10.5px;font-weight:800;color:var(--accent)">📌 고정</span>' : ''}
+        </div>
+        ${r.title ? `<div class="feed-title">${r.title}</div>` : ''}
+        ${r.body ? `<div class="feed-body">${r.body}</div>` : ''}
+        ${r.link ? `<a class="feed-link" href="${r.link}" target="_blank" rel="noopener">🔗 참고 링크 열기 ↗</a>` : ''}
+        <div class="feed-actions">
+          <button type="button" class="feed-act-btn ${liked ? 'on' : ''}" onclick="toggleFeedLike('${r.id}')">${liked ? '❤️' : '🤍'} ${likes.length}</button>
+          <button type="button" class="feed-act-btn ${r.pinned ? 'on' : ''}" onclick="toggleFeedPin('${r.id}', ${!!r.isDefault})">📌 ${r.pinned ? '고정 해제' : '상단 고정'}</button>
+          <button type="button" class="feed-act-btn" style="margin-left:auto" onclick="delFeedPost('${r.id}', ${!!r.isDefault})">삭제</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
 function addComment(sec) {
   const inp = document.getElementById('cmtInp_' + sec);
   if (!inp) return;
@@ -4257,6 +4472,7 @@ function saveChatNick() {
   const el1 = document.getElementById('cmtNick');
   if (el1) el1.value = v;
   renderChat();
+  renderFeed();
 }
 function renderChat() {
   const box = document.getElementById('chatMessages');
@@ -4296,6 +4512,7 @@ function sendChatMsg() {
   localStorage.setItem(key, JSON.stringify({ by, text, time, ts: Date.now() }));
   inp.value = '';
   renderChat();
+  renderFeed();
   if (typeof pushCloudState === 'function') pushCloudState();
 }
 
@@ -4334,6 +4551,7 @@ function sendChatMsg() {
   loadMyNick();
   loadChatNick();
   renderChat();
+  renderFeed();
   if (!localStorage.getItem('osaka_cleared_cmt_v2')) {
     for (let i = localStorage.length - 1; i >= 0; i--) {
       const k = localStorage.key(i);
