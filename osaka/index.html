@@ -2453,28 +2453,28 @@ function renderSpotBoard(day) {
 
 const MEALS = {
   day1: [
-    { id: 'd1_daruma', meal: '저녁', name: '쿠시카츠 다루마 (루쿠아 10층)', kind: '꼬치튀김', note: '다이마루·루쿠아 연결 · 한국인 최애 꼬치튀김 · 4+4 가능', def: 'hold' },
-    { id: 'd1_est_foodhall', meal: '점심', name: 'EST 푸드홀 (HEP FIVE 옆)', kind: '푸드홀', note: 'HEP FIVE 도보 1분 · 8명 다 같이 각자 취향껏 앉기 최고!', def: 'hold' },
-    { id: 'd1_rikuro_umeda', meal: '간식', name: '리쿠로 오지상 치즈케이크 (다이마루)', kind: '디저트', note: '다이마루 지하 1층 · 갓 구운 탱글 치즈케이크 · 8명 나눠먹기!', def: 'hold' },
+    { id: 'd1_daruma', meal: '저녁', name: '쿠시카츠 다루마 (루쿠아 10층)', kind: '꼬치튀김', note: '다이마루 13층 → 루쿠아 10층 연결통로 도보 2분 (약 100m) · 4+4 가능', def: 'hold' },
+    { id: 'd1_est_foodhall', meal: '점심', name: 'EST 푸드홀 (HEP FIVE 옆)', kind: '푸드홀', note: 'HEP FIVE → EST 푸드홀 도보 1분 (약 80m) · 8명 한 자리 최고!', def: 'hold' },
+    { id: 'd1_rikuro_umeda', meal: '간식', name: '리쿠로 오지상 치즈케이크 (다이마루)', kind: '디저트', note: '다이마루 13층 → 지하 1층 엘리베이터 2분 · 8명 나눠먹기!', def: 'hold' },
     { id: 'mugito', meal: '점심', name: '무기토 멘스케', kind: '라멘', note: '차야마치/HEP FIVE → 라멘집 도보 6분', def: 'A' },
     { id: 'moheji', meal: '점심', name: '모헤지 우메다 루쿠아점', kind: '몬자야키', note: '다이마루/한큐 → 루쿠아 10F 도보 4분', def: 'B' },
     { id: 'gorichan', meal: '저녁', name: '야키니쿠 고리짱 우메다 본점', kind: '야키니쿠', note: 'HEP FIVE → 야키니쿠집 도보 4분', def: 'A' },
     { id: 'nikuno_asatsu', meal: '저녁', name: '니쿠노 아사츠', kind: '샤부·스키야키', note: 'HEP FIVE → 오하츠텐진 도보 6분', def: 'B' }
   ],
   day3: [
-    { id: 'd3_yoshimura', meal: '점심', name: '아라시야마 요시무라 (강뷰 소바)', kind: '소바·튀김', note: '도게츠교 바로 앞 · 한국인 후기 1등 소바 · 4+4 분산', def: 'hold' },
-    { id: 'd3_yoshiya', meal: '간식', name: '아라시야마 요시야 (말차·당고 간식)', kind: '간식', note: '아라시야마 메인거리 · 가볍게 사 먹는 길거리 간식!', def: 'hold' },
-    { id: 'd3_katsukura', meal: '저녁', name: '명대 돈카츠 카츠쿠라 (가와라마치)', kind: '돈카츠', note: '키디랜드 교토 도보 5분 · 깨 갈아먹는 교토 1티어 · 4+4 추천', def: 'hold' },
-    { id: 'd3_macchahouse', meal: '간식', name: '말차하우스 (교토 가와라마치)', kind: '디저트', note: '가와라마치역 도보 2분 · 나무상자 말차 티라미수!', def: 'hold' },
+    { id: 'd3_yoshimura', meal: '점심', name: '아라시야마 요시무라 (강뷰 소바)', kind: '소바·튀김', note: '치쿠린/메인거리 → 도게츠교 앞 도보 6~8분 (약 550m) · 4+4 분산', def: 'hold' },
+    { id: 'd3_yoshiya', meal: '간식', name: '아라시야마 요시야 (말차·당고 간식)', kind: '간식', note: '리락쿠마 다방 → 요시야 도보 1분 (약 70m, 바로 옆)', def: 'hold' },
+    { id: 'd3_katsukura', meal: '저녁', name: '명대 돈카츠 카츠쿠라 (가와라마치)', kind: '돈카츠', note: '키디랜드 교토 → 카츠쿠라 도보 5분 (약 350m) · 4+4 추천', def: 'hold' },
+    { id: 'd3_macchahouse', meal: '간식', name: '말차하우스 (교토 가와라마치)', kind: '디저트', note: '키디랜드 교토 → 말차하우스 도보 2분 (약 150m)', def: 'hold' },
     { id: 'kijuro', meal: '점심', name: '아라시야마 키주로', kind: '와규 스테이크', note: '치쿠린 입구 → 키주로 도보 7분', def: 'A' },
     { id: 'miffy_arashiyama', meal: '점심', name: '미피 사쿠라 키친', kind: '베이커리·간식', note: '치쿠린 입구 → 미피 키친 도보 7분', def: 'B' },
     { id: 'rilakkuma_arashiyama', meal: '간식·저녁', name: '리락쿠마 카페 / 오사카 복귀 후 식사', kind: '테마 카페', note: '미피 키친 → 리락쿠마 카페 도보 2분', def: 'A' }
   ],
   day4: [
-    { id: 'd4_chibo', meal: '점심', name: '치보 도톤보리 (6층 오코노미야키)', kind: '오코노미야키', note: '도톤보리 한복판 · 마요네즈 쇼 + 8명 4+4·단체 최고!', def: 'hold' },
-    { id: 'd4_sushiro', meal: '점심', name: '스시로 난바 암자점 (회전초밥)', kind: '회전초밥', note: '구로몬·도톤보리 도보 3분 · 한국어 태블릿 가성비 초밥 4+4 부스!', def: 'hold' },
-    { id: 'd4_rikuro_namba', meal: '간식', name: '리쿠로 오지상 치즈케이크 (난바 본점)', kind: '디저트', note: '난바역 도보 2분 · 갓 구운 치즈케이크 포장/간식!', def: 'hold' },
-    { id: 'd4_wanaka', meal: '간식', name: '타코야키 와나카 (센니치마에 본점)', kind: '타코야키', note: '구로몬↔도톤보리 사이 · 타코센·4가지맛 오이리 인기!', def: 'hold' },
+    { id: 'd4_chibo', meal: '점심', name: '치보 도톤보리 (6층 오코노미야키)', kind: '오코노미야키', note: '쿠쿠루 도톤보리 → 치보 빌딩 도보 2분 (약 130m) · 8명 최고!', def: 'hold' },
+    { id: 'd4_sushiro', meal: '점심', name: '스시로 난바 암자점 (회전초밥)', kind: '회전초밥', note: '구로몬시장 → 스시로 암자점 도보 4분 (약 300m) · 4+4 부스!', def: 'hold' },
+    { id: 'd4_rikuro_namba', meal: '간식', name: '리쿠로 오지상 치즈케이크 (난바 본점)', kind: '디저트', note: '난바역(타카시마야) → 리쿠로 본점 도보 2분 (약 180m)', def: 'hold' },
+    { id: 'd4_wanaka', meal: '간식', name: '타코야키 와나카 (센니치마에 본점)', kind: '타코야키', note: '구로몬시장 → 와나카 본점 도보 4분 (약 300m)', def: 'hold' },
     { id: 'fukutaro', meal: '점심', name: '후쿠타로 본점', kind: '오코노미야키', note: '도톤보리/산리오 → 후쿠타로 도보 7분', def: 'A' },
     { id: 'gyukatsu_tomita', meal: '점심', name: '규카츠 토미타 난바점', kind: '규카츠', note: '도톤보리 → 난바 규카츠 도보 6분', def: 'B' },
     { id: 'kukuru', meal: '간식', name: '타코야키 쿠쿠루 도톤보리', kind: '타코야키', note: '산리오 신사이바시 → 쿠쿠루 도보 5분', def: 'pool' }
@@ -3382,7 +3382,7 @@ function drawRouteSvg(dayKey) {
 }
 
 
-const PLACE_PHOTOS = { chiikawa_umeda: 'photos/chiikawa_osaka.jpg', chiikawa_shinsaibashi: 'photos/chiikawa_osaka.jpg', sylvanian_shinsaibashi: 'photos/sylvanian.jpg', sanrio_shinsaibashi: 'photos/sanrio.jpg', kuromon: 'photos/kuromon.jpg', mugito: 'photos/mugito.jpg', gorichan: 'photos/gorichan.jpg', solaniwa: 'photos/solaniwa.jpg', kijuro: 'photos/kijuro.jpg', rilakkuma_arashiyama: 'photos/rilakkuma_cafe.jpg', miffy_arashiyama: 'photos/miffy.jpg', chikurin: 'photos/chikurin.jpg', toei_park: 'photos/toei_park.jpg', kiddyland_kyoto: 'photos/kiddyland_kyoto.jpg', daimaru_umeda: 'photos/pokemon_osaka.jpg', jump_shop: 'photos/jump_shop.jpg', rilakkuma_umeda: 'photos/rilakkuma_store.jpg', chiikawa_bakery: 'photos/chiikawa_bakery.jpg', bandai_umeda: 'photos/bandai_hepfive.jpg', cpla_umeda: 'photos/animate_umeda.jpg', umeda_sky: 'photos/umeda_sky.jpg', fukutaro: 'photos/fukutaro.jpg', gyukatsu_tomita: 'photos/gyukatsu.jpg', moheji: 'photos/moheji.jpg', nikuno_asatsu: 'photos/nikuno_asatsu.jpg', kukuru: 'photos/kukuru.jpg', namba_yasaka: 'photos/yasaka.jpg', plaza_hep: 'photos/plaza_hepfive.jpg', gacha_mori: 'photos/gacha_mori.jpg', umeda_loft: 'photos/umeda_loft.jpg', melonbooks: 'photos/melonbooks.jpg', mandarake: 'photos/mandarake.jpg', lashinbang: 'photos/lashinbang.jpg' };
+const PLACE_PHOTOS = { chiikawa_umeda: 'photos/chiikawa_osaka.jpg', chiikawa_shinsaibashi: 'photos/chiikawa_osaka.jpg', sylvanian_shinsaibashi: 'photos/sylvanian.jpg', sanrio_shinsaibashi: 'photos/sanrio.jpg', kuromon: 'photos/kuromon.jpg', mugito: 'photos/mugito.jpg', gorichan: 'photos/gorichan.jpg', solaniwa: 'photos/solaniwa.jpg', kijuro: 'photos/kijuro.jpg', rilakkuma_arashiyama: 'photos/rilakkuma_cafe.jpg', miffy_arashiyama: 'photos/miffy.jpg', chikurin: 'photos/chikurin.jpg', toei_park: 'photos/toei_park.jpg', kiddyland_kyoto: 'photos/kiddyland_kyoto.jpg', daimaru_umeda: 'photos/pokemon_osaka.jpg', jump_shop: 'photos/jump_shop.jpg', rilakkuma_umeda: 'photos/rilakkuma_store.jpg', chiikawa_bakery: 'photos/chiikawa_bakery.jpg', bandai_umeda: 'photos/bandai_hepfive.jpg', cpla_umeda: 'photos/animate_umeda.jpg', umeda_sky: 'photos/umeda_sky.jpg', fukutaro: 'photos/fukutaro.jpg', gyukatsu_tomita: 'photos/gyukatsu.jpg', moheji: 'photos/moheji.jpg', nikuno_asatsu: 'photos/nikuno_asatsu.jpg', kukuru: 'photos/kukuru.jpg', namba_yasaka: 'photos/yasaka.jpg', plaza_hep: 'photos/plaza_hepfive.jpg', gacha_mori: 'photos/gacha_mori.jpg', umeda_loft: 'photos/umeda_loft.jpg', melonbooks: 'photos/melonbooks.jpg', mandarake: 'photos/mandarake.jpg', lashinbang: 'photos/lashinbang.jpg', d1_daruma: 'photos/kushikatsu_daruma.jpg' };
 
 
 
