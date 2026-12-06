@@ -1047,7 +1047,23 @@
             <button type="button" class="wish-add-btn" onclick="swapCalc()" style="background:var(--ink)">⇅ 출발·도착 바꾸기</button>
           </div>
         </div>
-        <div class="info-box" id="calcResult" style="background:var(--card)"></div>
+                <div class="info-box" id="calcResult" style="background:var(--card)"></div>
+        <div class="info-box">
+          <h3>💴 3박 4일 전체 예상 교통비 (1인 / 8인)</h3>
+          <table class="tbl">
+            <thead><tr><th>구간 (왕복/편도)</th><th>1인 (약 원화)</th></tr></thead>
+            <tbody>
+              <tr><td>Day 1 · KIX → 숙소 (공항급행+지하철)</td><td>1,210엔 (약 11,300원)</td></tr>
+              <tr><td>Day 1 · 숙소 ↔ 우메다 왕복</td><td>480엔 (약 4,500원)</td></tr>
+              <tr><td>Day 2 · 숙소 ↔ USJ 왕복</td><td>840엔 (약 7,800원)</td></tr>
+              <tr><td>Day 3 · 숙소 ↔ 교토 아라시야마 왕복</td><td>약 2,400엔 (약 22,300원)</td></tr>
+              <tr><td>Day 4 · 난바 → 고베공항(UKB) 편도</td><td>760엔 (약 7,100원)</td></tr>
+              <tr><td><b>4일 총 교통비 합계 (1인)</b></td><td><b>약 5,690엔 (약 52,900원)</b></td></tr>
+              <tr><td><b>8명 전체 합계</b></td><td><b>약 45,520엔 (약 42.3만 원)</b></td></tr>
+            </tbody>
+          </table>
+          <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">※ 라피트 탑승(+520엔)·영화촌 란덴(+500엔)·소라니와온천(+200엔) 추가 시 1인 약 6,500~7,000엔(6만~6.5만 원) · 오사카 주유패스보다 <b>아이폰 애플페이 이코카/스이카</b> 충전이 훨씬 저렴해요!</p>
+        </div>
       </div>
     </section>
 
@@ -1316,7 +1332,16 @@ function runRouteCalc() {
     const stationWalkAndWait = 10; // 출발역 진입+대기 5분 + 도착역 개찰구→출구 도보 5~7분
     const transferMin = straightKm > 3.5 ? 6 : 0; // 3.5km 이상이면 환승 1회 가정
     const totalMin = rideMin + stationWalkAndWait + transferMin;
-    const fare = straightKm < 4 ? '190~240엔' : (straightKm < 12 ? '240~420엔' : (straightKm < 30 ? '450~980엔' : '970~1,490엔'));
+    let fareYen = 240;
+    if (fKey === 'kix_airport' || tKey === 'kix_airport') fareYen = 1210;
+    else if (fKey === 'ukb_airport' || tKey === 'ukb_airport') fareYen = 760;
+    else if (straightKm >= 25) fareYen = 1200;
+    else if (straightKm >= 10) fareYen = 420;
+    else if (straightKm >= 4) fareYen = 290;
+    else fareYen = 240;
+    const fareKrw = Math.round(fareYen * 9.3 / 100) * 100;
+    const fare8Krw = Math.round(fareKrw * 8 / 1000) * 1000;
+    const fare = `1인 약 ${fareYen.toLocaleString()}엔 (약 ${fareKrw.toLocaleString()}원) · 8인 약 ${fare8Krw.toLocaleString()}원`;
     html = `
       <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:6px">🚃 대중교통 추천 · 총 약 ${totalMin}분 (${fare})</div>
       <div style="font-size:12.5px;line-height:1.6">
