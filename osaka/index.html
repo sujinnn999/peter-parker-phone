@@ -950,6 +950,24 @@
     border-bottom: 1px solid var(--line);
   }
 
+
+  .t-leg {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .t-leg:last-child { margin-bottom: 0; }
+  .t-leg-title {
+    font-weight: 700;
+    font-size: 13.5px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
 </style>
 </head>
 <body>
@@ -1016,9 +1034,28 @@
         <h2 class="day-title">우메다 덕질 & 가챠 풀코스</h2>
         <details class="transit-card">
           <summary><span>🚃 교통 상세 정리 (열차 + 환승 + 개찰구→출구 도보 전부 합산!)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
-          <div class="transit-body">• <b>공항 → 숙소 (총 약 65~70분)</b>: KIX T1 출국→역 개찰구(도보 5분) → 난카이 공항급행(45분·970엔) 또는 라피트(38분·1,490엔) → 덴가차야역 환승(개찰구 통과 3분) → 사카이스지혼마치 환승(역내 도보 5분) → 마쓰야마치역 하차→3번 출구까지(역내 도보 3분) → 숙소(도보 6분)<br>
-          • <b>숙소 → 우메다 (총 약 30~33분 · 240엔)</b>: 숙소(도보 6분) → 마쓰야마치역(탑승 3분) → 신사이바시역 환승(미도스지선 통로 도보 5분) → 우메다역(탑승 7분) → 하차 후 <b>남쪽 개찰구→지상 다이마루 출구까지(역내 도보 6~8분)</b><br>
-          • <b>우메다 내부</b>: 전부 도보 2~12분 · 밤 귀가 시 우메다역 개찰구 찾아 내려가는 데만 6~8분 잡기!</div>
+          <div class="transit-body">
+            <div class="t-leg">
+              <div class="t-leg-title">✈️ 공항 → 숙소 (총 약 65~70분)</div>
+              1. KIX T1 출국 → 역 개찰구 (도보 5분)<br>
+              2. 난카이 공항급행(45분·970엔) 또는 라피트(38분·1,490엔)<br>
+              3. 덴가차야역 하차 → 사카이스지선 환승 (도보 3분)<br>
+              4. 사카이스지혼마치역 → 나가호리선 환승 (역내 도보 5분)<br>
+              5. 마쓰야마치역 3번 출구까지 (역내 3분) → 숙소 (도보 6분)
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">🚃 숙소 → 우메다 (총 약 30~33분 · 240엔)</div>
+              1. 숙소 → 마쓰야마치역 (도보 6분)<br>
+              2. 나가호리선 탑승(3분) → 신사이바시역 하차<br>
+              3. 미도스지선 환승 통로 (역내 도보 5분) → 우메다역(7분)<br>
+              4. 남쪽 개찰구 → 지상 다이마루 출구 (역내 도보 6~8분)
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">🌙 우메다 내부 · 밤 복귀</div>
+              • 우메다 매장 간 이동은 전부 도보 2~12분<br>
+              • 밤 귀가 시 우메다역 개찰구 찾아 내려가는 시간만 6~8분 잡기
+            </div>
+          </div>
         </details>
       </div>
 
@@ -1039,8 +1076,22 @@
         <h2 class="day-title">유니버셜 스튜디오 재팬 (USJ)</h2>
         <details class="transit-card">
           <summary><span>🚃 교통 상세 정리 (출구 이동까지 총 약 45~50분 · 420엔)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
-          <div class="transit-body">• <b>가는 길</b>: 숙소(도보 6분) → 마쓰야마치역(나가호리선 11분) → 다이쇼역 <b>지하철 승강장→출구→JR 개찰구(도보 5~6분)</b> → JR(2분) → 니시쿠조역(환승 도보 3분) → 유니버설시티역(5분) → <b>개찰구→USJ 게이트(도보 6~7분)</b><br>
-          • <b>선택 온천</b>: 유니버설시티역→니시쿠조(5분)→벤텐초역(2분·<b>북쪽 출구 직결 통로 도보 4분</b>) → 귀가 시 지하철 벤텐초→사카이스지혼마치(환승 5분)→마쓰야마치(출구 3분+도보 6분)</div>
+          <div class="transit-body">
+            <div class="t-leg">
+              <div class="t-leg-title">🎢 숙소 → USJ (총 약 45~50분 · 420엔)</div>
+              1. 숙소 → 마쓰야마치역 (도보 6분) → 나가호리선(11분)<br>
+              2. 다이쇼역 하차 → 지하철 출구 → JR 개찰구 (도보 5~6분)<br>
+              3. JR 오사카환상선(2분) → 니시쿠조역 (환승 도보 3분)<br>
+              4. JR 유메사키선(5분) → 유니버설시티역<br>
+              5. 개찰구 → USJ 정문 게이트 (도보 6~7분)
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">♨️ 선택 · 소라니와온천 (벤텐초역)</div>
+              1. 유니버설시티역 → 니시쿠조(5분) → 벤텐초역(2분)<br>
+              2. 북쪽 출구 직결 통로 (도보 4분)<br>
+              3. 귀가: 주오선 벤텐초 → 사카이스지혼마치(환승 5분) → 마쓰야마치
+            </div>
+          </div>
         </details>
       </div>
 
@@ -1059,9 +1110,23 @@
         <h2 class="day-title">교토 아라시야마 당일치기</h2>
         <details class="transit-card">
           <summary><span>🚃 교통 상세 정리 (출구 이동까지 총 약 1시간 25분 · 약 1,200엔)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
-          <div class="transit-body">• <b>한큐 루트</b>: 숙소(도보 6분) → 마쓰야마치역 → 사카이스지혼마치 환승(5분) → 아와지 환승(3분) → 가쓰라 환승(3분) → 한큐 아라시야마역 → <b>개찰구→역 출구(3분)</b>→도게쓰교→치쿠린(도보 13분)<br>
-          • <b>JR 루트</b>: 우메다(오사카역) 이동 후 <b>지하철→JR 개찰구 환승만 도보 8분</b> + JR 산인선(16분) → 사가아라시야마역 북쪽 출구(3분)→치쿠린(도보 11분)<br>
-          • <b>선택 이동</b>: 란덴 아라시야마역 ↔ 우즈마사코류지역(영화촌, 10분·250엔·출구 도보 5분) ↔ 가와라마치</div>
+          <div class="transit-body">
+            <div class="t-leg">
+              <div class="t-leg-title">🎍 한큐 루트 (총 약 1시간 25분 · 약 1,200엔)</div>
+              1. 숙소 → 마쓰야마치역(6분) → 사카이스지혼마치 환승(5분)<br>
+              2. 아와지역 환승(3분) → 가쓰라역 아라시야마선 환승(3분)<br>
+              3. 한큐 아라시야마역 개찰구→출구(3분) → 도게쓰교→치쿠린(13분)
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">🚆 JR 루트 (우메다 경유)</div>
+              1. 우메다 이동 후 지하철→JR 개찰구 환승 (도보 8분)<br>
+              2. JR 산인선(16분) → 사가아라시야마역 북쪽 출구(3분) → 치쿠린(11분)
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">🎬 선택 이동 · 영화촌 / 가와라마치</div>
+              • 란덴 아라시야마역 ↔ 우즈마사코류지역(10분·250엔·도보 5분) ↔ 가와라마치
+            </div>
+          </div>
         </details>
       </div>
 
@@ -1082,9 +1147,24 @@
         <h2 class="day-title">신사이바시~도톤보리 오전 압축 투어</h2>
         <details class="transit-card">
           <summary><span>🚶‍♀️✈️ 교통 상세 정리 (출구·역내 이동 포함 · 13:35 난바 출발 권장!)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
-          <div class="transit-body">• <b>오전 도보</b>: 숙소 짐 보관 → 도보 13분 신사이바시 파르코 → 도보 4~7분 도톤보리·구로몬(전 구간 도보 0엔)<br>
-          • <b>고베공항(UKB) 이동 (총 약 1시간 20분)</b>: 오사카난바역(지상→지하 승강장 도보 6분 · 한신 쾌속급행 43분) → 고베 산노미야역(<b>한신 개찰구→포트라이너 승강장 역내 도보 7~8분</b>) → 포트라이너(18분) → 고베공항역(T1 직결·T2 셔틀/도보 5분) · <b>16:10 출발이라 13:35 전 난바역 이동 권장</b><br>
-          • (간사이공항 KIX 귀국 시: 난바역 지상→난카이 승강장 도보 6분 + 라피트 38분 / 공항급행 45분)</div>
+          <div class="transit-body">
+            <div class="t-leg">
+              <div class="t-leg-title">🛍️ 오전 도보 투어 (0엔)</div>
+              • 숙소 짐 보관 → 신사이바시 파르코 (도보 13분)<br>
+              • 파르코 → 산리오 → 도톤보리·구로몬 (구간별 도보 4~7분)
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">✈️ 난바 → 고베공항 UKB (총 약 1시간 20분 · 13:35 출발 권장!)</div>
+              1. 오사카난바역 지상 → 지하 승강장 (도보 6분)<br>
+              2. 한신 쾌속급행 탑승(43분) → 고베 산노미야역<br>
+              3. 한신 개찰구 → 포트라이너 승강장 (역내 도보 7~8분)<br>
+              4. 포트라이너 탑승(18분) → 고베공항역 (T2 셔틀·도보 5분)
+            </div>
+            <div class="t-leg">
+              <div class="t-leg-title">💡 간사이공항(KIX) 귀국 시 (플랜 B)</div>
+              • 난바역 지상→난카이 승강장(6분) + 라피트(38분) 또는 공항급행(45분)
+            </div>
+          </div>
         </details>
       </div>
 
