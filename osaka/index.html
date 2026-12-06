@@ -1401,7 +1401,12 @@
       <button class="tab" type="button" onclick="filterDay('info', this)">✈️ 항공·🏨 호텔</button>
       <button class="tab" type="button" onclick="filterDay('calc', this)">🧭 동선 계산</button>
       <button class="tab" type="button" onclick="filterDay('chat', this)">💬 채팅</button>
-    </div></nav>
+    </div>
+    <div class="cmt-ticker" id="cmtTicker">
+      <span class="cmt-ticker-tag" id="cmtTickerTag">📢 확성기 · 전체</span>
+      <div class="cmt-ticker-track"><span class="cmt-ticker-text" id="cmtTickerText">아래 댓글창에서 코멘트를 남기면 상단 확성기 전광판에 지나가요!</span></div>
+    </div>
+  </nav>
 
 <div class="layout">
   
@@ -1825,6 +1830,24 @@
       </div>
     
       
+    </section>
+
+    <section class="day-sec" data-day="chat" style="display:none">
+      <div class="day-head">
+        <div class="day-badge">고정 닉네임 · 친구들과 실시간 대화</div>
+        <h2 class="day-title">💬 오사카 여행 단톡방</h2>
+      </div>
+      <div class="chat-room">
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:12px;font-weight:700;color:var(--muted)">내 닉네임</span>
+          <input id="chatNick" type="text" placeholder="고정 닉네임 (예: 소미)" maxlength="14" oninput="saveChatNick()" style="flex:1;max-width:170px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:700">
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="cmt-form">
+          <input id="chatInp" type="text" placeholder="메시지 보내기..." maxlength="200" onkeydown="if(event.key==='Enter')sendChatMsg()">
+          <button type="button" onclick="sendChatMsg()">전송</button>
+        </div>
+      </div>
     </section>
 
     <div class="excluded">
@@ -3034,10 +3057,20 @@ function filterDay(day, btn) {
   currentDay = day;
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
+  const isChat = day === 'chat';
   document.querySelectorAll('.day-sec').forEach(sec => {
-    sec.style.display = (day === 'all' || sec.dataset.day === day) ? 'block' : 'none';
+    if (isChat) {
+      sec.style.display = (sec.dataset.day === 'chat') ? 'block' : 'none';
+    } else {
+      sec.style.display = (day === 'all' ? sec.dataset.day !== 'chat' : sec.dataset.day === day) ? 'block' : 'none';
+    }
   });
-  drawRouteSvg(day);
+  document.querySelectorAll('.excluded, .map-card, .cmt-wrap').forEach(el => {
+    el.style.display = isChat ? 'none' : '';
+  });
+  if (!isChat) drawRouteSvg(day);
+  if (typeof updateTicker === 'function') updateTicker();
+  if (isChat && typeof renderChat === 'function') renderChat();
 }
 
 function toggleDone(uid, btn) {
