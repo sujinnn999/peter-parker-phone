@@ -3058,8 +3058,9 @@ async function pushCloudState() {
         if (Array.isArray(rDel)) delList = Array.from(new Set([...delList, ...rDel]));
       } catch {}
     }
+    delList = delList.filter(dk => !dk.startsWith('osaka_tl_') && local[dk] === undefined);
     delList.forEach(dk => { delete merged[dk]; });
-    if (delList.length) merged.osaka_deleted_keys = JSON.stringify(delList.slice(-120));
+    merged.osaka_deleted_keys = JSON.stringify(delList.slice(-120));
 
     const payload = JSON.stringify(merged);
     CLOUD_LAST_JSON = payload;
@@ -3094,7 +3095,7 @@ async function pullCloudState(forceRender = false) {
 
     let delList = [];
     try { delList = JSON.parse(data.osaka_deleted_keys || '[]'); } catch {}
-    delList.forEach(dk => { if (data[dk] === undefined) _origRemoveItem(dk); });
+    delList.forEach(dk => { if (!dk.startsWith('osaka_tl_') && data[dk] === undefined) _origRemoveItem(dk); });
 
     let changed = false;
     keys.forEach(k => {
