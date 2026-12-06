@@ -2299,7 +2299,7 @@ const SPOTS_DATA = {
   day1: [
     { uid: 'day1_harukas300_p', pid: 'harukas_300', slot: '후보', name: '하루카스 300 전망대 (덴노지 야경)', sub: '우메다·난바 → 미도스지선 직통 · 17:30 일몰~야경 추천', def: 'pool' },
     { uid: 'day1_chiikawa_park_p', pid: 'chiikawa_park', slot: '후보', name: '치이카와 파크 스토어 (루쿠아 사우스)', sub: '치이카와 랜드 → 도보 3분 · 도쿄 파크 한정 굿즈', def: 'pool' },
-    { uid: 'day1_cupnoodles_p', pid: 'cupnoodles', slot: '후보', name: '컵누들 뮤지엄 오사카 이케다', sub: '우메다 → 전철 20분 · 나만의 컵라면 500엔 (화 휴무)', def: 'pool' },
+    { uid: 'day1_cupnoodles_p', pid: 'cupnoodles', slot: '오후', name: '컵누들 뮤지엄 오사카 이케다', sub: '점심 후 우메다→전철 20분 · 15:30 입장마감', def: 'A' },
     { uid: 'day1_hep_wheel_p', pid: 'hep_wheel', slot: '후보', name: 'HEP FIVE 빨간 대관람차', sub: 'HEP FIVE 7층 바로 위 · 4+4 야경/인증샷', def: 'pool' },
     { uid: 'day1_namco_umeda_p', pid: 'namco_umeda', slot: '후보', name: 'namco 우메다 (프리쿠라·오락실)', sub: 'HEP FIVE → 도보 2분 · 밤 12시까지 인형뽑기', def: 'pool' },
     { uid: 'day1_hostel_0', pid: 'hostel', slot: '11:30', name: '숙소 짐 보관 후 출발', sub: '숙소 → 마쓰야마치역 도보 6분', def: 'A' },
@@ -4044,14 +4044,14 @@ function toggleDone(uid, btn) {
 const TL_DEFAULTS = {
   day1: [
     { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국·짐보관)', pid: 'hostel' },
-    { id: 'd1_2', min: 720, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
-    { id: 'd1_3', min: 775, dur: 80, name: '다이마루(포켓몬·점프샵)', pid: 'daimaru_umeda' },
-    { id: 'd1_4', min: 865, dur: 70, name: '치이카와 랜드·리락쿠마', pid: 'chiikawa_umeda' },
-    { id: 'd1_5', min: 940, dur: 90, name: '반다이 남코·PLAZA', pid: 'bandai_umeda' },
-    { id: 'd1_6', min: 1035, dur: 70, name: '#C-pla·차야마치 가챠', pid: 'cpla_umeda' },
-    { id: 'd1_7', min: 1110, dur: 90, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
-    { id: 'd1_7b', min: 1215, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
-    { id: 'd1_8', min: 1232, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+    { id: 'd1_3', min: 695, dur: 75, name: '오전 굿즈 · 포켓몬·점프·치이카와', pid: 'daimaru_umeda' },
+    { id: 'd1_2', min: 775, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+    { id: 'd1_cup', min: 850, dur: 90, name: '🍜 컵누들 뮤지엄 (15:30마감)', pid: 'cupnoodles' },
+    { id: 'd1_5', min: 965, dur: 110, name: '우메다 복귀 · 반다이·PLAZA·가챠', pid: 'bandai_umeda' },
+    { id: 'd1_7', min: 1085, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+    { id: 'd1_sky', min: 1180, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
+    { id: 'd1_7b', min: 1260, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
+    { id: 'd1_8', min: 1277, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
   ],
   day2: [
     { id: 'd2_1', min: 450, dur: 50, name: '숙소→USJ 이동', pid: 'hostel' },
