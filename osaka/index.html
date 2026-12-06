@@ -3125,6 +3125,46 @@ function drawRouteSvg(dayKey) {
 const PLACE_PHOTOS = { chiikawa_umeda: 'photos/chiikawa_osaka.jpg', chiikawa_shinsaibashi: 'photos/chiikawa_osaka.jpg', sylvanian_shinsaibashi: 'photos/sylvanian.jpg', sanrio_shinsaibashi: 'photos/sanrio.jpg', kuromon: 'photos/kuromon.jpg', mugito: 'photos/mugito.jpg', gorichan: 'photos/gorichan.jpg', solaniwa: 'photos/solaniwa.jpg' };
 
 
+
+const HOURS_INFO = {
+  hostel: '체크인 16:00~23:00 / 체크아웃 10:00 (24시간 출입 가능)',
+  daimaru_umeda: '10:00 ~ 20:00 (일부 층 21:00)',
+  jump_shop: '10:00 ~ 20:00 (다이마루 우메다 13F)',
+  chiikawa_umeda: '10:00 ~ 21:00 (한큐 산반가이)',
+  rilakkuma_umeda: '10:00 ~ 21:00 (한큐 산반가이)',
+  chiikawa_bakery: '10:00 ~ 20:00 (100% 사전예약제 · 타임슬롯 운영)',
+  bandai_umeda: '11:00 ~ 21:00 (HEP FIVE 8·9F)',
+  plaza_hep: '11:00 ~ 21:00 (HEP FIVE)',
+  cpla_umeda: '10:00 ~ 23:00 (밤늦게도 가챠 가능!)',
+  gacha_mori: '11:00 ~ 22:00 (차야마치)',
+  umeda_loft: '11:00 ~ 21:00',
+  umeda_sky: '09:30 ~ 22:30 (최종 입장 22:00)',
+  usj: '보통 09:00 ~ 19:00~21:00 (1월 겨울 비수기는 19:00~20:00 마감 잦음 · 일자별 공식 앱 확인!)',
+  solaniwa: '11:00 ~ 23:00 (최종 입장 22:00 · 대욕장 22:30까지)',
+  chikurin: '24시간 상시 개방 (조용한 아침 9~10시 추천)',
+  toei_park: '09:00 ~ 17:00 (동절기 단축 운영 시 16:30~17:00 마감 · 최종입장 1시간 전)',
+  kiddyland_kyoto: '11:00 ~ 21:00',
+  chiikawa_shinsaibashi: '10:00 ~ 20:00 (신사이바시 파르코 6F)',
+  sylvanian_shinsaibashi: '10:00 ~ 20:00 (다이마루 신사이바시)',
+  sanrio_shinsaibashi: '11:00 ~ 21:00 (연중무휴)',
+  kuromon: '09:00 ~ 18:00 (점포별 상이 · 오후 4시 이후 문 닫는 곳 많음!)',
+  animate: '11:00 ~ 20:00 (덴덴타운)',
+  lashinbang: '11:00 ~ 20:00 (덴덴타운)',
+  melonbooks: '11:00 ~ 20:00 (덴덴타운)',
+  mandarake: '12:00 ~ 20:00 (신사이바시/난바)',
+  namba_yasaka: '06:30 ~ 17:00 (무료 입장 · 17시 이후 참배 불가)',
+  mugito: '11:00 ~ 16:00 / 17:30 ~ 21:00 (재료 소진 시 조기 마감)',
+  moheji: '11:00 ~ 23:00 (루쿠아 10F · 라스트오더 22:00)',
+  gorichan: '17:00 ~ 24:00 (저녁 영업 위주 · 사전 예약 필수)',
+  nikuno_asatsu: '11:30 ~ 14:30 / 17:00 ~ 23:00',
+  kijuro: '11:00 ~ 16:00 (점심 위주 영업 · 재료 소진 시 마감)',
+  miffy_arashiyama: '10:00 ~ 18:00 (빵 소진 시 조기 마감)',
+  rilakkuma_arashiyama: '10:00 ~ 17:30 (카페 라스트오더 17:00)',
+  fukutaro: '17:00 ~ 24:00 (주말·공휴일 12:00~ · 평일은 저녁만 영업!)',
+  kukuru: '11:00 ~ 21:00 (금·토 22:00까지)',
+  gyukatsu_tomita: '11:00 ~ 22:00 (웨이팅 마감 주의)'
+};
+
 const RESERVE_INFO = {
   usj: { level: 'must', label: '🔴 사전예약 필수', msg: '⚠️ 현장 매표소 당일권 품절이 잦아 온라인 사전 예매가 필수예요! 특히 슈퍼 닌텐도 월드는 에리어 입장 확약권이나 익스프레스 패스가 없으면 입장이 제한될 수 있어요.' },
   chiikawa_bakery: { level: 'must', label: '🔴 사전예약 필수', msg: '⚠️ 100% 사전 추첨/예약제 매장이라 예약 없이 현장 방문하면 입장 및 구매가 불가능해요! (방문 전 공식 예약 일정 꼭 확인)' },
@@ -3414,7 +3454,9 @@ function openPlaceModal(pid) {
   ];
   const rInfo = RESERVE_INFO[pid];
   const resHtml = rInfo ? `<div class="pm-res-alert">${rInfo.msg}</div>` : '';
-  document.getElementById('pmBody').innerHTML = resHtml + lines.map(l => '<div style="margin-bottom:10px;line-height:1.6">' + l + '</div>').join('');
+  const hInfo = HOURS_INFO[pid];
+  const hoursHtml = hInfo ? `<div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;margin-bottom:10px;font-size:12.5px"><b>🕒 운영시간:</b> ${hInfo}</div>` : '';
+  document.getElementById('pmBody').innerHTML = resHtml + hoursHtml + lines.map(l => '<div style="margin-bottom:10px;line-height:1.6">' + l + '</div>').join('');
   document.getElementById('pmLink').href = p.maps_url;
   document.getElementById('placeModalBg').classList.add('open');
 }
