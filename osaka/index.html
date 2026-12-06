@@ -2761,6 +2761,7 @@ function runRouteCalc() {
 const CLOUD_KEY = 'osaka-kyoto-2027-somi-8p-k9x4m2';
 let CLOUD_LAST_JSON = '';
 let CLOUD_SAVING = false;
+let CLOUD_DIRTY = false;
 
 function setSyncBadge(txt, ok = true) {
   const b = document.getElementById('syncBadge');
@@ -2779,27 +2780,66 @@ function collectSharedState() {
   return out;
 }
 
+async function fetchRemoteState() {
+  try {
+    const res = await fetch('https://textdb.online/' + CLOUD_KEY + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return null;
+    const txt = await res.text();
+    if (!txt) return {};
+    const data = JSON.parse(txt);
+    return (data && typeof data === 'object') ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 async function pushCloudState() {
-  if (CLOUD_SAVING) return;
+  if (CLOUD_SAVING) {
+    CLOUD_DIRTY = true;
+    return;
+  }
   CLOUD_SAVING = true;
+  CLOUD_DIRTY = false;
   setSyncBadge('🔄 저장 중...', false);
   try {
-    const payload = JSON.stringify(collectSharedState());
+    const remote = await fetchRemoteState();
+    const local = collectSharedState();
+    const merged = Object.assign({}, remote || {}, local);
+    // Keep deletions recorded in osaka_deleted_keys
+    let delList = [];
+    try { delList = JSON.parse(localStorage.getItem('osaka_deleted_keys') || '[]'); } catch {}
+    if (remote && remote.osaka_deleted_keys) {
+      try {
+        const rDel = JSON.parse(remote.osaka_deleted_keys);
+        if (Array.isArray(rDel)) delList = Array.from(new Set([...delList, ...rDel]));
+      } catch {}
+    }
+    delList.forEach(dk => { delete merged[dk]; });
+    if (delList.length) merged.osaka_deleted_keys = JSON.stringify(delList.slice(-80));
+
+    const payload = JSON.stringify(merged);
     CLOUD_LAST_JSON = payload;
     const body = new URLSearchParams({ key: CLOUD_KEY, value: payload });
-    await fetch('https://textdb.online/update', { method: 'POST', body });
-    setSyncBadge('🟢 실시간 공유', true);
+    const postRes = await fetch('https://textdb.online/update', { method: 'POST', body });
+    if (postRes.ok) {
+      setSyncBadge('🟢 실시간 공유', true);
+    } else {
+      setSyncBadge('⚠️ 저장 재시도', false);
+    }
   } catch (e) {
     setSyncBadge('⚠️ 오프라인', false);
   } finally {
     CLOUD_SAVING = false;
+    if (CLOUD_DIRTY) {
+      setTimeout(pushCloudState, 150);
+    }
   }
 }
 
 async function pullCloudState(forceRender = false) {
   if (CLOUD_SAVING) return;
   try {
-    const res = await fetch('https://textdb.online/' + CLOUD_KEY + '?t=' + Date.now());
+    const res = await fetch('https://textdb.online/' + CLOUD_KEY + '?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     const txt = await res.text();
     if (!txt || txt === CLOUD_LAST_JSON) return;
@@ -2808,12 +2848,19 @@ async function pullCloudState(forceRender = false) {
     const keys = Object.keys(data);
     if (!keys.some(k => k.startsWith('osaka_'))) return;
     CLOUD_LAST_JSON = txt;
-    for (let i = localStorage.length - 1; i >= 0; i--) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith('osaka_') && !(k in data)) localStorage.removeItem(k);
-    }
-    keys.forEach(k => { if (k.startsWith('osaka_')) localStorage.setItem(k, data[k]); });
-    if (forceRender) refreshAllViews();
+
+    let delList = [];
+    try { delList = JSON.parse(data.osaka_deleted_keys || '[]'); } catch {}
+    delList.forEach(dk => localStorage.removeItem(dk));
+
+    let changed = false;
+    keys.forEach(k => {
+      if (k.startsWith('osaka_') && localStorage.getItem(k) !== data[k]) {
+        localStorage.setItem(k, data[k]);
+        changed = true;
+      }
+    });
+    if (forceRender && changed) refreshAllViews();
     setSyncBadge('🟢 실시간 공유', true);
   } catch {}
 }
@@ -2823,9 +2870,9 @@ function refreshAllViews() {
   ['day1','day3','day4'].forEach(renderMealBoard);
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
-  pushCloudState();
   CMT_SECS.forEach(renderComments);
   renderChat();
+  if (typeof pushCloudState === 'function') pushCloudState();
   loadBudget();
   applyFlightPlan(false);
   applyHotelPlan(false);
@@ -3532,6 +3579,7 @@ function filterDay(day, btn) {
   if (!isChat) drawRouteSvg(day);
   if (typeof updateTicker === 'function') updateTicker();
   if (isChat && typeof renderChat === 'function') renderChat();
+  if (typeof pushCloudState === 'function') pushCloudState();
 }
 
 function toggleDone(uid, btn) {
@@ -4042,11 +4090,14 @@ function addComment(sec) {
   inp.value = '';
   renderComments('all');
   if (typeof pushCloudState === 'function') pushCloudState();
+  if (typeof pushCloudState === 'function') pushCloudState();
 }
 
+function markDeletedKey(k){ try{ const a=JSON.parse(localStorage.getItem('osaka_deleted_keys')||'[]'); if(!a.includes(k)){a.push(k); localStorage.setItem('osaka_deleted_keys', JSON.stringify(a.slice(-80)));} }catch{} }
 function delComment(sec, key) {
-  localStorage.removeItem(key);
+  localStorage.removeItem(key); markDeletedKey(key);
   renderComments('all');
+  if (typeof pushCloudState === 'function') pushCloudState();
   if (typeof pushCloudState === 'function') pushCloudState();
 }
 
@@ -4066,6 +4117,7 @@ function saveChatNick() {
   const el1 = document.getElementById('cmtNick');
   if (el1) el1.value = v;
   renderChat();
+  if (typeof pushCloudState === 'function') pushCloudState();
 }
 function renderChat() {
   const box = document.getElementById('chatMessages');
@@ -4106,6 +4158,7 @@ function sendChatMsg() {
   inp.value = '';
   renderChat();
   if (typeof pushCloudState === 'function') pushCloudState();
+  if (typeof pushCloudState === 'function') pushCloudState();
 }
 
 (function init() {
@@ -4144,6 +4197,7 @@ function sendChatMsg() {
   loadMyNick();
   loadChatNick();
   renderChat();
+  if (typeof pushCloudState === 'function') pushCloudState();
   CMT_SECS.forEach(renderComments);
   initCalcSelects();
   loadBudget();
