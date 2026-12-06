@@ -968,6 +968,78 @@
     margin-bottom: 4px;
   }
 
+
+  .tl-cal {
+    position: relative;
+    height: 792px; /* 18 hours * 44px */
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .tl-cal-row {
+    position: absolute;
+    left: 0; right: 0;
+    height: 44px;
+    border-top: 1px dashed var(--line);
+    padding: 2px 6px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .tl-ev {
+    position: absolute;
+    left: 44px;
+    right: 6px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 3px 7px 10px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    z-index: 2;
+  }
+  .tl-ev-time {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+  .tl-ev-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tl-ev-handle {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 12px;
+    display: grid;
+    place-items: center;
+    cursor: ns-resize;
+    touch-action: none;
+    background: rgba(217,72,38,0.10);
+  }
+  .tl-ev-handle::after {
+    content: "";
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0.75;
+  }
+
 </style>
 </head>
 <body>
@@ -2497,6 +2569,9 @@ function tlModalDelete() {
   removeTlItem(day, id);
 }
 
+const PX_PER_HR = 44;
+const PX_PER_MIN = PX_PER_HR / 60;
+
 function renderTimeline(day) {
   const el = document.getElementById('tlRail_' + day);
   if (!el) return;
@@ -2512,108 +2587,100 @@ function renderTimeline(day) {
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
     if (k && k.startsWith(prefix)) {
-      try {
-        customItems.push(JSON.parse(localStorage.getItem(k)));
-      } catch {}
+      try { customItems.push(JSON.parse(localStorage.getItem(k))); } catch {}
     }
   }
-
   const items = [...baseItems, ...customItems].sort((a, b) => a.min - b.min);
 
-  let html = `<div class="tl-rail-head"><span>⏰ 06~24시</span><span>눌러서 시간 설정</span></div>
-    <div class="tl-custom-add">
-      <input id="tlInp_${day}" type="text" placeholder="직접 추가" maxlength="20">
-      <button type="button" onclick="addCustomTl('${day}')">+</button>
-    </div>
-    <div class="tl-slots">`;
-  for (let h = 6; h <= 24; h++) {
-    const slotItems = h < 24
-      ? items.filter(it => Math.floor(it.min / 60) === h)
-      : items.filter(it => it.min >= 1440);
-    const lbl = h === 24 ? '24:00 (밤12)' : String(h).padStart(2, '0') + ':00';
-    html += `<div class="tl-hour" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onTlDrop(event,'${day}',${h < 24 ? h : 23})">`;
-    html += `<span class="tl-hour-lbl">${lbl}</span>`;
-    slotItems.forEach(it => {
-      const dur = it.dur || 60;
-      const endMin = Math.min(1440, it.min + dur);
-      const extraPad = Math.min(28, Math.max(0, Math.round((dur - 30) / 30) * 5));
-      const safeName = it.name.replace(/'/g, '');
-      html += `<div class="tl-blk" style="padding:6px 8px ${6 + extraPad}px" draggable="true" ondragstart="onTlDragStart(event,'${day}','${it.id}')" onclick="openTlModal('${day}','${it.id}','${safeName}','${it.pid}',${it.min},${dur})">
-        <div class="tl-blk-top" style="font-size:11px;margin-bottom:2px">
-          <span>${fmtMin(it.min)} ~ ${fmtMin(endMin)}</span>
-          <span style="font-size:10px;color:var(--muted);font-weight:600">수정 ✎</span>
-        </div>
-        <div class="tl-blk-name" style="font-size:12.5px">${it.name}</div>
-        ${it.by ? `<div class="tl-blk-by" style="font-size:10px">${it.by}</div>` : ''}
-      </div>`;
-    });
-    html += `</div>`;
+  let rowsHtml = '';
+  for (let h = 6; h < 24; h++) {
+    const top = (h - 6) * PX_PER_HR;
+    rowsHtml += `<div class="tl-cal-row" style="top:${top}px">${String(h).padStart(2,'0')}:00</div>`;
   }
-  html += `</div>`;
-  el.innerHTML = html;
-}
 
-function addWish() {
-  const nameEl = document.getElementById('wishName');
-  const memoEl = document.getElementById('wishMemo');
-  const dayEl = document.getElementById('wishDay');
-  const name = nameEl.value.trim();
-  if (!name) return;
-  const id = 'osaka_wish_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-  const item = {
-    day: dayEl.value,
-    name,
-    memo: memoEl.value.trim(),
-    by: getNick() || '일행',
-    ts: Date.now()
-  };
-  localStorage.setItem(id, JSON.stringify(item));
-  nameEl.value = '';
-  memoEl.value = '';
-  renderWishes();
-  pushCloudState();
-  initCalcSelects();
-  loadBudget();
-}
-
-function removeWish(key) {
-  localStorage.removeItem(key);
-  renderWishes();
-  pushCloudState();
-  initCalcSelects();
-  loadBudget();
-}
-
-function renderWishes() {
-  const box = document.getElementById('wishList');
-  if (!box) return;
-  const items = [];
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i);
-    if (k && k.startsWith('osaka_wish_')) {
-      try {
-        items.push({ key: k, ...JSON.parse(localStorage.getItem(k)) });
-      } catch {}
-    }
-  }
-  items.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-  if (!items.length) {
-    box.innerHTML = '<div class="meal-empty">아직 제안된 장소가 없어요. 위에서 추가해 보세요!</div>';
-    return;
-  }
-  box.innerHTML = items.map(it => `
-    <div class="wish-item">
-      <div class="wish-item-main">
-        <div class="wish-item-top">
-          <span class="slot">${it.day}</span>
-          <span>${it.name.replace(/</g,'&lt;')}</span>
-          <span class="who-tag">${(it.by || '일행').replace(/</g,'&lt;')}</span>
-        </div>
-        ${it.memo ? `<div class="wish-item-memo">${it.memo.replace(/</g,'&lt;')}</div>` : ''}
+  let evsHtml = '';
+  items.forEach(it => {
+    const dur = Math.max(20, it.dur || 60);
+    const startMin = Math.max(360, Math.min(1420, it.min));
+    const endMin = Math.min(1440, startMin + dur);
+    const top = Math.round((startMin - 360) * PX_PER_MIN);
+    const height = Math.max(24, Math.round((endMin - startMin) * PX_PER_MIN));
+    const safeName = it.name.replace(/'/g, '');
+    evsHtml += `
+      <div class="tl-ev" data-day="${day}" data-id="${it.id}" data-name="${safeName}" data-pid="${it.pid}" data-min="${startMin}" data-dur="${dur}"
+           style="top:${top}px;height:${height}px"
+           onpointerdown="startTlPointer(event, 'move')">
+        <div class="tl-ev-time">${fmtMin(startMin)}~${fmtMin(endMin)}</div>
+        <div class="tl-ev-name">${it.name}${it.by ? ' · ' + it.by : ''}</div>
+        <div class="tl-ev-handle" onpointerdown="event.stopPropagation(); startTlPointer(event, 'resize')"></div>
       </div>
-      <button class="wish-del" type="button" onclick="removeWish('${it.key}')">삭제</button>
+    `;
+  });
+
+  el.innerHTML = `
+    <div class="tl-rail-head"><span>⏰ 06~24시 (길이가 머무는 시간!)</span><span>아래 바 잡아 늘리기</span></div>
+    <div class="tl-custom-add">
+      <input id="tlInp_${day}" type="text" placeholder="직접 추가 (예: 돈키호테)" maxlength="20">
+      <button type="button" onclick="addCustomTl('${day}')">+ 추가</button>
     </div>
-  `).join('');
+    <div class="tl-cal" id="tlCal_${day}">${rowsHtml}${evsHtml}</div>
+  `;
+}
+
+let PTR_STATE = null;
+function startTlPointer(e, mode) {
+  const evEl = e.currentTarget.closest('.tl-ev');
+  if (!evEl) return;
+  e.preventDefault();
+  const day = evEl.dataset.day;
+  const id = evEl.dataset.id;
+  const name = evEl.dataset.name;
+  const pid = evEl.dataset.pid;
+  const origMin = parseInt(evEl.dataset.min, 10);
+  const origDur = parseInt(evEl.dataset.dur, 10);
+  PTR_STATE = {
+    mode, day, id, name, pid, origMin, origDur,
+    startY: e.clientY,
+    moved: false,
+    curMin: origMin,
+    curDur: origDur,
+    el: evEl
+  };
+  window.addEventListener('pointermove', onTlPointerMove, { passive: false });
+  window.addEventListener('pointerup', onTlPointerUp);
+  window.addEventListener('pointercancel', onTlPointerUp);
+}
+
+function onTlPointerMove(e) {
+  if (!PTR_STATE) return;
+  const dy = e.clientY - PTR_STATE.startY;
+  if (Math.abs(dy) > 4) PTR_STATE.moved = true;
+  const dMin = Math.round((dy / PX_PER_MIN) / 10) * 10;
+  if (PTR_STATE.mode === 'move') {
+    PTR_STATE.curMin = Math.max(360, Math.min(1440 - PTR_STATE.origDur, PTR_STATE.origMin + dMin));
+    PTR_STATE.el.style.top = Math.round((PTR_STATE.curMin - 360) * PX_PER_MIN) + 'px';
+  } else {
+    PTR_STATE.curDur = Math.max(20, Math.min(1440 - PTR_STATE.origMin, PTR_STATE.origDur + dMin));
+    PTR_STATE.el.style.height = Math.max(24, Math.round(PTR_STATE.curDur * PX_PER_MIN)) + 'px';
+  }
+  const timeEl = PTR_STATE.el.querySelector('.tl-ev-time');
+  if (timeEl) {
+    timeEl.textContent = fmtMin(PTR_STATE.curMin) + '~' + fmtMin(Math.min(1440, PTR_STATE.curMin + PTR_STATE.curDur));
+  }
+}
+
+function onTlPointerUp() {
+  if (!PTR_STATE) return;
+  window.removeEventListener('pointermove', onTlPointerMove);
+  window.removeEventListener('pointerup', onTlPointerUp);
+  window.removeEventListener('pointercancel', onTlPointerUp);
+  const st = PTR_STATE;
+  PTR_STATE = null;
+  if (!st.moved) {
+    openTlModal(st.day, st.id, st.name, st.pid, st.origMin, st.origDur);
+  } else {
+    setTlState(st.day, st.id, st.curMin, st.curDur);
+  }
 }
 
 (function init() {
