@@ -1377,6 +1377,39 @@
     text-shadow: 0 0 6px rgba(253,224,71,0.5);
   }
 
+
+  .res-tag-must {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #fee2e2;
+    color: #dc2626;
+    margin-left: 4px;
+  }
+  .res-tag-rec {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #ffedd5;
+    color: #c2410c;
+    margin-left: 4px;
+  }
+  .pm-res-alert {
+    background: #fef2f2;
+    border: 1.5px solid #fca5a5;
+    color: #dc2626;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    padding: 9px 11px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
 </style>
 </head>
 <body>
@@ -2799,6 +2832,22 @@ function drawRouteSvg(dayKey) {
 
 const PLACE_PHOTOS = {};
 
+
+const RESERVE_INFO = {
+  usj: { level: 'must', label: '🔴 사전예약 필수', msg: '⚠️ 현장 매표소 당일권 품절이 잦아 온라인 사전 예매가 필수예요! 특히 슈퍼 닌텐도 월드는 에리어 입장 확약권이나 익스프레스 패스가 없으면 입장이 제한될 수 있어요.' },
+  chiikawa_bakery: { level: 'must', label: '🔴 사전예약 필수', msg: '⚠️ 100% 사전 추첨/예약제 매장이라 예약 없이 현장 방문하면 입장 및 구매가 불가능해요! (방문 전 공식 예약 일정 꼭 확인)' },
+  gorichan: { level: 'must', label: '🔴 8명 예약 필수', msg: '⚠️ 인기 야키니쿠 매장이라 8명 단체는 현장 워크인 입장이 거의 불가능해요! 타베로그·구글 예약으로 최소 2~3주 전 사전 예약 필수!' },
+  umeda_sky: { level: 'rec', label: '🟠 예약 권장', msg: '📌 노을·야경 시간대(17~19시)는 현장 대기 줄이 길어 온라인 사전 티켓 예매를 권장해요.' },
+  solaniwa: { level: 'rec', label: '🟠 사전예매 추천', msg: '📌 현장 결제보다 클룩·아소뷰 등 온라인 사전 예매가 더 저렴하고 빠르게 입장할 수 있어요.' },
+  toei_park: { level: 'rec', label: '🟠 사전예매 권장', msg: '📌 사전 입장권 예매 시 매표소 대기 없이 바로 입장 가능해요.' },
+  fukutaro: { level: 'rec', label: '🟠 8명 분산/대기', msg: '📌 오코노미야키 카운터 위주 매장이라 8명은 2팀(4+4)으로 나눠 앉거나 오픈런 대기가 필요해요.' }
+};
+function resBadgeHtml(pid) {
+  const r = RESERVE_INFO[pid];
+  if (!r) return '';
+  return `<span class="${r.level === 'must' ? 'res-tag-must' : 'res-tag-rec'}">${r.label}</span>`;
+}
+
 const PLACE_GUIDE = {
   hostel: [
     '• 마쓰야마치역 3번 출구에서 도보 6분 거리의 깔끔한 신축급 호스텔이에요.',
@@ -3031,7 +3080,9 @@ function openPlaceModal(pid) {
     '• 위 지도에서 정확한 출구·도보 위치를 바로 확인할 수 있어요.',
     '• 아래 버튼을 누르면 구글 지도의 실제 방문자 사진과 최신 영업시간을 볼 수 있어요.'
   ];
-  document.getElementById('pmBody').innerHTML = lines.join('<br>');
+  const rInfo = RESERVE_INFO[pid];
+  const resHtml = rInfo ? `<div class="pm-res-alert">${rInfo.msg}</div>` : '';
+  document.getElementById('pmBody').innerHTML = resHtml + lines.join('<br>');
   document.getElementById('pmLink').href = p.maps_url;
   document.getElementById('placeModalBg').classList.add('open');
 }
