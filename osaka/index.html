@@ -2182,6 +2182,15 @@
         <button type="button" onclick="addComment('all')">등록</button>
       </div>
     </section>
+
+<details class="fold-sec" id="visitStatFold" style="margin-top:12px" ontoggle="if(this.open)renderVisitStats()">
+  <summary style="cursor:pointer;font-weight:800;font-size:13px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;list-style:none;display:flex;justify-content:space-between;align-items:center">
+    <span>📊 오늘 사이트 방문 · 체류 · 사용 기능 통계</span>
+    <span id="visitStatBadge" style="font-size:11px;color:var(--accent);font-weight:800">오늘 0명</span>
+  </summary>
+  <div id="visitStatBody" style="margin-top:8px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:12px">불러오는 중...</div>
+</details>
+
   </div>
   <aside class="ipad-tl-panel" id="ipadTimelinePanel">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px">
@@ -4797,6 +4806,146 @@ function sendChatMsg() {
   setInterval(() => pullCloudState(true), 4000);
   window.addEventListener('focus', () => pullCloudState(true));
 })();
+
+
+// --- 오늘 방문 / 체류시간 / 사용 기능 통계 ---
+function getTodayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function getVisitorUid() {
+  let id = localStorage.getItem('my_osaka_voter_id');
+  if (!id) { id = 'u_' + Math.random().toString(36).slice(2,9); localStorage.setItem('my_osaka_voter_id', id); }
+  return id;
+}
+function getVisitorLabel() {
+  const nick = (localStorage.getItem('my_osaka_nick') || '').trim();
+  const dev = /iPad/i.test(navigator.userAgent) ? 'iPad' : (/iPhone/i.test(navigator.userAgent) ? 'iPhone' : (/Android/i.test(navigator.userAgent) ? 'Android' : 'PC'));
+  return nick ? `${nick} (${dev})` : `방문자-${getVisitorUid().slice(-4)} (${dev})`;
+}
+let LAST_STAT_TICK = Date.now();
+function recordStatAction(feat) {
+  try {
+    const today = getTodayKey();
+    const uid = getVisitorUid();
+    const key = 'osaka_vstat_' + today + '_' + uid;
+    let obj = {};
+    try { obj = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) {}
+    const now = Date.now();
+    obj.name = getVisitorLabel();
+    obj.sec = obj.sec || 0;
+    obj.last = now;
+    obj.feats = obj.feats || {};
+    if (feat) obj.feats[feat] = (obj.feats[feat] || 0) + 1;
+    localStorage.setItem(key, JSON.stringify(obj));
+    renderVisitStatsBadge();
+  } catch(e) {}
+}
+function tickVisitDuration() {
+  try {
+    if (document.visibilityState === 'hidden') { LAST_STAT_TICK = Date.now(); return; }
+    const now = Date.now();
+    const delta = Math.min(15, Math.max(1, Math.round((now - LAST_STAT_TICK)/1000)));
+    LAST_STAT_TICK = now;
+    const today = getTodayKey();
+    const uid = getVisitorUid();
+    const key = 'osaka_vstat_' + today + '_' + uid;
+    let obj = {};
+    try { obj = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) {}
+    obj.name = getVisitorLabel();
+    obj.sec = (obj.sec || 0) + delta;
+    obj.last = now;
+    obj.feats = obj.feats || {};
+    localStorage.setItem(key, JSON.stringify(obj));
+    const el = document.getElementById('visitStatFold');
+    if (el && el.open) renderVisitStats();
+    else renderVisitStatsBadge();
+  } catch(e) {}
+}
+function fmtDur(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  if (sec < 60) return sec + '초';
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return s ? `${m}분 ${s}초` : `${m}분`;
+}
+function renderVisitStatsBadge() {
+  const today = getTodayKey();
+  const prefix = 'osaka_vstat_' + today + '_';
+  let cnt = 0;
+  for (let i = 0; i < localStorage.length; i++) {
+    if (localStorage.key(i).startsWith(prefix)) cnt++;
+  }
+  const b = document.getElementById('visitStatBadge');
+  if (b) b.textContent = `오늘 ${cnt}명 방문`;
+}
+function renderVisitStats() {
+  const today = getTodayKey();
+  const prefix = 'osaka_vstat_' + today + '_';
+  const list = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(prefix)) {
+      try { list.push(JSON.parse(localStorage.getItem(k))); } catch(e) {}
+    }
+  }
+  list.sort((a,b) => (b.last||0) - (a.last||0));
+  const body = document.getElementById('visitStatBody');
+  const b = document.getElementById('visitStatBadge');
+  if (b) b.textContent = `오늘 ${list.length}명 방문`;
+  if (!body) return;
+  if (!list.length) { body.innerHTML = '<div style="color:var(--muted)">아직 오늘 방문 기록이 없어요.</div>'; return; }
+  const totalSec = list.reduce((s, x) => s + (x.sec||0), 0);
+  const rows = list.map(x => {
+    const feats = Object.entries(x.feats || {}).sort((a,b)=>b[1]-a[1]).map(([fn, c]) => `<span style="display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin:2px 3px 0 0;font-size:11px">${fn} ${c}</span>`).join('');
+    const t = x.last ? new Date(x.last).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'}) : '';
+    return `<div style="padding:8px 0;border-top:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <b style="font-size:12.5px">👤 ${x.name || '방문자'}</b>
+        <span style="font-size:11.5px;color:var(--accent);font-weight:700">⏱ ${fmtDur(x.sec)} · 최근 ${t}</span>
+      </div>
+      <div style="margin-top:4px">${feats || '<span style="color:var(--muted);font-size:11px">페이지 열람</span>'}</div>
+    </div>`;
+  }).join('');
+  body.innerHTML = `<div style="margin-bottom:8px;font-weight:700">📅 ${today} 기준 · 총 <span style="color:var(--accent)">${list.length}명</span> 방문 · 합계 체류 <span style="color:var(--accent)">${fmtDur(totalSec)}</span></div>` + rows;
+}
+
+(function hookStatTracker(){
+  recordStatAction('사이트 접속');
+  setInterval(tickVisitDuration, 5000);
+  window.addEventListener('beforeunload', tickVisitDuration);
+  const origFilter = window.filterDay;
+  if (origFilter) window.filterDay = function(day, btn) {
+    const map = {all:'전체일정',day1:'Day1',day2:'Day2',day3:'Day3',day4:'Day4',info:'항공/호텔',calc:'동선계산',feed:'정보탭',chat:'채팅'};
+    recordStatAction('탭:' + (map[day]||day));
+    return origFilter.apply(this, arguments);
+  };
+  const origModal = window.openPlaceModal;
+  if (origModal) window.openPlaceModal = function(pid) {
+    recordStatAction('장소상세');
+    return origModal.apply(this, arguments);
+  };
+  const origHeart = window.toggleHeart;
+  if (origHeart) window.toggleHeart = function() {
+    recordStatAction('하트투표');
+    return origHeart.apply(this, arguments);
+  };
+  const origChat = window.sendChat;
+  if (origChat) window.sendChat = function() {
+    recordStatAction('채팅작성');
+    return origChat.apply(this, arguments);
+  };
+  const origCmt = window.addComment;
+  if (origCmt) window.addComment = function() {
+    recordStatAction('코멘트작성');
+    return origCmt.apply(this, arguments);
+  };
+  const origTl = window.openTlModal;
+  if (origTl) window.openTlModal = function() {
+    recordStatAction('타임라인편집');
+    return origTl.apply(this, arguments);
+  };
+})();
+
 </script>
 
 <div class="blog-modal-back" id="blogModalBack" onclick="if(event.target===this) closeBlogModal()">
