@@ -1217,6 +1217,35 @@
           </table>
           <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">• 리무진(신사이바시행 1,800엔)은 캐리어 싣고 환승 없이 편하지만, 전철(9,680엔)보다 <b>8명 합쳐 약 4만 4천 원</b> 더 나와요. (OCAT행 1,400엔 타면 OCAT→숙소 택시 2대 약 2,000엔 추가 가능)</p>
         </div>
+        <div class="info-box" style="background:var(--card)">
+          <h3>💰 3박 4일 전체 경비 계산기 (1인 / 8명)</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;font-size:12px">
+            <label>✈️ 항공 (1인·원)
+              <input id="bFlight" type="number" value="405400" step="1000" oninput="calcBudget(true)" style="width:100%;margin-top:3px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700">
+            </label>
+            <label>🏨 숙소 3박 (8명 총·원)
+              <input id="bHotel" type="number" value="482000" step="10000" oninput="calcBudget(true)" style="width:100%;margin-top:3px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700">
+            </label>
+            <label>🎢 USJ 티켓 (1인·원)
+              <input id="bUsj" type="number" value="95000" step="5000" oninput="calcBudget(true)" style="width:100%;margin-top:3px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700">
+            </label>
+            <label>🚃 4일 교통비 (1인·원)
+              <input id="bTransit" type="number" value="52900" step="1000" oninput="calcBudget(true)" style="width:100%;margin-top:3px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700">
+            </label>
+            <label>🍽️ 식비·간식 (1인 4일·원)
+              <input id="bFood" type="number" value="160000" step="10000" oninput="calcBudget(true)" style="width:100%;margin-top:3px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700">
+            </label>
+            <label>🛍️ 쇼핑·가챠 (1인·원)
+              <input id="bShop" type="number" value="200000" step="10000" oninput="calcBudget(true)" style="width:100%;margin-top:3px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700">
+            </label>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+            <button type="button" class="mbtn" onclick="setBudgetPreset(405400,482000,95000,52900)">기본안 (교토포함)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(344000,482000,95000,30600)">최저가 (교토제외)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(405400,482000,220000,60000)">USJ익스+리무진</button>
+          </div>
+          <div id="budgetOut" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.6"></div>
+        </div>
         <div class="info-box">
           <h3>💴 3박 4일 전체 예상 교통비 (1인 / 8인)</h3>
           <table class="tbl">
@@ -1485,6 +1514,54 @@ function haversineKm(lat1, lng1, lat2, lng2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+
+function loadBudget() {
+  const raw = localStorage.getItem('osaka_budget');
+  if (!raw) { calcBudget(false); return; }
+  try {
+    const d = JSON.parse(raw);
+    if (d.flight != null) document.getElementById('bFlight').value = d.flight;
+    if (d.hotel != null) document.getElementById('bHotel').value = d.hotel;
+    if (d.usj != null) document.getElementById('bUsj').value = d.usj;
+    if (d.transit != null) document.getElementById('bTransit').value = d.transit;
+    if (d.food != null) document.getElementById('bFood').value = d.food;
+    if (d.shop != null) document.getElementById('bShop').value = d.shop;
+  } catch {}
+  calcBudget(false);
+}
+
+function setBudgetPreset(flight, hotel, usj, transit) {
+  document.getElementById('bFlight').value = flight;
+  document.getElementById('bHotel').value = hotel;
+  document.getElementById('bUsj').value = usj;
+  document.getElementById('bTransit').value = transit;
+  calcBudget(true);
+}
+
+function calcBudget(save) {
+  const flight = +document.getElementById('bFlight').value || 0;
+  const hotel8 = +document.getElementById('bHotel').value || 0;
+  const usj = +document.getElementById('bUsj').value || 0;
+  const transit = +document.getElementById('bTransit').value || 0;
+  const food = +document.getElementById('bFood').value || 0;
+  const shop = +document.getElementById('bShop').value || 0;
+  const hotel1 = Math.round(hotel8 / 8);
+  const fixed1 = flight + hotel1 + usj + transit;
+  const total1 = fixed1 + food + shop;
+  const total8 = total1 * 8;
+  const out = document.getElementById('budgetOut');
+  if (out) {
+    out.innerHTML =
+      `• 필수 고정비(항공+숙소+USJ+교통): <b>1인 ${fixed1.toLocaleString()}원</b> (숙소 1인 ${hotel1.toLocaleString()}원)<br>` +
+      `• 식비·쇼핑 포함 총액: <b style="color:var(--accent);font-size:14.5px">1인 ${total1.toLocaleString()}원</b><br>` +
+      `• 8명 전체 합계: <b>약 ${total8.toLocaleString()}원</b>`;
+  }
+  if (save) {
+    localStorage.setItem('osaka_budget', JSON.stringify({ flight, hotel: hotel8, usj, transit, food, shop }));
+    if (typeof pushCloudState === 'function') pushCloudState();
+  }
+}
+
 function initCalcSelects() {
   const f = document.getElementById('calcFrom');
   const t = document.getElementById('calcTo');
@@ -1664,6 +1741,7 @@ function refreshAllViews() {
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
   pushCloudState();
+  loadBudget();
 }
 
 let currentDay = 'all';
@@ -2390,6 +2468,7 @@ function addWish() {
   renderWishes();
   pushCloudState();
   initCalcSelects();
+  loadBudget();
 }
 
 function removeWish(key) {
@@ -2397,6 +2476,7 @@ function removeWish(key) {
   renderWishes();
   pushCloudState();
   initCalcSelects();
+  loadBudget();
 }
 
 function renderWishes() {
@@ -2465,6 +2545,7 @@ function renderWishes() {
   renderWishes();
   pushCloudState();
   initCalcSelects();
+  loadBudget();
   drawRouteSvg('all');
   pullCloudState(true);
   setInterval(() => pullCloudState(true), 4000);
