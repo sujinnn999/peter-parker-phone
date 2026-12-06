@@ -1593,6 +1593,12 @@
   .blog-modal-title { font-size: 17px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
   .blog-modal-body { font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: keep-all; color: var(--ink); }
 
+
+  .blog-modal-body { font-size: 12px !important; line-height: 1.72 !important; color: var(--ink); }
+  .blog-h { display: inline-block; font-size: 13.5px; font-weight: 900; color: var(--accent); margin-top: 6px; margin-bottom: 2px; }
+  .blog-em { font-weight: 800; color: #111827; background: rgba(217,72,38,0.09); padding: 0 3px; border-radius: 4px; }
+  @media (prefers-color-scheme: dark) { .blog-em { color: #fde68a; background: rgba(251,191,36,0.16); } }
+
 </style>
 </head>
 <body>
@@ -4322,8 +4328,8 @@ const FEED_DEFAULTS = [
   {
     id: 'def_vjw',
     cat: '🚨 필수/주의',
-    title: '입국 전 비짓재팬웹(Visit Japan Web) QR 미리 캡처!',
-    body: '간사이공항 입국 심사 + 세관 신고를 QR 하나로 끝낼 수 있어요.\n공항 와이파이 느릴 때 대비해서 완성된 QR 화면 미리 캡처해 두기!',
+    title: '📱 비짓재팬웹 QR이 뭔가요? (필수 여부 & 하는 법)',
+    body: '[Q. 비짓재팬웹(Visit Japan Web) QR이 뭔가요? 필수인가요?]\n일본 공항에 도착해서 입국 심사 + 세관 신고할 때 내는 서류를 미리 폰으로 작성해 두는 일본 정부 공식 무료 사이트예요.\n\n• 필수는 아니에요! 안 해도 입국은 됩니다.\n• 다만 안 하면 비행기 안이나 공항에서 종이 2장(입국신고서 + 세관신고서)을 볼펜으로 직접 써야 하고, 줄도 더 오래 걸려요.\n• 미리 5분만 투자해서 QR 만들어 두면 공항에서 QR만 찍고 1분 만에 통과! (8명 다 각자 하는 게 좋아요)\n\n\n[언제 · 어떻게 하나요?]\n1. 출국 1~2주 전쯤 아래 링크 접속 → 이메일로 회원가입\n2. 본인 여권 사진 찍어서 등록\n3. 입국 날짜 · 항공편명 · 숙소 주소 입력 (숙소 주소는 이 사이트 \'항공·호텔\' 탭에서 복사!)\n4. 다 입력하면 뜨는 \'QR코드 표시\' 버튼을 눌러 **캡처(스크린샷) 저장!**\n\n※ 공항 도착하면 와이파이가 느릴 수 있으니 한국에서 미리 캡처해 가면 끝이에요.',
     link: 'https://services.digital.go.jp/ko/visit-japan-web/',
     by: '꼬물이',
     time: '기본 안내',
@@ -4430,7 +4436,10 @@ function openBlogModal(id) {
   if (!back) return;
   document.getElementById('bmMeta').textContent = `${r.cat || '📌 일반'} · by ${r.by || '친구'} · ${r.time || ''}`;
   document.getElementById('bmTitle').textContent = r.title || '여행 정보';
-  document.getElementById('bmBody').innerHTML = (r.body || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  document.getElementById('bmBody').innerHTML = (r.body || '')
+    .replace(/\n?\*\*(\d+\.[^*]+)\*\*/g, '<span class="blog-h">$1</span>')
+    .replace(/\[([^\]]+)\]/g, '<span class="blog-h">$1</span>')
+    .replace(/\*\*(.+?)\*\*/g, '<span class="blog-em">$1</span>');
   document.getElementById('bmLinkWrap').innerHTML = r.link
     ? `<a class="feed-link" href="${r.link}" target="_blank" rel="noopener">🔗 참고 링크 열기 ↗</a>`
     : '';
