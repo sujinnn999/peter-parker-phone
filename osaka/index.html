@@ -1581,6 +1581,18 @@
   .feed-act-btn { border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 4px; }
   .feed-act-btn.on { color: var(--accent); }
 
+
+  .feed-card { cursor: pointer; transition: border-color .15s; }
+  .feed-card:hover { border-color: var(--accent); }
+  .feed-preview { font-size: 11.5px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; word-break: keep-all; }
+  .feed-more { font-size: 11px; font-weight: 700; color: var(--accent); margin-top: 6px; }
+  .blog-modal-back { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 14px; }
+  .blog-modal-back.open { display: flex; }
+  .blog-modal { width: min(640px, 100%); max-height: 86vh; overflow-y: auto; background: var(--card); color: var(--ink); border-radius: 16px; padding: 18px 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+  .blog-modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 12px; }
+  .blog-modal-title { font-size: 17px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
+  .blog-modal-body { font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: keep-all; color: var(--ink); }
+
 </style>
 </head>
 <body>
@@ -1640,6 +1652,7 @@
           <select id="feedCat" style="flex:1;min-width:130px">
             <option value="📌 일반">📌 일반 정보</option>
             <option value="🚨 면세/쇼핑">🚨 면세 · 쇼핑</option>
+            <option value="🚨 관세/입국">🚨 관세 · 입국</option>
             <option value="🚨 필수/주의">🚨 필수 · 주의</option>
             <option value="🎟️ 예약/티켓">🎟️ 예약 · 티켓</option>
             <option value="🚃 교통/날씨">🚃 교통 · 날씨</option>
@@ -4277,6 +4290,16 @@ function renderWishes() {
 
 const FEED_DEFAULTS = [
   {
+    id: 'def_customs',
+    cat: '🚨 관세/입국',
+    title: '🇰🇷 한국 들어올 때 관세 쉽게 총정리! (1도 몰라도 OK)',
+    body: '**1. 관세가 뭔가요?**\n일본에서 쇼핑한 물건을 한국으로 들고 들어올 때 나라에 내는 세금이에요. 단, **여행자 1인당 미화 800달러(약 110만 원 안팎)**까지는 세금 없이 면제돼요!\n\n**2. 일본 면세(Tax-Free)랑은 달라요!**\n• 일본 면세 = 일본에서 살 때 일본 세금(10%)을 돌려받는 것\n• 한국 관세 = 한국 공항 들어올 때 내는 세금\n→ 일본에서 면세로 샀어도 **총 쇼핑 금액이 800달러를 넘으면** 한국에서 관세 대상이 돼요!\n\n**3. 800달러 계산은 어떻게 하나요?**\n• 일본에서 산 **옷·굿즈·인형·가챠·기념품·과자·화장품 등 전부 합쳐서** 1인당 $800까지 면세! (면세받은 금액 기준)\n• 가족·친구끼리 합산은 안 되고 **각자 자기 가방/구매액 기준 $800**이에요.\n• 예: 1인당 12만 엔(약 100만 원) 정도 쇼핑했다면 대부분 $800 안쪽이라 세관 신고 없이 초록 줄(면세통로)로 쭉 나오면 끝!\n\n**4. 혹시 $800 넘게 샀다면? (자진신고 꿀팁)**\n• 넘는 금액에 대해서만 세금이 붙어요 (예: $900 샀으면 초과한 $100에 대해서만 과세).\n• **자진신고하면 관세 30% 할인!** (최대 20만 원 한도)\n• 반대로 몰래 지나가다 걸리면 세금 + **가산세 40%**까지 더 내야 하니 넘었으면 꼭 신고하세요!\n\n**5. 추가 참고 (만 19세 미만 기준)**\n• 향수 100ml까지는 $800와 별도로 면세!\n• 술·담배 별도 면세는 **만 19세 이상 성인만** 해당되고, 미성년자는 반입 자체가 안 돼요.',
+    link: '',
+    by: '꼬물이',
+    time: '필수 안내',
+    ts: 1700000007
+  },
+  {
     id: 'def_taxfree',
     cat: '🚨 면세/쇼핑',
     title: '🇯🇵 2026년 11월부터 일본 면세 방식이 바뀌었어요! (출국 시 환급)',
@@ -4400,6 +4423,24 @@ function toggleFeedLike(id) {
   renderFeed();
 }
 
+function openBlogModal(id) {
+  const r = getFeedPosts().find(x => x.id === id);
+  if (!r) return;
+  const back = document.getElementById('blogModalBack');
+  if (!back) return;
+  document.getElementById('bmMeta').textContent = `${r.cat || '📌 일반'} · by ${r.by || '친구'} · ${r.time || ''}`;
+  document.getElementById('bmTitle').textContent = r.title || '여행 정보';
+  document.getElementById('bmBody').innerHTML = (r.body || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+  document.getElementById('bmLinkWrap').innerHTML = r.link
+    ? `<a class="feed-link" href="${r.link}" target="_blank" rel="noopener">🔗 참고 링크 열기 ↗</a>`
+    : '';
+  back.classList.add('open');
+}
+function closeBlogModal() {
+  const back = document.getElementById('blogModalBack');
+  if (back) back.classList.remove('open');
+}
+
 function renderFeed() {
   const box = document.getElementById('feedList');
   if (!box) return;
@@ -4409,11 +4450,11 @@ function renderFeed() {
     return;
   }
   box.innerHTML = rows.map(r => {
-    const isUrgent = (r.cat || '').includes('필수') || (r.cat || '').includes('면세') || (r.cat || '').includes('예약');
+    const isUrgent = (r.cat || '').includes('필수') || (r.cat || '').includes('면세') || (r.cat || '').includes('관세') || (r.cat || '').includes('예약');
     const av = (r.by || '친').slice(0, 1);
-    const bodyHtml = (r.body || '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const plainPreview = (r.body || '').replace(/\*\*/g, '');
     return `
-      <article class="feed-card">
+      <article class="feed-card" onclick="openBlogModal('${r.id}')">
         <div class="feed-head">
           <div class="feed-author-wrap">
             <span class="feed-avatar">${av}</span>
@@ -4421,11 +4462,11 @@ function renderFeed() {
             <span class="feed-time">· ${r.time || ''}</span>
             <span class="feed-cat ${isUrgent ? 'urgent' : ''}">${r.cat || '📌 일반'}</span>
           </div>
-          <button type="button" class="feed-act-btn" onclick="delFeedPost('${r.id}', ${!!r.isDefault})">삭제</button>
+          <button type="button" class="feed-act-btn" onclick="event.stopPropagation(); delFeedPost('${r.id}', ${!!r.isDefault})">삭제</button>
         </div>
         ${r.title ? `<div class="feed-title">${r.title}</div>` : ''}
-        ${bodyHtml ? `<div class="feed-body">${bodyHtml}</div>` : ''}
-        ${r.link ? `<a class="feed-link" href="${r.link}" target="_blank" rel="noopener">🔗 참고 링크 열기 ↗</a>` : ''}
+        ${plainPreview ? `<div class="feed-preview">${plainPreview}</div>` : ''}
+        <div class="feed-more">눌러서 블로그처럼 자세히 보기 ▸</div>
       </article>
     `;
   }).join('');
@@ -4577,5 +4618,20 @@ function sendChatMsg() {
   window.addEventListener('focus', () => pullCloudState(true));
 })();
 </script>
+
+<div class="blog-modal-back" id="blogModalBack" onclick="if(event.target===this) closeBlogModal()">
+  <div class="blog-modal">
+    <div class="blog-modal-head">
+      <div>
+        <div id="bmMeta" style="font-size:11px;color:var(--muted);margin-bottom:4px"></div>
+        <div class="blog-modal-title" id="bmTitle"></div>
+      </div>
+      <button type="button" onclick="closeBlogModal()" style="border:0;background:var(--bg);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:16px;font-weight:800;cursor:pointer;flex-shrink:0">✕</button>
+    </div>
+    <div class="blog-modal-body" id="bmBody"></div>
+    <div id="bmLinkWrap" style="margin-top:14px"></div>
+  </div>
+</div>
+
 </body>
 </html>
