@@ -926,6 +926,30 @@
     cursor: pointer;
   }
 
+
+  details.fold-sec {
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    padding: 8px 10px;
+  }
+  details.fold-sec summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  details.fold-sec summary::-webkit-details-marker { display: none; }
+  details.fold-sec[open] summary {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+
 </style>
 </head>
 <body>
@@ -1000,13 +1024,11 @@
 
       <div class="day-body-grid">
         <div>
-          <div class="sec-split"><span>🛍️ 관광 · 쇼핑 동선</span><span>11곳</span></div>
-      <div class="meal-board" id="spotBoard_day4"></div>
+          <details class="fold-sec"><summary><span>🛍️ 관광 · 쇼핑 동선</span><span>11곳</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="spotBoard_day4"></div></details>
 
-      <div class="sec-split food-head"><span>🍽️ Day 1 식사 플랜 A / 플랜 B</span><span>블럭 이동</span></div>
-      <div class="meal-board" id="mealBoard_day1"></div>
+      <details class="fold-sec"><summary style="color:var(--food)"><span>🍽️ Day 1 식사 플랜 A / 플랜 B</span><span>블럭 이동</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="mealBoard_day1"></div></details>
         </div>
-        <aside class="tl-rail" id="tlRail_day1"></aside>
+        <details class="fold-sec"><summary style="color:var(--accent)"><span>⏰ 06~24시 타임라인</span><span>펼쳐보기 ▾</span></summary><aside class="tl-rail" id="tlRail_day1" style="border:0;padding:2px 0 0"></aside></details>
       </div>
     </section>
 
@@ -1024,10 +1046,9 @@
 
       <div class="day-body-grid">
         <div>
-          <div class="sec-split"><span>🎢 종일 코스 (식사는 파크 내부/시티워크)</span><span>2곳</span></div>
-      <div class="meal-board" id="spotBoard_day2"></div>
+          <details class="fold-sec"><summary><span>🎢 종일 코스 (식사는 파크 내부/시티워크)</span><span>2곳</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="spotBoard_day2"></div></details>
         </div>
-        <aside class="tl-rail" id="tlRail_day2"></aside>
+        <details class="fold-sec"><summary style="color:var(--accent)"><span>⏰ 06~24시 타임라인</span><span>펼쳐보기 ▾</span></summary><aside class="tl-rail" id="tlRail_day2" style="border:0;padding:2px 0 0"></aside></details>
       </div>
     </section>
 
@@ -1046,13 +1067,11 @@
 
       <div class="day-body-grid">
         <div>
-          <div class="sec-split"><span>🎍 관광 · 쇼핑 동선</span><span>3곳</span></div>
-      <div class="meal-board" id="spotBoard_day4"></div>
+          <details class="fold-sec"><summary><span>🎍 관광 · 쇼핑 동선</span><span>3곳</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="spotBoard_day4"></div></details>
 
-      <div class="sec-split food-head"><span>🍽️ Day 3 식사 플랜 A / 플랜 B</span><span>블럭 이동</span></div>
-      <div class="meal-board" id="mealBoard_day3"></div>
+      <details class="fold-sec"><summary style="color:var(--food)"><span>🍽️ Day 3 식사 플랜 A / 플랜 B</span><span>블럭 이동</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="mealBoard_day3"></div></details>
         </div>
-        <aside class="tl-rail" id="tlRail_day3"></aside>
+        <details class="fold-sec"><summary style="color:var(--accent)"><span>⏰ 06~24시 타임라인</span><span>펼쳐보기 ▾</span></summary><aside class="tl-rail" id="tlRail_day3" style="border:0;padding:2px 0 0"></aside></details>
       </div>
     </section>
 
@@ -1071,13 +1090,11 @@
 
       <div class="day-body-grid">
         <div>
-          <div class="sec-split"><span>🛍️ 관광 · 쇼핑 동선 (시간 맞춰 선택)</span><span>9곳</span></div>
-      <div class="meal-board" id="spotBoard_day4"></div>
+          <details class="fold-sec"><summary><span>🛍️ 관광 · 쇼핑 동선 (시간 맞춰 선택)</span><span>9곳</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="spotBoard_day4"></div></details>
 
-      <div class="sec-split food-head"><span>🍽️ Day 4 식사 플랜 A / 플랜 B</span><span>블럭 이동</span></div>
-      <div class="meal-board" id="mealBoard_day4"></div>
+      <details class="fold-sec"><summary style="color:var(--food)"><span>🍽️ Day 4 식사 플랜 A / 플랜 B</span><span>블럭 이동</span> · 펼쳐보기 ▾</summary><div class="meal-board" id="mealBoard_day4"></div></details>
         </div>
-        <aside class="tl-rail" id="tlRail_day4"></aside>
+        <details class="fold-sec"><summary style="color:var(--accent)"><span>⏰ 06~24시 타임라인</span><span>펼쳐보기 ▾</span></summary><aside class="tl-rail" id="tlRail_day4" style="border:0;padding:2px 0 0"></aside></details>
       </div>
     </section>
 
@@ -2063,11 +2080,7 @@ function openPlaceModal(pid) {
   document.getElementById('pmAddr').textContent = p.address || '';
   const isExternal = location.protocol === 'https:' && !location.hostname.includes('pickle');
   const mapEl = document.getElementById('pmMap');
-  if (location.hostname.includes('github.io')) {
-    mapEl.src = 'https://maps.google.com/maps?q=' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6) + '&z=16&hl=ko&output=embed';
-  } else {
-    mapEl.src = 'embed/googlemap/' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6) + ',16';
-  }
+  mapEl.src = 'https://maps.google.com/maps?q=' + p.lat.toFixed(6) + ',' + p.lng.toFixed(6) + '&z=16&hl=ko&output=embed';
   const lines = PLACE_GUIDE[pid] || [
     '• 오사카·교토 여행 추천 코스에 포함된 장소예요.',
     '• 위 지도에서 정확한 출구·도보 위치를 바로 확인할 수 있어요.',
