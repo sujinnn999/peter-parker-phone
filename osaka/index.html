@@ -2181,16 +2181,19 @@ const SPOTS_DATA = {
     { uid: 'day1_cpla_umeda_8', pid: 'cpla_umeda', slot: '오후', name: '#C-pla 차야마치 (가챠)', sub: 'HEP FIVE → 차야마치 도보 4분', def: 'A' },
     { uid: 'day1_gacha_mori_9', pid: 'gacha_mori', slot: '오후', name: '가챠가챠노모리 차야마치', sub: '#C-pla → 차야마치 옆골목 도보 2분', def: 'B' },
     { uid: 'day1_umeda_loft_10', pid: 'umeda_loft', slot: '오후', name: 'Umeda LOFT', sub: '가챠가챠노모리 → 로프트 도보 7분', def: 'B' },
-    { uid: 'day1_umeda_sky_15', pid: 'umeda_sky', slot: '밤', name: '우메다 스카이빌딩 야경', sub: '차야마치/로프트 → 스카이빌딩 도보 12분', def: 'A' }
+    { uid: 'day1_umeda_sky_15', pid: 'umeda_sky', slot: '밤', name: '우메다 스카이빌딩 야경', sub: '차야마치/로프트 → 스카이빌딩 도보 12분', def: 'A' },
+    { uid: 'day1_conv_16', pid: 'conv', slot: '밤(숙소직전)', name: '🏪 숙소 앞 편의점', sub: '숙소 복귀 직전 → 도보 1분 (24시간)', def: 'A' }
   ],
   day2: [
     { uid: 'day2_usj_0', pid: 'usj', slot: '종일', must: true, name: '유니버설 스튜디오 재팬', sub: '유니버설시티역 개찰구 → USJ 게이트 도보 6~7분', def: 'A' },
-    { uid: 'day2_solaniwa_1', pid: 'solaniwa', slot: '밤(선택)', name: '소라니와온천', sub: 'JR 벤텐초역 북쪽 출구 → 직결 통로 도보 4분', def: 'B' }
+    { uid: 'day2_solaniwa_1', pid: 'solaniwa', slot: '밤(선택)', name: '소라니와온천', sub: 'JR 벤텐초역 북쪽 출구 → 직결 통로 도보 4분', def: 'B' },
+    { uid: 'day2_conv_2', pid: 'conv', slot: '밤(숙소직전)', name: '🏪 숙소 앞 편의점', sub: '숙소 복귀 직전 → 도보 1분 (24시간)', def: 'A' }
   ],
   day3: [
     { uid: 'day3_chikurin_0', pid: 'chikurin', slot: '오전', name: '아라시야마 치쿠린', sub: '한큐/JR 아라시야마역 → 치쿠린 도보 12~15분', def: 'A' },
     { uid: 'day3_toei_park_4', pid: 'toei_park', slot: '오후(선택)', name: '도에이 우즈마사영화촌', sub: '란덴 우즈마사코류지역 → 영화촌 도보 5분', def: 'B' },
-    { uid: 'day3_kiddyland_kyoto_5', pid: 'kiddyland_kyoto', slot: '오후(선택)', name: '키디랜드 교토 가와라마치', sub: '한큐 교토카와라마치역 → 매장 도보 3분', def: 'pool' }
+    { uid: 'day3_kiddyland_kyoto_5', pid: 'kiddyland_kyoto', slot: '오후(선택)', name: '키디랜드 교토 가와라마치', sub: '한큐 교토카와라마치역 → 매장 도보 3분', def: 'pool' },
+    { uid: 'day3_conv_6', pid: 'conv', slot: '밤(숙소직전)', name: '🏪 숙소 앞 편의점', sub: '숙소 복귀 직전 → 도보 1분 (24시간)', def: 'A' }
   ],
   day4: [
     { uid: 'day4_chiikawa_shinsaibashi_0', pid: 'chiikawa_shinsaibashi', slot: '10:00', must: true, name: '치이카와 랜드 신사이바시', sub: '숙소 → 신사이바시 파르코 6F 도보 13분', def: 'A' },
@@ -2805,7 +2808,6 @@ async function pushCloudState() {
     const remote = await fetchRemoteState();
     const local = collectSharedState();
     const merged = Object.assign({}, remote || {}, local);
-    // Keep deletions recorded in osaka_deleted_keys
     let delList = [];
     try { delList = JSON.parse(localStorage.getItem('osaka_deleted_keys') || '[]'); } catch {}
     if (remote && remote.osaka_deleted_keys) {
@@ -2870,6 +2872,7 @@ function refreshAllViews() {
   ['day1','day3','day4'].forEach(renderMealBoard);
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
+  pushCloudState();
   CMT_SECS.forEach(renderComments);
   renderChat();
   if (typeof pushCloudState === 'function') pushCloudState();
@@ -4198,6 +4201,16 @@ function sendChatMsg() {
   loadChatNick();
   renderChat();
   if (typeof pushCloudState === 'function') pushCloudState();
+  if (!localStorage.getItem('osaka_cleaned_tr_cmt')) {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('osaka_cmt_')) {
+        const v = localStorage.getItem(k) || '';
+        if (v.includes('교통비')) localStorage.removeItem(k);
+      }
+    }
+    localStorage.setItem('osaka_cleaned_tr_cmt', '1');
+  }
   CMT_SECS.forEach(renderComments);
   initCalcSelects();
   loadBudget();
