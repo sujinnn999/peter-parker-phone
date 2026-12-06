@@ -2728,17 +2728,17 @@ function applyFlightPlan(updateBudgetInputs = false) {
     }
     if (isC) {
       TL_DEFAULTS.day1 = [
-        { id: 'd1_1', min: 585, dur: 95, name: '공항→숙소(09:45착)', pid: 'hostel' },
-        { id: 'd1_3', min: 690, dur: 20, name: '포켓몬·점프샵 (20분)', pid: 'daimaru_umeda' },
-        { id: 'd1_4', min: 715, dur: 20, name: '치이카와 랜드·리락쿠마 (20분)', pid: 'chiikawa_umeda' },
-        { id: 'd1_2', min: 740, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
-        { id: 'd1_cup', min: 805, dur: 180, name: '🍜 컵누들 뮤지엄 (왕복포함 3시간)', pid: 'cupnoodles' },
-        { id: 'd1_5', min: 1000, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
-        { id: 'd1_6', min: 1025, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
-        { id: 'd1_7', min: 1065, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
-        { id: 'd1_sky', min: 1160, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
-        { id: 'd1_7b', min: 1240, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
-        { id: 'd1_8', min: 1257, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+        { id: 'd1_1', min: 585, dur: 90, name: '공항→숙소(09:45착)', pid: 'hostel' },
+        { id: 'd1_3', min: 695, dur: 20, name: '포켓몬·점프샵 (20분)', pid: 'daimaru_umeda' },
+        { id: 'd1_4', min: 720, dur: 20, name: '치이카와 랜드·리락쿠마 (20분)', pid: 'chiikawa_umeda' },
+        { id: 'd1_2', min: 750, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+        { id: 'd1_cup', min: 830, dur: 120, name: '🍜 컵누들 뮤지엄 (15:30 마감)', pid: 'cupnoodles' },
+        { id: 'd1_5', min: 980, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
+        { id: 'd1_6', min: 1005, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
+        { id: 'd1_7', min: 1045, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+        { id: 'd1_sky', min: 1145, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
+        { id: 'd1_7b', min: 1230, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
+        { id: 'd1_8', min: 1247, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
       ];
       TL_DEFAULTS.day4 = [
         { id: 'd4_1', min: 600, dur: 85, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
@@ -2749,17 +2749,17 @@ function applyFlightPlan(updateBudgetInputs = false) {
       ];
     } else {
       TL_DEFAULTS.day1 = [
-        { id: 'd1_1', min: 530, dur: 95, name: '공항→숙소(08:50착)', pid: 'hostel' },
+        { id: 'd1_1', min: 530, dur: 90, name: '공항→숙소(08:50착)', pid: 'hostel' },
         { id: 'd1_3', min: 640, dur: 20, name: '포켓몬·점프샵 (20분)', pid: 'daimaru_umeda' },
         { id: 'd1_4', min: 665, dur: 20, name: '치이카와 랜드·리락쿠마 (20분)', pid: 'chiikawa_umeda' },
         { id: 'd1_2', min: 695, dur: 55, name: '점심 · 무기토 멘스케', pid: 'mugito' },
-        { id: 'd1_cup', min: 765, dur: 180, name: '🍜 컵누들 뮤지엄 (왕복포함 3시간)', pid: 'cupnoodles' },
-        { id: 'd1_5', min: 960, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
-        { id: 'd1_6', min: 985, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
-        { id: 'd1_7', min: 1030, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
-        { id: 'd1_sky', min: 1125, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
-        { id: 'd1_7b', min: 1205, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
-        { id: 'd1_8', min: 1222, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+        { id: 'd1_cup', min: 780, dur: 120, name: '🍜 컵누들 뮤지엄 (15:30 마감)', pid: 'cupnoodles' },
+        { id: 'd1_5', min: 930, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
+        { id: 'd1_6', min: 955, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
+        { id: 'd1_7', min: 995, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+        { id: 'd1_sky', min: 1095, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
+        { id: 'd1_7b', min: 1180, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
+        { id: 'd1_8', min: 1197, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
       ];
       TL_DEFAULTS.day4 = [
         { id: 'd4_1', min: 600, dur: 80, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
@@ -2789,17 +2789,17 @@ function applyFlightPlan(updateBudgetInputs = false) {
         '4. 포트라이너 탑승(18분) → 고베공항역 (T2 셔틀·도보 5분)';
     }
     TL_DEFAULTS.day1 = [
-      { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국·짐보관)', pid: 'hostel' },
-      { id: 'd1_3', min: 695, dur: 20, name: '포켓몬·점프샵 (20분)', pid: 'daimaru_umeda' },
-      { id: 'd1_4', min: 720, dur: 20, name: '치이카와 랜드·리락쿠마 (20분)', pid: 'chiikawa_umeda' },
-      { id: 'd1_2', min: 745, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
-      { id: 'd1_cup', min: 810, dur: 180, name: '🍜 컵누들 뮤지엄 (왕복포함 3시간)', pid: 'cupnoodles' },
-      { id: 'd1_5', min: 1010, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
-      { id: 'd1_6', min: 1035, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
-      { id: 'd1_7', min: 1075, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
-      { id: 'd1_sky', min: 1170, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
-      { id: 'd1_7b', min: 1250, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
-      { id: 'd1_8', min: 1267, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+      { id: 'd1_1', min: 595, dur: 90, name: '공항→숙소(입국·짐보관)', pid: 'hostel' },
+      { id: 'd1_3', min: 705, dur: 20, name: '포켓몬·점프샵 (20분)', pid: 'daimaru_umeda' },
+      { id: 'd1_4', min: 730, dur: 20, name: '치이카와 랜드·리락쿠마 (20분)', pid: 'chiikawa_umeda' },
+      { id: 'd1_2', min: 760, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+      { id: 'd1_cup', min: 840, dur: 120, name: '🍜 컵누들 뮤지엄 (15:30 마감)', pid: 'cupnoodles' },
+      { id: 'd1_5', min: 990, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
+      { id: 'd1_6', min: 1015, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
+      { id: 'd1_7', min: 1055, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+      { id: 'd1_sky', min: 1155, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
+      { id: 'd1_7b', min: 1240, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
+      { id: 'd1_8', min: 1257, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
     ];
     TL_DEFAULTS.day4 = [
       { id: 'd4_1', min: 600, dur: 80, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
@@ -4050,37 +4050,37 @@ function toggleDone(uid, btn) {
 
 const TL_DEFAULTS = {
   day1: [
-    { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국·짐보관)', pid: 'hostel' },
-    { id: 'd1_3', min: 695, dur: 20, name: '포켓몬·점프샵 (20분)', pid: 'daimaru_umeda' },
-    { id: 'd1_4', min: 720, dur: 20, name: '치이카와 랜드·리락쿠마 (20분)', pid: 'chiikawa_umeda' },
-    { id: 'd1_2', min: 745, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
-    { id: 'd1_cup', min: 810, dur: 180, name: '🍜 컵누들 뮤지엄 (이동포함 3시간)', pid: 'cupnoodles' },
-    { id: 'd1_5', min: 1010, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
-    { id: 'd1_6', min: 1035, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
-    { id: 'd1_7', min: 1075, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
-    { id: 'd1_sky', min: 1170, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
-    { id: 'd1_7b', min: 1250, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
-    { id: 'd1_8', min: 1267, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
+    { id: 'd1_1', min: 595, dur: 90, name: '공항→숙소(입국·짐보관)', pid: 'hostel' },
+    { id: 'd1_3', min: 705, dur: 20, name: '포켓몬·점프샵 (20분)', pid: 'daimaru_umeda' },
+    { id: 'd1_4', min: 730, dur: 20, name: '치이카와 랜드·리락쿠마 (20분)', pid: 'chiikawa_umeda' },
+    { id: 'd1_2', min: 760, dur: 50, name: '점심 · 무기토 멘스케', pid: 'mugito' },
+    { id: 'd1_cup', min: 840, dur: 120, name: '🍜 컵누들 뮤지엄 (15:30 마감)', pid: 'cupnoodles' },
+    { id: 'd1_5', min: 990, dur: 20, name: '반다이 남코·PLAZA (20분)', pid: 'bandai_umeda' },
+    { id: 'd1_6', min: 1015, dur: 20, name: '#C-pla·차야마치 가챠 (20분)', pid: 'cpla_umeda' },
+    { id: 'd1_7', min: 1055, dur: 80, name: '저녁 · 야키니쿠 고리찬', pid: 'gorichan' },
+    { id: 'd1_sky', min: 1155, dur: 60, name: '🌃 야경 · 우메다 스카이빌딩', pid: 'umeda_sky' },
+    { id: 'd1_7b', min: 1240, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
+    { id: 'd1_8', min: 1257, dur: 30, name: '🏨 숙소 체크인·휴식', pid: 'hostel' }
   ],
   day2: [
     { id: 'd2_1', min: 450, dur: 50, name: '숙소→USJ 이동', pid: 'hostel' },
-    { id: 'd2_2', min: 510, dur: 600, name: '🎢 USJ 종일', pid: 'usj' },
-    { id: 'd2_3', min: 1130, dur: 120, name: '♨️ 소라니와온천·저녁', pid: 'solaniwa' },
+    { id: 'd2_2', min: 505, dur: 605, name: '🎢 USJ 종일', pid: 'usj' },
+    { id: 'd2_3', min: 1130, dur: 110, name: '♨️ 소라니와온천·저녁', pid: 'solaniwa' },
     { id: 'd2_3b', min: 1265, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
     { id: 'd2_4', min: 1282, dur: 30, name: '🏨 숙소 복귀', pid: 'hostel' }
   ],
   day3: [
-    { id: 'd3_0', min: 490, dur: 85, name: '숙소→교토 아라시야마', pid: 'hostel' },
+    { id: 'd3_0', min: 490, dur: 80, name: '숙소→교토 아라시야마', pid: 'hostel' },
     { id: 'd3_1', min: 575, dur: 130, name: '치쿠린 대나무숲·도게쓰교', pid: 'chikurin' },
     { id: 'd3_2', min: 715, dur: 65, name: '점심 · 기주로·미피키친', pid: 'kijuro' },
-    { id: 'd3_3', min: 795, dur: 135, name: '도에이 우즈마사 영화촌', pid: 'toei_park' },
+    { id: 'd3_3', min: 800, dur: 130, name: '도에이 우즈마사 영화촌', pid: 'toei_park' },
     { id: 'd3_4', min: 960, dur: 105, name: '가와라마치·키디랜드 교토', pid: 'kiddyland_kyoto' },
-    { id: 'd3_4b', min: 1110, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
-    { id: 'd3_5', min: 1127, dur: 45, name: '🏨 숙소 복귀', pid: 'hostel' }
+    { id: 'd3_4b', min: 1125, dur: 15, name: '🏪 숙소 앞 편의점', pid: 'conv' },
+    { id: 'd3_5', min: 1142, dur: 45, name: '🏨 숙소 복귀', pid: 'hostel' }
   ],
   day4: [
-    { id: 'd4_1', min: 600, dur: 80, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
-    { id: 'd4_2', min: 685, dur: 105, name: '구로몬·도톤보리 점심', pid: 'kuromon' },
+    { id: 'd4_1', min: 600, dur: 75, name: '파르코(치이카와·산리오)', pid: 'chiikawa_shinsaibashi' },
+    { id: 'd4_2', min: 690, dur: 100, name: '구로몬·도톤보리 점심', pid: 'kuromon' },
     { id: 'd4_3', min: 815, dur: 85, name: '난바→고베공항(UKB)', pid: 'hostel' },
     { id: 'd4_4', min: 970, dur: 125, name: 'UKB→ICN 귀국(16:10)', pid: 'hostel' }
   ]
@@ -4421,11 +4421,13 @@ const PX_PER_MIN = PX_PER_HR / 60;
 
 
 function getGapTransitLabel(pidA, pidB) {
+  if ((pidA === 'conv' && pidB === 'hostel') || (pidA === 'hostel' && pidB === 'conv')) return '🚶 2분';
   const a = PLACES[pidA], b = PLACES[pidB];
   if (!a || !b || pidA === pidB) return '🚶 이동';
   const km = haversineKm(a.lat, a.lng, b.lat, b.lng);
   if (km < 1.3) return '🚶 ' + Math.max(2, Math.round(km * 14)) + '분';
-  return '🚃 ' + Math.round(km * 3.5 + 14) + '분';
+  if (km < 15) return '🚃 ' + Math.round(km * 1.4 + 10) + '분';
+  return '🚃 ' + Math.round(km * 0.9 + 22) + '분';
 }
 
 
