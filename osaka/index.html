@@ -4206,6 +4206,9 @@ function sendChatMsg() {
   drawRouteSvg('all');
   applyHotelPlan(false);
   setIpadTlDay('day1');
+  pullCloudState(true).then(() => pushCloudState());
+  setInterval(() => pullCloudState(true), 4000);
+  window.addEventListener('focus', () => pullCloudState(true));
 })();
 </script>
 </body>
