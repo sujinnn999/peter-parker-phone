@@ -1121,8 +1121,9 @@
             • <b>장점</b>: 고베공항(UKB) 안 가고 KIX 왕복이라 마지막 날 이동이 훨씬 편하고, 1/25~28 트립닷컴(405,400원)보다 더 저렴해요!
           </p>
         </div>
-        <div class="info-box">
-          <h3>✈️ 1/25~28 8인 왕복 직항 비교 (26~29일보다 저렴)</h3>
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>✈️ 1/25~28 8인 왕복 직항 비교</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:4px">
           <table class="tbl">
             <thead><tr><th>항공편 조합</th><th>8인 총액 (1인당)</th></tr></thead>
             <tbody>
@@ -1134,9 +1135,11 @@
             </tbody>
           </table>
         </div>
+        </details>
 
-        <div class="info-box">
-          <h3>🏨 숙소 정리 (1/25~28 · 3박 · 8명)</h3>
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>🏨 숙소 정리 (1/25~28 · 8명)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:4px">
           <p style="margin:0 0 6px"><b>• &amp;AND HOSTEL SHINSAIBASHI EAST</b> (구글 4.6 · 부킹 8.5)<br>
           4인룸(더블침대 2개·18㎡) 안에 전용 화장실·욕실 1개씩 포함(공용 아님). 다만 18㎡라 4명 큰 캐리어 다 펼치기엔 좁고, 난바·도톤보리 도보 15~20분 거리예요.<br>
           부킹닷컴 1/25~28 기준엔 4인실 1개만 남아서 <b>4인실 1 + 남성 도미토리 4베드 조합 총 469,239원</b>(세금 포함·무료 취소)으로 떠요. 4인실 2방으로 잡으려면 트립닷컴에서 <b>성인 8명 · 객실 2개</b>로 재고 확인이 필요해요.</p>
@@ -1145,11 +1148,14 @@
           - <b>&amp;AND HOSTEL NAMBA South</b>: 295,439원~ (후기 7.9)<br>
           - <b>COGO TENNOJI</b>: 375,646원~ (후기 8.5)</p>
         </div>
+        </details>
       </div>
     </section>
 
-    <section class="wish-box">
-      <h2>💡 더 가고 싶은 장소 제안함</h2>
+    <section class="wish-box" style="padding:10px 12px">
+      <details class="fold-sec" style="margin-top:0;border:0;padding:0;background:transparent">
+        <summary style="font-size:15px"><span>💡 더 가고 싶은 장소 제안함</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+        <div style="padding-top:8px">
       <div class="wish-form">
         <select id="wishDay">
           <option value="Day 1">Day 1 우메다</option>
@@ -1165,6 +1171,8 @@
         </div>
       </div>
       <div class="wish-list" id="wishList"></div>
+    </div>
+      </details>
     </section>
 
     
@@ -1214,8 +1222,9 @@
             </div>
           </div>
         </div>
-        <div class="info-box">
-          <h3>🚌 공항(KIX) → 숙소 플랜 A(전철) vs 플랜 B(리무진) · 8명 비교</h3>
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>🚌 공항→숙소 전철 vs 리무진 비교</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:4px">
           <table class="tbl">
             <thead><tr><th>이동 수단 (KIX → 숙소)</th><th>1인 / 8인 합계</th></tr></thead>
             <tbody>
@@ -1227,8 +1236,10 @@
           </table>
           <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">• 리무진(신사이바시행 1,800엔)은 캐리어 싣고 환승 없이 편하지만, 전철(9,680엔)보다 <b>8명 합쳐 약 4만 4천 원</b> 더 나와요. (OCAT행 1,400엔 타면 OCAT→숙소 택시 2대 약 2,000엔 추가 가능)</p>
         </div>
-        <div class="info-box" style="background:var(--card)">
-          <h3>💰 3박 4일 전체 경비 계산기 (1인 / 8명)</h3>
+        </details>
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>💰 3박 4일 전체 경비 계산기</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:4px">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;font-size:12px">
             <label>✈️ 항공 (1인·원)
               <input id="bFlight" type="number" value="405400" step="1000" oninput="calcBudget(true)" style="width:100%;margin-top:3px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-weight:700">
@@ -1257,8 +1268,10 @@
           </div>
           <div id="budgetOut" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.6"></div>
         </div>
-        <div class="info-box">
-          <h3>💴 3박 4일 전체 예상 교통비 (1인 / 8인)</h3>
+        </details>
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>💴 3박 4일 전체 예상 교통비 표</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:4px">
           <table class="tbl">
             <thead><tr><th>구간 (왕복/편도)</th><th>1인 (약 원화)</th></tr></thead>
             <tbody>
@@ -1273,6 +1286,7 @@
           </table>
           <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">※ 라피트 탑승(+520엔)·영화촌 란덴(+500엔)·소라니와온천(+200엔) 추가 시 1인 약 6,500~7,000엔(6만~6.5만 원) · 오사카 주유패스보다 <b>아이폰 애플페이 이코카/스이카</b> 충전이 훨씬 저렴해요!</p>
         </div>
+        </details>
       </div>
     </section>
 
