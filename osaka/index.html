@@ -1523,7 +1523,7 @@
     <span style="font-size:11.5px;white-space:nowrap;text-decoration:underline;flex-shrink:0">채팅 가기 →</span>
   </div>
   <p class="sub">날짜별 동선 선 지도 + 교통 정리 + 관광·식사 분리 (플랜A/B 이동은 모두에게 저장돼요)</p>
-  <div class="flight-strip">
+  <div class="flight-strip" id="flightStrip">
     <span class="flight-pill">✈️ 1/25(월) 07:55 인천 T1 → 09:55 간사이(KIX)</span>
     <span class="flight-pill">✈️ 1/28(목) 16:10 고베(UKB) → 18:15 인천 T1</span>
   </div>
@@ -1544,7 +1544,19 @@
       <span class="cmt-ticker-tag" id="cmtTickerTag">📢 확성기 · 전체 ▾</span>
       <div class="cmt-ticker-track"><span class="cmt-ticker-text" id="cmtTickerText">아래 댓글창에서 코멘트를 남기면 상단 확성기 전광판에 지나가요!</span></div>
     </div>
-    <div class="ticker-drawer" id="tickerDrawer"></div>
+    <div class="ticker-drawer" id="tickerDrawer">    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);align-items:center">
+      <span style="font-size:11px;font-weight:800;color:var(--muted)">✈️ 항공:</span>
+      <button type="button" class="mbtn" id="fpBtnA" onclick="selectFlightPlan('A')">A · 1/25~28(UKB)</button>
+      <button type="button" class="mbtn" id="fpBtnB" onclick="selectFlightPlan('B')">B · 1/24~27(ICN)</button>
+      <button type="button" class="mbtn" id="fpBtnC" onclick="selectFlightPlan('C')">C · 1/24~27(GMP)</button>
+      <span style="font-size:11px;font-weight:800;color:var(--muted);margin-left:4px">🏨 숙소:</span>
+      <button type="button" class="mbtn" id="hpBtnA" onclick="selectHotelPlan('A')">A · &amp;AND(46.9만)</button>
+      <button type="button" class="mbtn" id="hpBtnB" onclick="selectHotelPlan('B')">B · 青い城(20.3만)</button>
+      <button type="button" class="mbtn" id="hpBtnC" onclick="selectHotelPlan('C')">C · 난바민박(22.6만)</button>
+      <button type="button" class="mbtn" id="hpBtnD" onclick="selectHotelPlan('D')">D · 다이코쿠초(24.0만)</button>
+      <button type="button" class="mbtn" id="hpBtnE" onclick="selectHotelPlan('E')">E · 사쿠라(24.1만)</button>
+    </div>
   </nav>
 
 <div class="layout">
@@ -2319,6 +2331,107 @@ function getFlightPlan() {
   return localStorage.getItem('osaka_flight_plan') || 'A';
 }
 
+
+const HOTEL_PLANS = {
+  A: {
+    name: '& AND HOSTEL SHINSAIBASHI EAST (숙소)',
+    short: '&AND 호스텔 (신사이바시 이스트)',
+    lat: 34.678992, lng: 135.512441,
+    address: '4-chōme-3-6 Uchikyūhōjimachi, Chuo Ward, Osaka',
+    total8: 469239,
+    note: '마쓰야마치역 도보 6분 · 신사이바시/난바 이동 편함'
+  },
+  B: {
+    name: '青い城 (독채 · 욕실 3개)',
+    short: '青い城 (욕실 3개 독채)',
+    lat: 34.6438, lng: 135.4995,
+    address: 'Osaka Nishinari/Hanazonocho area (지하철 연결)',
+    total8: 202890,
+    note: '난바까지 요쓰바시선 3정거장(약 6분) · 욕실 3개라 8명 씻기 최고!'
+  },
+  C: {
+    name: '難波心斎橋10 minutes民宿4号室',
+    short: '난바·신사이바시 민박 4호실',
+    lat: 34.6712, lng: 135.5065,
+    address: 'Namba / Shinsaibashi area, Osaka',
+    total8: 226257,
+    note: '난바·신사이바시 도보권 · 침대/요이불 10개 · 위치 평점 9.4'
+  },
+  D: {
+    name: 'hite yoshino 402 (다이코쿠초역 도보 5분)',
+    short: 'hite yoshino 402 (다이코쿠초)',
+    lat: 34.6556, lng: 135.4979,
+    address: 'Daikokucho Station 5min walk, Naniwa Ward, Osaka',
+    total8: 240112,
+    note: '난바 1정거장(도보 15분) · 미도스지선/요쓰바시선 환승 최고 · 평점 9.3'
+  },
+  E: {
+    name: 'Sakura House (쓰루하시 4베드룸 단독주택)',
+    short: 'Sakura House (쓰루하시)',
+    lat: 34.6650, lng: 135.5305,
+    address: 'Tsuruhashi area, Ikuno/Higashinari Ward, Osaka',
+    total8: 240524,
+    note: '긴테쓰·센니치마에선 난바 직통 6분 · 80㎡ 4베드룸 욕실 2개'
+  }
+};
+
+function getHotelPlan() {
+  return localStorage.getItem('osaka_hotel_plan') || 'B';
+}
+
+function selectHotelPlan(plan) {
+  localStorage.setItem('osaka_hotel_plan', plan);
+  applyHotelPlan(true);
+  if (typeof pushCloudState === 'function') pushCloudState();
+}
+
+function applyHotelPlan(updateBudgetInputs = false) {
+  const plan = getHotelPlan();
+  const h = HOTEL_PLANS[plan] || HOTEL_PLANS.B;
+  ['A','B','C','D','E'].forEach(k => {
+    const b = document.getElementById('hpBtn' + k);
+    if (!b) return;
+    const on = k === plan;
+    b.style.borderColor = on ? '#0f766e' : 'var(--line)';
+    b.style.background = on ? 'var(--must-soft)' : 'var(--card)';
+    b.style.color = on ? '#0f766e' : 'var(--ink)';
+  });
+  if (typeof PLACES !== 'undefined' && PLACES.hostel) {
+    PLACES.hostel.name = h.name;
+    PLACES.hostel.lat = h.lat;
+    PLACES.hostel.lng = h.lng;
+    PLACES.hostel.address = h.address;
+  }
+  const mt = document.getElementById('mapTitle');
+  if (mt && mt.textContent.includes('숙소') || mt && mt.textContent.includes('HOSTEL') || mt && mt.textContent.includes('青い城') || mt && mt.textContent.includes('民宿') || mt && mt.textContent.includes('yoshino') || mt && mt.textContent.includes('Sakura')) {
+    mt.textContent = h.name;
+  }
+  if (updateBudgetInputs) {
+    const bh = document.getElementById('bHotel');
+    if (bh) { bh.value = h.total8; if (typeof calcBudget === 'function') calcBudget(); }
+  }
+  if (typeof drawRouteSvg === 'function') drawRouteSvg(typeof currentDay !== 'undefined' ? currentDay : 'all');
+  if (typeof calcRoute === 'function' && document.getElementById('calcFrom')) calcRoute();
+  // Also update header subtitle to reflect chosen hotel
+  const fp = typeof getFlightPlan === 'function' ? getFlightPlan() : 'A';
+  const fs = document.getElementById('flightStrip');
+  if (fs) {
+    if (plan === 'B') {
+      fs.innerHTML = '<span class="flight-pill">✈️ 1/24(일) 07:00 인천 → 08:50 간사이(KIX)</span><span class="flight-pill">✈️ 1/27(수) 18:20 간사이(KIX) → 20:10 인천</span>';
+    } else if (plan === 'C') {
+      fs.innerHTML = '<span class="flight-pill">✈️ 1/24(일) 08:00 김포 → 09:45 간사이(KIX)</span><span class="flight-pill">✈️ 1/27(수) 20:20 간사이(KIX) → 22:25 김포</span>';
+    } else {
+      fs.innerHTML = '<span class="flight-pill">✈️ 1/25(월) 07:55 인천 T1 → 09:55 간사이(KIX)</span><span class="flight-pill">✈️ 1/28(목) 16:10 고베(UKB) → 18:15 인천 T1</span>';
+    }
+  }
+
+  const hdr = document.getElementById('hdrSub');
+  if (hdr) {
+    const dStr = (fp === 'B' || fp === 'C') ? '1/24(일) ~ 1/27(수)' : '1/25(월) ~ 1/28(목)';
+    hdr.textContent = `${dStr} · ${h.short} · 성인 8명 (항공 ${fp} · 숙소 ${plan})`;
+  }
+}
+
 function selectFlightPlan(plan) {
   localStorage.setItem('osaka_flight_plan', plan);
   applyFlightPlan(true);
@@ -2678,6 +2791,7 @@ function refreshAllViews() {
   renderChat();
   loadBudget();
   applyFlightPlan(false);
+  applyHotelPlan(false);
 }
 
 let currentDay = 'all';
@@ -3920,7 +4034,9 @@ function sendChatMsg() {
   initCalcSelects();
   loadBudget();
   applyFlightPlan(false);
+  applyHotelPlan(false);
   drawRouteSvg('all');
+  applyHotelPlan(false);
   setIpadTlDay('day1');
 })();
 </script>
