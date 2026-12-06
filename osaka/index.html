@@ -865,6 +865,7 @@
       <button class="tab" type="button" onclick="filterDay('day3', this)">Day 3 교토</button>
       <button class="tab" type="button" onclick="filterDay('day4', this)">Day 4 도보</button>
       <button class="tab" type="button" onclick="filterDay('info', this)">✈️ 항공·🏨 호텔</button>
+      <button class="tab" type="button" onclick="filterDay('calc', this)">🧭 동선 계산</button>
     </div>
 
     <div class="nick-bar">
@@ -1025,6 +1026,29 @@
         </div>
       </div>
       <div class="wish-list" id="wishList"></div>
+    </section>
+
+    
+    <!-- ROUTE CALCULATOR -->
+    <section class="day-sec" data-day="calc">
+      <div class="day-head">
+        <div class="day-badge">도보 · 지하철 · 역 출구 이동 전부 합산</div>
+        <h2 class="day-title">🧭 동선 시간 계산기</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-box">
+          <div style="display:grid;gap:8px">
+            <label style="font-size:12px;font-weight:700">출발지 선택
+              <select id="calcFrom" onchange="runRouteCalc()" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px"></select>
+            </label>
+            <label style="font-size:12px;font-weight:700">도착지 선택
+              <select id="calcTo" onchange="runRouteCalc()" style="width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit;font-size:13px"></select>
+            </label>
+            <button type="button" class="wish-add-btn" onclick="swapCalc()" style="background:var(--ink)">⇅ 출발·도착 바꾸기</button>
+          </div>
+        </div>
+        <div class="info-box" id="calcResult" style="background:var(--card)"></div>
+      </div>
     </section>
 
     <div class="excluded">
@@ -1220,6 +1244,94 @@ const MEALS = {
 };
 
 
+const EXTRA_CALC = {
+  kix_airport: { name: '✈️ 간사이 국제공항 (KIX)', lat: 34.432002, lng: 135.230394 },
+  ukb_airport: { name: '✈️ 고베 공항 (UKB)', lat: 34.632778, lng: 135.223889 }
+};
+
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLng = (lng2 - lng1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function initCalcSelects() {
+  const f = document.getElementById('calcFrom');
+  const t = document.getElementById('calcTo');
+  if (!f || !t) return;
+  const all = { ...PLACES, ...EXTRA_CALC };
+  const opts = Object.entries(all).map(([k, v]) => `<option value="${k}">${v.name}</option>`).join('');
+  f.innerHTML = opts;
+  t.innerHTML = opts;
+  f.value = 'hostel';
+  t.value = 'chiikawa_umeda';
+  runRouteCalc();
+}
+
+function swapCalc() {
+  const f = document.getElementById('calcFrom');
+  const t = document.getElementById('calcTo');
+  const tmp = f.value;
+  f.value = t.value;
+  t.value = tmp;
+  runRouteCalc();
+}
+
+function runRouteCalc() {
+  const fKey = document.getElementById('calcFrom')?.value;
+  const tKey = document.getElementById('calcTo')?.value;
+  const box = document.getElementById('calcResult');
+  if (!fKey || !tKey || !box) return;
+  const all = { ...PLACES, ...EXTRA_CALC };
+  const p1 = all[fKey], p2 = all[tKey];
+  if (!p1 || !p2) return;
+
+  if (fKey === tKey) {
+    box.innerHTML = '<b>출발지와 도착지가 같아요!</b> (0분)';
+    return;
+  }
+
+  const straightKm = haversineKm(p1.lat, p1.lng, p2.lat, p2.lng);
+  const walkKm = straightKm * 1.28;
+  const walkMin = Math.max(1, Math.round(walkKm / 0.068)); // ~4.1 km/h
+
+  const dirUrl = `https://www.google.com/maps/dir/${p1.lat.toFixed(6)},${p1.lng.toFixed(6)}/${p2.lat.toFixed(6)},${p2.lng.toFixed(6)}`;
+
+  let html = '';
+  if (walkKm <= 1.35) {
+    html = `
+      <div style="font-size:15px;font-weight:700;color:var(--must);margin-bottom:6px">🚶‍♀️ 도보 이동 추천 · 약 ${walkMin}분 (0엔)</div>
+      <div style="font-size:12.5px;line-height:1.6">
+        • 예상 도보 거리: 약 ${walkKm.toFixed(2)} km<br>
+        • 전철 타러 역에 들어가고 나오는 시간보다 걷는 게 더 빨라요!
+      </div>
+    `;
+  } else {
+    // Transit estimation: station walk + ride + transfer/exit walk
+    const isAirportOrKyoto = straightKm > 20;
+    const rideMin = Math.max(4, Math.round(straightKm * (isAirportOrKyoto ? 1.55 : 2.1)));
+    const stationWalkAndWait = 10; // 출발역 진입+대기 5분 + 도착역 개찰구→출구 도보 5~7분
+    const transferMin = straightKm > 3.5 ? 6 : 0; // 3.5km 이상이면 환승 1회 가정
+    const totalMin = rideMin + stationWalkAndWait + transferMin;
+    const fare = straightKm < 4 ? '190~240엔' : (straightKm < 12 ? '240~420엔' : (straightKm < 30 ? '450~980엔' : '970~1,490엔'));
+    html = `
+      <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:6px">🚃 대중교통 추천 · 총 약 ${totalMin}분 (${fare})</div>
+      <div style="font-size:12.5px;line-height:1.6">
+        • 직선 거리: ${straightKm.toFixed(1)} km (걸으면 약 ${walkMin}분)<br>
+        • 열차 탑승: 약 ${rideMin}분<br>
+        • 역 이동·대기·개찰구→출구 도보: 약 ${stationWalkAndWait + transferMin}분${transferMin ? ' (환승 1회 포함)' : ''}<br>
+        <span style="color:var(--muted)">※ 실제 배차·환승 경로는 아래 구글 지도로 바로 확인 가능</span>
+      </div>
+    `;
+  }
+  html += `<div style="margin-top:8px"><a class="open-map" href="${dirUrl}">구글 지도로 실제 경로 보기 ↗</a></div>`;
+  box.innerHTML = html;
+}
+
+
 const CLOUD_KEY = 'osaka-kyoto-2027-somi-8p-k9x4m2';
 let CLOUD_LAST_JSON = '';
 let CLOUD_SAVING = false;
@@ -1385,7 +1497,7 @@ function onDrop(e, targetDay, targetPlan) {
 
 function drawRouteSvg(dayKey) {
   const svg = document.getElementById('routeSvg');
-  const days = (dayKey === 'all' || dayKey === 'info') ? ['day1','day2','day3','day4'] : [dayKey];
+  const days = (dayKey === 'all' || dayKey === 'info' || dayKey === 'calc') ? ['day1','day2','day3','day4'] : [dayKey];
   const allIds = new Set();
   days.forEach(d => {
     ROUTES[d].stops.forEach(id => allIds.add(id));
@@ -1423,7 +1535,7 @@ function drawRouteSvg(dayKey) {
     html += `<polyline points="${poly}" fill="none" stroke="${r.color}" stroke-width="${dayKey === 'all' ? 2.5 : 3.2}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.88"/>`;
   });
 
-  if (dayKey !== 'all' && dayKey !== 'info') {
+  if (dayKey !== 'all' && dayKey !== 'info' && dayKey !== 'calc') {
     ROUTES[dayKey].foods.forEach(id => {
       const p = PLACES[id];
       const [x, y] = proj(p.lat, p.lng);
@@ -1436,7 +1548,7 @@ function drawRouteSvg(dayKey) {
   }
 
   const drawn = new Set();
-  const isOverview = (dayKey === 'all' || dayKey === 'info');
+  const isOverview = (dayKey === 'all' || dayKey === 'info' || dayKey === 'calc');
   days.forEach(d => {
     const r = ROUTES[d];
     r.stops.forEach((id, idx) => {
@@ -1701,12 +1813,14 @@ function addWish() {
   memoEl.value = '';
   renderWishes();
   pushCloudState();
+  initCalcSelects();
 }
 
 function removeWish(key) {
   localStorage.removeItem(key);
   renderWishes();
   pushCloudState();
+  initCalcSelects();
 }
 
 function renderWishes() {
@@ -1774,6 +1888,7 @@ function renderWishes() {
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
   pushCloudState();
+  initCalcSelects();
   drawRouteSvg('all');
   pullCloudState(true);
   setInterval(() => pullCloudState(true), 4000);
