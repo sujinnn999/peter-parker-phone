@@ -1947,7 +1947,7 @@ function renderSpotBoard(day) {
             <div class="spot-top">
               <span class="slot">${it.slot}</span>
               ${it.must ? '<span class="must-tag">필수</span>' : ''}
-              ${it.by ? `<span class="who-tag">${it.by}</span>` : ''}
+              
             </div>
             <div class="spot-name">${it.name}</div>
             <div class="spot-sub">${it.sub}</div>
@@ -2414,7 +2414,7 @@ function renderMealBoard(day) {
           <div class="meal-name"><button type="button" class="mbtn" style="margin-right:5px;padding:2px 6px" onclick="event.stopPropagation(); cycleMealType('${day}','${it.id}')" title="눌러서 점심/저녁/간식 변경">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)} ↻</button>${it.name}</div>
           <div class="meal-meta">
             <span>${it.kind} · ${it.note}</span>
-            ${it.by ? `<span class="who-tag">${it.by}</span>` : ''}
+            
           </div>
         </div>
         <div class="meal-btns" onclick="event.stopPropagation()">
