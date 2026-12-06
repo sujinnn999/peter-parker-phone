@@ -1553,18 +1553,7 @@
       <div class="cmt-ticker-track"><span class="cmt-ticker-text" id="cmtTickerText">아래 댓글창에서 코멘트를 남기면 상단 확성기 전광판에 지나가요!</span></div>
     </div>
     <div class="ticker-drawer" id="tickerDrawer">    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);align-items:center">
-      <span style="font-size:11px;font-weight:800;color:var(--muted)">✈️ 항공:</span>
-      <button type="button" class="mbtn" id="fpBtnA" onclick="selectFlightPlan('A')">A · 1/25~28(UKB)</button>
-      <button type="button" class="mbtn" id="fpBtnB" onclick="selectFlightPlan('B')">B · 1/24~27(ICN)</button>
-      <button type="button" class="mbtn" id="fpBtnC" onclick="selectFlightPlan('C')">C · 1/24~27(GMP)</button>
-      <span style="font-size:11px;font-weight:800;color:var(--muted);margin-left:4px">🏨 숙소:</span>
-      <button type="button" class="mbtn" id="hpBtnA" onclick="selectHotelPlan('A')">A · &amp;AND(46.9만)</button>
-      <button type="button" class="mbtn" id="hpBtnB" onclick="selectHotelPlan('B')">B · 青い城(20.3만)</button>
-      <button type="button" class="mbtn" id="hpBtnC" onclick="selectHotelPlan('C')">C · 난바민박(22.6만)</button>
-      <button type="button" class="mbtn" id="hpBtnD" onclick="selectHotelPlan('D')">D · 다이코쿠초(24.0만)</button>
-      <button type="button" class="mbtn" id="hpBtnE" onclick="selectHotelPlan('E')">E · 사쿠라(24.1만)</button>
-    </div>
+
   </nav>
 
 <div class="layout">
@@ -1736,6 +1725,23 @@
 
     <!-- FLIGHT & HOTEL INFO -->
     <section class="day-sec" data-day="info">
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px">
+        <div style="font-size:12.5px;font-weight:800;margin-bottom:6px">✅ 항공 · 숙소 플랜 선택 (누르면 날짜·지도 핀·경비 자동 반영)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
+          <span style="font-size:11.5px;font-weight:800;color:var(--muted)">✈️ 항공:</span>
+          <button type="button" class="mbtn" id="fpBtnA" onclick="selectFlightPlan('A')">A · 1/25~28(UKB)</button>
+          <button type="button" class="mbtn" id="fpBtnB" onclick="selectFlightPlan('B')">B · 1/24~27(ICN)</button>
+          <button type="button" class="mbtn" id="fpBtnC" onclick="selectFlightPlan('C')">C · 1/24~27(GMP)</button>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+          <span style="font-size:11.5px;font-weight:800;color:var(--muted)">🏨 숙소:</span>
+          <button type="button" class="mbtn" id="hpBtnA" onclick="selectHotelPlan('A')">A · &amp;AND(46.9만)</button>
+          <button type="button" class="mbtn" id="hpBtnB" onclick="selectHotelPlan('B')">B · 青い城(20.3만)</button>
+          <button type="button" class="mbtn" id="hpBtnC" onclick="selectHotelPlan('C')">C · 난바민박(22.6만)</button>
+          <button type="button" class="mbtn" id="hpBtnD" onclick="selectHotelPlan('D')">D · 다이코쿠초(24.0만)</button>
+          <button type="button" class="mbtn" id="hpBtnE" onclick="selectHotelPlan('E')">E · 사쿠라(24.1만)</button>
+        </div>
+      </div>
       <div class="day-head">
         <div class="day-badge" id="badgeInfo">1/25(월) ~ 1/28(목) · 성인 8명</div>
         <h2 class="day-title">✈️ 항공권 비교 & 🏨 호텔 정리</h2>
