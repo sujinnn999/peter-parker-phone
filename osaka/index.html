@@ -814,6 +814,44 @@
     gap: 3px;
   }
 
+
+  .plan-slider-wrap {
+    margin-top: 2px;
+  }
+  .plan-slider {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+  .plan-slide {
+    flex: 0 0 88%;
+    scroll-snap-align: start;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 13px;
+    font-size: 12.5px;
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 600px) {
+    .plan-slide { flex: 0 0 48%; }
+  }
+  .plan-slide h4 {
+    margin: 0 0 5px;
+    font-size: 14px;
+  }
+  .plan-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+
 </style>
 </head>
 <body>
@@ -1048,6 +1086,33 @@
           </div>
         </div>
                 <div class="info-box" id="calcResult" style="background:var(--card)"></div>
+        <div class="plan-slider-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong style="font-size:13px">🔀 전체 경비·일정 전략 플랜 A · B · C · D (옆으로 밀어서 보기 👉)</strong>
+          </div>
+          <div class="plan-slider">
+            <div class="plan-slide" style="border-color:#dc2626">
+              <span class="plan-tag" style="background:var(--plan-a-soft);color:var(--plan-a)">🅰️ 플랜 A · 현재 기본안 (교토 포함)</span>
+              <h4>1인 약 5,690엔 (5.3만) · 8명 42.3만</h4>
+              <p style="margin:0;line-height:1.55">• 공항급행 + 지하철 + 교토 아라시야마 포함<br>• <b>장점</b>: 가고 싶은 곳(우메다·USJ·교토·난바) 다 감<br>• <b>아쉬운 점</b>: Day 3 교토 왕복에만 1인 약 2.2만 원 지출</p>
+            </div>
+            <div class="plan-slide" style="border-color:#0f766e">
+              <span class="plan-tag" style="background:var(--must-soft);color:var(--must)">🅱️ 플랜 B · 교토 빼고 오사카 올인 (최저가!)</span>
+              <h4>1인 약 3,290엔 (3.0만) · 8명 24.5만</h4>
+              <p style="margin:0;line-height:1.55">• Day 3 교토 대신 <b>해유관·신세카이·텐노지</b> 또는 도보 쇼핑<br>• <b>장점</b>: <b>8명 합쳐 교통비 약 18만 원 절약!</b> + 왕복 2시간 반 세이브<br>• 교토 꼭 안 가도 되면 가성비·체력 1등</p>
+            </div>
+            <div class="plan-slide" style="border-color:#2563eb">
+              <span class="plan-tag" style="background:var(--plan-b-soft);color:var(--plan-b)">🅲 플랜 C · 시내 택시 2대 쉐어 (8명 꿀팁)</span>
+              <h4>짧은 구간 1인 250~330엔!</h4>
+              <p style="margin:0;line-height:1.55">• 8명이니까 4명씩 <b>택시 2대</b> 타면 숙소↔신사이바시/난바/구로몬이 대당 1,000~1,300엔 = <b>1인당 지하철(240엔)이랑 비슷!</b><br>• 짐 많거나 다리 아플 때 역 계단 안 타고 문 앞 직통</p>
+            </div>
+            <div class="plan-slide" style="border-color:#b45309">
+              <span class="plan-tag" style="background:var(--food-soft);color:var(--food)">🅳 플랜 D · 리무진 + 메트로 1일권</span>
+              <h4>편의성 몰빵 (8명 약 46만~)</h4>
+              <p style="margin:0;line-height:1.55">• 공항↔시내는 리무진(OCAT 1,400엔 / 신사이바시 1,800엔)으로 캐리어 편하게 이동<br>• 지하철 4번 이상 타는 날만 <b>오사카 메트로 1일권(평일 820엔)</b> 끊기</p>
+            </div>
+          </div>
+        </div>
         <div class="info-box">
           <h3>🚌 공항(KIX) → 숙소 플랜 A(전철) vs 플랜 B(리무진) · 8명 비교</h3>
           <table class="tbl">
