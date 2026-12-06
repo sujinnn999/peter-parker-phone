@@ -4436,6 +4436,7 @@ function renderIpadTimeline() {
   const wrap = document.getElementById('ipadTlRailWrap');
   const src = document.getElementById('tlRail_' + ipadTlDay);
   if (!wrap || !src) return;
+  initTlDragEvents(wrap);
   wrap.innerHTML = src.innerHTML
     .replace('id="tlInp_' + ipadTlDay + '"', 'id="ipadTlInp_' + ipadTlDay + '"')
     .replace("addCustomTl('" + ipadTlDay + "')", "addCustomTl('" + ipadTlDay + "','ipadTlInp_" + ipadTlDay + "')")
@@ -4508,6 +4509,14 @@ function initTlDragEvents(railEl) {
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
   });
+}
+
+
+if (!localStorage.getItem('osaka_d1_tl_v38')) {
+  Object.keys(localStorage).forEach(k => {
+    if (k.startsWith('osaka_tl_day1_') || k.startsWith('osaka_tlhide_day1_')) localStorage.removeItem(k);
+  });
+  localStorage.setItem('osaka_d1_tl_v38', '1');
 }
 
 function renderTimeline(day) {
