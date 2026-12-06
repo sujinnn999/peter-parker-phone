@@ -1157,7 +1157,7 @@
   }
   .cmt-list { display: grid; gap: 6px; margin-bottom: 8px; }
   .cmt-item {
-    background: var(--card);
+    background: var(--bg);
     border: 1px solid var(--line);
     border-radius: 9px;
     padding: 7px 9px;
@@ -3075,7 +3075,7 @@ function filterDay(day, btn) {
       sec.style.display = (day === 'all' ? sec.dataset.day !== 'chat' : sec.dataset.day === day) ? 'block' : 'none';
     }
   });
-  document.querySelectorAll('.excluded, .map-card, .cmt-wrap').forEach(el => {
+  document.querySelectorAll('.excluded, .map-panel, .cmt-box').forEach(el => {
     el.style.display = isChat ? 'none' : '';
   });
   if (!isChat) drawRouteSvg(day);
@@ -3538,13 +3538,13 @@ function addComment(sec) {
   const key = `osaka_cmt_all_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
   localStorage.setItem(key, JSON.stringify({ by, text, time, scope, ts: Date.now() }));
   inp.value = '';
-  renderComments(sec);
+  renderComments('all');
   if (typeof pushCloudState === 'function') pushCloudState();
 }
 
 function delComment(sec, key) {
   localStorage.removeItem(key);
-  renderComments(sec);
+  renderComments('all');
   if (typeof pushCloudState === 'function') pushCloudState();
 }
 
