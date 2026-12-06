@@ -1001,7 +1001,7 @@
     padding: 3px 7px 10px;
     overflow: hidden;
     cursor: grab;
-    touch-action: none;
+    touch-action: pan-y;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     z-index: 2;
   }
@@ -1028,7 +1028,7 @@
     display: grid;
     place-items: center;
     cursor: ns-resize;
-    touch-action: none;
+    touch-action: pan-y;
     background: rgba(217,72,38,0.10);
   }
   .tl-ev-handle::after {
@@ -1110,6 +1110,7 @@
     white-space: nowrap;
   }
 
+  .tl-ev.dragging { opacity: 0.92; box-shadow: 0 6px 18px rgba(217,72,38,0.32); transform: scale(1.02); z-index: 10; touch-action: none; }
 </style>
 </head>
 <body>
@@ -2754,52 +2755,90 @@ let PTR_STATE = null;
 function startTlPointer(e, mode) {
   const evEl = e.currentTarget.closest('.tl-ev');
   if (!evEl) return;
-  e.preventDefault();
   const day = evEl.dataset.day;
   const id = evEl.dataset.id;
   const name = evEl.dataset.name;
   const pid = evEl.dataset.pid;
   const origMin = parseInt(evEl.dataset.min, 10);
   const origDur = parseInt(evEl.dataset.dur, 10);
-  PTR_STATE = {
+
+  const st = {
     mode, day, id, name, pid, origMin, origDur,
+    startX: e.clientX,
     startY: e.clientY,
+    unlocked: false,
     moved: false,
+    canceled: false,
     curMin: origMin,
     curDur: origDur,
-    el: evEl
+    el: evEl,
+    timer: null
   };
+
+  st.timer = setTimeout(() => {
+    if (!PTR_STATE || PTR_STATE !== st || st.canceled) return;
+    st.unlocked = true;
+    evEl.classList.add('dragging');
+    if (navigator.vibrate) try { navigator.vibrate(18); } catch {}
+  }, 280);
+
+  PTR_STATE = st;
   window.addEventListener('pointermove', onTlPointerMove, { passive: false });
   window.addEventListener('pointerup', onTlPointerUp);
-  window.addEventListener('pointercancel', onTlPointerUp);
+  window.addEventListener('pointercancel', onTlPointerCancel);
 }
 
 function onTlPointerMove(e) {
-  if (!PTR_STATE) return;
-  const dy = e.clientY - PTR_STATE.startY;
-  if (Math.abs(dy) > 4) PTR_STATE.moved = true;
-  const dMin = Math.round((dy / PX_PER_MIN) / 10) * 10;
-  if (PTR_STATE.mode === 'move') {
-    PTR_STATE.curMin = Math.max(360, Math.min(1440 - PTR_STATE.origDur, PTR_STATE.origMin + dMin));
-    PTR_STATE.el.style.top = Math.round((PTR_STATE.curMin - 360) * PX_PER_MIN) + 'px';
-  } else {
-    PTR_STATE.curDur = Math.max(20, Math.min(1440 - PTR_STATE.origMin, PTR_STATE.origDur + dMin));
-    PTR_STATE.el.style.height = Math.max(24, Math.round(PTR_STATE.curDur * PX_PER_MIN)) + 'px';
+  const st = PTR_STATE;
+  if (!st) return;
+  const dx = e.clientX - st.startX;
+  const dy = e.clientY - st.startY;
+  if (!st.unlocked) {
+    // User is scrolling before long-press completed -> cancel drag so page scrolls naturally
+    if (Math.abs(dy) > 8 || Math.abs(dx) > 8) {
+      clearTimeout(st.timer);
+      st.canceled = true;
+      cleanupTlPointer();
+    }
+    return;
   }
-  const timeEl = PTR_STATE.el.querySelector('.tl-ev-time');
+  e.preventDefault();
+  if (Math.abs(dy) > 4) st.moved = true;
+  const dMin = Math.round((dy / PX_PER_MIN) / 10) * 10;
+  if (st.mode === 'move') {
+    st.curMin = Math.max(360, Math.min(1440 - st.origDur, st.origMin + dMin));
+    st.el.style.top = Math.round((st.curMin - 360) * PX_PER_MIN) + 'px';
+  } else {
+    st.curDur = Math.max(25, Math.min(1440 - st.origMin, st.origDur + dMin));
+    st.el.style.height = Math.max(24, Math.round(st.curDur * PX_PER_MIN)) + 'px';
+  }
+  const timeEl = st.el.querySelector('.tl-ev-time');
   if (timeEl) {
-    timeEl.textContent = fmtMin(PTR_STATE.curMin) + '~' + fmtMin(Math.min(1440, PTR_STATE.curMin + PTR_STATE.curDur));
+    timeEl.textContent = fmtMin(st.curMin) + '~' + fmtMin(Math.min(1440, st.curMin + st.curDur));
   }
 }
 
-function onTlPointerUp() {
-  if (!PTR_STATE) return;
+function cleanupTlPointer() {
   window.removeEventListener('pointermove', onTlPointerMove);
   window.removeEventListener('pointerup', onTlPointerUp);
-  window.removeEventListener('pointercancel', onTlPointerUp);
-  const st = PTR_STATE;
+  window.removeEventListener('pointercancel', onTlPointerCancel);
+  if (PTR_STATE) {
+    clearTimeout(PTR_STATE.timer);
+    PTR_STATE.el.classList.remove('dragging');
+  }
   PTR_STATE = null;
-  if (!st.moved) {
+}
+
+function onTlPointerCancel() {
+  cleanupTlPointer();
+}
+
+function onTlPointerUp() {
+  const st = PTR_STATE;
+  if (!st) return;
+  cleanupTlPointer();
+  if (st.canceled) return;
+  if (!st.unlocked || !st.moved) {
     openTlModal(st.day, st.id, st.name, st.pid, st.origMin, st.origDur);
   } else {
     setTlState(st.day, st.id, st.curMin, st.curDur);
