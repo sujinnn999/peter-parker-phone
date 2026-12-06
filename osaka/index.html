@@ -1049,6 +1049,19 @@
         </div>
                 <div class="info-box" id="calcResult" style="background:var(--card)"></div>
         <div class="info-box">
+          <h3>🚌 공항(KIX) → 숙소 플랜 A(전철) vs 플랜 B(리무진) · 8명 비교</h3>
+          <table class="tbl">
+            <thead><tr><th>이동 수단 (KIX → 숙소)</th><th>1인 / 8인 합계</th></tr></thead>
+            <tbody>
+              <tr><td>🅰️ 플랜 A · 공항급행+지하철 (약 65분)</td><td>1,210엔 / <b>8명 9,680엔 (약 9.0만)</b></td></tr>
+              <tr><td>🅰️+ 라피트+지하철 (약 58분)</td><td>1,730엔 / <b>8명 13,840엔 (약 12.9만)</b></td></tr>
+              <tr><td>🅱️ 플랜 B-1 · 리무진 난바OCAT+지하철</td><td>1,590엔 / <b>8명 12,720엔 (약 11.8만)</b></td></tr>
+              <tr><td>🅱️ 플랜 B-2 · 리무진 신사이바시 직통 (약 70분)</td><td>1,800엔 / <b>8명 14,400엔 (약 13.4만)</b></td></tr>
+            </tbody>
+          </table>
+          <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">• 리무진(신사이바시행 1,800엔)은 캐리어 싣고 환승 없이 편하지만, 전철(9,680엔)보다 <b>8명 합쳐 약 4만 4천 원</b> 더 나와요. (OCAT행 1,400엔 타면 OCAT→숙소 택시 2대 약 2,000엔 추가 가능)</p>
+        </div>
+        <div class="info-box">
           <h3>💴 3박 4일 전체 예상 교통비 (1인 / 8인)</h3>
           <table class="tbl">
             <thead><tr><th>구간 (왕복/편도)</th><th>1인 (약 원화)</th></tr></thead>
@@ -1191,7 +1204,7 @@ function renderSpotBoard(day) {
   const zones = { A: [], B: [], pool: [] };
   items.forEach(it => {
     const st = getSpotState(day, it);
-    (zones[st.plan] || zones.pool).push({ ...it, plan: st.plan, by: st.by });
+    (zones[st.plan] || zones.pool).push({ ...it, plan: st.plan, meal: st.meal, by: st.by });
   });
 
   const makeZone = (key, title, cls) => {
@@ -1437,20 +1450,32 @@ function saveNick(v) {
 
 function getMealState(day, item) {
   const raw = localStorage.getItem(`osaka_meal_${day}_${item.id}`);
-  if (!raw) return { plan: item.def, by: '' };
+  if (!raw) return { plan: item.def, meal: item.meal || '점심', by: '' };
   try {
     const parsed = JSON.parse(raw);
-    return { plan: parsed.plan || item.def, by: parsed.by || '' };
+    return { plan: parsed.plan || item.def, meal: parsed.meal || item.meal || '점심', by: parsed.by || '' };
   } catch {
-    return { plan: raw, by: '' };
+    return { plan: raw, meal: item.meal || '점심', by: '' };
   }
 }
 
-function setMealState(day, id, plan) {
+function setMealState(day, id, plan, mealOverride) {
+  const item = (MEALS[day] || []).find(m => m.id === id) || { def: 'A', meal: '점심' };
+  const cur = getMealState(day, item);
+  const nextPlan = plan || cur.plan;
+  const nextMeal = mealOverride || cur.meal;
   const by = getNick();
-  localStorage.setItem(`osaka_meal_${day}_${id}`, JSON.stringify({ plan, by }));
+  localStorage.setItem(`osaka_meal_${day}_${id}`, JSON.stringify({ plan: nextPlan, meal: nextMeal, by }));
   renderMealBoard(day);
   pushCloudState();
+}
+
+function cycleMealType(day, id) {
+  const item = (MEALS[day] || []).find(m => m.id === id) || { def: 'A', meal: '점심' };
+  const cur = getMealState(day, item);
+  const order = ['점심', '저녁', '간식'];
+  const nextMeal = order[(order.indexOf(cur.meal) + 1) % order.length];
+  setMealState(day, id, cur.plan, nextMeal);
 }
 
 function renderMealBoard(day) {
@@ -1460,7 +1485,7 @@ function renderMealBoard(day) {
   const zones = { A: [], B: [], pool: [] };
   items.forEach(it => {
     const st = getMealState(day, it);
-    (zones[st.plan] || zones.pool).push({ ...it, plan: st.plan, by: st.by });
+    (zones[st.plan] || zones.pool).push({ ...it, plan: st.plan, meal: st.meal, by: st.by });
   });
 
   const makeZone = (key, title, cls) => {
@@ -1470,7 +1495,7 @@ function renderMealBoard(day) {
            ondragstart="onDragStart(event, '${day}', '${it.id}')"
            onclick="selectPlace('${it.id}')">
         <div class="meal-info">
-          <div class="meal-name"><span class="slot" style="margin-right:4px">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)}</span>${it.name}</div>
+          <div class="meal-name"><button type="button" class="mbtn" style="margin-right:5px;padding:2px 6px" onclick="event.stopPropagation(); cycleMealType('${day}','${it.id}')" title="눌러서 점심/저녁/간식 변경">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)} ↻</button>${it.name}</div>
           <div class="meal-meta">
             <span>${it.kind} · ${it.note}</span>
             ${it.by ? `<span class="who-tag">${it.by}</span>` : ''}
