@@ -2092,6 +2092,7 @@
       </label>
     </div>
     <div class="tl-modal-btns" style="margin-bottom:8px">
+      <button type="button" style="background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)" onclick="tlModalDetail()">ℹ️ 장소 상세 보기</button>
       <button type="button" style="background:var(--bg);color:var(--ink);border:1px solid var(--line)" onclick="tlModalPin()">📍 지도 핀 보기</button>
       <button type="button" style="background:var(--plan-a-soft);color:var(--plan-a)" onclick="tlModalDelete()">🗑️ 빼기</button>
     </div>
@@ -3699,6 +3700,12 @@ function openTlModal(day, id, name, pid, min, dur) {
   document.getElementById('tlModalBg').classList.add('open');
 }
 
+function tlModalDetail() {
+  if (!ACTIVE_TL_EDIT) return;
+  const pid = ACTIVE_TL_EDIT.pid;
+  closeTlModal();
+  if (pid && typeof openPlaceModal === 'function') openPlaceModal(pid);
+}
 function closeTlModal() {
   document.getElementById('tlModalBg').classList.remove('open');
   ACTIVE_TL_EDIT = null;
