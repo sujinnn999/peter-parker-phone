@@ -4144,6 +4144,21 @@ function getActiveTlBlocks(day) {
 }
 
 
+
+function showToast(msg) {
+  let el = document.getElementById('osakaToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'osakaToast';
+    el.style.cssText = 'position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:700;z-index:9999;max-width:90vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,0.28);transition:opacity .25s';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.style.opacity = '1';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 3400);
+}
+
 function getDayWeekday(day) {
   const fp = localStorage.getItem('osaka_flight_plan') || 'A';
   // A: 1/25(Mon), 1/26(Tue), 1/27(Wed), 1/28(Thu)
@@ -4184,6 +4199,39 @@ function getHoursBounds(pid, day) {
   return { open: minOpen, close: Math.min(1440, maxClose), closedToday, txt };
 }
 
+
+function keepHotelAtEnd(day) {
+  if (day === 'day4') return;
+  const blocks = getActiveTlBlocks(day);
+  const nonEnd = blocks.filter(b => b.pid !== 'conv' && b.pid !== 'hostel');
+  if (!nonEnd.length) return;
+  const maxEnd = Math.max(...nonEnd.map(b => b.min + b.dur));
+  const convB = blocks.find(b => b.pid === 'conv');
+  const hostB = blocks.find(b => b.pid === 'hostel');
+  let cur = maxEnd + 5;
+  if (convB && convB.min < cur) {
+    if (convB.isCustom) {
+      const custom = JSON.parse(localStorage.getItem(`osaka_tlcustom_${day}`) || '[]');
+      const tc = custom.find(x => x.id === convB.id);
+      if (tc) { tc.min = cur; localStorage.setItem(`osaka_tlcustom_${day}`, JSON.stringify(custom)); }
+    } else {
+      localStorage.setItem(`osaka_tl_${day}_${convB.id}`, JSON.stringify({ min: cur, dur: convB.dur }));
+    }
+    cur += convB.dur + 2;
+  } else if (convB) {
+    cur = Math.max(cur, convB.min + convB.dur + 2);
+  }
+  if (hostB && hostB.min < cur) {
+    if (hostB.isCustom) {
+      const custom = JSON.parse(localStorage.getItem(`osaka_tlcustom_${day}`) || '[]');
+      const th = custom.find(x => x.id === hostB.id);
+      if (th) { th.min = cur; localStorage.setItem(`osaka_tlcustom_${day}`, JSON.stringify(custom)); }
+    } else {
+      localStorage.setItem(`osaka_tl_${day}_${hostB.id}`, JSON.stringify({ min: cur, dur: hostB.dur }));
+    }
+  }
+}
+
 function autoSyncToTimeline(day, pid, label, kind) {
   if (!day || !pid) return;
   const defs = (typeof getActiveTlDefaults === 'function' ? getActiveTlDefaults(day) : (TL_DEFAULTS[day] || []));
@@ -4200,7 +4248,7 @@ function autoSyncToTimeline(day, pid, label, kind) {
   const dur = kind === '점심' ? 50 : kind === '저녁' ? 70 : kind === '간식' ? 30 : 60;
   const hb = getHoursBounds(pid, day);
   if (hb.closedToday) {
-    alert(`🚫 [${label}]은(는) 해당 요일(${getDayWeekday(day)}) 휴무라서 이 날 타임라인에 넣을 수 없어요! (${hb.txt})`);
+    showToast(`🚫 [${label}]은(는) 해당 요일(${getDayWeekday(day)}) 휴무라서 이 날 타임라인에 넣을 수 없어요! (${hb.txt})`);
     return;
   }
   const isFlightOrNight = b => b.pid === 'conv' || b.pid === 'hostel' || (b.name && (b.name.includes('귀국') || b.name.includes('공항') || b.name.includes('숙소')));
@@ -4209,7 +4257,7 @@ function autoSyncToTimeline(day, pid, label, kind) {
   const minStart = Math.max(480, hb.open);
   const maxEnd = Math.min(flightLimit, hb.close);
   if (maxEnd - minStart < dur) {
-    alert(`⏰ [${label}] 영업시간(${hb.txt})이 이날 일정 시간대와 맞지 않아 배치할 수 없어요!`);
+    showToast(`⏰ [${label}] 영업시간(${hb.txt})이 이날 일정 시간대와 맞지 않아 배치할 수 없어요!`);
     return;
   }
   const busy = blocks.filter(b => !isFlightOrNight(b) && (b.min + b.dur) <= flightLimit + 30);
@@ -4239,6 +4287,7 @@ function autoSyncToTimeline(day, pid, label, kind) {
   const id = 'auto_' + pid + '_' + Date.now().toString(36);
   const item = { id, name: (label || pid).slice(0, 22), pid, min: chosen, dur, by: getNick() };
   localStorage.setItem(`osaka_tladd_${day}_${id}`, JSON.stringify(item));
+  keepHotelAtEnd(day);
   renderTimeline(day);
 }
 
