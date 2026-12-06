@@ -2624,6 +2624,12 @@ function applySvgVb() {
   svg.querySelectorAll('line[data-sw]').forEach(l => {
     l.setAttribute('stroke-width', (parseFloat(l.dataset.sw) * z).toFixed(2));
   });
+  const showDist = SVG_VB.w < 290;
+  svg.querySelectorAll('text.seg-dist').forEach(d => {
+    d.style.display = showDist ? 'block' : 'none';
+    d.setAttribute('font-size', (8.5 * z).toFixed(2));
+    d.setAttribute('stroke-width', (2.2 * z).toFixed(2));
+  });
 }
 function zoomSvg(factor) {
   const nw = Math.max(50, Math.min(400, SVG_VB.w * factor));
@@ -2736,7 +2742,11 @@ function drawRouteSvg(dayKey) {
       const [x1, y1] = proj(PLACES[idA].lat, PLACES[idA].lng);
       const [x2, y2] = proj(PLACES[idB].lat, PLACES[idB].lng);
       html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${r.color}" data-sw="${sw}" stroke-width="${sw}" stroke-linecap="round" stroke-opacity="0.88"/>`;
+      const km = haversineKm(PLACES[idA], PLACES[idB]);
+      const distTxt = km < 1 ? Math.round(km * 1000) + 'm' : km.toFixed(1) + 'km';
+      const mx = ((x1 + x2) / 2).toFixed(1), my = ((y1 + y2) / 2).toFixed(1);
       html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="transparent" data-sw="18" stroke-width="18" stroke-linecap="round" style="cursor:pointer" onclick="openRouteSeg('${idA}','${idB}')"/>`;
+      html += `<text class="seg-dist" x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" fill="${r.color}" fill-opacity="0.72" stroke="#fff" stroke-opacity="0.88" stroke-width="2.2" paint-order="stroke" style="display:none;pointer-events:none">${distTxt}</text>`;
     }
   });
 
