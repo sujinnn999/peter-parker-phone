@@ -1100,6 +1100,8 @@
   }
   .tl-gap-pill {
     position: relative;
+    pointer-events: auto;
+    cursor: pointer;
     font-size: 10px;
     font-weight: 700;
     color: var(--accent);
@@ -1639,6 +1641,10 @@
     <section class="cmt-box" style="background:var(--card);padding:14px;border-radius:16px;margin-top:12px">
       <div class="cmt-head" style="font-size:15px"><span>💬 전체 여행 코멘트 · 의견 남기기</span><span id="cmtCnt_all" style="font-size:11.5px;color:var(--muted)">0개</span></div>
       <div class="cmt-list" id="cmtList_all"></div>
+      <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center">
+        <span style="font-size:11.5px;color:var(--muted);font-weight:700;flex-shrink:0">내 닉네임</span>
+        <input id="cmtNick" type="text" placeholder="한 번 입력하면 고정됨 (예: 소미)" maxlength="14" oninput="saveMyNick()" style="width:160px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700">
+      </div>
       <div class="cmt-form">
         <input id="cmtInp_all" type="text" placeholder="일정·숙소·항공에 대한 의견 남기기" maxlength="160" onkeydown="if(event.key==='Enter')addComment('all')">
         <button type="button" onclick="addComment('all')">등록</button>
@@ -2948,7 +2954,7 @@ function renderTimeline(day) {
         evsHtml += `
           <div class="tl-gap" style="top:${gapTop}px;height:${gapH}px">
             <div class="tl-gap-line"></div>
-            ${gapH >= 8 ? `<span class="tl-gap-pill">${label}</span>` : ''}
+            ${gapH >= 8 ? `<button type="button" class="tl-gap-pill" onclick="openRouteSeg('${it.pid}','${next.pid}')">${label} ⓘ</button>` : ''}
           </div>
         `;
       }
@@ -3092,6 +3098,7 @@ function onTlPointerUp() {
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
   pushCloudState();
+  loadMyNick();
   CMT_SECS.forEach(renderComments);
   initCalcSelects();
   loadBudget();
