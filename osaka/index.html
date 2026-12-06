@@ -4877,7 +4877,7 @@ function openBlogModal(id) {
   document.getElementById('bmBody').innerHTML = (r.body || '')
     .replace(/\n?\*\*(\d+\.[^*]+)\*\*/g, '<span class="blog-h">$1</span>')
     .replace(/\[([^\]]+)\]/g, '<span class="blog-h">$1</span>')
-    .replace(/\*\*(.+?)\*\*/g, '<span class="blog-em">$1</span>');
+    .replace(/\*\*(.+?)\*\*/g, '<span class="blog-em">$1</span>')
     + (r.imgs && r.imgs.length ? '<div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">' + r.imgs.map(src => '<img src="'+src+'" style="width:100%;border-radius:10px;border:1px solid var(--border)" loading="lazy">').join('') + '</div>' : '');
   document.getElementById('bmLinkWrap').innerHTML = r.link
     ? `<a class="feed-link" href="${r.link}" target="_blank" rel="noopener">🔗 참고 링크 열기 ↗</a>`
