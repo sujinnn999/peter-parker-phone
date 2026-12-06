@@ -1220,6 +1220,42 @@
   .spot-top { margin-bottom: 3px !important; }
   .slot, .must-tag, .who-tag { font-size: 10.5px !important; font-weight: 700 !important; }
 
+
+  /* Clean TimeTree-style tap-to-edit timeline */
+  .tl-cal { touch-action: auto !important; user-select: text !important; background: var(--card) !important; }
+  .tl-cal-row { font-size: 11px !important; padding: 3px 8px !important; border-top: 1px solid var(--line) !important; }
+  .tl-ev {
+    left: 46px !important;
+    right: 8px !important;
+    cursor: pointer !important;
+    touch-action: auto !important;
+    padding: 5px 10px !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tl-ev-name { font-size: 13px !important; font-weight: 800 !important; color: var(--ink) !important; }
+  .tl-ev-time { font-size: 11px !important; font-weight: 600 !important; color: var(--muted) !important; margin-top: 1px; }
+  .tl-ev-handle { display: none !important; }
+  .tl-gap-box {
+    position: absolute;
+    left: 46px;
+    right: 8px;
+    border: 1.5px dashed rgba(217,72,38,0.45);
+    background: rgba(217,72,38,0.05);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    cursor: pointer;
+    z-index: 1;
+  }
+
 </style>
 </head>
 <body>
@@ -3035,7 +3071,7 @@ function renderTimeline(day) {
   let rowsHtml = '';
   for (let h = 6; h < 24; h++) {
     const top = (h - 6) * PX_PER_HR;
-    rowsHtml += `<div class="tl-cal-row" style="top:${top}px">${String(h).padStart(2,'0')}:00</div>`;
+    rowsHtml += `<div class="tl-cal-row" style="top:${top}px">${h}시</div>`;
   }
 
   // Prevent any overlap by clamping/pushing start times forward cleanly
@@ -3055,12 +3091,10 @@ function renderTimeline(day) {
     const height = Math.max(24, Math.round(it.dur * PX_PER_MIN));
     const safeName = it.name.replace(/'/g, '');
     evsHtml += `
-      <div class="tl-ev" data-day="${day}" data-id="${it.id}" data-name="${safeName}" data-pid="${it.pid}" data-min="${it.startMin}" data-dur="${it.dur}"
-           style="top:${top}px;height:${height}px"
-           onpointerdown="startTlPointer(event, 'move')">
-        <div class="tl-ev-time">${fmtMin(it.startMin)}~${fmtMin(it.endMin)}</div>
+      <div class="tl-ev" style="top:${top}px;height:${height}px"
+           onclick="openTlModal('${day}','${it.id}','${safeName}','${it.pid}',${it.startMin},${it.dur})">
         <div class="tl-ev-name">${it.name}</div>
-        <div class="tl-ev-handle" onpointerdown="event.stopPropagation(); startTlPointer(event, 'resize')"></div>
+        ${height >= 34 ? `<div class="tl-ev-time">${fmtMin(it.startMin)} - ${fmtMin(it.endMin)}</div>` : ''}
       </div>
     `;
     if (idx < laid.length - 1) {
@@ -3068,12 +3102,11 @@ function renderTimeline(day) {
       const gapTop = top + height;
       const nextTop = Math.round((next.startMin - 360) * PX_PER_MIN);
       const gapH = nextTop - gapTop;
-      if (gapH >= 8) {
+      if (gapH >= 14) {
         const label = getGapTransitLabel(it.pid, next.pid);
         evsHtml += `
-          <div class="tl-gap" style="top:${gapTop}px;height:${gapH}px">
-            <div class="tl-gap-line"></div>
-            ${gapH >= 8 ? `<button type="button" class="tl-gap-pill" onclick="openRouteSeg('${it.pid}','${next.pid}')">${label} ⓘ</button>` : ''}
+          <div class="tl-gap-box" style="top:${gapTop + 1}px;height:${gapH - 2}px" onclick="openRouteSeg('${it.pid}','${next.pid}')">
+            ${label} · 눌러서 이동방법 보기
           </div>
         `;
       }
@@ -3081,7 +3114,7 @@ function renderTimeline(day) {
   });
 
   el.innerHTML = `
-    <div class="tl-rail-head"><span>⏰ 06~24시 (길이가 머무는 시간!)</span><span>아래 바 잡아 늘리기</span></div>
+    <div class="tl-rail-head"><span>⏰ 06~24시 타임라인</span><span>누르면 시간 수정</span></div>
     <div class="tl-custom-add">
       <input id="tlInp_${day}" type="text" placeholder="직접 추가 (예: 돈키호테)" maxlength="20">
       <button type="button" onclick="addCustomTl('${day}')">+ 추가</button>
