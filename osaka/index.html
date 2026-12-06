@@ -2244,6 +2244,15 @@ const SPOTS_DATA = {
   ]
 };
 
+function getSpotTargetDay(origDay, uid) {
+  return localStorage.getItem('osaka_spot_day_' + uid) || origDay;
+}
+function moveSpotDay(origDay, uid, newDay) {
+  if (!['day1','day2','day3','day4'].includes(newDay)) return;
+  if (newDay === origDay) localStorage.removeItem('osaka_spot_day_' + uid);
+  else localStorage.setItem('osaka_spot_day_' + uid, newDay);
+  ['day1','day2','day3','day4'].forEach(renderSpotBoard);
+}
 function getSpotState(day, item) {
   const raw = localStorage.getItem(`osaka_spot_${day}_${item.uid}`);
   if (!raw) return { plan: item.def, by: '' };
@@ -2288,10 +2297,17 @@ function toggleSpotDone(day, uid) {
 function renderSpotBoard(day) {
   const box = document.getElementById('spotBoard_' + day);
   if (!box) return;
-  const items = SPOTS_DATA[day] || [];
+  const items = [];
+  ['day1','day2','day3','day4'].forEach(origDay => {
+    (SPOTS_DATA[origDay] || []).forEach(it => {
+      if (getSpotTargetDay(origDay, it.uid) === day) {
+        items.push({ ...it, origDay });
+      }
+    });
+  });
   const zones = { A: [], B: [], pool: [] };
   items.forEach(it => {
-    const st = getSpotState(day, it);
+    const st = getSpotState(it.origDay, it);
     (zones[st.plan] || zones.pool).push({ ...it, plan: st.plan, meal: st.meal, by: st.by });
   });
 
@@ -2301,10 +2317,10 @@ function renderSpotBoard(day) {
       const done = localStorage.getItem('osaka_trip_done_' + it.uid) === '1';
       return `
         <div class="spot-block ${done ? 'done' : ''} ${currentPid === it.pid ? 'selected' : ''}" draggable="true"
-             ondragstart="onSpotDragStart(event, '${day}', '${it.uid}')"
+             ondragstart="onSpotDragStart(event, '${it.origDay}', '${it.uid}')"
              onclick="openPlaceModal('${it.pid}')">
           <div class="spot-main-row">
-            <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleSpotDone('${day}','${it.uid}')">${done ? '✓' : ''}</button>
+            <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleSpotDone('${it.origDay}','${it.uid}')">${done ? '✓' : ''}</button>
             ${PLACE_PHOTOS[it.pid] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.pid]}" alt="${it.pid === 'conv' ? '🏪 ' + getCurrentConv().short : it.name}">` : ''}
             <div class="meal-info">
               <div class="spot-head-line">
@@ -2323,11 +2339,17 @@ function renderSpotBoard(day) {
           </div>
           <div class="spot-bottom-bar" onclick="event.stopPropagation()">
             <div class="spot-actions-row">
-              <button type="button" class="mbtn ${it.plan === 'A' ? 'on-a' : ''}" onclick="setSpotState('${day}','${it.uid}','A')">A</button>
-              <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setSpotState('${day}','${it.uid}','B')">B</button>
-              <button type="button" class="mbtn ${it.plan === 'pool' ? 'on-p' : ''}" onclick="setSpotState('${day}','${it.uid}','pool')">보관</button>
+              <button type="button" class="mbtn ${it.plan === 'A' ? 'on-a' : ''}" onclick="setSpotState('${it.origDay}','${it.uid}','A'); renderSpotBoard('${day}')">A</button>
+              <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setSpotState('${it.origDay}','${it.uid}','B'); renderSpotBoard('${day}')">B</button>
+              <button type="button" class="mbtn ${it.plan === 'pool' ? 'on-p' : ''}" onclick="setSpotState('${it.origDay}','${it.uid}','pool'); renderSpotBoard('${day}')">보관</button>
+              <select class="mbtn" style="padding:2px 4px;font-size:10.5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)" aria-label="날짜 이동" onchange="moveSpotDay('${it.origDay}','${it.uid}',this.value)">
+                <option value="day1" ${day==='day1'?'selected':''}>D1</option>
+                <option value="day2" ${day==='day2'?'selected':''}>D2</option>
+                <option value="day3" ${day==='day3'?'selected':''}>D3</option>
+                <option value="day4" ${day==='day4'?'selected':''}>D4</option>
+              </select>
             </div>
-            <button type="button" class="add-tl-btn" onclick="addToTimeline('${day}','${it.name}','${it.pid}',720)">+탐라</button>
+            <button type="button" class="add-tl-btn" onclick="addToTimeline('${day}','${it.pid === 'conv' ? '🏪 ' + getCurrentConv().short : it.name}','${it.pid}',720)">+탐라</button>
           </div>
         </div>
       `;
