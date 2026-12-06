@@ -1605,6 +1605,7 @@
   .feed-card.theme-purple { background: rgba(139,92,246,0.06); border-color: rgba(139,92,246,0.32); border-left: 4px solid #7c3aed; }
   .feed-card.theme-green { background: rgba(16,185,129,0.06); border-color: rgba(16,185,129,0.32); border-left: 4px solid #059669; }
 
+.tl-ev { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 </style>
 </head>
 <body>
@@ -4450,47 +4451,55 @@ function renderIpadTimeline() {
 }
 
 
+
 let _tlDrag = null;
 function initTlDragEvents(railEl) {
   if (!railEl || railEl.dataset.dragBound) return;
   railEl.dataset.dragBound = '1';
-  railEl.addEventListener('pointerdown', e => {
-    const card = e.target.closest('.tl-ev');
-    if (!card) return;
-    const startY = e.clientY;
+
+  function startHold(card, clientY, isTouch) {
+    const startY = clientY;
     const origMin = parseInt(card.dataset.min, 10);
     const origDur = parseInt(card.dataset.dur, 10);
     const day = card.dataset.day;
     const id = card.dataset.id;
     const isCustom = card.dataset.custom === '1';
-    let timer = setTimeout(() => {
-      _tlDrag = { card, startY, origMin, origDur, day, id, isCustom, moved: false, newMin: origMin };
-      card.style.zIndex = '50';
-      card.style.boxShadow = '0 10px 26px rgba(37,99,235,0.35)';
-      card.style.transform = 'scale(1.02)';
-      card.style.opacity = '0.92';
-      card.setPointerCapture && card.setPointerCapture(e.pointerId);
-    }, 280);
-    const cancel = () => { clearTimeout(timer); };
-    const onMove = mv => {
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      if (cancelled) return;
+      _tlDrag = { card, startY, origMin, origDur, day, id, isCustom, newMin: origMin };
+      card.style.zIndex = '60';
+      card.style.boxShadow = '0 10px 26px rgba(37,99,235,0.4)';
+      card.style.transform = 'scale(1.03)';
+      card.style.opacity = '0.94';
+      if (typeof showToast === 'function') showToast('↕️ 위아래로 드래그해서 시간을 옮겨 보세요!');
+    }, 250);
+
+    function onMove(mv) {
+      const cy = isTouch ? (mv.touches && mv.touches[0] ? mv.touches[0].clientY : startY) : mv.clientY;
       if (!_tlDrag) {
-        if (Math.abs(mv.clientY - startY) > 8) cancel();
+        if (Math.abs(cy - startY) > 10) { cancelled = true; clearTimeout(timer); }
         return;
       }
-      mv.preventDefault();
-      const dy = mv.clientY - _tlDrag.startY;
-      if (Math.abs(dy) > 3) _tlDrag.moved = true;
+      if (mv.cancelable) mv.preventDefault();
+      const dy = cy - _tlDrag.startY;
       const dMin = Math.round((dy / PX_PER_MIN) / 5) * 5;
       _tlDrag.newMin = Math.max(360, Math.min(1440 - _tlDrag.origDur, _tlDrag.origMin + dMin));
       _tlDrag.card.style.top = Math.round((_tlDrag.newMin - 360) * PX_PER_MIN) + 'px';
       const tEl = _tlDrag.card.querySelector('.tl-ev-time');
       if (tEl) tEl.textContent = `${fmtMin(_tlDrag.newMin)} - ${fmtMin(_tlDrag.newMin + _tlDrag.origDur)}`;
-    };
-    const onUp = () => {
-      cancel();
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerup', onUp);
-      window.removeEventListener('pointercancel', onUp);
+    }
+    function onEnd() {
+      cancelled = true;
+      clearTimeout(timer);
+      if (isTouch) {
+        window.removeEventListener('touchmove', onMove);
+        window.removeEventListener('touchend', onEnd);
+        window.removeEventListener('touchcancel', onEnd);
+      } else {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onEnd);
+      }
       if (!_tlDrag) return;
       const d = _tlDrag;
       _tlDrag = null;
@@ -4510,19 +4519,40 @@ function initTlDragEvents(railEl) {
         renderTimeline(d.day);
         if (typeof renderIpadTimeline === 'function') renderIpadTimeline();
       }
-    };
-    window.addEventListener('pointermove', onMove, { passive: false });
-    window.addEventListener('pointerup', onUp);
-    window.addEventListener('pointercancel', onUp);
+    }
+    if (isTouch) {
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('touchend', onEnd);
+      window.addEventListener('touchcancel', onEnd);
+    } else {
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onEnd);
+    }
+  }
+
+  railEl.addEventListener('touchstart', e => {
+    const card = e.target.closest('.tl-ev');
+    if (!card || !e.touches || !e.touches[0]) return;
+    startHold(card, e.touches[0].clientY, true);
+  }, { passive: true });
+
+  railEl.addEventListener('mousedown', e => {
+    const card = e.target.closest('.tl-ev');
+    if (!card) return;
+    startHold(card, e.clientY, false);
   });
 }
 
-
-if (!localStorage.getItem('osaka_d1_tl_v38')) {
+if (!localStorage.getItem('osaka_d1_tl_v40')) {
+  const del = new Set(JSON.parse(localStorage.getItem('osaka_deleted_keys') || '[]'));
   Object.keys(localStorage).forEach(k => {
-    if (k.startsWith('osaka_tl_day1_') || k.startsWith('osaka_tlhide_day1_')) localStorage.removeItem(k);
+    if (k.startsWith('osaka_tl_day1_') || k.startsWith('osaka_tlhide_day1_')) {
+      localStorage.removeItem(k);
+      del.add(k);
+    }
   });
-  localStorage.setItem('osaka_d1_tl_v38', '1');
+  localStorage.setItem('osaka_deleted_keys', JSON.stringify([...del]));
+  localStorage.setItem('osaka_d1_tl_v40', '1');
 }
 
 function renderTimeline(day) {
