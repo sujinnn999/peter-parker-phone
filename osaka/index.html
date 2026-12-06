@@ -2269,7 +2269,7 @@ function renderSpotBoard(day) {
              onclick="openPlaceModal('${it.pid}')">
           <div class="spot-main-row">
             <button class="chk" type="button" aria-label="방문 체크" onclick="event.stopPropagation(); toggleSpotDone('${day}','${it.uid}')">${done ? '✓' : ''}</button>
-            ${PLACE_PHOTOS[it.pid] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.pid]}" alt="${it.name}">` : ''}
+            ${PLACE_PHOTOS[it.pid] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.pid]}" alt="${it.pid === 'conv' ? '🏪 ' + getCurrentConv().short : it.name}">` : ''}
             <div class="meal-info">
               <div class="spot-head-line">
                 <div style="min-width:0">
@@ -2282,7 +2282,7 @@ function renderSpotBoard(day) {
                 </div>
                 <div onclick="event.stopPropagation()" style="flex-shrink:0">${likeBtnHtml(it.pid)}</div>
               </div>
-              <div class="spot-quote">❝ ${it.sub} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
+              <div class="spot-quote">❝ ${it.pid === 'conv' ? getCurrentConv().dist : it.sub} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
             </div>
           </div>
           <div class="spot-bottom-bar" onclick="event.stopPropagation()">
@@ -2406,12 +2406,15 @@ function selectHotelPlan(plan) {
 }
 
 const HOTEL_CONVS = {
-  A: { name: '패밀리마트 우치큐호지마치 4초메점 (숙소 바로 옆)', lat: 34.678990, lng: 135.512180, address: '4-chōme-3-4 Uchikyūhōjimachi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=9487897475876143886&hl=ko' },
-  B: { name: '패밀리마트 하나조노초점 (숙소 앞 편의점)', lat: 34.643918, lng: 135.496311, address: '1-chōme-5-1 Asahi, Nishinari Ward, Osaka', maps_url: 'https://maps.google.com/?cid=17826026359660301483&hl=ko' },
-  C: { name: '세븐일레븐 나가호리 신사이바시점 (숙소 앞 편의점)', lat: 34.674857, lng: 135.505640, address: '1-chōme-1-12 Higashishinsaibashi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=11572406499867883952&hl=ko' },
-  D: { name: '패밀리마트 다이코쿠초점 (숙소 앞 편의점)', lat: 34.654942, lng: 135.498184, address: '1-chōme-7-19 Ebisuhonmachi, Naniwa Ward, Osaka', maps_url: 'https://maps.google.com/?cid=13851031479099701715&hl=ko' },
-  E: { name: '세븐일레븐 쓰루하시역 서쪽점 (숙소 앞 편의점)', lat: 34.665758, lng: 135.527769, address: '15-16 Ajiharachō, Tennoji Ward, Osaka', maps_url: 'https://maps.google.com/?cid=3286517313947349765&hl=ko' }
+  A: { short: '패밀리마트 우치큐호지마치 4초메점', dist: '숙소 바로 옆 도보 1분 (24시간)', name: '패밀리마트 우치큐호지마치 4초메점', lat: 34.678990, lng: 135.512180, address: '4-chōme-3-4 Uchikyūhōjimachi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=9487897475876143886&hl=ko' },
+  B: { short: '패밀리마트 하나조노초점', dist: '하나조노초역 앞 · 숙소 도보 2~3분 (24시간)', name: '패밀리마트 하나조노초점', lat: 34.643918, lng: 135.496311, address: '1-chōme-5-1 Asahi, Nishinari Ward, Osaka', maps_url: 'https://maps.google.com/?cid=17826026359660301483&hl=ko' },
+  C: { short: '세븐일레븐 나가호리 신사이바시점', dist: '숙소 도보 3~4분 (24시간)', name: '세븐일레븐 나가호리 신사이바시점', lat: 34.674857, lng: 135.505640, address: '1-chōme-1-12 Higashishinsaibashi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=11572406499867883952&hl=ko' },
+  D: { short: '패밀리마트 다이코쿠초점', dist: '다이코쿠초역·숙소 도보 1~2분 (24시간)', name: '패밀리마트 다이코쿠초점', lat: 34.654942, lng: 135.498184, address: '1-chōme-7-19 Ebisuhonmachi, Naniwa Ward, Osaka', maps_url: 'https://maps.google.com/?cid=13851031479099701715&hl=ko' },
+  E: { short: '세븐일레븐 쓰루하시역 서쪽점', dist: '쓰루하시역 앞 · 숙소 도보 2~3분 (24시간)', name: '세븐일레븐 쓰루하시역 서쪽점', lat: 34.665758, lng: 135.527769, address: '15-16 Ajiharachō, Tennoji Ward, Osaka', maps_url: 'https://maps.google.com/?cid=3286517313947349765&hl=ko' }
 };
+function getCurrentConv() {
+  return HOTEL_CONVS[getHotelPlan()] || HOTEL_CONVS.B;
+}
 function applyHotelPlan(updateBudgetInputs = false) {
   const plan = getHotelPlan();
   const h = HOTEL_PLANS[plan] || HOTEL_PLANS.B;
@@ -2429,13 +2432,22 @@ function applyHotelPlan(updateBudgetInputs = false) {
     PLACES.hostel.lng = h.lng;
     PLACES.hostel.address = h.address;
   }
+  const cv = HOTEL_CONVS[plan] || HOTEL_CONVS.B;
   if (typeof PLACES !== 'undefined' && PLACES.conv) {
-    const cv = HOTEL_CONVS[plan] || HOTEL_CONVS.B;
     PLACES.conv.name = cv.name;
     PLACES.conv.lat = cv.lat;
     PLACES.conv.lng = cv.lng;
     PLACES.conv.address = cv.address;
     PLACES.conv.maps_url = cv.maps_url;
+  }
+  if (typeof PLACE_GUIDE !== 'undefined' && PLACE_GUIDE.conv) {
+    PLACE_GUIDE.conv = [
+      '<b>🏪 ' + cv.name + '</b> (' + cv.dist + ')<br>주소: ' + cv.address,
+      '• 숙소 들어가기 직전 야식·음료·아침거리 털어가는 필수 코스예요.',
+      '• <b>인기 간식</b>: 계란샌드위치(타마고산도)·명란오니기리·푸딩·크림롤',
+      '• <b>겨울 야식</b>: 편의점 오뎅·치킨(파미치키/나나치키)·따뜻한 콘포타주·캔맥주',
+      '• <b>결제/팁</b>: 트래블카드·교통카드(이코카/스이카) 결제 가능 · 24시간 연중무휴'
+    ];
   }
   const mt = document.getElementById('mapTitle');
   if (mt && mt.textContent.includes('숙소') || mt && mt.textContent.includes('HOSTEL') || mt && mt.textContent.includes('青い城') || mt && mt.textContent.includes('民宿') || mt && mt.textContent.includes('yoshino') || mt && mt.textContent.includes('Sakura')) {
@@ -2897,6 +2909,7 @@ function refreshAllViews() {
   ['day1','day2','day3','day4'].forEach(renderTimeline);
   renderWishes();
   CMT_SECS.forEach(renderComments);
+  if (typeof updateTicker === 'function') updateTicker();
   renderChat();
   loadBudget();
   applyFlightPlan(false);
