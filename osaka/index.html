@@ -1388,14 +1388,14 @@
               • 숙소 짐 보관 → 신사이바시 파르코 (도보 13분)<br>
               • 파르코 → 산리오 → 도톤보리·구로몬 (구간별 도보 4~7분)
             </div>
-            <div class="t-leg">
+            <div class="t-leg" id="d4AirportLeg">
               <div class="t-leg-title">✈️ 난바 → 고베공항 UKB (총 약 1시간 20분 · 13:35 출발 권장!)</div>
               1. 오사카난바역 지상 → 지하 승강장 (도보 6분)<br>
               2. 한신 쾌속급행 탑승(43분) → 고베 산노미야역<br>
               3. 한신 개찰구 → 포트라이너 승강장 (역내 도보 7~8분)<br>
               4. 포트라이너 탑승(18분) → 고베공항역 (T2 셔틀·도보 5분)
             </div>
-            <div class="t-leg">
+            <div class="t-leg" id="d4AltAirportLeg">
               <div class="t-leg-title">💡 간사이공항(KIX) 귀국 시 (플랜 B)</div>
               • 난바역 지상→난카이 승강장(6분) + 라피트(38분) 또는 공항급행(45분)
             </div>
@@ -1418,7 +1418,7 @@
     <!-- FLIGHT & HOTEL INFO -->
     <section class="day-sec" data-day="info">
       <div class="day-head">
-        <div class="day-badge">1/25(월) ~ 1/28(목) · 성인 8명</div>
+        <div class="day-badge" id="badgeInfo">1/25(월) ~ 1/28(목) · 성인 8명</div>
         <h2 class="day-title">✈️ 항공권 비교 & 🏨 호텔 정리</h2>
       </div>
       <div class="info-grid">
@@ -1934,6 +1934,87 @@ function haversineKm(lat1, lng1, lat2, lng2) {
 }
 
 
+
+function getFlightPlan() {
+  return localStorage.getItem('osaka_flight_plan') || 'A';
+}
+
+function selectFlightPlan(plan) {
+  localStorage.setItem('osaka_flight_plan', plan);
+  applyFlightPlan(true);
+  if (typeof pushCloudState === 'function') pushCloudState();
+}
+
+function applyFlightPlan(updateBudgetInputs = false) {
+  const plan = getFlightPlan();
+  const btnA = document.getElementById('fpBtnA');
+  const btnB = document.getElementById('fpBtnB');
+  if (btnA && btnB) {
+    if (plan === 'A') {
+      btnA.style.borderColor = 'var(--accent)'; btnA.style.background = 'var(--accent-soft)'; btnA.style.color = 'var(--accent)';
+      btnB.style.borderColor = 'var(--line)'; btnB.style.background = 'var(--card)'; btnB.style.color = 'var(--ink)';
+    } else {
+      btnB.style.borderColor = 'var(--plan-b)'; btnB.style.background = 'var(--plan-b-soft)'; btnB.style.color = 'var(--plan-b)';
+      btnA.style.borderColor = 'var(--line)'; btnA.style.background = 'var(--card)'; btnA.style.color = 'var(--ink)';
+    }
+  }
+
+  const hdr = document.getElementById('hdrSub');
+  const b1 = document.getElementById('badgeDay1');
+  const b2 = document.getElementById('badgeDay2');
+  const b3 = document.getElementById('badgeDay3');
+  const b4 = document.getElementById('badgeDay4');
+  const bi = document.getElementById('badgeInfo');
+  const d4Leg = document.getElementById('d4AirportLeg');
+
+  if (plan === 'B') {
+    if (hdr) hdr.textContent = '1/24(일) ~ 1/27(수) · & AND HOSTEL SHINSAIBASHI EAST · 성인 8명 (플랜 B · KIX 왕복)';
+    if (b1) b1.textContent = 'DAY 1 · 1/24(일) · 08:50 KIX 도착';
+    if (b2) b2.textContent = 'DAY 2 · 1/25(월) · USJ 종일';
+    if (b3) b3.textContent = 'DAY 3 · 1/26(화) · 교토';
+    if (b4) b4.textContent = 'DAY 4 · 1/27(수) · 18:20 KIX 출발';
+    if (bi) bi.textContent = '1/24(일) ~ 1/27(수) · 성인 8명 (플랜 B)';
+    if (d4Leg) {
+      d4Leg.innerHTML = '<div class="t-leg-title">✈️ 난바 → 간사이공항 KIX (총 약 55분 · 15:40 출발 권장!)</div>' +
+        '1. 오사카난바역 지상 → 난카이 난바역 승강장 (도보 6분)<br>' +
+        '2. 난카이 라피트(38분·1,490엔) 또는 공항급행(45분·970엔)<br>' +
+        '3. 간사이공항역 하차 → T1 출국장 이동 (도보 5분) · 18:20 출발!';
+    }
+    // Update Day 1 arrival & Day 4 departure defaults in timeline
+    TL_DEFAULTS.day1[0] = { id: 'd1_1', min: 530, dur: 95, name: '공항→숙소(08:50착)', pid: 'hostel' };
+    TL_DEFAULTS.day4[2] = { id: 'd4_3', min: 940, dur: 60, name: '난바→KIX 공항', pid: 'hostel' };
+    TL_DEFAULTS.day4[3] = { id: 'd4_4', min: 1100, dur: 110, name: 'KIX→ICN 귀국(18:20)', pid: 'hostel' };
+    if (updateBudgetInputs) {
+      document.getElementById('bFlight').value = 400500;
+      document.getElementById('bTransit').value = 57000;
+      calcBudget(true);
+    }
+  } else {
+    if (hdr) hdr.textContent = '1/25(월) ~ 1/28(목) · & AND HOSTEL SHINSAIBASHI EAST · 성인 8명 (플랜 A · UKB 귀국)';
+    if (b1) b1.textContent = 'DAY 1 · 1/25(월) · 09:55 KIX 도착';
+    if (b2) b2.textContent = 'DAY 2 · 1/26(화) · USJ 종일';
+    if (b3) b3.textContent = 'DAY 3 · 1/27(수) · 교토';
+    if (b4) b4.textContent = 'DAY 4 · 1/28(목) · 16:10 UKB 출발';
+    if (bi) bi.textContent = '1/25(월) ~ 1/28(목) · 성인 8명 (플랜 A)';
+    if (d4Leg) {
+      d4Leg.innerHTML = '<div class="t-leg-title">✈️ 난바 → 고베공항 UKB (총 약 1시간 20분 · 13:35 출발 권장!)</div>' +
+        '1. 오사카난바역 지상 → 지하 승강장 (도보 6분)<br>' +
+        '2. 한신 쾌속급행 탑승(43분) → 고베 산노미야역<br>' +
+        '3. 한신 개찰구 → 포트라이너 승강장 (역내 도보 7~8분)<br>' +
+        '4. 포트라이너 탑승(18분) → 고베공항역 (T2 셔틀·도보 5분)';
+    }
+    TL_DEFAULTS.day1[0] = { id: 'd1_1', min: 595, dur: 95, name: '공항→숙소(입국)', pid: 'hostel' };
+    TL_DEFAULTS.day4[2] = { id: 'd4_3', min: 815, dur: 85, name: '고베공항 이동', pid: 'hostel' };
+    TL_DEFAULTS.day4[3] = { id: 'd4_4', min: 970, dur: 125, name: 'UKB→ICN 귀국', pid: 'hostel' };
+    if (updateBudgetInputs) {
+      document.getElementById('bFlight').value = 405400;
+      document.getElementById('bTransit').value = 52900;
+      calcBudget(true);
+    }
+  }
+  ['day1','day2','day3','day4'].forEach(renderTimeline);
+}
+
 function loadBudget() {
   const raw = localStorage.getItem('osaka_budget');
   if (!raw) { calcBudget(false); return; }
@@ -2162,6 +2243,7 @@ function refreshAllViews() {
   pushCloudState();
   CMT_SECS.forEach(renderComments);
   loadBudget();
+  applyFlightPlan(false);
 }
 
 let currentDay = 'all';
@@ -3136,6 +3218,7 @@ function onTlPointerUp() {
   CMT_SECS.forEach(renderComments);
   initCalcSelects();
   loadBudget();
+  applyFlightPlan(false);
   drawRouteSvg('all');
   pullCloudState(true);
   setInterval(() => pullCloudState(true), 4000);
