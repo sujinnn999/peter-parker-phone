@@ -2359,6 +2359,15 @@ function setSpotState(day, uid, plan) {
   const by = getNick();
   localStorage.setItem(`osaka_spot_${day}_${uid}`, JSON.stringify({ plan, by }));
   renderSpotBoard(day);
+  let spotObj = null;
+  ['day1','day2','day3','day4'].forEach(od => {
+    const f = (SPOTS_DATA[od] || []).find(x => x.uid === uid);
+    if (f) spotObj = f;
+  });
+  if (spotObj) {
+    if (plan === 'A') autoSyncToTimeline(day, spotObj.pid, spotObj.name, 'spot');
+    else autoRemoveFromTimeline(day, spotObj.pid);
+  }
 }
 
 let spotDrag = null;
@@ -3111,6 +3120,8 @@ function setMealState(day, id, plan, mealOverride) {
   const by = getNick();
   localStorage.setItem(`osaka_meal_${day}_${id}`, JSON.stringify({ plan: nextPlan, meal: nextMeal, by }));
   renderMealBoard(day);
+  if (nextPlan === 'A') autoSyncToTimeline(day, id, `${nextMeal} · ${item.name || id}`, nextMeal);
+  else autoRemoveFromTimeline(day, id);
 }
 
 function cycleMealType(day, id) {
@@ -3970,6 +3981,82 @@ function setTlState(day, id, min, durOverride) {
   const nextDur = Math.max(30, Math.min(720, durOverride || cur.dur || 60));
   localStorage.setItem(`osaka_tl_${day}_${id}`, JSON.stringify({ min: clamped, dur: nextDur, by }));
   renderTimeline(day);
+}
+
+
+function getActiveTlBlocks(day) {
+  const blocks = [];
+  const defs = (typeof getActiveTlDefaults === 'function' ? getActiveTlDefaults(day) : (TL_DEFAULTS[day] || []));
+  defs.forEach(d => {
+    if (localStorage.getItem(`osaka_tldel_${day}_${d.id}`)) return;
+    const st = getTlState(day, d);
+    blocks.push({ id: d.id, pid: d.pid, name: d.name, min: st.min, dur: st.dur, isDef: true });
+  });
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith(`osaka_tladd_${day}_`)) {
+      try {
+        const obj = JSON.parse(localStorage.getItem(k));
+        blocks.push({ id: obj.id, pid: obj.pid, name: obj.name, min: obj.min, dur: obj.dur || 60, isDef: false, key: k });
+      } catch {}
+    }
+  }
+  return blocks.sort((a,b) => a.min - b.min);
+}
+
+function autoSyncToTimeline(day, pid, label, kind) {
+  if (!day || !pid) return;
+  const defs = (typeof getActiveTlDefaults === 'function' ? getActiveTlDefaults(day) : (TL_DEFAULTS[day] || []));
+  // 1) 만약 기본 타임라인 항목이 삭제된 상태였다면 복구
+  const defMatch = defs.find(d => d.pid === pid);
+  if (defMatch && localStorage.getItem(`osaka_tldel_${day}_${defMatch.id}`)) {
+    localStorage.removeItem(`osaka_tldel_${day}_${defMatch.id}`);
+    renderTimeline(day);
+    return;
+  }
+  const blocks = getActiveTlBlocks(day);
+  if (blocks.some(b => b.pid === pid)) return; // 이미 있음
+
+  const dur = kind === '점심' ? 50 : kind === '저녁' ? 70 : kind === '간식' ? 30 : 60;
+  const busy = blocks.filter(b => b.pid !== 'conv' && !(b.pid === 'hostel' && b.min > 1000));
+  let targetMin = 630;
+  if (kind === '점심') targetMin = 720;
+  else if (kind === '저녁') targetMin = 1080;
+  else if (kind === '간식') targetMin = 900;
+  else {
+    const lastNonNight = busy[busy.length - 1];
+    targetMin = lastNonNight ? (lastNonNight.min + lastNonNight.dur + 10) : 630;
+  }
+
+  function overlaps(s, d) {
+    return busy.some(b => s < (b.min + b.dur) && (s + d) > b.min);
+  }
+  let chosen = targetMin;
+  if (overlaps(chosen, dur)) {
+    for (let offset = 10; offset <= 360; offset += 10) {
+      if (chosen + offset + dur <= 1350 && !overlaps(chosen + offset, dur)) { chosen = chosen + offset; break; }
+      if (chosen - offset >= 480 && !overlaps(chosen - offset, dur)) { chosen = chosen - offset; break; }
+    }
+  }
+  chosen = Math.max(480, Math.min(1320, chosen));
+  const id = 'auto_' + pid + '_' + Date.now().toString(36);
+  const item = { id, name: (label || pid).slice(0, 22), pid, min: chosen, dur, by: getNick() };
+  localStorage.setItem(`osaka_tladd_${day}_${id}`, JSON.stringify(item));
+  renderTimeline(day);
+}
+
+function autoRemoveFromTimeline(day, pid) {
+  if (!day || !pid) return;
+  const blocks = getActiveTlBlocks(day);
+  let changed = false;
+  blocks.forEach(b => {
+    if (b.pid === pid) {
+      if (b.isDef) localStorage.setItem(`osaka_tldel_${day}_${b.id}`, '1');
+      else if (b.key) localStorage.removeItem(b.key);
+      changed = true;
+    }
+  });
+  if (changed) renderTimeline(day);
 }
 
 function addToTimeline(day, name, pid, defaultMin) {
