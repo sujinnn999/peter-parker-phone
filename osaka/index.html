@@ -3365,9 +3365,10 @@ function addComment(sec) {
   const text = inp.value.trim();
   if (!text) return;
   const nickEl = document.getElementById('cmtNick');
-  const by = (nickEl && nickEl.value.trim()) ? nickEl.value.trim() : getUserName();
+  const by = (nickEl && nickEl.value.trim()) ? nickEl.value.trim() : '친구';
   const scEl = document.getElementById('cmtScope');
-  const scope = (scEl && scEl.value === 'current' && currentDay !== 'all') ? currentDay : 'all';
+  const cur = (typeof currentDay !== 'undefined' && currentDay) ? currentDay : 'all';
+  const scope = (scEl && scEl.value === 'current' && cur !== 'all') ? cur : 'all';
   const d = new Date();
   const time = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   const key = `osaka_cmt_all_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
