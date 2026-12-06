@@ -1390,9 +1390,9 @@ function runRouteCalc() {
 
   const straightKm = haversineKm(p1.lat, p1.lng, p2.lat, p2.lng);
   const walkKm = straightKm * 1.28;
-  const walkMin = Math.max(1, Math.round(walkKm / 0.068)); // ~4.1 km/h
-
-  const dirUrl = `https://www.google.com/maps/dir/${p1.lat.toFixed(6)},${p1.lng.toFixed(6)}/${p2.lat.toFixed(6)},${p2.lng.toFixed(6)}`;
+  const driveKm = straightKm * 1.32;
+  const walkMin = Math.max(1, Math.round(walkKm / 0.068));
+  const dirUrl = `https://www.google.com/maps/dir/${p1.lat.toFixed(6)},${p1.lng.toFixed(6)}/${p2.lat.toFixed(6)},${p2.lng.toFixed(6)}?hl=ko`;
 
   let html = '';
   if (walkKm <= 1.35) {
@@ -1400,34 +1400,64 @@ function runRouteCalc() {
       <div style="font-size:15px;font-weight:700;color:var(--must);margin-bottom:6px">🚶‍♀️ 도보 이동 추천 · 약 ${walkMin}분 (0엔)</div>
       <div style="font-size:12.5px;line-height:1.6">
         • 예상 도보 거리: 약 ${walkKm.toFixed(2)} km<br>
-        • 전철 타러 역에 들어가고 나오는 시간보다 걷는 게 더 빨라요!
+        • 전철역 들어가고 나오는 시간보다 걸어가는 게 훨씬 빠르고 공짜예요!
       </div>
     `;
   } else {
-    // Transit estimation: station walk + ride + transfer/exit walk
-    const isAirportOrKyoto = straightKm > 20;
-    const rideMin = Math.max(4, Math.round(straightKm * (isAirportOrKyoto ? 1.55 : 2.1)));
-    const stationWalkAndWait = 10; // 출발역 진입+대기 5분 + 도착역 개찰구→출구 도보 5~7분
-    const transferMin = straightKm > 3.5 ? 6 : 0; // 3.5km 이상이면 환승 1회 가정
+    const isKix = (fKey === 'kix_airport' || tKey === 'kix_airport');
+    const isUkb = (fKey === 'ukb_airport' || tKey === 'ukb_airport');
+    const isLong = straightKm >= 20;
+    const rideMin = Math.max(4, Math.round(straightKm * (isLong ? 1.55 : 2.1)));
+    const stationWalkAndWait = 10;
+    const transferMin = straightKm > 3.5 ? 6 : 0;
     const totalMin = rideMin + stationWalkAndWait + transferMin;
+
     let fareYen = 240;
-    if (fKey === 'kix_airport' || tKey === 'kix_airport') fareYen = 1210;
-    else if (fKey === 'ukb_airport' || tKey === 'ukb_airport') fareYen = 760;
+    if (isKix) fareYen = 1210;
+    else if (isUkb) fareYen = 760;
     else if (straightKm >= 25) fareYen = 1200;
     else if (straightKm >= 10) fareYen = 420;
     else if (straightKm >= 4) fareYen = 290;
-    else fareYen = 240;
+
     const fareKrw = Math.round(fareYen * 9.3 / 100) * 100;
     const fare8Krw = Math.round(fareKrw * 8 / 1000) * 1000;
-    const fare = `1인 약 ${fareYen.toLocaleString()}엔 (약 ${fareKrw.toLocaleString()}원) · 8인 약 ${fare8Krw.toLocaleString()}원`;
+
+    // Taxi 2 cars (4 ppl each) for city trips <= 7.5km
+    const taxiCarYen = Math.round((600 + Math.max(0, driveKm - 1.3) * 320) / 50) * 50;
+    const taxiPerPersonYen = Math.round(taxiCarYen / 4);
+    const taxiPerPersonKrw = Math.round(taxiPerPersonYen * 9.3 / 100) * 100;
+    const taxiMin = Math.max(5, Math.round(driveKm * 3.2) + 2);
+
+    let altHtml = '';
+    if (isKix) {
+      altHtml = `
+        <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--food-soft);font-size:12px;line-height:1.55">
+          <b>🚌 대안 · 공항 리무진버스 (캐리어 많을 때 추천!)</b><br>
+          • 난바 OCAT 1,400엔(50분) · 신사이바시 직통 1,800엔(70분)<br>
+          • 8명 합계 약 11.8만~13.4만 원 (전철보다 2.8만~4.4만 원↑, 환승 없음)
+        </div>
+      `;
+    } else if (!isLong && !isUkb && straightKm <= 7.5) {
+      const diffPerPerson = taxiPerPersonYen - fareYen;
+      const badge = diffPerPerson <= 260 ? '🚕 택시 2대 쉐어 강력 추천!' : '🚕 택시 2대 쉐어 대안';
+      altHtml = `
+        <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--plan-b-soft);font-size:12px;line-height:1.55">
+          <b>${badge} (4명씩 2대)</b><br>
+          • 예상 시간: <b>약 ${taxiMin}분</b> (역 계단·환승 없이 문 앞 직통!)<br>
+          • 예상 요금: 대당 약 ${taxiCarYen.toLocaleString()}엔 → <b>1인 약 ${taxiPerPersonYen.toLocaleString()}엔 (약 ${taxiPerPersonKrw.toLocaleString()}원)</b><br>
+          • 전철보다 1인 약 ${Math.max(0, diffPerPerson).toLocaleString()}엔 차이로 체력·시간 세이브!
+        </div>
+      `;
+    }
+
     html = `
-      <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:6px">🚃 대중교통 추천 · 총 약 ${totalMin}분 (${fare})</div>
+      <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:6px">🚃 대중교통 · 총 약 ${totalMin}분</div>
       <div style="font-size:12.5px;line-height:1.6">
-        • 직선 거리: ${straightKm.toFixed(1)} km (걸으면 약 ${walkMin}분)<br>
-        • 열차 탑승: 약 ${rideMin}분<br>
-        • 역 이동·대기·개찰구→출구 도보: 약 ${stationWalkAndWait + transferMin}분${transferMin ? ' (환승 1회 포함)' : ''}<br>
-        <span style="color:var(--muted)">※ 실제 배차·환승 경로는 아래 구글 지도로 바로 확인 가능</span>
+        • 요금: <b>1인 약 ${fareYen.toLocaleString()}엔 (약 ${fareKrw.toLocaleString()}원)</b> · 8인 약 ${fare8Krw.toLocaleString()}원<br>
+        • 직선 거리 ${straightKm.toFixed(1)} km (걸으면 약 ${walkMin}분)<br>
+        • 열차 약 ${rideMin}분 + 역 진입·환승·출구 도보 약 ${stationWalkAndWait + transferMin}분
       </div>
+      ${altHtml}
     `;
   }
   html += `<div style="margin-top:8px"><a class="open-map" href="${dirUrl}">구글 지도로 실제 경로 보기 ↗</a></div>`;
