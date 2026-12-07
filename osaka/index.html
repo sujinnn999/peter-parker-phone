@@ -1614,10 +1614,6 @@
     <h1>🗺️ 오사카·교토 3박 4일 (1/25~28)</h1>
     <div style="display:flex;gap:6px;align-items:center"><span id="syncBadge" style="font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:var(--must-soft);color:var(--must)">🟢 실시간 공유</span><button class="hotel-btn" type="button" onclick="selectPlace('hostel')">🏨 숙소 핀</button></div>
   </div>
-  <div onclick="const btn=document.querySelector('.tab[onclick*=\'chat\']'); if(btn) filterDay('chat', btn);" style="background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:10px;padding:8px 12px;margin:8px 0 6px;font-size:13px;font-weight:800;color:var(--accent);display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer">
-    <span style="line-height:1.65;display:block">📢 <b>공지사항!</b><br>• 챙길 준비물(여권·돼지코·eSIM·보조배터리·엔화)<br>→ 💬 채팅에 써놓기<br>• 🏪 편의점 먹고·사고 싶은 거<br>→ 메모하듯 💬 채팅에 써놓기<br>• 각 장소 눌러서 꼭 읽어 보기!<br>→ <b>운영시간·할거리 / 식당 8명 가능 여부 / 🔴 예약 필수</b><br>• 더 가고 싶은 곳은 아래 <b>💡 장소 제안함</b>에 올리기!<br>→ 확인하고 장소 추가해 놓을게요!<br>• 상단에 <b>🟢 실시간 공유</b>가 보여야 최신 버전이니 가끔 새로고침해 주세요! (📱 사이트는 아이패드로 보는 거 추천!)</span>
-    <span style="font-size:11.5px;white-space:nowrap;text-decoration:underline;flex-shrink:0">채팅 가기 →</span>
-  </div>
   <p class="sub">날짜별 동선 선 지도 + 교통 정리 + 관광·식사 분리 (플랜A/B 이동은 모두에게 저장돼요)</p>
   <div class="flight-strip" id="flightStrip">
     <span class="flight-pill">✈️ 1/25(월) 07:55 인천 T1 → 09:55 간사이(KIX)</span>
@@ -1635,14 +1631,7 @@
       <button class="tab" type="button" onclick="filterDay('info', this)">✈️ 항공·🏨 호텔</button>
       <button class="tab" type="button" onclick="filterDay('calc', this)">🧭 동선 계산</button>
       <button class="tab" type="button" onclick="filterDay('feed', this)">📰 정보</button>
-      <button class="tab" type="button" onclick="filterDay('chat', this)">💬 채팅</button>
     </div>
-    <div class="cmt-ticker" id="cmtTicker" onclick="toggleTickerDrawer()">
-      <span class="cmt-ticker-tag" id="cmtTickerTag">📢 확성기 · 전체 ▾</span>
-      <div class="cmt-ticker-track"><span class="cmt-ticker-text" id="cmtTickerText">아래 댓글창에서 코멘트를 남기면 상단 확성기 전광판에 지나가요!</span></div>
-    </div>
-    <div class="ticker-drawer" id="tickerDrawer">    </div>
-
   </nav>
 
 <div class="layout">
@@ -1854,11 +1843,8 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
           <span style="font-size:11.5px;font-weight:800;color:var(--muted)">🏨 숙소:</span>
-          <button type="button" class="mbtn" id="hpBtnA" onclick="selectHotelPlan('A')">A · &amp;AND(46.9만)</button>
-          <button type="button" class="mbtn" id="hpBtnB" onclick="selectHotelPlan('B')">B · 青い城(20.3만)</button>
-          <button type="button" class="mbtn" id="hpBtnC" onclick="selectHotelPlan('C')">C · 난바민박(22.6만)</button>
-          <button type="button" class="mbtn" id="hpBtnD" onclick="selectHotelPlan('D')">D · 다이코쿠초(24.0만)</button>
-          <button type="button" class="mbtn" id="hpBtnE" onclick="selectHotelPlan('E')">E · 사쿠라(24.1만)</button>
+          <button type="button" class="mbtn" id="hpBtnA" onclick="selectHotelPlan('A')">1 · 쓰루하시 단독주택(77.0만)</button>
+          <button type="button" class="mbtn" id="hpBtnB" onclick="selectHotelPlan('B')">2 · 호텔 레갈리(신축)</button>
         </div>
       </div>
       <div class="day-head">
@@ -1917,45 +1903,27 @@
 
         
         <details class="fold-sec" style="margin-top:0">
-          <summary><span>🏨 대안 숙소 플랜 B · C · D · E (1/24~27 · 여성 8명 독채!)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <summary><span>🏨 숙소 후보 2 · 호텔 레갈리 오사카 닛폰바시 사우스 (2026 신축)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
           <div style="padding-top:6px;display:grid;gap:8px">
             <div class="t-leg">
-              <div class="t-leg-title">🅱️ 숙소 플랜 B · 青い城 (욕실 3개 · 1인 약 2.5만!)</div>
-              • <b>구성</b>: 단독 3베드룸 아파트 (72㎡ · <b>침실 3 · 욕실 3</b> · 침대 5개)<br>
-              • <b>위치/평점</b>: 지하철 연결 · 부킹닷컴 <b>8.3 매우 좋음</b><br>
-              • <b>3박 8명 총액</b>: ₩149,431 + 세금 ₩53,459 = <b>총 ₩202,890 (1인 ₩25,361)</b><br>
-              • 8명 여자끼리 씻을 때 욕실 3개라 제일 편해요!
+              <div class="t-leg-title">2️⃣ HOTEL LEGALIE Osaka Nipponbashi South (평점 9.1 · 리뷰 251개)</div>
+              • <b>위치</b>: 5-11-2 Nipponbashi, 나니와구 · <b>에비스초역 도보 2분 / 덴덴타운 도보 4분 / 난카이 난바역 도보 약 10분</b><br>
+              • <b>특징</b>: <b>2026년 5월 오픈 신축</b> · 15층 82실 · <b>체크인 16:00~ (태블릿 셀프 체크인) / 체크아웃 ~10:00</b> · 체크인 전 셀프 짐 보관 가능<br>
+              • <b>요금 참고</b>: 트립닷컴 캡처(1/25~28 · 객실 2개, 성인 1명 기준) <b>98,525원~</b> 표시 — <b>성인 8명</b> 인원수로 최종 총액 재확인 필요!<br>
+              • <b>동선 장점</b>: 덴덴타운 바로 옆이라 Day 4 피규어·굿즈 쇼핑 동선이 엄청 편하고, 사카이스지선(에비스초역)으로 교토(기타하마 환승)·우메다 이동이 깔끔해요!
             </div>
-            <div class="t-leg">
-              <div class="t-leg-title">©️ 숙소 플랜 C · 難波心斎橋10 minutes民宿4号室 (침대 10개!)</div>
-              • <b>구성</b>: 단독 3베드룸 아파트 (60㎡ · 침실 3 · 욕실 1 · <b>침대/요이불 10개</b>)<br>
-              • <b>위치/평점</b>: 난바/신사이바시 권역 · <b>평점 8.9 (위치 9.4)</b><br>
-              • <b>3박 8명 총액</b>: ₩152,123 + 세금 ₩74,134 = <b>총 ₩226,257 (1인 ₩28,282)</b>
-            </div>
-            <div class="t-leg">
-              <div class="t-leg-title">🇩 숙소 플랜 D · hite yoshino 402 (평점 9.3 최고 · 무료취소)</div>
-              • <b>구성</b>: 다이코쿠초역 도보 5분 · 난바 인근 단독 아파트 (50㎡ · 무료 취소)<br>
-              • <b>위치/평점</b>: 지하철 연결 · <b>평점 9.3 최고</b><br>
-              • <b>3박 8명 총액</b>: ₩198,926 + 세금 ₩41,186 = <b>총 ₩240,112 (1인 ₩30,014)</b>
-            </div>
-            <div class="t-leg">
-              <div class="t-leg-title">🇪 숙소 플랜 E · Sakura House (4베드룸 단독주택 · 욕실 2개)</div>
-              • <b>구성</b>: 난바 직통 쓰루하시 · <b>4베드룸 단독주택 80㎡ · 욕실 2개</b> · 무료 취소<br>
-              • <b>3박 8명 총액</b>: ₩205,104 + 세금 ₩35,420 = <b>총 ₩240,524 (1인 ₩30,066)</b>
-            </div>
-            <a class="pm-link" style="display:inline-block;text-align:center;text-decoration:none;padding:8px 12px;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;font-size:12.5px" href="https://www.booking.com/searchresults.ko.html?ss=%EC%98%A4%EC%82%AC%EC%B9%B4&checkin=2027-01-24&checkout=2027-01-27&group_adults=8&no_rooms=2&group_children=0&order=price">🔗 부킹닷컴 1/24~27 (8명) 바로 보기 ↗</a>
           </div>
         </details>
         <details class="fold-sec" style="margin-top:0">
-          <summary><span>🏨 숙소 정리 (1/25~28 · 8명)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <summary><span>🏨 숙소 후보 1 · 쓰루하시역 6분 108㎡ 단독주택 (총 769,847원)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
           <div style="padding-top:4px">
-          <p style="margin:0 0 6px"><b>• &amp;AND HOSTEL SHINSAIBASHI EAST</b> (구글 4.6 · 부킹 8.5)<br>
-          4인룸(더블침대 2개·18㎡) 안에 전용 화장실·욕실 1개씩 포함(공용 아님). 다만 18㎡라 4명 큰 캐리어 다 펼치기엔 좁고, 난바·도톤보리 도보 15~20분 거리예요.<br>
-          부킹닷컴 1/25~28 기준엔 4인실 1개만 남아서 <b>4인실 1 + 남성 도미토리 4베드 조합 총 469,239원</b>(세금 포함·무료 취소)으로 떠요. 4인실 2방으로 잡으려면 트립닷컴에서 <b>성인 8명 · 객실 2개</b>로 재고 확인이 필요해요.</p>
-          <p style="margin:0"><b>• 비슷한 가격대 8인 대안 (1/25~28 예약 가능)</b><br>
-          - <b>GRAND HOSTEL LDK Osaka Shinsaibashi</b>: 481,723원~ (후기 8.7 우수)<br>
-          - <b>&amp;AND HOSTEL NAMBA South</b>: 295,439원~ (후기 7.9)<br>
-          - <b>COGO TENNOJI</b>: 375,646원~ (후기 8.5)</p>
+          <div class="t-leg">
+            <div class="t-leg-title">1️⃣ 코리아타운 800m · 쓰루하시역 6분 · 108㎡ 단독주택 (평점 4.95 · 후기 83개)</div>
+            • <b>구성</b>: 이쿠노구 일본의 집 전체 (108㎡ · 최대 13명 · <b>침실 5개 · 침대 9개 · 욕실 1.5개</b> · 키즈공간)<br>
+            • <b>위치/편의</b>: <b>쓰루하시역 도보 6분</b> (난바 3정거장 · 코리아타운 800m) · 셀프 체크인 · <b>여행 가방 보관 가능</b> · 호스트 Yui 님<br>
+            • <b>총액</b>: <b style="color:var(--accent)">₩769,847</b> (할인 전 ₩892,799 · 무료 취소 · 1인 약 96,231원)<br>
+            • <b>동선 장점</b>: 쓰루하시역이 JR 오사카 순환선 라인이라 <b>Day 1 우메다·Day 2 USJ 교통비가 2번보다 더 저렴하고 편해요!</b>
+          </div>
         </div>
         </details>
       </div>
@@ -2112,22 +2080,22 @@
             </label>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-            <button type="button" class="mbtn" onclick="setBudgetPreset(405400,482000,95000,52900)">플랜A (1/25·UKB)</button>
-            <button type="button" class="mbtn" onclick="setBudgetPreset(400500,482000,95000,57000)">플랜B (ICN)</button>
-            <button type="button" class="mbtn" onclick="setBudgetPreset(437100,482000,95000,57000)">플랜C (GMP)</button>
-            <button type="button" class="mbtn" onclick="setBudgetPreset(400500,202890,95000,57000)">숙소B (20.3만)</button>
-            <button type="button" class="mbtn" onclick="setBudgetPreset(344000,482000,95000,30600)">최저가 (교토제외)</button>
-            <button type="button" class="mbtn" onclick="setBudgetPreset(405400,482000,220000,60000)">USJ익스+리무진</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(405400,769847,95000,updateTransitSummary(false))">플랜A (1/25·UKB)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(400500,769847,95000,updateTransitSummary(false))">플랜B (ICN)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(437100,769847,95000,updateTransitSummary(false))">플랜C (GMP)</button>
+            <button type="button" class="mbtn" onclick="selectHotelPlan('B')">숙소2 (호텔 레갈리)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(344000,769847,95000,30600)">최저가 (교토제외)</button>
+            <button type="button" class="mbtn" onclick="setBudgetPreset(405400,769847,220000,60000)">USJ익스+리무진</button>
           </div>
           <div id="budgetOut" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.6"></div>
         </div>
         </details>
         <details class="fold-sec" style="margin-top:0">
-          <summary><span>💴 3박 4일 전체 예상 교통비 표</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <summary><span>💴 3박 4일 전체 예상 교통비 표 <span id="transitPlanTag" style="font-size:11px;font-weight:700;color:var(--must)"></span></span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
           <div style="padding-top:4px">
           <table class="tbl">
             <thead><tr><th>구간 (왕복/편도)</th><th>1인 (약 원화)</th></tr></thead>
-            <tbody>
+            <tbody id="transitTableBody">
               <tr><td>Day 1 · KIX → 숙소 (공항급행+지하철)</td><td>1,210엔 (약 11,300원)</td></tr>
               <tr><td>Day 1 · 숙소 ↔ 우메다 왕복</td><td>480엔 (약 4,500원)</td></tr>
               <tr><td>Day 2 · 숙소 ↔ USJ 왕복</td><td>840엔 (약 7,800원)</td></tr>
@@ -2137,7 +2105,7 @@
               <tr><td><b>8명 전체 합계</b></td><td><b>약 45,520엔 (약 42.3만 원)</b></td></tr>
             </tbody>
           </table>
-          <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">※ 라피트 탑승(+520엔)·영화촌 란덴(+500엔)·소라니와온천(+200엔) 추가 시 1인 약 6,500~7,000엔(6만~6.5만 원) · 오사카 주유패스보다 <b>아이폰 애플페이 이코카/스이카</b> 충전이 훨씬 저렴해요!</p>
+          <p style="margin:6px 0 0;font-size:11.5px;color:var(--muted)">※ 선택한 숙소 위치와 항공 플랜에 맞춰 자동 계산돼요 (1엔≈9.3원) · 라피트(+520엔)·영화촌 란덴(+500엔)·소라니와온천(+200엔) 추가 시 별도 · 오사카 주유패스보다 <b>아이폰 애플페이 이코카/스이카</b> 충전이 훨씬 저렴해요!</p>
         </div>
         </details>
       </div>
@@ -2145,44 +2113,9 @@
       
     </section>
 
-    <section class="day-sec" data-day="chat" style="display:none">
-      <div class="day-head">
-        <div class="day-badge">고정 닉네임 · 친구들과 실시간 대화</div>
-        <h2 class="day-title">💬 오사카 여행 단톡방</h2>
-      </div>
-      <div class="chat-room">
-        <div style="display:flex;gap:8px;align-items:center">
-          <span style="font-size:12px;font-weight:700;color:var(--muted)">내 닉네임</span>
-          <input id="chatNick" type="text" placeholder="고정 닉네임 (예: 소미)" maxlength="14" oninput="saveChatNick()" style="flex:1;max-width:170px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:700">
-        </div>
-        <div class="chat-messages" id="chatMessages"></div>
-        <div class="cmt-form">
-          <input id="chatInp" type="text" placeholder="메시지 보내기..." maxlength="200" onkeydown="if(event.key==='Enter')sendChatMsg()">
-          <button type="button" onclick="sendChatMsg()">전송</button>
-        </div>
-      </div>
-    </section>
-
     <div class="excluded">
       <strong>동선상 뺀 곳:</strong> 간사이 사이클 스포츠센터(왕복 3시간) · 컵라면 박물관(화요일 휴무·교외) · 해유관(베이 지역 분리 — 교토 대신 오사카만 돌 때 추천)
     </div>
-
-    <section class="cmt-box" style="background:var(--card);padding:14px;border-radius:16px;margin-top:12px">
-      <div class="cmt-head" style="font-size:15px"><span>💬 전체 여행 코멘트 · 의견 남기기</span><span id="cmtCnt_all" style="font-size:11.5px;color:var(--muted)">0개</span></div>
-      <div class="cmt-list" id="cmtList_all"></div>
-      <div style="display:flex;gap:6px;margin-bottom:6px;align-items:center;flex-wrap:wrap">
-        <span style="font-size:11.5px;color:var(--muted);font-weight:700;flex-shrink:0">내 닉네임</span>
-        <input id="cmtNick" type="text" placeholder="고정 닉네임 (예: 소미)" maxlength="14" oninput="saveMyNick()" style="width:130px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700">
-        <select id="cmtScope" style="padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700">
-          <option value="all">📢 전체 탭에 띄우기</option>
-          <option value="current">📍 지금 보는 탭에만</option>
-        </select>
-      </div>
-      <div class="cmt-form">
-        <input id="cmtInp_all" type="text" placeholder="일정·숙소·항공에 대한 의견 남기기" maxlength="160" onkeydown="if(event.key==='Enter')addComment('all')">
-        <button type="button" onclick="addComment('all')">등록</button>
-      </div>
-    </section>
 
 <details class="fold-sec" id="visitStatFold" style="margin-top:12px" ontoggle="if(this.open)renderVisitStats()">
   <summary style="cursor:pointer;font-weight:800;font-size:13px;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;list-style:none;display:flex;justify-content:space-between;align-items:center">
@@ -2551,53 +2484,28 @@ function getFlightPlan() {
 
 const HOTEL_PLANS = {
   A: {
-    name: '& AND HOSTEL SHINSAIBASHI EAST (숙소)',
-    short: '&AND 호스텔 (신사이바시 이스트)',
-    lat: 34.678992, lng: 135.512441,
-    address: '4-chōme-3-6 Uchikyūhōjimachi, Chuo Ward, Osaka',
-    total8: 469239,
-    checkin: '체크인 16:00~23:00 / 체크아웃 ~10:00',
-    note: '마쓰야마치역 도보 6분 · 신사이바시/난바 이동 편함 · ⏰ 체크인 16:00~23:00 / 체크아웃 ~10:00'
+    name: '쓰루하시역 6분 108㎡ 단독주택 (숙소 1)',
+    short: '쓰루하시 단독주택 (침실5)',
+    lat: 34.6625, lng: 135.5335,
+    address: 'Tsuruhashi area, Ikuno Ward, Osaka (쓰루하시역 도보 6분)',
+    total8: 769847,
+    checkin: '셀프 체크인 · 여행 가방 보관 가능 (예약 확정 시 시간 확인)',
+    note: '쓰루하시역 도보 6분 · 침실 5개 · 침대 9개 · 욕실 1.5개 · 총 769,847원 (무료 취소)'
   },
   B: {
-    name: '青い城 (독채 · 욕실 3개)',
-    short: '青い城 (욕실 3개 독채)',
-    lat: 34.6438, lng: 135.4995,
-    address: 'Osaka Nishinari/Hanazonocho area (지하철 연결)',
-    total8: 202890,
-    checkin: '체크인 15:00~23:59 / 체크아웃 ~10:00',
-    note: '난바까지 요쓰바시선 3정거장(약 6분) · 욕실 3개! · ⏰ 체크인 15:00~23:59 / 체크아웃 ~10:00'
-  },
-  C: {
-    name: '難波心斎橋10 minutes民宿4号室',
-    short: '난바·신사이바시 민박 4호실',
-    lat: 34.6712, lng: 135.5065,
-    address: 'Namba / Shinsaibashi area, Osaka',
-    total8: 226257,
-    checkin: '체크인 16:00~18:00 (마감 빠름 주의!) / 체크아웃 06:00~10:00',
-    note: '난바·신사이바시 도보권 · 침대/요이불 10개 · ⏰ 체크인 16:00~18:00(마감 빠름!) / 체크아웃 ~10:00'
-  },
-  D: {
-    name: 'hite yoshino 402 (다이코쿠초역 도보 5분)',
-    short: 'hite yoshino 402 (다이코쿠초)',
-    lat: 34.6556, lng: 135.4979,
-    address: 'Daikokucho Station 5min walk, Naniwa Ward, Osaka',
-    total8: 240112,
-    checkin: '체크인/체크아웃 예약 시 최종 확인 필요 (일반 오사카 민박 15:00~16:00대)',
-    note: '난바 1정거장(도보 15분) · 미도스지선 환승 최고 · ⏰ 체크인 시간 예약 페이지 최종 확인'
-  },
-  E: {
-    name: 'Sakura House (쓰루하시 4베드룸 단독주택)',
-    short: 'Sakura House (쓰루하시)',
-    lat: 34.6650, lng: 135.5305,
-    address: 'Tsuruhashi area, Ikuno/Higashinari Ward, Osaka',
-    total8: 240524,
-    note: '긴테쓰·센니치마에선 난바 직통 6분 · 80㎡ 4베드룸 욕실 2개'
+    name: '호텔 레갈리 오사카 닛폰바시 사우스 (숙소 2)',
+    short: '호텔 레갈리 (닛폰바시 사우스)',
+    lat: 34.6566, lng: 135.5055,
+    address: '5-11-2 Nipponbashi, Naniwa-ku, Osaka',
+    total8: 98525,
+    checkin: '체크인 16:00~23:00 (셀프) / 체크아웃 ~10:00',
+    note: '에비스초역 도보 2분 · 덴덴타운 도보 4분 · 난바 도보 10분 · 2026년 오픈 신축 (캡처 98,525원~ 기준, 8명 요금 최종 확인)'
   }
 };
 
 function getHotelPlan() {
-  return localStorage.getItem('osaka_hotel_plan') || 'B';
+  const p = localStorage.getItem('osaka_hotel_plan');
+  return (p === 'A' || p === 'B') ? p : 'A';
 }
 
 function selectHotelPlan(plan) {
@@ -2607,19 +2515,76 @@ function selectHotelPlan(plan) {
 }
 
 const HOTEL_CONVS = {
-  A: { short: '패밀리마트 우치큐호지마치 4초메점', dist: '숙소 바로 옆 도보 1분 (24시간)', size: '매장 꽤 넓은 편 · 이트인 좌석 있음 · 과자/컵라면 종류 풍부 (8명 같이 들어가도 쾌적)', name: '패밀리마트 우치큐호지마치 4초메점', lat: 34.678990, lng: 135.512180, address: '4-chōme-3-4 Uchikyūhōjimachi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=9487897475876143886&hl=ko' },
-  B: { short: '패밀리마트 하나조노초점', dist: '하나조노초역 앞 · 숙소 도보 2~3분 (24시간)', size: '아담한 역 앞 소형~보통 규모 (소규모 이트인 있음 · 8명은 3~4명씩 나눠 들어가면 편해요)', name: '패밀리마트 하나조노초점', lat: 34.643918, lng: 135.496311, address: '1-chōme-5-1 Asahi, Nishinari Ward, Osaka', maps_url: 'https://maps.google.com/?cid=17826026359660301483&hl=ko' },
-  C: { short: '세븐일레븐 나가호리 신사이바시점', dist: '숙소 도보 3~4분 (24시간)', size: '실내 꽤 넓은 편 (신사이바시 도심형 · 밤에도 사람 많은 편)', name: '세븐일레븐 나가호리 신사이바시점', lat: 34.674857, lng: 135.505640, address: '1-chōme-1-12 Higashishinsaibashi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=11572406499867883952&hl=ko' },
-  D: { short: '패밀리마트 다이코쿠초점', dist: '다이코쿠초역·숙소 도보 1~2분 (24시간)', size: '역 앞 일반 도심형 보통 규모 (4명씩 나눠 들어가기 적당)', name: '패밀리마트 다이코쿠초점', lat: 34.654942, lng: 135.498184, address: '1-chōme-7-19 Ebisuhonmachi, Naniwa Ward, Osaka', maps_url: 'https://maps.google.com/?cid=13851031479099701715&hl=ko' },
-  E: { short: '세븐일레븐 쓰루하시역 서쪽점', dist: '쓰루하시역 앞 · 숙소 도보 2~3분 (24시간)', size: '주차장 갖춘 일반~중형 규모 (품목 다양하고 동선 여유 있는 편)', name: '세븐일레븐 쓰루하시역 서쪽점', lat: 34.665758, lng: 135.527769, address: '15-16 Ajiharachō, Tennoji Ward, Osaka', maps_url: 'https://maps.google.com/?cid=3286517313947349765&hl=ko' }
+  A: { short: '세븐일레븐 쓰루하시역 서쪽점', dist: '쓰루하시역 앞 · 숙소 도보 5분 (24시간)', size: '주차장 갖춘 일반~중형 규모 (품목 다양하고 동선 여유 있는 편)', name: '세븐일레븐 쓰루하시역 서쪽점', lat: 34.665758, lng: 135.527769, address: '15-16 Ajiharachō, Tennoji Ward, Osaka', maps_url: 'https://maps.google.com/?cid=3286517313947349765&hl=ko' },
+  B: { short: '세븐일레븐 / 패밀리마트 에비스초역점 (업무마트 바로 옆)', dist: '숙소 도보 2분 (24시간)', size: '역 앞 도심형 편의점 + 바로 옆 교무슈퍼(업무마트) 닛폰바시점까지 있어 간식·음료 털기 최고!', name: '세븐일레븐 오사카 에비스초역 앞점', lat: 34.6556, lng: 135.5056, address: 'Ebisucho Station area, Naniwa Ward, Osaka', maps_url: 'https://maps.google.com/maps?q=34.6556,135.5056&hl=ko' }
 };
+const HOTEL_TRANSIT = {
+  A: {
+    d1AirLabel: 'Day 1 · KIX → 숙소(쓰루하시) 공항급행+긴테쓰', d1AirYen: 1160,
+    d1UmedaLabel: 'Day 1 · 숙소(쓰루하시) ↔ 오사카/우메다 왕복(JR순환선)', d1UmedaYen: 400,
+    d2UsjLabel: 'Day 2 · 숙소(쓰루하시) ↔ USJ 왕복(JR 직통/1환승)', d2UsjYen: 460,
+    d3KyotoLabel: 'Day 3 · 숙소(쓰루하시) ↔ 교토 아라시야마 왕복', d3KyotoYen: 2400,
+    d4UkbLabel: 'Day 4 · 난바 → 고베공항(UKB) 편도 (쓰루하시→난바 포함)', d4UkbYen: 950,
+    d4KixLabel: 'Day 4 · 숙소(쓰루하시) → 간사이공항(KIX) 편도', d4KixYen: 1160
+  },
+  B: {
+    d1AirLabel: 'Day 1 · KIX → 숙소(에비스초/닛폰바시) 공항급행+지하철', d1AirYen: 1160,
+    d1UmedaLabel: 'Day 1 · 숙소(에비스초) ↔ 우메다 왕복', d1UmedaYen: 480,
+    d2UsjLabel: 'Day 2 · 숙소(에비스초/신이마미야) ↔ USJ 왕복', d2UsjYen: 780,
+    d3KyotoLabel: 'Day 3 · 숙소(에비스초) ↔ 교토 아라시야마 왕복(사카이스지선 직통)', d3KyotoYen: 2200,
+    d4UkbLabel: 'Day 4 · 난바(도보 10분) → 고베공항(UKB) 편도', d4UkbYen: 760,
+    d4KixLabel: 'Day 4 · 난카이 난바(도보 10분) → 간사이공항(KIX) 편도', d4KixYen: 970
+  }
+};
+
+function updateTransitSummary(updateBudgetInput = false) {
+  const plan = getHotelPlan();
+  const fp = typeof getFlightPlan === 'function' ? getFlightPlan() : 'A';
+  const h = HOTEL_PLANS[plan] || HOTEL_PLANS.A;
+  const t = HOTEL_TRANSIT[plan] || HOTEL_TRANSIT.A;
+  const isKixOut = (fp === 'B' || fp === 'C');
+  const d4Label = isKixOut ? t.d4KixLabel : t.d4UkbLabel;
+  const d4Yen = isKixOut ? t.d4KixYen : t.d4UkbYen;
+  const yenRate = 9.3;
+  const toWon = (y) => Math.round((y * yenRate) / 100) * 100;
+  const rows = [
+    [t.d1AirLabel, t.d1AirYen],
+    [t.d1UmedaLabel, t.d1UmedaYen],
+    [t.d2UsjLabel, t.d2UsjYen],
+    [t.d3KyotoLabel, t.d3KyotoYen],
+    [d4Label, d4Yen]
+  ];
+  const totalYen = rows.reduce((s, r) => s + r[1], 0);
+  const totalWon = toWon(totalYen);
+  const total8Yen = totalYen * 8;
+  const total8WonMan = (totalWon * 8 / 10000).toFixed(1);
+
+  const tag = document.getElementById('transitPlanTag');
+  if (tag) tag.textContent = `· 숙소 ${plan === 'A' ? '1' : '2'} (${h.short}) 기준`;
+
+  const tbody = document.getElementById('transitTableBody');
+  if (tbody) {
+    tbody.innerHTML = rows.map(([lbl, yen]) =>
+      `<tr><td>${lbl}</td><td>약 ${yen.toLocaleString()}엔 (약 ${toWon(yen).toLocaleString()}원)</td></tr>`
+    ).join('') +
+    `<tr><td><b>4일 총 교통비 합계 (1인)</b></td><td><b>약 ${totalYen.toLocaleString()}엔 (약 ${totalWon.toLocaleString()}원)</b></td></tr>` +
+    `<tr><td><b>8명 전체 합계</b></td><td><b>약 ${total8Yen.toLocaleString()}엔 (약 ${total8WonMan}만 원)</b></td></tr>`;
+  }
+
+  if (updateBudgetInput) {
+    const bt = document.getElementById('bTransit');
+    if (bt) bt.value = totalWon;
+  }
+  return totalWon;
+}
+
 function getCurrentConv() {
   return HOTEL_CONVS[getHotelPlan()] || HOTEL_CONVS.B;
 }
 function applyHotelPlan(updateBudgetInputs = false) {
   const plan = getHotelPlan();
-  const h = HOTEL_PLANS[plan] || HOTEL_PLANS.B;
-  ['A','B','C','D','E'].forEach(k => {
+  const h = HOTEL_PLANS[plan] || HOTEL_PLANS.A;
+  ['A','B'].forEach(k => {
     const b = document.getElementById('hpBtn' + k);
     if (!b) return;
     const on = k === plan;
@@ -2652,12 +2617,16 @@ function applyHotelPlan(updateBudgetInputs = false) {
     ];
   }
   const mt = document.getElementById('mapTitle');
-  if (mt && mt.textContent.includes('숙소') || mt && mt.textContent.includes('HOSTEL') || mt && mt.textContent.includes('青い城') || mt && mt.textContent.includes('民宿') || mt && mt.textContent.includes('yoshino') || mt && mt.textContent.includes('Sakura')) {
+  if (mt && (mt.textContent.includes('숙소') || mt.textContent.includes('단독주택') || mt.textContent.includes('HOSTEL') || mt.textContent.includes('레갈리'))) {
     mt.textContent = h.name;
   }
   if (updateBudgetInputs) {
     const bh = document.getElementById('bHotel');
-    if (bh) { bh.value = h.total8; if (typeof calcBudget === 'function') calcBudget(); }
+    if (bh) bh.value = h.total8;
+    updateTransitSummary(true);
+    if (typeof calcBudget === 'function') calcBudget(true);
+  } else {
+    updateTransitSummary(false);
   }
   if (typeof drawRouteSvg === 'function') drawRouteSvg(typeof currentDay !== 'undefined' ? currentDay : 'all');
   if (typeof calcRoute === 'function' && document.getElementById('calcFrom')) calcRoute();
@@ -2774,8 +2743,10 @@ function applyFlightPlan(updateBudgetInputs = false) {
     }
     if (updateBudgetInputs) {
       document.getElementById('bFlight').value = isC ? 437100 : 400500;
-      document.getElementById('bTransit').value = 57000;
+      updateTransitSummary(true);
       calcBudget(true);
+    } else {
+      updateTransitSummary(false);
     }
   } else {
     if (hdr) hdr.textContent = '1/25(월) ~ 1/28(목) · & AND HOSTEL SHINSAIBASHI EAST · 성인 8명 (플랜 A · UKB 귀국)';
@@ -2812,8 +2783,10 @@ function applyFlightPlan(updateBudgetInputs = false) {
     ];
     if (updateBudgetInputs) {
       document.getElementById('bFlight').value = 405400;
-      document.getElementById('bTransit').value = 52900;
+      updateTransitSummary(true);
       calcBudget(true);
+    } else {
+      updateTransitSummary(false);
     }
   }
   ['day1','day2','day3','day4'].forEach(renderTimeline);
