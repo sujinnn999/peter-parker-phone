@@ -1839,6 +1839,7 @@
           <span style="font-size:11.5px;font-weight:800;color:var(--muted)">🏨 숙소:</span>
           <button type="button" class="mbtn" id="hpBtnA" onclick="selectHotelPlan('A')">1 · 쓰루하시 단독주택(77.0만)</button>
           <button type="button" class="mbtn" id="hpBtnB" onclick="selectHotelPlan('B')">2 · 호텔 레갈리(신축)</button>
+          <button type="button" class="mbtn" id="hpBtnC" onclick="selectHotelPlan('C')">3 · &amp;AND 호스텔(46.9만)</button>
         </div>
       </div>
       <div class="day-head">
@@ -1882,6 +1883,14 @@
               • <b>동선 장점</b>: 덴덴타운 바로 옆이라 Day 4 피규어·굿즈 쇼핑 동선이 엄청 편하고, 사카이스지선(에비스초역)으로 교토(기타하마 환승)·우메다 이동이 깔끔해요!
             </div>
           </div>
+        </details>
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>🏨 숙소 후보 3 · &amp;AND HOSTEL SHINSAIBASHI EAST (1/25~28 · 469,239원)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:4px">
+          <p style="margin:0"><b>3️⃣ &amp;AND HOSTEL SHINSAIBASHI EAST</b> (구글 4.6 · 부킹 8.5)<br>
+          4인룸(더블침대 2개·18㎡) 안에 전용 화장실·욕실 1개씩 포함(공용 아님). 다만 18㎡라 4명 큰 캐리어 다 펼치기엔 좁고, 난바·도톤보리 도보 15~20분 거리예요.<br>
+          부킹닷컴 1/25~28 기준엔 4인실 1개만 남아서 <b>4인실 1 + 남성 도미토리 4베드 조합 총 469,239원</b>(세금 포함·무료 취소)으로 떠요. 4인실 2방으로 잡으려면 트립닷컴에서 <b>성인 8명 · 객실 2개</b>로 재고 확인이 필요해요.</p>
+        </div>
         </details>
         <details class="fold-sec" style="margin-top:0">
           <summary><span>🏨 숙소 후보 1 · 쓰루하시역 6분 108㎡ 단독주택 (총 769,847원)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
@@ -2051,6 +2060,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
             <button type="button" class="mbtn" onclick="selectHotelPlan('A')">숙소1 (쓰루하시·77.0만)</button>
             <button type="button" class="mbtn" onclick="selectHotelPlan('B')">숙소2 (호텔 레갈리)</button>
+            <button type="button" class="mbtn" onclick="selectHotelPlan('C')">숙소3 (&amp;AND·46.9만)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(344000,769847,95000,30600)">최저가 (교토제외)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(405400,769847,220000,60000)">USJ익스+리무진</button>
           </div>
@@ -2467,12 +2477,21 @@ const HOTEL_PLANS = {
     total8: 98525,
     checkin: '체크인 16:00~23:00 (셀프) / 체크아웃 ~10:00',
     note: '에비스초역 도보 2분 · 덴덴타운 도보 4분 · 난바 도보 10분 · 2026년 오픈 신축 (캡처 98,525원~ 기준, 8명 요금 최종 확인)'
+  },
+  C: {
+    name: '& AND HOSTEL SHINSAIBASHI EAST (숙소 3)',
+    short: '&AND 호스텔 (신사이바시 이스트)',
+    lat: 34.678992, lng: 135.512441,
+    address: '4-chōme-3-6 Uchikyūhōjimachi, Chuo Ward, Osaka',
+    total8: 469239,
+    checkin: '체크인 16:00~23:00 / 체크아웃 ~10:00',
+    note: '마쓰야마치역 도보 6분 · 신사이바시/난바 이동 편함 · ⏰ 체크인 16:00~23:00 / 체크아웃 ~10:00'
   }
 };
 
 function getHotelPlan() {
   const p = localStorage.getItem('osaka_hotel_plan');
-  return (p === 'A' || p === 'B') ? p : 'A';
+  return (p === 'A' || p === 'B' || p === 'C') ? p : 'A';
 }
 
 function selectHotelPlan(plan) {
@@ -2483,7 +2502,8 @@ function selectHotelPlan(plan) {
 
 const HOTEL_CONVS = {
   A: { short: '세븐일레븐 쓰루하시역 서쪽점', dist: '쓰루하시역 앞 · 숙소 도보 5분 (24시간)', size: '주차장 갖춘 일반~중형 규모 (품목 다양하고 동선 여유 있는 편)', name: '세븐일레븐 쓰루하시역 서쪽점', lat: 34.665758, lng: 135.527769, address: '15-16 Ajiharachō, Tennoji Ward, Osaka', maps_url: 'https://maps.google.com/?cid=3286517313947349765&hl=ko' },
-  B: { short: '세븐일레븐 / 패밀리마트 에비스초역점 (업무마트 바로 옆)', dist: '숙소 도보 2분 (24시간)', size: '역 앞 도심형 편의점 + 바로 옆 교무슈퍼(업무마트) 닛폰바시점까지 있어 간식·음료 털기 최고!', name: '세븐일레븐 오사카 에비스초역 앞점', lat: 34.6556, lng: 135.5056, address: 'Ebisucho Station area, Naniwa Ward, Osaka', maps_url: 'https://maps.google.com/maps?q=34.6556,135.5056&hl=ko' }
+  B: { short: '세븐일레븐 / 패밀리마트 에비스초역점 (업무마트 바로 옆)', dist: '숙소 도보 2분 (24시간)', size: '역 앞 도심형 편의점 + 바로 옆 교무슈퍼(업무마트) 닛폰바시점까지 있어 간식·음료 털기 최고!', name: '세븐일레븐 오사카 에비스초역 앞점', lat: 34.6556, lng: 135.5056, address: 'Ebisucho Station area, Naniwa Ward, Osaka', maps_url: 'https://maps.google.com/maps?q=34.6556,135.5056&hl=ko' },
+  C: { short: '패밀리마트 우치큐호지마치 4초메점', dist: '숙소 바로 옆 도보 1분 (24시간)', size: '매장 꽤 넓은 편 · 이트인 좌석 있음 · 과자/컵라면 종류 풍부 (8명 같이 들어가도 쾌적)', name: '패밀리마트 우치큐호지마치 4초메점', lat: 34.678990, lng: 135.512180, address: '4-chōme-3-4 Uchikyūhōjimachi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=9487897475876143886&hl=ko' }
 };
 const HOTEL_TRANSIT = {
   A: {
@@ -2501,6 +2521,14 @@ const HOTEL_TRANSIT = {
     d3KyotoLabel: 'Day 3 · 숙소(에비스초) ↔ 교토 아라시야마 왕복(사카이스지선 직통)', d3KyotoYen: 2200,
     d4UkbLabel: 'Day 4 · 난바(도보 10분) → 고베공항(UKB) 편도', d4UkbYen: 760,
     d4KixLabel: 'Day 4 · 난카이 난바(도보 10분) → 간사이공항(KIX) 편도', d4KixYen: 970
+  },
+  C: {
+    d1AirLabel: 'Day 1 · KIX → 숙소(마쓰야마치) 공항급행+지하철', d1AirYen: 1160,
+    d1UmedaLabel: 'Day 1 · 숙소(마쓰야마치) ↔ 우메다 왕복', d1UmedaYen: 480,
+    d2UsjLabel: 'Day 2 · 숙소(마쓰야마치) ↔ USJ 왕복', d2UsjYen: 840,
+    d3KyotoLabel: 'Day 3 · 숙소(마쓰야마치) ↔ 교토 아라시야마 왕복', d3KyotoYen: 2300,
+    d4UkbLabel: 'Day 4 · 난바 → 고베공항(UKB) 편도 (숙소→난바 포함)', d4UkbYen: 950,
+    d4KixLabel: 'Day 4 · 숙소 → 간사이공항(KIX) 편도', d4KixYen: 1160
   }
 };
 
@@ -2527,7 +2555,7 @@ function updateTransitSummary(updateBudgetInput = false) {
   const total8WonMan = (totalWon * 8 / 10000).toFixed(1);
 
   const tag = document.getElementById('transitPlanTag');
-  if (tag) tag.textContent = `· 숙소 ${plan === 'A' ? '1' : '2'} (${h.short}) 기준`;
+  if (tag) tag.textContent = `· 숙소 ${plan === 'A' ? '1' : (plan === 'B' ? '2' : '3')} (${h.short}) 기준`;
 
   const tbody = document.getElementById('transitTableBody');
   if (tbody) {
@@ -2551,7 +2579,7 @@ function getCurrentConv() {
 function applyHotelPlan(updateBudgetInputs = false) {
   const plan = getHotelPlan();
   const h = HOTEL_PLANS[plan] || HOTEL_PLANS.A;
-  ['A','B'].forEach(k => {
+  ['A','B','C'].forEach(k => {
     const b = document.getElementById('hpBtn' + k);
     if (!b) return;
     const on = k === plan;
@@ -2605,7 +2633,7 @@ function applyHotelPlan(updateBudgetInputs = false) {
 
   const hdr = document.getElementById('hdrSub');
   if (hdr) {
-    hdr.textContent = `1/25(월) ~ 1/28(목) · ${h.short} · 성인 8명 (숙소 ${plan === 'A' ? '1' : '2'})`;
+    hdr.textContent = `1/25(월) ~ 1/28(목) · ${h.short} · 성인 8명 (숙소 ${plan === 'A' ? '1' : (plan === 'B' ? '2' : '3')})`;
   }
 }
 
