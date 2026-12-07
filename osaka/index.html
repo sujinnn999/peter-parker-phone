@@ -1834,13 +1834,7 @@
     <!-- FLIGHT & HOTEL INFO -->
     <section class="day-sec" data-day="info">
       <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px">
-        <div style="font-size:12.5px;font-weight:800;margin-bottom:6px">✅ 항공 · 숙소 플랜 선택 (누르면 날짜·지도 핀·경비 자동 반영)</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px">
-          <span style="font-size:11.5px;font-weight:800;color:var(--muted)">✈️ 항공:</span>
-          <button type="button" class="mbtn" id="fpBtnA" onclick="selectFlightPlan('A')">A · 1/25~28(UKB)</button>
-          <button type="button" class="mbtn" id="fpBtnB" onclick="selectFlightPlan('B')">B · 1/24~27(ICN)</button>
-          <button type="button" class="mbtn" id="fpBtnC" onclick="selectFlightPlan('C')">C · 1/24~27(GMP)</button>
-        </div>
+        <div style="font-size:12.5px;font-weight:800;margin-bottom:6px">✅ 숙소 선택 (누르면 지도 핀·교통비·경비 자동 반영 · 항공 1/25~28 고정)</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
           <span style="font-size:11.5px;font-weight:800;color:var(--muted)">🏨 숙소:</span>
           <button type="button" class="mbtn" id="hpBtnA" onclick="selectHotelPlan('A')">1 · 쓰루하시 단독주택(77.0만)</button>
@@ -1859,31 +1853,6 @@
           가는 편은 <b>07:55 인천(ICN) → 09:55 간사이(KIX)</b>(트리니티 TW301 · 위탁 15kg)인데,<br>
           오는 편이 간사이(KIX)가 아니라 <b>16:10 고베공항(UKB T2) → 18:15 인천(ICN)</b>(제주 7C1622 · 위탁 15kg)이에요! 난바에서 고베공항까지 전철+포트라이너로 약 1시간 10분 걸려서 마지막 날 오후 2시 전엔 이동하셔야 해요.
         </div>
-        </details>
-
-
-        <details class="fold-sec" style="margin-top:0">
-          <summary><span>🅱️ 항공 플랜 B (1/24~27 · 제주항공 KIX 왕복)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
-          <div style="padding-top:4px">
-          <p style="margin:0;line-height:1.6">
-            • <b>가는편</b>: 1/24(일) 07:00 인천(ICN) → 08:50 간사이(KIX) · 제주항공<br>
-            • <b>오는편</b>: 1/27(수) 18:20 간사이(KIX) → 20:10 인천(ICN) · 제주항공<br>
-            • <b>요금 (노랑풍선·무료 위탁수하물 포함)</b>: <b>1인 400,500원 × 8명 = 3,204,000원</b><br>
-            • <b>장점</b>: 고베공항(UKB) 안 가고 KIX 왕복이라 마지막 날 이동이 훨씬 편하고, 1/25~28 트립닷컴(405,400원)보다 더 저렴해요!
-          </p>
-        </div>
-        </details>
-        
-        <details class="fold-sec" style="margin-top:0">
-          <summary><span>©️ 항공 플랜 C (1/24~27 · 김포↔KIX · 제주+대한항공)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
-          <div style="padding-top:4px">
-          <p style="margin:0;line-height:1.6">
-            • <b>가는편</b>: 1/24(일) 08:00 김포(GMP) → 09:45 간사이(KIX T2) · 제주항공 7C1325 (위탁 15kg)<br>
-            • <b>오는편</b>: 1/27(수) 20:20 간사이(KIX T1) → 22:25 김포(GMP) · 대한항공 KE2122 (위탁 1개)<br>
-            • <b>요금 (롯데카드 결제 기준)</b>: <b>1인 437,100원 × 8명 = 3,496,800원</b><br>
-            • <b>장점</b>: 서울 도심에서 가깝고(김포공항!) 돌아오는 날 밤 8시 20분 출발이라 4일차 쇼핑 시간이 제일 넉넉해요!
-          </p>
-          </div>
         </details>
         <details class="fold-sec" style="margin-top:0">
           <summary><span>✈️ 1/25~28 8인 왕복 직항 비교</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
@@ -2080,9 +2049,7 @@
             </label>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-            <button type="button" class="mbtn" onclick="setBudgetPreset(405400,769847,95000,updateTransitSummary(false))">플랜A (1/25·UKB)</button>
-            <button type="button" class="mbtn" onclick="setBudgetPreset(400500,769847,95000,updateTransitSummary(false))">플랜B (ICN)</button>
-            <button type="button" class="mbtn" onclick="setBudgetPreset(437100,769847,95000,updateTransitSummary(false))">플랜C (GMP)</button>
+            <button type="button" class="mbtn" onclick="selectHotelPlan('A')">숙소1 (쓰루하시·77.0만)</button>
             <button type="button" class="mbtn" onclick="selectHotelPlan('B')">숙소2 (호텔 레갈리)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(344000,769847,95000,30600)">최저가 (교토제외)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(405400,769847,220000,60000)">USJ익스+리무진</button>
@@ -2478,7 +2445,7 @@ function haversineKm(lat1, lng1, lat2, lng2) {
 
 
 function getFlightPlan() {
-  return localStorage.getItem('osaka_flight_plan') || 'A';
+  return 'A';
 }
 
 
@@ -2631,22 +2598,14 @@ function applyHotelPlan(updateBudgetInputs = false) {
   if (typeof drawRouteSvg === 'function') drawRouteSvg(typeof currentDay !== 'undefined' ? currentDay : 'all');
   if (typeof calcRoute === 'function' && document.getElementById('calcFrom')) calcRoute();
   // Also update header subtitle to reflect chosen hotel
-  const fp = typeof getFlightPlan === 'function' ? getFlightPlan() : 'A';
   const fs = document.getElementById('flightStrip');
   if (fs) {
-    if (plan === 'B') {
-      fs.innerHTML = '<span class="flight-pill">✈️ 1/24(일) 07:00 인천 → 08:50 간사이(KIX)</span><span class="flight-pill">✈️ 1/27(수) 18:20 간사이(KIX) → 20:10 인천</span>';
-    } else if (plan === 'C') {
-      fs.innerHTML = '<span class="flight-pill">✈️ 1/24(일) 08:00 김포 → 09:45 간사이(KIX)</span><span class="flight-pill">✈️ 1/27(수) 20:20 간사이(KIX) → 22:25 김포</span>';
-    } else {
-      fs.innerHTML = '<span class="flight-pill">✈️ 1/25(월) 07:55 인천 T1 → 09:55 간사이(KIX)</span><span class="flight-pill">✈️ 1/28(목) 16:10 고베(UKB) → 18:15 인천 T1</span>';
-    }
+    fs.innerHTML = '<span class="flight-pill">✈️ 1/25(월) 07:55 인천 T1 → 09:55 간사이(KIX)</span><span class="flight-pill">✈️ 1/28(목) 16:10 고베(UKB) → 18:15 인천 T1</span>';
   }
 
   const hdr = document.getElementById('hdrSub');
   if (hdr) {
-    const dStr = (fp === 'B' || fp === 'C') ? '1/24(일) ~ 1/27(수)' : '1/25(월) ~ 1/28(목)';
-    hdr.textContent = `${dStr} · ${h.short} · 성인 8명 (항공 ${fp} · 숙소 ${plan})`;
+    hdr.textContent = `1/25(월) ~ 1/28(목) · ${h.short} · 성인 8명 (숙소 ${plan === 'A' ? '1' : '2'})`;
   }
 }
 
