@@ -3083,6 +3083,7 @@ async function pushCloudState() {
 
 async function pullCloudState(forceRender = false) {
   if (CLOUD_SAVING) return;
+  if (Date.now() - (window._lastLocalTlEdit || 0) < 5000) return;
   try {
     const res = await fetch('https://textdb.online/' + CLOUD_KEY + '?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
@@ -4110,6 +4111,7 @@ function getTlState(day, item) {
 }
 
 function setTlState(day, id, min, durOverride) {
+  window._lastLocalTlEdit = Date.now();
   const clamped = Math.max(360, Math.min(1410, min));
   const by = getNick();
   const customKey = `osaka_tladd_${day}_${id}`;
@@ -4339,6 +4341,7 @@ function addCustomTl(day, inputId) {
 }
 
 function removeTlItem(day, id) {
+  window._lastLocalTlEdit = Date.now();
   localStorage.removeItem(`osaka_tladd_${day}_${id}`);
   localStorage.setItem(`osaka_tlhide_${day}_${id}`, '1');
   renderTimeline(day);
@@ -4512,15 +4515,9 @@ function initTlDragEvents(railEl) {
       d.card.style.opacity = '';
       if (d.newMin !== d.origMin) {
         window._tlJustDragged = Date.now();
-        if (d.isCustom) {
-          const custom = JSON.parse(localStorage.getItem(`osaka_tlcustom_${d.day}`) || '[]');
-          const tc = custom.find(x => x.id === d.id);
-          if (tc) { tc.min = d.newMin; localStorage.setItem(`osaka_tlcustom_${d.day}`, JSON.stringify(custom)); }
-        } else {
-          localStorage.setItem(`osaka_tl_${d.day}_${d.id}`, JSON.stringify({ min: d.newMin, dur: d.origDur }));
-        }
-        renderTimeline(d.day);
-        if (typeof renderIpadTimeline === 'function') renderIpadTimeline();
+        window._lastLocalTlEdit = Date.now();
+        setTlState(d.day, d.id, d.newMin, d.origDur);
+        if (typeof showToast === 'function') showToast('✅ ' + fmtMin(d.newMin) + '으로 저장했어요!');
       }
     }
     if (isTouch) {
