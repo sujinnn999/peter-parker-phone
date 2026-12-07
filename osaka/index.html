@@ -3150,14 +3150,15 @@ function getMealState(day, item) {
 
 function setMealState(day, id, plan, mealOverride) {
   const item = (MEALS[day] || []).find(m => m.id === id) || { def: 'A', meal: '점심' };
+  const pKey = item.pid || id;
   const cur = getMealState(day, item);
   const nextPlan = plan || cur.plan;
   const nextMeal = mealOverride || cur.meal;
   const by = getNick();
   localStorage.setItem(`osaka_meal_${day}_${id}`, JSON.stringify({ plan: nextPlan, meal: nextMeal, by }));
   renderMealBoard(day);
-  if (nextPlan === 'A') autoSyncToTimeline(day, id, `${nextMeal} · ${item.name || id}`, nextMeal);
-  else autoRemoveFromTimeline(day, id);
+  if (nextPlan === 'A') autoSyncToTimeline(day, pKey, `${nextMeal} · ${item.name || id}`, nextMeal);
+  else autoRemoveFromTimeline(day, pKey);
 }
 
 function cycleMealType(day, id) {
@@ -3180,22 +3181,24 @@ function renderMealBoard(day) {
 
   const makeZone = (key, title, cls) => {
     const list = zones[key];
-    const blocks = list.length ? list.map(it => `
-      <div class="meal-block ${currentPid === it.id ? 'selected' : ''}" draggable="true"
+    const blocks = list.length ? list.map(it => {
+      const pKey = it.pid || it.id;
+      return `
+      <div class="meal-block ${currentPid === pKey ? 'selected' : ''}" draggable="true"
            ondragstart="onDragStart(event, '${day}', '${it.id}')"
-           onclick="openPlaceModal('${it.id}')">
+           onclick="openPlaceModal('${pKey}')">
         <div class="spot-main-row">
-          ${PLACE_PHOTOS[it.id] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[it.id]}" alt="${it.name}">` : ''}
+          ${PLACE_PHOTOS[pKey] ? `<img class="spot-thumb" src="${PLACE_PHOTOS[pKey]}" alt="${it.name}">` : ''}
           <div class="meal-info">
             <div class="spot-head-line">
               <div style="min-width:0">
                 <div class="spot-top" style="margin-bottom:3px">
                   <button type="button" class="mbtn" style="padding:2px 6px" onclick="event.stopPropagation(); cycleMealType('${day}','${it.id}')" title="눌러서 점심/저녁/간식 변경">${it.meal === "점심" ? "☀️ 점심" : (it.meal === "저녁" ? "🌙 저녁" : "🍡 " + it.meal)} ↻</button>
-                  ${resBadgeHtml(it.id)}
+                  ${resBadgeHtml(pKey)}
                 </div>
-                <div class="meal-name" style="${RESERVE_INFO[it.id]?.level==='must' ? 'color:#dc2626' : ''}">${it.name}</div>
+                <div class="meal-name" style="${RESERVE_INFO[pKey]?.level==='must' ? 'color:#dc2626' : ''}">${it.name}</div>
               </div>
-              <div onclick="event.stopPropagation()" style="flex-shrink:0">${likeBtnHtml(it.id)}</div>
+              <div onclick="event.stopPropagation()" style="flex-shrink:0">${likeBtnHtml(pKey)}</div>
             </div>
             <div class="spot-quote">❝ ${it.kind} · ${it.note} <span style="color:var(--accent);font-weight:700">· 상세 ⓘ</span></div>
           </div>
@@ -3206,10 +3209,10 @@ function renderMealBoard(day) {
             <button type="button" class="mbtn ${it.plan === 'B' ? 'on-b' : ''}" onclick="setMealState('${day}','${it.id}','B')">B</button>
             <button type="button" class="mbtn ${it.plan === 'pool' ? 'on-p' : ''}" onclick="setMealState('${day}','${it.id}','pool')">보관</button>
           </div>
-          <button type="button" class="add-tl-btn" onclick="addToTimeline('${day}','${it.name.replace(/'/g,'')}','${it.id}',750)">+탐라</button>
+          <button type="button" class="add-tl-btn" onclick="addToTimeline('${day}','${it.name.replace(/'/g,'')}','${pKey}',750)">+탐라</button>
         </div>
       </div>
-    `).join('') : `<div class="meal-empty">여기로 블럭을 옮겨보세요</div>`;
+    `; }).join('') : `<div class="meal-empty">여기로 블럭을 옮겨보세요</div>`;
 
     return `
       <div class="meal-zone ${cls}" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event, '${day}', '${key}')">
