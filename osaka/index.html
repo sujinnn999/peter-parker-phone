@@ -1840,6 +1840,7 @@
           <button type="button" class="mbtn" id="hpBtnA" onclick="selectHotelPlan('A')">1 · 쓰루하시 단독주택(77.0만)</button>
           <button type="button" class="mbtn" id="hpBtnB" onclick="selectHotelPlan('B')">2 · 호텔 레갈리(신축)</button>
           <button type="button" class="mbtn" id="hpBtnC" onclick="selectHotelPlan('C')">3 · &amp;AND 호스텔(46.9만)</button>
+          <button type="button" class="mbtn" id="hpBtnD" onclick="selectHotelPlan('D')">4 · 11빌라 하나조노초</button>
         </div>
       </div>
       <div class="day-head">
@@ -1892,6 +1893,18 @@
           부킹닷컴 1/25~28 기준엔 4인실 1개만 남아서 <b>4인실 1 + 남성 도미토리 4베드 조합 총 469,239원</b>(세금 포함·무료 취소)으로 떠요. 4인실 2방으로 잡으려면 트립닷컴에서 <b>성인 8명 · 객실 2개</b>로 재고 확인이 필요해요.</p>
         </div>
         </details>
+        <details class="fold-sec" style="margin-top:0">
+          <summary><span>🏨 숙소 후보 4 · 서비스 아파트 11 빌라 하나조노초 (욕실 3 · 평점 9.2)</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
+          <div style="padding-top:4px">
+          <div class="t-leg">
+            <div class="t-leg-title">4️⃣ Apartment Hotel 11 VILLA Hanazonocho (트립닷컴 9.2/10 · 리뷰 94개)</div>
+            • <b>위치</b>: 1-chōme-17-5 Tsurumibashi, 니시나리구 · <b>하나조노초역 도보 8분 / 신이마미야역(JR) 도보 11분</b><br>
+            • <b>구성</b>: 4~5베드룸 빌라 전체 (120~166㎡ · <b>욕실 3개 · 화장실 4개</b> · 거실 · 세탁기 · 주방 · 짐 보관 가능)<br>
+            • <b>체크인/편의</b>: 체크인 16:00~ (비대면 셀프) / 체크아웃 ~10:00 · <b>한국어 포함 다국어 호스트 응대</b> · 도보권 편의점/마트 다수<br>
+            • <b>요금</b>: 1/25~28 성인 8명 객실 타입별 상이 — <a href="https://www.trip.com/m/vacation-rentals/w/detail?h-id=124463390&c-in=2027-01-25&c-out=2027-01-28&locale=ko-KR&curr=KRW&d-city=219&c-rooms=1" target="_blank" style="color:var(--accent);font-weight:700">트립닷컴에서 가격 확인 ↗</a>
+          </div>
+        </div>
+        </details>
         <details class="fold-sec" style="margin-top:0" open>
           <summary><span>⚖️ 숙소 1·2·3 장단점 한눈에 비교</span><span style="font-size:12px;color:var(--accent)">펼쳐보기 ▾</span></summary>
           <div style="padding-top:6px;display:grid;gap:8px">
@@ -1912,6 +1925,11 @@
                   <td><b>3️⃣ &amp;AND 호스텔</b><br><span style="font-size:11px;color:var(--muted)">4인실+도미토리 · 18㎡</span></td>
                   <td><b>469,239원</b><br>(1인 약 5.9만)<br>마쓰야마치역 6분</td>
                   <td>✅ 확인된 8인 총액 중 저렴 · 객실 내 전용 욕실 포함 · 무료취소<br>⚠️ 방 18㎡로 큰 캐리어 펼치기 좁음 · 4인실 2방 재고 확인 필요 · 난바 도보 15~20분</td>
+                </tr>
+                <tr>
+                  <td><b>4️⃣ 11 빌라 하나조노초</b><br><span style="font-size:11px;color:var(--muted)">120~166㎡ · 욕실3·화장실4</span></td>
+                  <td><b>트립닷컴 확인</b><br>(객실별 상이)<br>하나조노초역 8분</td>
+                  <td>✅ 평점 9.2(청결 9.6) · <b>욕실 3개+화장실 4개</b>라 8명 씻기 최고! · 거실·세탁기·짐보관·한국어 응대<br>⚠️ 역까지 도보 8분 거리 · 어메니티/방음 일부 리뷰 참고</td>
                 </tr>
               </tbody>
             </table>
@@ -2086,6 +2104,7 @@
             <button type="button" class="mbtn" onclick="selectHotelPlan('A')">숙소1 (쓰루하시·77.0만)</button>
             <button type="button" class="mbtn" onclick="selectHotelPlan('B')">숙소2 (호텔 레갈리)</button>
             <button type="button" class="mbtn" onclick="selectHotelPlan('C')">숙소3 (&amp;AND·46.9만)</button>
+            <button type="button" class="mbtn" onclick="selectHotelPlan('D')">숙소4 (11빌라 하나조노초)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(344000,769847,95000,30600)">최저가 (교토제외)</button>
             <button type="button" class="mbtn" onclick="setBudgetPreset(405400,769847,220000,60000)">USJ익스+리무진</button>
           </div>
@@ -2511,12 +2530,21 @@ const HOTEL_PLANS = {
     total8: 469239,
     checkin: '체크인 16:00~23:00 / 체크아웃 ~10:00',
     note: '마쓰야마치역 도보 6분 · 신사이바시/난바 이동 편함 · ⏰ 체크인 16:00~23:00 / 체크아웃 ~10:00'
+  },
+  D: {
+    name: '서비스 아파트 11 빌라 하나조노초 (숙소 4)',
+    short: '11 빌라 하나조노초 (욕실3)',
+    lat: 34.6448, lng: 135.4922,
+    address: '1-chōme-17-5 Tsurumibashi, Nishinari Ward, Osaka',
+    total8: 0,
+    checkin: '체크인 16:00~ (비대면 셀프) / 체크아웃 ~10:00',
+    note: '하나조노초역 도보 8분 · 욕실 3개 · 화장실 4개 · 120~166㎡ · 평점 9.2 (트립닷컴 객실별 요금 확인)'
   }
 };
 
 function getHotelPlan() {
   const p = localStorage.getItem('osaka_hotel_plan');
-  return (p === 'A' || p === 'B' || p === 'C') ? p : 'A';
+  return (p === 'A' || p === 'B' || p === 'C' || p === 'D') ? p : 'A';
 }
 
 function selectHotelPlan(plan) {
@@ -2528,7 +2556,8 @@ function selectHotelPlan(plan) {
 const HOTEL_CONVS = {
   A: { short: '세븐일레븐 쓰루하시역 서쪽점', dist: '쓰루하시역 앞 · 숙소 도보 5분 (24시간)', size: '주차장 갖춘 일반~중형 규모 (품목 다양하고 동선 여유 있는 편)', name: '세븐일레븐 쓰루하시역 서쪽점', lat: 34.665758, lng: 135.527769, address: '15-16 Ajiharachō, Tennoji Ward, Osaka', maps_url: 'https://maps.google.com/?cid=3286517313947349765&hl=ko' },
   B: { short: '세븐일레븐 / 패밀리마트 에비스초역점 (업무마트 바로 옆)', dist: '숙소 도보 2분 (24시간)', size: '역 앞 도심형 편의점 + 바로 옆 교무슈퍼(업무마트) 닛폰바시점까지 있어 간식·음료 털기 최고!', name: '세븐일레븐 오사카 에비스초역 앞점', lat: 34.6556, lng: 135.5056, address: 'Ebisucho Station area, Naniwa Ward, Osaka', maps_url: 'https://maps.google.com/maps?q=34.6556,135.5056&hl=ko' },
-  C: { short: '패밀리마트 우치큐호지마치 4초메점', dist: '숙소 바로 옆 도보 1분 (24시간)', size: '매장 꽤 넓은 편 · 이트인 좌석 있음 · 과자/컵라면 종류 풍부 (8명 같이 들어가도 쾌적)', name: '패밀리마트 우치큐호지마치 4초메점', lat: 34.678990, lng: 135.512180, address: '4-chōme-3-4 Uchikyūhōjimachi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=9487897475876143886&hl=ko' }
+  C: { short: '패밀리마트 우치큐호지마치 4초메점', dist: '숙소 바로 옆 도보 1분 (24시간)', size: '매장 꽤 넓은 편 · 이트인 좌석 있음 · 과자/컵라면 종류 풍부 (8명 같이 들어가도 쾌적)', name: '패밀리마트 우치큐호지마치 4초메점', lat: 34.678990, lng: 135.512180, address: '4-chōme-3-4 Uchikyūhōjimachi, Chuo Ward, Osaka', maps_url: 'https://maps.google.com/?cid=9487897475876143886&hl=ko' },
+  D: { short: '패밀리마트 하나조노초점', dist: '하나조노초역 앞 · 숙소 도보 5분 (24시간)', size: '역 앞 도심형 편의점 (주변 도보권 편의점·슈퍼 다수)', name: '패밀리마트 하나조노초점', lat: 34.643918, lng: 135.496311, address: '1-chōme-5-1 Asahi, Nishinari Ward, Osaka', maps_url: 'https://maps.google.com/?cid=17826026359660301483&hl=ko' }
 };
 const HOTEL_TRANSIT = {
   A: {
@@ -2554,6 +2583,14 @@ const HOTEL_TRANSIT = {
     d3KyotoLabel: 'Day 3 · 숙소(마쓰야마치) ↔ 교토 아라시야마 왕복', d3KyotoYen: 2300,
     d4UkbLabel: 'Day 4 · 난바 → 고베공항(UKB) 편도 (숙소→난바 포함)', d4UkbYen: 950,
     d4KixLabel: 'Day 4 · 숙소 → 간사이공항(KIX) 편도', d4KixYen: 1160
+  },
+  D: {
+    d1AirLabel: 'Day 1 · KIX → 숙소(하나조노초) 공항급행+지하철', d1AirYen: 1160,
+    d1UmedaLabel: 'Day 1 · 숙소(하나조노초) ↔ 우메다 왕복(요쓰바시선)', d1UmedaYen: 480,
+    d2UsjLabel: 'Day 2 · 숙소(하나조노초/신이마미야) ↔ USJ 왕복', d2UsjYen: 780,
+    d3KyotoLabel: 'Day 3 · 숙소(하나조노초) ↔ 교토 아라시야마 왕복', d3KyotoYen: 2400,
+    d4UkbLabel: 'Day 4 · 난바 → 고베공항(UKB) 편도 (숙소→난바 포함)', d4UkbYen: 950,
+    d4KixLabel: 'Day 4 · 숙소(하나조노초) → 간사이공항(KIX) 편도', d4KixYen: 1160
   }
 };
 
@@ -2579,8 +2616,9 @@ function updateTransitSummary(updateBudgetInput = false) {
   const total8Yen = totalYen * 8;
   const total8WonMan = (totalWon * 8 / 10000).toFixed(1);
 
+  const numLabel = plan === 'A' ? '1' : (plan === 'B' ? '2' : (plan === 'C' ? '3' : '4'));
   const tag = document.getElementById('transitPlanTag');
-  if (tag) tag.textContent = `· 숙소 ${plan === 'A' ? '1' : (plan === 'B' ? '2' : '3')} (${h.short}) 기준`;
+  if (tag) tag.textContent = `· 숙소 ${numLabel} (${h.short}) 기준`;
 
   const tbody = document.getElementById('transitTableBody');
   if (tbody) {
@@ -2604,7 +2642,7 @@ function getCurrentConv() {
 function applyHotelPlan(updateBudgetInputs = false) {
   const plan = getHotelPlan();
   const h = HOTEL_PLANS[plan] || HOTEL_PLANS.A;
-  ['A','B','C'].forEach(k => {
+  ['A','B','C','D'].forEach(k => {
     const b = document.getElementById('hpBtn' + k);
     if (!b) return;
     const on = k === plan;
@@ -2637,7 +2675,7 @@ function applyHotelPlan(updateBudgetInputs = false) {
     ];
   }
   const mt = document.getElementById('mapTitle');
-  if (mt && (mt.textContent.includes('숙소') || mt.textContent.includes('단독주택') || mt.textContent.includes('HOSTEL') || mt.textContent.includes('레갈리'))) {
+  if (mt && (mt.textContent.includes('숙소') || mt.textContent.includes('단독주택') || mt.textContent.includes('HOSTEL') || mt.textContent.includes('레갈리') || mt.textContent.includes('하나조노초'))) {
     mt.textContent = h.name;
   }
   if (updateBudgetInputs) {
@@ -2658,7 +2696,8 @@ function applyHotelPlan(updateBudgetInputs = false) {
 
   const hdr = document.getElementById('hdrSub');
   if (hdr) {
-    hdr.textContent = `1/25(월) ~ 1/28(목) · ${h.short} · 성인 8명 (숙소 ${plan === 'A' ? '1' : (plan === 'B' ? '2' : '3')})`;
+    const nLbl = plan === 'A' ? '1' : (plan === 'B' ? '2' : (plan === 'C' ? '3' : '4'));
+    hdr.textContent = `1/25(월) ~ 1/28(목) · ${h.short} · 성인 8명 (숙소 ${nLbl})`;
   }
 }
 
