@@ -671,6 +671,31 @@ function showToast(msg) {
   t._timer = setTimeout(() => { t.style.opacity = '0'; }, 2400);
 }
 
+let _sfxCtx = null;
+function playSfx(ok) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!_sfxCtx) _sfxCtx = new AC();
+    if (_sfxCtx.state === 'suspended') _sfxCtx.resume();
+    const now = _sfxCtx.currentTime;
+    const notes = ok ? [523.25, 659.25, 783.99] : [220, 174.61];
+    notes.forEach((freq, i) => {
+      const osc = _sfxCtx.createOscillator();
+      const gain = _sfxCtx.createGain();
+      osc.type = ok ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.08);
+      gain.gain.setValueAtTime(0.001, now + i * 0.08);
+      gain.gain.exponentialRampToValueAtTime(ok ? 0.16 : 0.12, now + i * 0.08 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+      osc.connect(gain);
+      gain.connect(_sfxCtx.destination);
+      osc.start(now + i * 0.08);
+      osc.stop(now + i * 0.08 + 0.19);
+    });
+  } catch {}
+}
+
 function speak(text, e) {
   if (e) e.stopPropagation();
   const clean = text.split('/')[0].replace(/~/g, 'something').replace(/\s+/g, ' ').trim();
@@ -853,6 +878,7 @@ function pickChoice(pickedId) {
   const ok = pickedId === currentQuiz.id;
   document.getElementById('opt_' + currentQuiz.id)?.classList.add('correct');
   if (!ok) document.getElementById('opt_' + pickedId)?.classList.add('wrong');
+  playSfx(ok);
   rateCard(ok ? 2 : 0, currentQuiz.id);
   document.getElementById('quizFeedback').innerHTML = `
     <div class="quiz-feedback ${ok ? 'ok' : 'no'}">
@@ -881,6 +907,7 @@ function checkBlank() {
   const ans = (currentQuiz._blankAnswer || '').replace(/[^a-z'-]/g, '');
   const ok = inp.length > 0 && inp === ans;
   quizAnswered = true;
+  playSfx(ok);
   rateCard(ok ? 2 : 0, currentQuiz.id);
   document.getElementById('quizFeedback').innerHTML = `
     <div class="quiz-feedback ${ok ? 'ok' : 'no'}">
@@ -896,6 +923,7 @@ function checkSpell() {
   const target = currentQuiz.en.split('/')[0].replace(/~|something|someone/gi, '').trim().toLowerCase().replace(/[^a-z0-9 ]/g, '');
   const ok = inp.length >= 2 && (target.includes(inp) && inp.length >= target.length * 0.65 || inp === target);
   quizAnswered = true;
+  playSfx(ok);
   rateCard(ok ? 2 : 0, currentQuiz.id);
   document.getElementById('quizFeedback').innerHTML = `
     <div class="quiz-feedback ${ok ? 'ok' : 'no'}">
