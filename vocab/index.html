@@ -1024,6 +1024,33 @@ function showSpellHint() {
   fb.innerHTML = `<div style="margin-top:10px; font-size:13px; color:var(--muted);">힌트: <b>${hint}</b></div>`;
 }
 
+function normalizeEng(str) {
+  return (str || '')
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u02BC]/g, "'")
+    .replace(/\bthat's\b/g, 'that is')
+    .replace(/\bit's\b/g, 'it is')
+    .replace(/\bi'm\b/g, 'i am')
+    .replace(/\byou're\b/g, 'you are')
+    .replace(/\bwe're\b/g, 'we are')
+    .replace(/\bthey're\b/g, 'they are')
+    .replace(/\bhe's\b/g, 'he is')
+    .replace(/\bshe's\b/g, 'she is')
+    .replace(/\bdon't\b/g, 'do not')
+    .replace(/\bdoesn't\b/g, 'does not')
+    .replace(/\bdidn't\b/g, 'did not')
+    .replace(/\bcan't\b/g, 'cannot')
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bi've\b/g, 'i have')
+    .replace(/\bi'll\b/g, 'i will')
+    .replace(/\bgonna\b/g, 'going to')
+    .replace(/\bwanna\b/g, 'want to')
+    .replace(/\bkinda\b/g, 'kind of')
+    .replace(/[^a-z0-9 ]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 function showBlankHint() {
   const ans = currentQuiz._blankAnswer || '';
   const hint = ans[0] + '_'.repeat(Math.max(1, ans.length - 1)) + ` (${ans.length}글자)`;
@@ -1033,9 +1060,9 @@ function showBlankHint() {
 function checkBlank() {
   if (quizAnswered) return;
   const rawInp = (document.getElementById('blankInput').value || '').trim();
-  const inp = rawInp.toLowerCase().replace(/[^a-z'-]/g, '');
-  const ans = (currentQuiz._blankAnswer || '').replace(/[^a-z'-]/g, '');
-  const ok = inp.length > 0 && inp === ans;
+  const inp = normalizeEng(rawInp);
+  const ans = normalizeEng(currentQuiz._blankAnswer || '');
+  const ok = inp.length > 0 && (inp === ans || inp.replace(/\s/g, '') === ans.replace(/\s/g, ''));
   currentQuiz._blankTries = (currentQuiz._blankTries || 0) + 1;
 
   if (ok) {
@@ -1086,8 +1113,8 @@ function checkBlank() {
 
 function checkSpell() {
   if (quizAnswered) return;
-  const inp = document.getElementById('spellInput').value.trim().toLowerCase().replace(/[^a-z0-9 ]/g, '');
-  const target = currentQuiz.en.split('/')[0].replace(/~|something|someone/gi, '').trim().toLowerCase().replace(/[^a-z0-9 ]/g, '');
+  const inp = normalizeEng(document.getElementById('spellInput').value);
+  const target = normalizeEng(currentQuiz.en.split('/')[0].replace(/~|something|someone/gi, ''));
   const ok = inp.length >= 2 && (target.includes(inp) && inp.length >= target.length * 0.65 || inp === target);
   quizAnswered = true;
   playSfx(ok);
