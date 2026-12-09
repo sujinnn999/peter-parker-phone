@@ -514,7 +514,8 @@
     <div class="mode-bar">
       <button class="mode-pill active" data-qmode="en2ko">영 → 한</button>
       <button class="mode-pill" data-qmode="ko2en">한 → 영</button>
-      <button class="mode-pill" data-qmode="spell">직접 쓰기</button>
+      <button class="mode-pill" data-qmode="blank">빈칸 채우기</button>
+      <button class="mode-pill" data-qmode="spell">전체 쓰기</button>
     </div>
     <div class="quiz-box" id="quizBox"></div>
   </section>
@@ -775,6 +776,40 @@ function loadQuiz(excludeId = null) {
   currentQuiz = qItem;
   const stars = '⭐'.repeat(qItem.w);
 
+  if (quizMode === 'blank') {
+    const raw = qItem.en.split('/')[0].replace(/~|\.\.\./g, ' ').replace(/\s+/g, ' ').trim();
+    const tokens = raw.split(' ');
+    const stop = new Set(['a','an','the','to','of','in','on','at','for','with','from','by','and','or','is','be','i','you','we','it','my','your',"someone's","one's",'someone','something','not','no','out','up','off','into','about']);
+    let targetIdx = tokens.findIndex(t => {
+      const c = t.toLowerCase().replace(/[^a-z]/g, '');
+      return c.length >= 3 && !stop.has(c);
+    });
+    if (targetIdx === -1) {
+      targetIdx = tokens.reduce((best, t, i) => t.length > tokens[best].length ? i : best, 0);
+    }
+    const answerWord = tokens[targetIdx].replace(/[^a-zA-Z'-]/g, '');
+    const masked = tokens.map((t, i) => i === targetIdx ? '<span style="display:inline-block;min-width:86px;border-bottom:3px solid var(--accent);color:var(--accent);padding:0 6px;">_____</span>' : t).join(' ');
+    currentQuiz._blankAnswer = answerWord.toLowerCase();
+    box.innerHTML = `
+      <div class="card-meta">
+        <div class="badges"><span class="badge imp">${stars}</span><span class="badge">${qItem.cat}</span></div>
+        <button class="speak-btn" onclick="speak('${qItem.en.replace(/'/g, "\\'")}', event)">🔊 힌트 듣기</button>
+      </div>
+      <div style="margin-top:12px; font-size:15px; color:var(--muted); font-weight:600;">${qItem.ko}</div>
+      <div class="quiz-q" style="font-size:24px; margin-top:10px;">${masked}</div>
+      <div class="spell-row">
+        <input class="spell-input" id="blankInput" placeholder="빈칸에 들어갈 핵심 단어 입력" autocomplete="off" autocapitalize="none" onkeydown="if(event.key==='Enter') checkBlank()">
+        <button class="primary-btn" onclick="checkBlank()">확인</button>
+      </div>
+      <div style="margin-top:10px; display:flex; gap:8px;">
+        <button class="toggle-btn" onclick="showBlankHint()">첫 글자 힌트</button>
+      </div>
+      <div id="quizFeedback"></div>
+    `;
+    setTimeout(() => document.getElementById('blankInput')?.focus(), 50);
+    return;
+  }
+
   if (quizMode === 'spell') {
     box.innerHTML = `
       <div class="card-meta">
@@ -832,6 +867,27 @@ function showSpellHint() {
   const hint = clean.split(' ').map(w => w[0] + '_'.repeat(Math.max(1, w.length - 1))).join(' ');
   const fb = document.getElementById('quizFeedback');
   fb.innerHTML = `<div style="margin-top:10px; font-size:13px; color:var(--muted);">힌트: <b>${hint}</b></div>`;
+}
+
+function showBlankHint() {
+  const ans = currentQuiz._blankAnswer || '';
+  const hint = ans[0] + '_'.repeat(Math.max(1, ans.length - 1)) + ` (${ans.length}글자)`;
+  document.getElementById('quizFeedback').innerHTML = `<div style="margin-top:10px; font-size:13px; color:var(--muted);">힌트: <b>${hint}</b></div>`;
+}
+
+function checkBlank() {
+  if (quizAnswered) return;
+  const inp = (document.getElementById('blankInput').value || '').trim().toLowerCase().replace(/[^a-z'-]/g, '');
+  const ans = (currentQuiz._blankAnswer || '').replace(/[^a-z'-]/g, '');
+  const ok = inp.length > 0 && inp === ans;
+  quizAnswered = true;
+  rateCard(ok ? 2 : 0, currentQuiz.id);
+  document.getElementById('quizFeedback').innerHTML = `
+    <div class="quiz-feedback ${ok ? 'ok' : 'no'}">
+      <span>${ok ? '정답! ' : '정답은 '}<b>${currentQuiz._blankAnswer}</b> <span style="opacity:.8">(${currentQuiz.en})</span></span>
+      <button class="primary-btn" onclick="loadQuiz(${currentQuiz.id})">다음 →</button>
+    </div>
+  `;
 }
 
 function checkSpell() {
