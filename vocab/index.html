@@ -1032,16 +1032,53 @@ function showBlankHint() {
 
 function checkBlank() {
   if (quizAnswered) return;
-  const inp = (document.getElementById('blankInput').value || '').trim().toLowerCase().replace(/[^a-z'-]/g, '');
+  const rawInp = (document.getElementById('blankInput').value || '').trim();
+  const inp = rawInp.toLowerCase().replace(/[^a-z'-]/g, '');
   const ans = (currentQuiz._blankAnswer || '').replace(/[^a-z'-]/g, '');
   const ok = inp.length > 0 && inp === ans;
+  currentQuiz._blankTries = (currentQuiz._blankTries || 0) + 1;
+
+  if (ok) {
+    quizAnswered = true;
+    playSfx(true);
+    rateCard(2, currentQuiz.id);
+    document.getElementById('quizFeedback').innerHTML = `
+      <div class="quiz-feedback ok">
+        <span>정답! <b>${currentQuiz._blankAnswer}</b> <span style="opacity:.8">(${currentQuiz.en})</span></span>
+        <button class="primary-btn" onclick="loadQuiz(${currentQuiz.id})">다음 →</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (currentQuiz._blankTries < 3) {
+    playSfx(false);
+    const left = 3 - currentQuiz._blankTries;
+    const hintWord = currentQuiz._blankTries === 1
+      ? `${ans[0]}${'_'.repeat(Math.max(1, ans.length - 1))} (${ans.length}글자)`
+      : `${ans.slice(0, 2)}${'_'.repeat(Math.max(1, ans.length - 3))}${ans.length > 2 ? ans[ans.length - 1] : ''} (${ans.length}글자)`;
+    const typedPart = rawInp
+      ? `방금 쓰신 <b>'${rawInp}'</b>은(는) 여기서 찾는 표현이랑 결이 조금 달라요. `
+      : `아직 입력이 비어 있어요! `;
+    document.getElementById('quizFeedback').innerHTML = `
+      <div class="quiz-feedback" style="background:var(--warn-soft);color:var(--warn);display:block;line-height:1.55;">
+        <div>💡 <b>기회 ${left}번 남음!</b> ${typedPart}지금 필요한 단어는 <b>"${currentQuiz.ko}"</b> 뉘앙스를 살려 주는 <b>${hintWord}</b> 단어인데, 뭘까요?</div>
+      </div>
+    `;
+    const el = document.getElementById('blankInput');
+    el.focus();
+    el.select();
+    return;
+  }
+
+  // 3rd miss -> final wrong
   quizAnswered = true;
-  playSfx(ok);
-  if (session30 && !ok) session30.wrong.push(currentQuiz);
-  rateCard(ok ? 2 : 0, currentQuiz.id);
+  playSfx(false);
+  if (session30) session30.wrong.push(currentQuiz);
+  rateCard(0, currentQuiz.id);
   document.getElementById('quizFeedback').innerHTML = `
-    <div class="quiz-feedback ${ok ? 'ok' : 'no'}">
-      <span>${ok ? '정답! ' : '정답은 '}<b>${currentQuiz._blankAnswer}</b> <span style="opacity:.8">(${currentQuiz.en})</span></span>
+    <div class="quiz-feedback no">
+      <span>3번 다 썼어요! 정답은 <b>${currentQuiz._blankAnswer}</b> <span style="opacity:.8">(${currentQuiz.en})</span></span>
       <button class="primary-btn" onclick="loadQuiz(${currentQuiz.id})">다음 →</button>
     </div>
   `;
